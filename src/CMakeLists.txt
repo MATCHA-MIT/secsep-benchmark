@@ -16,6 +16,7 @@ endfunction()
 # boringssl
 set(BORINGSSL_DIR ../third_party/boringssl)
 include_directories(${BORINGSSL_DIR}/src/include)
+include_directories(${BORINGSSL_DIR}/src/crypto)
 link_directories(${BORINGSSL_DIR}/build)
 
 # djbsort

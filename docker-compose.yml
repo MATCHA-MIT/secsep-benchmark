@@ -1,0 +1,12 @@
+version: "3"
+services:
+  llvm16:
+    image: shixins/clang:latest
+    build: .
+    volumes:
+      - ./third_party:/root/third_party
+      - ./scripts:/root/scripts
+      - ./src:/root/src
+      - ./compiler_pass:/root/compiler_pass
+    stdin_open: true # docker run -i
+    tty: true        # docker run -t

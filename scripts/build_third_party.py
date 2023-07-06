@@ -32,7 +32,7 @@ def compile_boringssl():
         cwd=build_dir
     )
     subprocess.run(
-        f"make",
+        f"make -j",
         shell=True,
         cwd=build_dir
     )
