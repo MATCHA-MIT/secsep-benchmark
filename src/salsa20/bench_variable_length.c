@@ -95,12 +95,6 @@ __attribute__((section("secret"))) uint8_t msg[LEN] = {0};
 
 int  main () {
     int i;
-    int *array = malloc(20 * (sizeof (int)));
-    for (i = 0; i < 20; i++) {
-        array[i] += array[(i + 19) % 20];
-    }
-    printf("array is at %p, i is at %p\n", array, &i);
-    free(array);
     for (i = 0; i < TURNS >> 2; i++) {
         salsa20(msg, y[i], key, nonce);
     }
