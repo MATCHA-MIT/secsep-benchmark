@@ -8,5 +8,6 @@ function(init_project_install_directory)
     set(INSTALL_LIBDIR ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}/lib PARENT_SCOPE)
 endfunction()
 
+add_subdirectory(generic)
 add_subdirectory(djbsort)
 add_subdirectory(salsa20)
