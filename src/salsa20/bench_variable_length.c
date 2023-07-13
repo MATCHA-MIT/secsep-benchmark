@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdint.h> // we use 32-bit words
+#include <malloc.h>
 
 // rotate x to left by n bits, the bits that go over the left edge reappear on the right
 #define R(x,n) (((x) << (n)) | ((x) >> (32-(n))))
@@ -69,7 +70,7 @@ void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
 #define LEN 0x200
 
 // random permutation of 0..255
-uint64_t y[TURNS] = {
+__attribute__((section("secret"))) uint64_t y[TURNS] = {
         106, 183, 172, 245, 169, 185, 203, 115, 228, 214, 216, 209, 149, 126, 198, 54,
         224, 76, 251, 194, 249, 24, 112, 207, 86, 240, 36, 56, 41, 250, 223, 237,
         96, 147, 161, 212, 158, 9, 60, 3, 239, 91, 170, 167, 139, 220, 64, 100,
@@ -88,12 +89,18 @@ uint64_t y[TURNS] = {
         84, 110, 73, 221, 28, 23, 80, 204, 130, 18, 113, 191, 171, 20, 177, 146
 };
 
-int  main () {
-	uint8_t key[32] = {0};
-	uint64_t nonce = 0;
-	uint8_t msg[LEN] = {0};
+__attribute__((section("secret"))) uint8_t key[32] = {0};
+__attribute__((section("secret"))) uint64_t nonce = 0;
+__attribute__((section("secret"))) uint8_t msg[LEN] = {0};
 
+int  main () {
     int i;
+    int *array = malloc(20 * (sizeof (int)));
+    for (i = 0; i < 20; i++) {
+        array[i] += array[(i + 19) % 20];
+    }
+    printf("array is at %p, i is at %p\n", array, &i);
+    free(array);
     for (i = 0; i < TURNS >> 2; i++) {
         salsa20(msg, y[i], key, nonce);
     }

@@ -40,7 +40,7 @@ static void uint32_sort(uint32* x, uint64 n) {
 
 #define LEN 0x100
 
-uint32 x[LEN];
+__attribute__((section("secret"))) uint32 x[LEN];
 
 // random permutation of 0..255
 uint64 y[LEN] = {

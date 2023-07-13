@@ -7,13 +7,14 @@
 
 #define TURNS 6
 
-int main() {
-    uint8_t message[256];
-    size_t len_array[TURNS] = {32, 64, 128, 256, 192, 200};
+uint8_t message[256];
+size_t len_array[TURNS] = {32, 64, 128, 256, 192, 200};
 
-    size_t message_len;
-    uint8_t signature[64] = {0};
-    uint8_t public_key[32] = {0};
+size_t message_len;
+uint8_t signature[64] = {0};
+uint8_t public_key[32] = {0};
+
+int main() {
 
     for (size_t i = 0; i < TURNS; i++) {
         message_len = len_array[i];

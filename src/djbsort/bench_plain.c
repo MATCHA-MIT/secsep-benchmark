@@ -8,7 +8,7 @@
 #include "int32_sort.h"
 
 #define LEN 0x100
-int32_t x[LEN];
+__attribute__((section("secret"))) int32_t x[LEN];
 
 int main()
 {

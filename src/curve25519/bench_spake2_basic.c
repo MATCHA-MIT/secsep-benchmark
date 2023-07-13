@@ -8,23 +8,24 @@
 #include "openssl/curve25519.h"
 
 
-int main() {
-    const char *alice_password = "password";
-    const char *bob_password = "password";
-    const char *alice_names[2] = {"alice", "bob"};
-    const char *bob_names[2] = {"bob", "alice"};
+__attribute__((section("secret"))) char *alice_password = "password";
+__attribute__((section("secret"))) char *bob_password = "password";
+const char *alice_names[2] = {"alice", "bob"};
+const char *bob_names[2] = {"bob", "alice"};
 //    bool alice_disable_password_scalar_hack = false;
 //    bool bob_disable_password_scalar_hack = false;
-    int alice_corrupt_msg_bit = -1;
+int alice_corrupt_msg_bit = -1;
 
-    uint8_t alice_msg[SPAKE2_MAX_MSG_SIZE];
-    uint8_t bob_msg[SPAKE2_MAX_MSG_SIZE];
-    size_t alice_msg_len, bob_msg_len;
+uint8_t alice_msg[SPAKE2_MAX_MSG_SIZE];
+uint8_t bob_msg[SPAKE2_MAX_MSG_SIZE];
+size_t alice_msg_len, bob_msg_len;
 
-    uint8_t alice_key[64], bob_key[64];
-    size_t alice_key_len, bob_key_len;
+__attribute__((section("secret"))) uint8_t alice_key[64], bob_key[64];
+size_t alice_key_len, bob_key_len;
 
-    for (; alice_corrupt_msg_bit < SPAKE2_MAX_MSG_SIZE; alice_corrupt_msg_bit++) {
+
+int main() {
+    for (; alice_corrupt_msg_bit < 0; alice_corrupt_msg_bit++) {
 
         SPAKE2_CTX *alice = SPAKE2_CTX_new(
                 spake2_role_alice,
