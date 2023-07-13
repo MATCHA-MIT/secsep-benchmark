@@ -18,6 +18,11 @@ def main():
         shell=True,
         cwd=build_dir
     )
+    subprocess.run(
+        f"make install",
+        shell=True,
+        cwd=build_dir
+    )
 
 
 if __name__ == '__main__':

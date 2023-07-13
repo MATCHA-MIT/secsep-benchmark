@@ -58,7 +58,7 @@ function(setup_bench bench_prefix c_flags link_libraries)
         message(${CMAKE_CURRENT_BINARY_DIR})
         add_custom_command(
                 TARGET ${BENCH_NAME} POST_BUILD
-                COMMAND bash -c "${CMAKE_OBJDUMP} -S ${BENCH_NAME} > ${BENCH_NAME}.asm"
+                COMMAND bash -c "${CMAKE_OBJDUMP} -S ${BENCH_NAME} >${BENCH_NAME}.asm"
                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
                 BYPRODUCTS ${BENCH_NAME}.asm
         )

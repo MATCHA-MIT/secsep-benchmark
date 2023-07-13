@@ -39,7 +39,7 @@ def compile_boringssl():
 
 
 def main():
-    # compile_djbsort("portable4")
+    compile_djbsort("portable4")
     compile_boringssl()
 
 
