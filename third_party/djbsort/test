@@ -9,6 +9,11 @@ import signal
 import subprocess
 import shutil
 import datetime
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--select', default="", type=str)
+args = parser.parse_args()
 
 def readfile(fn):
   with open(fn,'r') as f:
@@ -277,7 +282,7 @@ for t in types:
   o = '%s_sort' % t
 
   cyclesimpl = {}
-    
+
   for impl in sorted(os.listdir(t)):
     implementationdir = '%s/%s' % (t,impl)
     if not os.path.isdir(implementationdir): continue
@@ -355,6 +360,12 @@ for t in types:
     ok = False
 
     for cycles,implementationdir,c,files,copt,libs,trylibs in cyclesimpl[abi]:
+
+      # Shixin: Always select selected
+      if args.select and implementationdir.startswith("int32"):
+        if implementationdir != 'int32/' + args.select: continue
+      # End
+
       c_ = re.sub(' ','_',c)
 
       shutil.rmtree(tmp,True)

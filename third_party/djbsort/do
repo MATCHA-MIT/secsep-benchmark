@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e
+
+./build
+[[ -z $1 ]] && ./test || ./test --select=$1
+./upgrade
+./benchmark
