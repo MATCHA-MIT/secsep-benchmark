@@ -17,7 +17,7 @@ typedef int32 int32_t;
         b ^= c;                                                                \
     } while (0)
 
-inline void int32_sort(int32* x, long long n) {
+inline static void int32_sort(int32* x, long long n) {
     long long top, p, q, r, i;
 
     if (n < 2)

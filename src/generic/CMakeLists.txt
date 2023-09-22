@@ -2,7 +2,7 @@ project(generic)
 
 init_project_install_directory()
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-pie -no-pie -static")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-tree-vectorize")
 
 file(GLOB BENCH_FILES "*.c")
 foreach(BENCH_FILE ${BENCH_FILES})

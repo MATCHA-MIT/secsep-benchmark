@@ -7,7 +7,10 @@ This is one of the subprojects for the whole project. Place it under the same le
 * `build/`: Build directory
 * `out/`: Install directory
 
+You will need to [install `Go`](https://go.dev/doc/install) in your environment. Or, just use the docker environment.
+
 ```
+python3 scripts/build_third_party.py
 mkdir build
 cd build
 cmake ..
