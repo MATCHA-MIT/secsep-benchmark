@@ -28,18 +28,21 @@ __attribute__((noinline)) static int transmitter_GEP(volatile int* array, int in
 
 void _start() {
     int buffer_secret[256]; // marked explicitly as secret
+    // VALGRIND_MAKE_MEM_UNDEFINED(buffer_secret, 1024);  // source of taint
+
     int buffer_public[256]; // marked as public at first (i.e. no explicit mark), to be tainted
                             // later
 
     // value0 is expected to hold public value here.
-    // However, buffer_public is later moved, and this load instruction will not be modified.
-    // This instruction will load undefined data from the public stack (to be discussed).
+    // However, buffer_public is later moved, and this load instruction will not be modified
+    // according to current design. This instruction will load undefined data from the public stack
+    // when being deployed (to be discussed).
     volatile int value0 = buffer_public[0];
     // We make them volatile to see that this object will also be moved to the secret stack.
     volatile int value1 = buffer_secret[input];
 
-    be_busy = benign_func(value1);                      // nothing happens
-    be_busy = transmitter_branch(value1);               // triggers complaints
+    be_busy = benign_func(value1);                    // nothing happens
+    be_busy = transmitter_branch(value1);             // triggers complaints
     be_busy = transmitter_GEP(buffer_shared, value1); // triggers complaints
 
     // Now we make "public" buffer containing some secrets. The first half is now secret.
@@ -48,7 +51,7 @@ void _start() {
     // This object stays where it is, though buffer_public[] will be moved to the secret stack.
     volatile int value2 = buffer_public[128];
     // This object will be moved to the secret stack.
-    volatile int value3 = buffer_public[0]; 
+    volatile int value3 = buffer_public[0];
 
     be_busy = transmitter_branch(value2);
     be_busy = transmitter_branch(value3);
@@ -62,7 +65,7 @@ void _start() {
 
 /**
  * During the analysis pass, buffer_secret[0...255], value1, buffer_public[0...127] (after memcpy),
- * value2 are considered secrets. This means that, the loads and stores involving their presence on
+ * value3 are considered secrets. This means that, the loads and stores involving their presence on
  * stack, including buffer_secret[], value1, the whole buffer_public[], and value3, will be hinted
  * by the tool. We will modify the behavior of these memory instructions using the binary
  * transformer.
@@ -92,38 +95,38 @@ void _start() {
  * since it is located on the tainted stack. Data loaded again from value2 will not be protected.
  * However, since in the analysis phase we confirmed that it only stores public data, it should be
  * safe to let it be (to be discussed).
- * 
+ *
  * ===================================================================
  * Assembly code compiled in gcc-12:
- * 
- * 
+ *
+ *
  * demo-move-secrets:     file format elf64-x86-64
- * 
- * 
+ *
+ *
  * Disassembly of section .text:
- * 
+ *
  * 0000000000401000 <benign_func>:
  *   401000:	0f af ff             	imul   %edi,%edi
  *   401003:	89 f8                	mov    %edi,%eax
- *   401005:	c3                   	ret    
+ *   401005:	c3                   	ret
  *   401006:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
- *   40100d:	00 00 00 
- * 
+ *   40100d:	00 00 00
+ *
  * 0000000000401010 <transmitter_branch>:
  *   401010:	89 fa                	mov    %edi,%edx
  *   401012:	8d 47 02             	lea    0x2(%rdi),%eax
  *   401015:	d1 fa                	sar    %edx
  *   401017:	83 ff 43             	cmp    $0x43,%edi
  *   40101a:	0f 4d c2             	cmovge %edx,%eax
- *   40101d:	c3                   	ret    
+ *   40101d:	c3                   	ret
  *   40101e:	66 90                	xchg   %ax,%ax
- * 
+ *
  * 0000000000401020 <transmitter_GEP.constprop.0>:
  *   401020:	40 0f b6 ff          	movzbl %dil,%edi
  *   401024:	8b 04 bd 20 40 40 00 	mov    0x404020(,%rdi,4),%eax
- *   40102b:	c3                   	ret    
+ *   40102b:	c3                   	ret
  *   40102c:	0f 1f 40 00          	nopl   0x0(%rax)
- * 
+ *
  * 0000000000401030 <memcpy.constprop.0>:
  *   401030:	31 c0                	xor    %eax,%eax
  *   401032:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
@@ -132,11 +135,11 @@ void _start() {
  *   40103f:	48 83 c0 01          	add    $0x1,%rax
  *   401043:	48 3d 00 02 00 00    	cmp    $0x200,%rax
  *   401049:	75 ed                	jne    401038 <memcpy.constprop.0+0x8>
- *   40104b:	c3                   	ret    
+ *   40104b:	c3                   	ret
  *   40104c:	0f 1f 40 00          	nopl   0x0(%rax)
- * 
+ *
  * 0000000000401050 <_start>:
- *   401050:	f3 0f 1e fa          	endbr64 
+ *   401050:	f3 0f 1e fa          	endbr64
  *   401054:	48 81 ec 18 08 00 00 	sub    $0x818,%rsp
  *   40105b:	8b 84 24 10 04 00 00 	mov    0x410(%rsp),%eax
  *   401062:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
@@ -153,7 +156,7 @@ void _start() {
  *   401097:	8b 7c 24 04          	mov    0x4(%rsp),%edi
  *   40109b:	e8 80 ff ff ff       	call   401020 <transmitter_GEP.constprop.0>
  *   4010a0:	48 8d bc 24 10 04 00 	lea    0x410(%rsp),%rdi
- *   4010a7:	00 
+ *   4010a7:	00
  *   4010a8:	89 05 72 33 00 00    	mov    %eax,0x3372(%rip)        # 404420 <be_busy>
  *   4010ae:	e8 7d ff ff ff       	call   401030 <memcpy.constprop.0>
  *   4010b3:	8b 84 24 10 06 00 00 	mov    0x610(%rsp),%eax
@@ -167,8 +170,8 @@ void _start() {
  *   4010dc:	e8 2f ff ff ff       	call   401010 <transmitter_branch>
  *   4010e1:	89 05 39 33 00 00    	mov    %eax,0x3339(%rip)        # 404420 <be_busy>
  *   4010e7:	b8 3c 00 00 00       	mov    $0x3c,%eax
- *   4010ec:	0f 05                	syscall 
- *   4010ee:	f4                   	hlt    
+ *   4010ec:	0f 05                	syscall
+ *   4010ee:	f4                   	hlt
  *   4010ef:	48 81 c4 18 08 00 00 	add    $0x818,%rsp
- *   4010f6:	c3                   	ret    
+ *   4010f6:	c3                   	ret
  */
