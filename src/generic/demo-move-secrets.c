@@ -57,6 +57,7 @@ void _start() {
     be_busy = transmitter_branch(value3);
 
     __asm__ volatile("mov $60, %%eax\n"
+                     "xor %%edi, %%edi\n"
                      "syscall\n"
                      "hlt\n"
                      :

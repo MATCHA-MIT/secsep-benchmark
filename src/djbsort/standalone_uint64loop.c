@@ -47,6 +47,7 @@ void _start() {
         uint32_sort(x, LEN >> 1);
     }
     __asm__ volatile("mov $60, %%eax\n"
+                     "xor %%edi, %%edi\n"
                      "syscall\n"
                      "hlt\n"
                      :
