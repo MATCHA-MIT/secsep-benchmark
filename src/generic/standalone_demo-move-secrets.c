@@ -70,7 +70,7 @@ void _start() {
 }
 
 /**
- * During the analysis pass, buffer_secret[0...255], value1, buffer_public[0...127] (after memcpy),
+ * After the analysis (1st) pass, buffer_secret[0...255], value1, buffer_public[0...127] (after memcpy),
  * value3 are considered secrets. This means that, the loads and stores involving their presence on
  * stack, including buffer_secret[], value1, the whole buffer_public[], and value3, will be hinted
  * by the tool. We will modify the behavior of these memory instructions using the binary
@@ -79,22 +79,22 @@ void _start() {
  * In asm:
  *
  * buffer_secret[]:
- *   0x401062  lea  0x10(%rsp),%rsi         (moved: load its base for memcpy)
- *   0x401071  mov  0x10(%rsp,%rax,4),%eax  (moved: load from buffer_secret[input])
+ *   0x4013f5                   (moved: load from buffer_secret[input])
+ *   0x401440                   (moved: load its base for memcpy)
  *
  * value1:
- *   0x401075  mov  %eax,0x4(%rsp)          (moved: store to value1)
- *   0x401079 0x401088 0x401097             (moved: load value1 as argument for 3 functions)
+ *   0x4013fc                   (moved: store to value1)
+ *   0x401402 0x401415 0x401428 (moved: load value1 as argument for 3 functions)
  *
  * buffer_public[]:
- *   0x40105b  mov  0x410(%rsp),%eax        (ignored: buffer_public[0] is not secret yet)
- *   0x4010a0  lea  0x410(%rsp),%rdi        (moved: load its base for memcpy)
- *   0x4010b3  mov  0x610(%rsp),%eax        (moved: load from buffer_public[128])
- *   0x4010be  mov  0x410(%rsp),%eax        (moved: load from buffer_public[0])
+ *   0x4013e1                   (moved: loading from buffer_public, which is considered secret after the 1st pass)
+ *   0x401447                   (moved: load its base for memcpy)
+ *   0x40145e                   (moved: load from buffer_public[128]; it will be moved only if the stack layout analysis works)
+ *   0x40146a                   (moved: load from buffer_public[0])
  *
  * value3:
- *   0x4010c5  mov  %eax,0xc(%rsp)          (moved: store to value3)
- *   0x4010d8  mov  0xc(%rsp),%edi          (moved: load value3 as argument for function)
+ *   0x401470                   (moved: store to value3)
+ *   0x401489                   (moved: load value3 as argument for function)
  *
  * After the binary is transformed and deployed, we notice that value2 is still on the public stack,
  * but is used to store data loaded from buffer_public[], which in runtime will be marked as tainted
@@ -103,81 +103,143 @@ void _start() {
  * safe to let it be (to be discussed).
  *
  * ===================================================================
- * Assembly code compiled in gcc-12:
+ * Assembly code of <_start> compiled in gcc-12, debug mode
  *
+ * 00000000004012e4 <_start>:
  *
- * demo-move-secrets:     file format elf64-x86-64
+ * void _start() {
+ *   4012e4:	f3 0f 1e fa          	endbr64
+ *   4012e8:	55                   	push   %rbp
+ *   4012e9:	48 89 e5             	mov    %rsp,%rbp
+ *   4012ec:	48 81 ec 80 08 00 00 	sub    $0x880,%rsp
+ *     int buffer_secret[256]; // marked explicitly as secret
+ *     VALGRIND_MAKE_MEM_UNDEFINED(buffer_secret, 1024);  // source of taint
+ *   4012f3:	48 c7 85 80 f7 ff ff 	movq   $0x4d430001,-0x880(%rbp)
+ *   4012fa:	01 00 43 4d
+ *   4012fe:	48 8d 85 00 fc ff ff 	lea    -0x400(%rbp),%rax
+ *   401305:	48 89 85 88 f7 ff ff 	mov    %rax,-0x878(%rbp)
+ *   40130c:	48 c7 85 90 f7 ff ff 	movq   $0x400,-0x870(%rbp)
+ *   401313:	00 04 00 00
+ *   401317:	48 c7 85 98 f7 ff ff 	movq   $0x0,-0x868(%rbp)
+ *   40131e:	00 00 00 00
+ *   401322:	48 c7 85 a0 f7 ff ff 	movq   $0x0,-0x860(%rbp)
+ *   401329:	00 00 00 00
+ *   40132d:	48 c7 85 a8 f7 ff ff 	movq   $0x0,-0x858(%rbp)
+ *   401334:	00 00 00 00
+ *   401338:	48 8d 85 80 f7 ff ff 	lea    -0x880(%rbp),%rax
+ *   40133f:	b9 00 00 00 00       	mov    $0x0,%ecx
+ *   401344:	89 ca                	mov    %ecx,%edx
+ *   401346:	48 c1 c7 03          	rol    $0x3,%rdi
+ *   40134a:	48 c1 c7 0d          	rol    $0xd,%rdi
+ *   40134e:	48 c1 c7 3d          	rol    $0x3d,%rdi
+ *   401352:	48 c1 c7 33          	rol    $0x33,%rdi
+ *   401356:	48 87 db             	xchg   %rbx,%rbx
+ *   401359:	48 89 d0             	mov    %rdx,%rax
+ *   40135c:	48 89 85 e8 f7 ff ff 	mov    %rax,-0x818(%rbp)
+ *   401363:	48 8b 85 e8 f7 ff ff 	mov    -0x818(%rbp),%rax
  *
+ *     int buffer_public[256]; // marked as public at first (i.e. no explicit mark), to be tainted
+ *                             // later
+ *     // For defined buffer, the processing script between pass 1 and 2 must know its region, so that
+ *     // they are removed from the input to pass 2 ([TODO])
+ *     VALGRIND_MAKE_MEM_DEFINED(buffer_public, 1024);
+ *   40136a:	48 c7 85 b0 f7 ff ff 	movq   $0x4d430002,-0x850(%rbp)
+ *   401371:	02 00 43 4d
+ *   401375:	48 8d 85 00 f8 ff ff 	lea    -0x800(%rbp),%rax
+ *   40137c:	48 89 85 b8 f7 ff ff 	mov    %rax,-0x848(%rbp)
+ *   401383:	48 c7 85 c0 f7 ff ff 	movq   $0x400,-0x840(%rbp)
+ *   40138a:	00 04 00 00
+ *   40138e:	48 c7 85 c8 f7 ff ff 	movq   $0x0,-0x838(%rbp)
+ *   401395:	00 00 00 00
+ *   401399:	48 c7 85 d0 f7 ff ff 	movq   $0x0,-0x830(%rbp)
+ *   4013a0:	00 00 00 00
+ *   4013a4:	48 c7 85 d8 f7 ff ff 	movq   $0x0,-0x828(%rbp)
+ *   4013ab:	00 00 00 00
+ *   4013af:	48 8d 85 b0 f7 ff ff 	lea    -0x850(%rbp),%rax
+ *   4013b6:	be 00 00 00 00       	mov    $0x0,%esi
+ *   4013bb:	89 f2                	mov    %esi,%edx
+ *   4013bd:	48 c1 c7 03          	rol    $0x3,%rdi
+ *   4013c1:	48 c1 c7 0d          	rol    $0xd,%rdi
+ *   4013c5:	48 c1 c7 3d          	rol    $0x3d,%rdi
+ *   4013c9:	48 c1 c7 33          	rol    $0x33,%rdi
+ *   4013cd:	48 87 db             	xchg   %rbx,%rbx
+ *   4013d0:	48 89 d0             	mov    %rdx,%rax
+ *   4013d3:	48 89 85 e0 f7 ff ff 	mov    %rax,-0x820(%rbp)
+ *   4013da:	48 8b 85 e0 f7 ff ff 	mov    -0x820(%rbp),%rax
  *
- * Disassembly of section .text:
+ *     // value0 is expected to hold public value here.
+ *     // However, buffer_public is later moved, and this load instruction will not be modified
+ *     // according to current design. This instruction will load undefined data from the public stack
+ *     // when being deployed (to be discussed).
+ *     volatile int value0 = buffer_public[0];
+ *   4013e1:	8b 85 00 f8 ff ff    	mov    -0x800(%rbp),%eax
+ *   4013e7:	89 85 fc f7 ff ff    	mov    %eax,-0x804(%rbp)
+ *     // We make them volatile to see that this object will also be moved to the secret stack.
+ *     volatile int value1 = buffer_secret[input];
+ *   4013ed:	8b 05 0d 2c 00 00    	mov    0x2c0d(%rip),%eax        # 404000 <input>
+ *   4013f3:	48 98                	cltq
+ *   4013f5:	8b 84 85 00 fc ff ff 	mov    -0x400(%rbp,%rax,4),%eax
+ *   4013fc:	89 85 f8 f7 ff ff    	mov    %eax,-0x808(%rbp)
  *
- * 0000000000401000 <benign_func>:
- *   401000:	0f af ff             	imul   %edi,%edi
- *   401003:	89 f8                	mov    %edi,%eax
- *   401005:	c3                   	ret
- *   401006:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
- *   40100d:	00 00 00
+ *     be_busy = benign_func(value1);                    // nothing happens
+ *   401402:	8b 85 f8 f7 ff ff    	mov    -0x808(%rbp),%eax
+ *   401408:	89 c7                	mov    %eax,%edi
+ *   40140a:	e8 71 fe ff ff       	call   401280 <benign_func>
+ *   40140f:	89 05 0b 2c 00 00    	mov    %eax,0x2c0b(%rip)        # 404020 <be_busy>
+ *     be_busy = transmitter_branch(value1);             // triggers complaints
+ *   401415:	8b 85 f8 f7 ff ff    	mov    -0x808(%rbp),%eax
+ *   40141b:	89 c7                	mov    %eax,%edi
+ *   40141d:	e8 71 fe ff ff       	call   401293 <transmitter_branch>
+ *   401422:	89 05 f8 2b 00 00    	mov    %eax,0x2bf8(%rip)        # 404020 <be_busy>
+ *     be_busy = transmitter_GEP(buffer_shared, value1); // triggers complaints
+ *   401428:	8b 85 f8 f7 ff ff    	mov    -0x808(%rbp),%eax
+ *   40142e:	89 c6                	mov    %eax,%esi
+ *   401430:	bf 40 40 40 00       	mov    $0x404040,%edi
+ *   401435:	e8 80 fe ff ff       	call   4012ba <transmitter_GEP>
+ *   40143a:	89 05 e0 2b 00 00    	mov    %eax,0x2be0(%rip)        # 404020 <be_busy>
  *
- * 0000000000401010 <transmitter_branch>:
- *   401010:	89 fa                	mov    %edi,%edx
- *   401012:	8d 47 02             	lea    0x2(%rdi),%eax
- *   401015:	d1 fa                	sar    %edx
- *   401017:	83 ff 43             	cmp    $0x43,%edi
- *   40101a:	0f 4d c2             	cmovge %edx,%eax
- *   40101d:	c3                   	ret
- *   40101e:	66 90                	xchg   %ax,%ax
+ *     // Now we make "public" buffer containing some secrets. The first half is now secret.
+ *     memcpy(buffer_public, buffer_secret, 512);
+ *   401440:	48 8d 8d 00 fc ff ff 	lea    -0x400(%rbp),%rcx
+ *   401447:	48 8d 85 00 f8 ff ff 	lea    -0x800(%rbp),%rax
+ *   40144e:	ba 00 02 00 00       	mov    $0x200,%edx
+ *   401453:	48 89 ce             	mov    %rcx,%rsi
+ *   401456:	48 89 c7             	mov    %rax,%rdi
+ *   401459:	e8 ca fd ff ff       	call   401228 <memcpy>
  *
- * 0000000000401020 <transmitter_GEP.constprop.0>:
- *   401020:	40 0f b6 ff          	movzbl %dil,%edi
- *   401024:	8b 04 bd 20 40 40 00 	mov    0x404020(,%rdi,4),%eax
- *   40102b:	c3                   	ret
- *   40102c:	0f 1f 40 00          	nopl   0x0(%rax)
+ *     // This object stays where it is, though buffer_public[] will be moved to the secret stack.
+ *     volatile int value2 = buffer_public[128];
+ *   40145e:	8b 85 00 fa ff ff    	mov    -0x600(%rbp),%eax
+ *   401464:	89 85 f4 f7 ff ff    	mov    %eax,-0x80c(%rbp)
+ *     // This object will be moved to the secret stack.
+ *     volatile int value3 = buffer_public[0];
+ *   40146a:	8b 85 00 f8 ff ff    	mov    -0x800(%rbp),%eax
+ *   401470:	89 85 f0 f7 ff ff    	mov    %eax,-0x810(%rbp)
  *
- * 0000000000401030 <memcpy.constprop.0>:
- *   401030:	31 c0                	xor    %eax,%eax
- *   401032:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
- *   401038:	0f b6 14 06          	movzbl (%rsi,%rax,1),%edx
- *   40103c:	88 14 07             	mov    %dl,(%rdi,%rax,1)
- *   40103f:	48 83 c0 01          	add    $0x1,%rax
- *   401043:	48 3d 00 02 00 00    	cmp    $0x200,%rax
- *   401049:	75 ed                	jne    401038 <memcpy.constprop.0+0x8>
- *   40104b:	c3                   	ret
- *   40104c:	0f 1f 40 00          	nopl   0x0(%rax)
+ *     be_busy = transmitter_branch(value2);
+ *   401476:	8b 85 f4 f7 ff ff    	mov    -0x80c(%rbp),%eax
+ *   40147c:	89 c7                	mov    %eax,%edi
+ *   40147e:	e8 10 fe ff ff       	call   401293 <transmitter_branch>
+ *   401483:	89 05 97 2b 00 00    	mov    %eax,0x2b97(%rip)        # 404020 <be_busy>
+ *     be_busy = transmitter_branch(value3);
+ *   401489:	8b 85 f0 f7 ff ff    	mov    -0x810(%rbp),%eax
+ *   40148f:	89 c7                	mov    %eax,%edi
+ *   401491:	e8 fd fd ff ff       	call   401293 <transmitter_branch>
+ *   401496:	89 05 84 2b 00 00    	mov    %eax,0x2b84(%rip)        # 404020 <be_busy>
  *
- * 0000000000401050 <_start>:
- *   401050:	f3 0f 1e fa          	endbr64
- *   401054:	48 81 ec 18 08 00 00 	sub    $0x818,%rsp
- *   40105b:	8b 84 24 10 04 00 00 	mov    0x410(%rsp),%eax
- *   401062:	48 8d 74 24 10       	lea    0x10(%rsp),%rsi
- *   401067:	89 04 24             	mov    %eax,(%rsp)
- *   40106a:	48 63 05 8f 2f 00 00 	movslq 0x2f8f(%rip),%rax        # 404000 <input>
- *   401071:	8b 44 84 10          	mov    0x10(%rsp,%rax,4),%eax
- *   401075:	89 44 24 04          	mov    %eax,0x4(%rsp)
- *   401079:	8b 7c 24 04          	mov    0x4(%rsp),%edi
- *   40107d:	e8 7e ff ff ff       	call   401000 <benign_func>
- *   401082:	89 05 98 33 00 00    	mov    %eax,0x3398(%rip)        # 404420 <be_busy>
- *   401088:	8b 7c 24 04          	mov    0x4(%rsp),%edi
- *   40108c:	e8 7f ff ff ff       	call   401010 <transmitter_branch>
- *   401091:	89 05 89 33 00 00    	mov    %eax,0x3389(%rip)        # 404420 <be_busy>
- *   401097:	8b 7c 24 04          	mov    0x4(%rsp),%edi
- *   40109b:	e8 80 ff ff ff       	call   401020 <transmitter_GEP.constprop.0>
- *   4010a0:	48 8d bc 24 10 04 00 	lea    0x410(%rsp),%rdi
- *   4010a7:	00
- *   4010a8:	89 05 72 33 00 00    	mov    %eax,0x3372(%rip)        # 404420 <be_busy>
- *   4010ae:	e8 7d ff ff ff       	call   401030 <memcpy.constprop.0>
- *   4010b3:	8b 84 24 10 06 00 00 	mov    0x610(%rsp),%eax
- *   4010ba:	89 44 24 08          	mov    %eax,0x8(%rsp)
- *   4010be:	8b 84 24 10 04 00 00 	mov    0x410(%rsp),%eax
- *   4010c5:	89 44 24 0c          	mov    %eax,0xc(%rsp)
- *   4010c9:	8b 7c 24 08          	mov    0x8(%rsp),%edi
- *   4010cd:	e8 3e ff ff ff       	call   401010 <transmitter_branch>
- *   4010d2:	89 05 48 33 00 00    	mov    %eax,0x3348(%rip)        # 404420 <be_busy>
- *   4010d8:	8b 7c 24 0c          	mov    0xc(%rsp),%edi
- *   4010dc:	e8 2f ff ff ff       	call   401010 <transmitter_branch>
- *   4010e1:	89 05 39 33 00 00    	mov    %eax,0x3339(%rip)        # 404420 <be_busy>
- *   4010e7:	b8 3c 00 00 00       	mov    $0x3c,%eax
- *   4010ec:	0f 05                	syscall
- *   4010ee:	f4                   	hlt
- *   4010ef:	48 81 c4 18 08 00 00 	add    $0x818,%rsp
- *   4010f6:	c3                   	ret
+ *     __asm__ volatile("mov $60, %%eax\n"
+ *   40149c:	b8 3c 00 00 00       	mov    $0x3c,%eax
+ *   4014a1:	31 ff                	xor    %edi,%edi
+ *   4014a3:	0f 05                	syscall
+ *   4014a5:	f4                   	hlt
+ *                      "xor %%edi, %%edi\n"
+ *                      "syscall\n"
+ *                      "hlt\n"
+ *                      :
+ *                      :);
+ * }
+ *   4014a6:	90                   	nop
+ *   4014a7:	c9                   	leave
+ *   4014a8:	c3                   	ret
+ *
  */
