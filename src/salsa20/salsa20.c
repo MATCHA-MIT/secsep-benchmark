@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdint.h> // we use 32-bit words
 
+#include "valgrind/memcheck.h"
+
 // rotate x to left by n bits, the bits that go over the left edge reappear on the right
 #define R(x,n) (((x) << (n)) | ((x) >> (32-(n))))
 
@@ -69,7 +71,11 @@ int  main () {
 	uint8_t key[32] = {0};
 	uint64_t nonce = 0;
 	uint8_t msg[64] = {0};
-	
+
+    VALGRIND_MAKE_MEM_UNDEFINED(key, sizeof(key));  // source of taint
+    VALGRIND_MAKE_MEM_UNDEFINED(&nonce, sizeof(nonce));  // source of taint
+    VALGRIND_MAKE_MEM_DEFINED(msg, sizeof(msg));
+
 	salsa20(msg, sizeof(msg), key, nonce);
 	int i; for (i=0; i<sizeof(msg); ++i) printf("%02X", msg[i]); printf("\n");
 }

@@ -24,38 +24,27 @@ set(DJBSORT_DIR ../third_party/djbsort/link-install/lib)
 include_directories(${DJBSORT_DIR}/include)
 link_directories(${DJBSORT_DIR})
 
-function(setup_bench bench_prefix c_flags link_libraries)
+function(setup_bench bench_prefix c_flags link_libraries include_directories)
     message("Setup benches for app ${PROJECT_NAME}")
 
-    # Add more needed flags
-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${c_flags}")
+    separate_arguments(c_flags)
 
-    # Set install directories
-    set(INSTALL_ASMDIR ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}/asm)
-    set(INSTALL_BINDIR ${CMAKE_INSTALL_PREFIX}/${PROJECT_NAME}/bin)
-    message(${INSTALL_ASMDIR})
-    message(${INSTALL_BINDIR})
 
     file(GLOB BENCH_FILES "${APP_DIR}/${bench_prefix}*.c")
-#    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/${APP_NAME}")
     foreach(BENCH_FILE ${BENCH_FILES})
         get_filename_component(BENCH_NAME ${BENCH_FILE} NAME_WLE)
         message("Set up app ${PROJECT_NAME} bench ${BENCH_NAME}")
         add_executable(${BENCH_NAME} ${BENCH_FILE})
 
+        target_include_directories(${BENCH_NAME} PRIVATE ${include_directories})
+        target_link_libraries(${BENCH_NAME} ${link_libraries})
+        target_compile_options(${BENCH_NAME} PRIVATE ${c_flags})
+
         if ("${bench_prefix}" STREQUAL "standalone")
-            set_target_properties(${BENCH_NAME} PROPERTIES
-                    COMPILE_FLAGS "-ffreestanding"
-                    )
-            set_target_properties(${BENCH_NAME} PROPERTIES
-                    LINK_FLAGS "-nostdlib"
-                    )
+            target_compile_options(${BENCH_NAME} PRIVATE "-ffreestanding")
+            target_link_options(${BENCH_NAME} PRIVATE "-nostdlib")
         endif ()
 
-#        message("${CMAKE_CURRENT_BINARY_DIR}/${APP_NAME}")
-#        message("${link_libraries}")
-        target_link_libraries(${BENCH_NAME} ${link_libraries})
-        message(${CMAKE_CURRENT_BINARY_DIR})
         add_custom_command(
                 TARGET ${BENCH_NAME} POST_BUILD
                 COMMAND bash -c "${CMAKE_OBJDUMP} -S ${BENCH_NAME} >${BENCH_NAME}.asm"

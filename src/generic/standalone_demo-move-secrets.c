@@ -1,3 +1,5 @@
+#include "valgrind/memcheck.h"
+
 volatile int be_busy;            // make the compiler busy
 int input = 0xab;                // public input
 volatile int buffer_shared[256]; // spied by attacker
@@ -28,10 +30,13 @@ __attribute__((noinline)) static int transmitter_GEP(volatile int* array, int in
 
 void _start() {
     int buffer_secret[256]; // marked explicitly as secret
-    // VALGRIND_MAKE_MEM_UNDEFINED(buffer_secret, 1024);  // source of taint
+    VALGRIND_MAKE_MEM_UNDEFINED(buffer_secret, 1024);  // source of taint
 
     int buffer_public[256]; // marked as public at first (i.e. no explicit mark), to be tainted
                             // later
+    // For defined buffer, the processing script between pass 1 and 2 must know its region, so that
+    // they are removed from the input to pass 2 ([TODO])
+    VALGRIND_MAKE_MEM_DEFINED(buffer_public, 1024);
 
     // value0 is expected to hold public value here.
     // However, buffer_public is later moved, and this load instruction will not be modified
