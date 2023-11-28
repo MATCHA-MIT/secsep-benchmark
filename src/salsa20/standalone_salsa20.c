@@ -72,7 +72,9 @@ void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
 		message[i] ^= block[i%64];
 	}
 }
-
+// eax = 0x0000
+// rax = 0x11110000
+// rdx = 0x11110000
 //Set 2, vector# 0:
 //                         key = 00000000000000000000000000000000
 //                               00000000000000000000000000000000
@@ -82,14 +84,29 @@ void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
 //                               3DE9C0DA2BD7F91EBCB2639BF989C625
 //                               1B29BF38D39A9BDCE7C55F4B2AC12A39
 
+uint8_t key[32] = {
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8
+};
+uint64_t nonce = 0;
+uint8_t msg[64] = {
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8
+};
+
 void _start() {
-	uint8_t key[32] = {0};
-	uint64_t nonce = 0;
-	uint8_t msg[64] = {0};
 
     VALGRIND_MAKE_MEM_UNDEFINED(key, sizeof(key));  // source of taint
     VALGRIND_MAKE_MEM_UNDEFINED(&nonce, sizeof(nonce));  // source of taint
-    VALGRIND_MAKE_MEM_DEFINED(msg, sizeof(msg));
+    VALGRIND_MAKE_MEM_UNDEFINED(msg, sizeof(msg)); // Should be source of taint, right?
 
 	salsa20(msg, sizeof(msg), key, nonce);
 

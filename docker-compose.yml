@@ -4,9 +4,10 @@ services:
     image: shixins/clang:latest
     build: .
     volumes:
-      - ./third_party:/root/third_party
-      - ./scripts:/root/scripts
-      - ./src:/root/src
-      - ./compiler_pass:/root/compiler_pass
+      - ./third_party:/root/benchmarks/third_party
+      - ./scripts:/root/benchmarks/scripts
+      - ./src:/root/benchmarks/src
+      - ./compiler_pass:/root/benchmarks/compiler_pass
+      - ../valgrind:/root/valgrind
     stdin_open: true # docker run -i
     tty: true        # docker run -t

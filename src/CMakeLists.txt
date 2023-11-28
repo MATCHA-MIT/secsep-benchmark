@@ -1,7 +1,7 @@
 set(CMAKE_OBJDUMP objdump)
 
 #set(CMAKE_C_COMPILER "gcc")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-pie -no-pie -static")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fno-pie -no-pie -static -save-temps")
 #set(CMAKE_C_FLAGS "-static -lpthread -pthread")
 
 function(init_project_install_directory)
@@ -53,6 +53,7 @@ function(setup_bench bench_prefix c_flags link_libraries include_directories)
         )
         install(TARGETS ${BENCH_NAME} DESTINATION ${INSTALL_BINDIR})
         install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${BENCH_NAME}.asm DESTINATION ${INSTALL_ASMDIR})
+        install(FILES ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/${BENCH_NAME}.dir/${BENCH_NAME}.c.s DESTINATION ${INSTALL_ASMDIR})
     endforeach()
 
 endfunction()
