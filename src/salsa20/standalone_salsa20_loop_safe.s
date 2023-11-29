@@ -272,7 +272,12 @@ salsa20_block:
 	movq	%rax, -0x3fffcc(%rsp)
 	movl	$2036477234, -0x3fffd8(%rsp)
 	movl	$1797285236, -0x3fffc4(%rsp)
+	movq    %rbp, -0x400000(%rsp)
+	xorl	%ebp, %ebp
+	addq    $-8, %rsp
 	call	salsa20_words
+	movq    %rbp, -0x3ffff8(%rsp)
+	addq    $8, %rsp
 	xorl	%eax, %eax
 	.p2align 4,,10
 	.p2align 3
