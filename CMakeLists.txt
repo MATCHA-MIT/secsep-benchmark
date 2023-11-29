@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(gem5-benchmarks)
+project(gem5-benchmarks LANGUAGES C ASM)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)

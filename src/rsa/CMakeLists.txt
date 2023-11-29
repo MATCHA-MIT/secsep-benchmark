@@ -1,4 +1,4 @@
-project(curve25519)
+project(rsa)
 
 init_project_install_directory()
 

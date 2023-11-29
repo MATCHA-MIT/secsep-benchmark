@@ -30,20 +30,30 @@ function(setup_bench bench_prefix c_flags link_libraries include_directories)
     separate_arguments(c_flags)
 
 
-    file(GLOB BENCH_FILES "${APP_DIR}/${bench_prefix}*.c")
+    file(GLOB BENCH_FILES "${APP_DIR}/${bench_prefix}*.c" "${APP_DIR}/${bench_prefix}*.s")
     foreach(BENCH_FILE ${BENCH_FILES})
         get_filename_component(BENCH_NAME ${BENCH_FILE} NAME_WLE)
+        get_filename_component(BENCH_SUFFIX ${BENCH_FILE} LAST_EXT)
         message("Set up app ${PROJECT_NAME} bench ${BENCH_NAME}")
+
+        if(${BENCH_SUFFIX} STREQUAL ".s")
+            set_property(SOURCE ${BENCH_FILE} PROPERTY LANGUAGE ASM)
+        endif()
+
         add_executable(${BENCH_NAME} ${BENCH_FILE})
+
+        if(${BENCH_SUFFIX} STREQUAL ".s")
+            set_target_properties(${BENCH_NAME} PROPERTIES LINKER_LANGUAGE C)
+        endif()
 
         target_include_directories(${BENCH_NAME} PRIVATE ${include_directories})
         target_link_libraries(${BENCH_NAME} ${link_libraries})
         target_compile_options(${BENCH_NAME} PRIVATE ${c_flags})
 
-        if ("${bench_prefix}" STREQUAL "standalone")
+        if("${bench_prefix}" STREQUAL "standalone")
             target_compile_options(${BENCH_NAME} PRIVATE "-ffreestanding")
             target_link_options(${BENCH_NAME} PRIVATE "-nostdlib")
-        endif ()
+        endif()
 
         add_custom_command(
                 TARGET ${BENCH_NAME} POST_BUILD
@@ -53,7 +63,9 @@ function(setup_bench bench_prefix c_flags link_libraries include_directories)
         )
         install(TARGETS ${BENCH_NAME} DESTINATION ${INSTALL_BINDIR})
         install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${BENCH_NAME}.asm DESTINATION ${INSTALL_ASMDIR})
-        install(FILES ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/${BENCH_NAME}.dir/${BENCH_NAME}.c.s DESTINATION ${INSTALL_ASMDIR})
+        if (NOT ${BENCH_SUFFIX} STREQUAL ".s")
+            install(FILES ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/${BENCH_NAME}.dir/${BENCH_NAME}.c.s DESTINATION ${INSTALL_ASMDIR})
+        endif()
     endforeach()
 
 endfunction()
