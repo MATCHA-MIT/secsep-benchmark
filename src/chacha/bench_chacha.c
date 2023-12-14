@@ -294,11 +294,20 @@ static const uint8_t kOverflowOutput[] = {
 
 int main() {
     VALGRIND_MAKE_MEM_UNDEFINED(kInput, sizeof(kInput));
-    VALGRIND_MAKE_MEM_UNDEFINED(kNonce, sizeof(kNonce));
-    VALGRIND_MAKE_MEM_UNDEFINED(kOutput, sizeof(kOutput));
+    VALGRIND_MAKE_MEM_UNDEFINED(kKey, sizeof(kKey));
+//    VALGRIND_MAKE_MEM_UNDEFINED(kOutput, sizeof(kOutput));
 
     uint8_t buf[LEN];
     CRYPTO_chacha_20(buf, kInput, LEN, kKey, kNonce, kCounter);
+
+//    uint8_t test[LEN];
+//    for (int i = 0; i < LEN; i++) {
+//        test[i] = buf[i];
+//    }
+//
+//    for (int i = 0; i < LEN; i++) {
+//        printf("test[%d] = %d\n", i, test[i]);
+//    }
 
 //    uint8_t buf2[LEN];
 //    OPENSSL_memcpy(buf2, kInput, LEN);

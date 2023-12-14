@@ -20,14 +20,13 @@ class OpType(Enum):
 
 
 class Operand:
-    type = None
-    imm1 = None
-    reg1 = None
-    reg2 = None
-    imm2 = None
-    label = None
-
     def __init__(self, s: str):
+        self.type = None
+        self.imm1 = None
+        self.reg1 = None
+        self.reg2 = None
+        self.imm2 = None
+        self.label = None
         m = re.fullmatch(r"\$(\d*)", s)
         if m is not None:
             self.type = OpType.IMM
@@ -115,20 +114,36 @@ class Operand:
 
 
 class Inst:
-    opcode = None
-    operand_list = []
-
-    def __init__(self, s: str):
+    def __init__(self, s: str, line_num: int = 0, sub_num: int = 0):
+        self.asm_id = (line_num, sub_num)
         words = s.strip().split("\t")
         if len(words) == 1:
             self.opcode = words[0]
-            return
+            self.operand_list = []
         elif len(words) == 2:
             self.opcode = words[0]
             self.operand_list = list(map(lambda x: Operand(x), words[1].split(", ")))
         else:
             print(s)
             exit("Cannot parse inst.")
+        self.is_cond_jmp = self.opcode[0] == "j" and self.opcode != "jmp"
+        self.is_uncond_jmp = self.opcode == "jmp"
+        self.is_call = "call" in self.opcode
+        self.is_ret = "ret" in self.opcode
+        self.is_hlt = "hlt" in self.opcode
+
+    def cfg_to_next(self):
+        return (not self.is_uncond_jmp) and (not self.is_ret) and (not self.is_hlt)
+
+    def cfg_to_label(self):
+        return self.is_cond_jmp or self.is_uncond_jmp
+
+    def get_target_label(self):
+        assert self.is_cond_jmp or self.is_uncond_jmp or self.is_call
+        assert len(self.operand_list) == 1
+        operand = self.operand_list[0]
+        assert operand.label is not None
+        return operand.label
 
     def get_str(self, need_hex=False):
         operand_str_list = list(map(lambda x: x.get_str(need_hex=need_hex), self.operand_list))
@@ -181,6 +196,39 @@ class Inst:
             elif self.operand_list[0].type != OpType.EFF and self.operand_list[1].type == OpType.EFF:
                 return self.operand_list[1].add_delta(delta)
             return False
+
+
+class Function:
+    def __init__(self, s: str):
+        self.name = s
+        self.inst_list = []
+        self.label_to_inst = {}
+        self.cfg = None
+
+    def get_next_inst_id(self):
+        return len(self.inst_list)
+
+    def add_label(self, label: str):
+        assert label not in self.label_to_inst
+        self.label_to_inst[label] = self.get_next_inst_id()
+
+    def add_inst(self, inst: Inst):
+        self.inst_list.append(inst)
+
+    def generate_cfg(self):
+        self.cfg = nx.DiGraph()
+        self.cfg.add_nodes_from(range(len(self.inst_list)))
+        for i, inst in enumerate(self.inst_list):
+            if inst.cfg_to_next() and i < len(self.inst_list) - 1:
+                self.cfg.add_edge(i, i + 1)
+            if inst.cfg_to_label():
+                assert len(inst.operand_list) == 1
+                label = inst.operand_list[0].label
+                assert label is not None
+                target_id = self.label_to_inst.get(label)
+                assert target_id is not None
+                self.cfg.add_edge(i, target_id)
+        # NOTE: For local CFG, we do not need to handle call specially.
 
 
 def is_inst(line: str):
