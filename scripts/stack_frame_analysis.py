@@ -17,12 +17,40 @@ def analyze_one_file(
         llc_str: str
 ):
     name = src_path.stem
-    output_dir.mkdir(exist_ok=True)
+    output_dir.mkdir(exist_ok=True, parents=True)
 
     include_para = list(map(lambda x: f"-I{x}", include_dirs))
 
+    to_binary = [clang_str] + include_para + [
+        "-O3", "-static", "-fno-pie", "-no-pie",
+        str(src_path),
+        "-o", str(output_dir / f"{name}")
+    ]
+    print(" ".join(to_binary))
+    subprocess.run(to_binary, shell=False)
+
+    objdump_asm = [
+        "objdump", "-S", str(output_dir / f"{name}")
+    ]
+    objdump_path = output_dir / f"{name}.asm"
+    with objdump_path.open(mode="w") as objdump_file:
+        subprocess.run(
+            objdump_asm, shell=False,
+            stdout=objdump_file
+        )
+
+    get_asm = [clang_str] + include_para + [
+        "-O3", "-static", "-fno-pie", "-no-pie",
+        "-S",
+        str(src_path),
+        "-o", str(output_dir / f"{name}.s")
+    ]
+    print(" ".join(get_asm))
+    subprocess.run(get_asm, shell=False)
+
     emit_llvm = [clang_str] + include_para + [
-        "-O3", "-S", "-emit-llvm",
+        "-O3", "-static", "-fno-pie", "-no-pie",
+        "-S", "-emit-llvm",
         str(src_path),
         "-o", str(output_dir / f"{name}.ll")
     ]
@@ -72,19 +100,53 @@ def parse_one_result_file(
 def main():
     analyze_one_file(
         func_list=[
-            "x25519_ge_scalarmult",
-            "ED25519_sign",
-            "ED25519_verify",
-            "x25519_ge_tobytes",
-            "x25519_ge_scalarmult_small_precomp",
-            "x25519_ge_sub",
+            "sha512_block_data_order",
+            "SHA512_Update",
         ],
-        src_path=(boringssl_dir / "src" / "crypto" / "curve25519" / "curve25519.c"),
-        output_dir=(analysis_dir / "curve25519"),
-        include_dirs=[boringssl_dir / "src" / "include"],
+        src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain_pub_stack.c"),
+        output_dir=(analysis_dir / "boringssl_sha512"),
+        include_dirs=[
+            proj_dir / "src" / "boringssl_sha512",
+            # boringssl_dir / "src" / "include",
+            # boringssl_dir / "src" / "crypto",
+            lib_dir / "valgrind" / "include"
+        ],
         clang_str="clang",
         llc_str="llc"
     )
+
+    # analyze_one_file(
+    #     func_list=[
+    #         "sc_muladd",
+    #         "ED25519_sign",
+    #     ],
+    #     src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain.c"),
+    #     output_dir=(analysis_dir / "boringssl_ed25519"),
+    #     include_dirs=[
+    #         proj_dir / "src" / "boringssl_ed25519",
+    #         boringssl_dir / "src" / "include",
+    #         boringssl_dir / "src" / "crypto",
+    #         lib_dir / "valgrind" / "include"
+    #     ],
+    #     clang_str="clang",
+    #     llc_str="llc"
+    # )
+
+    # analyze_one_file(
+    #     func_list=[
+    #         "x25519_ge_scalarmult",
+    #         "ED25519_sign",
+    #         "ED25519_verify",
+    #         "x25519_ge_tobytes",
+    #         "x25519_ge_scalarmult_small_precomp",
+    #         "x25519_ge_sub",
+    #     ],
+    #     src_path=(boringssl_dir / "src" / "crypto" / "curve25519" / "curve25519.c"),
+    #     output_dir=(analysis_dir / "curve25519"),
+    #     include_dirs=[boringssl_dir / "src" / "include"],
+    #     clang_str="clang",
+    #     llc_str="llc"
+    # )
 
 
 if __name__ == '__main__':

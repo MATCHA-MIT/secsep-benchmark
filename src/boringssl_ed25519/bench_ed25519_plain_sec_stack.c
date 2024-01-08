@@ -18,11 +18,15 @@ static inline uint64_t CRYPTO_load_u64_be(const void *ptr) {
 }
 
 int CRYPTO_memcmp(const void *in_a, const void *in_b, size_t len) {
-    const uint8_t *a = in_a;
-    const uint8_t *b = in_b;
+    __attribute__((section("public"))) static const uint8_t *a;
+    __attribute__((section("public"))) static const uint8_t *b;
+    a = in_a;
+    b = in_b;
     uint8_t x = 0;
 
-    for (size_t i = 0; i < len; i++) {
+    __attribute__((section("public"))) static size_t i;
+
+    for (i = 0; i < len; i++) {
         x |= a[i] ^ b[i];
     }
 
@@ -40,7 +44,7 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
                                     size_t num) {
     uint64_t a, b, c, d, e, f, g, h, s0, s1, T1;
     uint64_t X[16];
-    int i;
+    __attribute__((section("public"))) static int i;
 
     while (num--) {
 
@@ -124,8 +128,10 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
 
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
     uint64_t l;
-    uint8_t *p = c->p;
-    const uint8_t *data = in_data;
+    __attribute__((section("public"))) static uint8_t *p;
+    p = c->p;
+    __attribute__((section("public"))) static const uint8_t *data;
+    data = in_data;
 
     if (len == 0) {
         return 1;
@@ -171,8 +177,10 @@ int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
 }
 
 static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
-    uint8_t *p = sha->p;
-    size_t n = sha->num;
+    __attribute__((section("public"))) static uint8_t *p;
+    p = sha->p;
+    __attribute__((section("public"))) static size_t n;
+    n = sha->num;
 
     p[n] = 0x80;  // There always is a room for one
     n++;
@@ -204,6 +212,8 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
     FIPS_service_indicator_update_state();
     return 1;
 }
+
+// TODO: Improve label of SHA512_Final
 
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
@@ -1025,7 +1035,8 @@ static void fe_frombytes(fe *h, const uint8_t s[32]) {
 // Preconditions: b in {0,1}.
 static void fe_cswap(fe *f, fe *g, fe_limb_t b) {
     b = 0-b;
-    for (unsigned i = 0; i < FE_NUM_LIMBS; i++) {
+    __attribute__((section("public"))) static unsigned i;
+    for (i = 0; i < FE_NUM_LIMBS; i++) {
         fe_limb_t x = f->v[i] ^ g->v[i];
         x &= b;
         f->v[i] ^= x;
@@ -1046,7 +1057,8 @@ static void fe_cmov(fe_loose *f, const fe_loose *g, fe_limb_t b) {
     (void)fiat_25519_selectznz;
 
     b = 0-b;
-    for (unsigned i = 0; i < FE_NUM_LIMBS; i++) {
+    __attribute__((section("public"))) static unsigned i;
+    for (i = 0; i < FE_NUM_LIMBS; i++) {
         fe_limb_t x = f->v[i] ^ g->v[i];
         x &= b;
         f->v[i] ^= x;
@@ -1058,7 +1070,7 @@ static void fe_loose_invert(fe *out, const fe_loose *z) {
     fe t1;
     fe t2;
     fe t3;
-    int i;
+    __attribute__((section("public"))) static int i;
 
     fe_sq_tl(&t0, z);
     fe_sq_tt(&t1, &t0);
@@ -1151,8 +1163,7 @@ static void fe_pow22523(fe *out, const fe *z) {
     fe t0;
     fe t1;
     fe t2;
-    int i;
-
+    __attribute__((section("public"))) static int i;
     fe_sq_tt(&t0, z);
     fe_sq_tt(&t1, &t0);
     for (i = 1; i < 2; ++i) {
@@ -1597,9 +1608,12 @@ static inline void constant_time_conditional_memxor(void *dst, const void *src,
                                                     const size_t n,
                                                     const crypto_word_t mask) {
 //    assert(!buffers_alias(dst, n, src, n));
-    uint8_t *out = (uint8_t *)dst;
-    const uint8_t *in = (const uint8_t *)src;
-    for (size_t i = 0; i < n; i++) {
+    __attribute__((section("public"))) static uint8_t *out;
+    out = (uint8_t *)dst;
+    __attribute__((section("public"))) static const uint8_t *in;
+    in = (const uint8_t *)src;
+    __attribute__((section("public"))) static size_t i;
+    for (i = 0; i < n; i++) {
         out[i] ^= value_barrier_w(mask) & in[i];
     }
 }
@@ -1614,7 +1628,8 @@ static void table_select(ge_precomp *t, const int pos, const signed char b) {
     __asm__("" : "+m" (t_bytes) : /*no inputs*/);
 #endif
 //    static_assert(sizeof(t_bytes) == sizeof(k25519Precomp[pos][0]), "");
-    for (int i = 0; i < 8; i++) {
+    __attribute__((section("public"))) static int i;
+    for (i = 0; i < 8; i++) {
         constant_time_conditional_memxor(t_bytes, k25519Precomp[pos][i],
                                          sizeof(t_bytes),
                                          constant_time_eq_w(babs, 1 + i));
@@ -1660,7 +1675,7 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
     ge_p1p1 r;
     ge_p2 s;
     ge_precomp t;
-    int i;
+    __attribute__((section("public"))) static int i;
 
     for (i = 0; i < 32; ++i) {
         e[2 * i + 0] = (a[i] >> 0) & 15;
@@ -2262,5 +2277,7 @@ int main() {
     VALGRIND_MAKE_MEM_UNDEFINED(signature, sizeof(signature));  // source of taint
     VALGRIND_MAKE_MEM_UNDEFINED(private_key, sizeof(private_key));  // source of taint
 
-    ED25519_sign(signature, message, sizeof(message), private_key);
+    for (int i = 0; i < 1; i++) {
+        ED25519_sign(signature, message, sizeof(message), private_key);
+    }
 }

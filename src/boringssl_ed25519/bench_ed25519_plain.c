@@ -2262,5 +2262,7 @@ int main() {
     VALGRIND_MAKE_MEM_UNDEFINED(signature, sizeof(signature));  // source of taint
     VALGRIND_MAKE_MEM_UNDEFINED(private_key, sizeof(private_key));  // source of taint
 
-    ED25519_sign(signature, message, sizeof(message), private_key);
+    for (int i = 0; i < 1; i++) {
+        ED25519_sign(signature, message, sizeof(message), private_key);
+    }
 }

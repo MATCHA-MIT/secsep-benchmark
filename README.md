@@ -16,3 +16,5 @@ cd build
 cmake ..
 make && make install
 ```
+
+`gcc -fno-pie -no-pie -static -ffreestanding -nostdlib bench_stl.c -o bin/bench_stl`
