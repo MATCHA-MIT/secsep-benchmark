@@ -10,7 +10,9 @@ RUN --mount=type=cache,target=/var/cache/apt \
     curl zsh git pipx
 
 # Install and use oh-my-zsh
-RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+RUN curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh > install.sh && \
+    sh install.sh && \
+    rm install.sh
 ENV THEME="agnoster"
 RUN sed -i s/^ZSH_THEME=".\+"$/ZSH_THEME=\"$THEME\"/g ~/.zshrc
 RUN echo "zsh" >> ~/.bashrc

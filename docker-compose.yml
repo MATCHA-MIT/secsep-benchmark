@@ -1,8 +1,10 @@
-version: "3"
+version: "3.4"
 services:
   llvm16:
     image: shixins/clang:latest
-    build: .
+    build:
+      context: .
+      network: host
     volumes:
       - ./third_party:/root/benchmarks/third_party
       - ./scripts:/root/benchmarks/scripts
