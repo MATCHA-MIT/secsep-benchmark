@@ -22,7 +22,7 @@ def analyze_one_file(
     include_para = list(map(lambda x: f"-I{x}", include_dirs))
 
     to_binary = [clang_str] + include_para + [
-        "-O3", "-static", "-fno-pie", "-no-pie",
+        "-O0", "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
         str(src_path),
         "-o", str(output_dir / f"{name}")
     ]
@@ -40,7 +40,7 @@ def analyze_one_file(
         )
 
     get_asm = [clang_str] + include_para + [
-        "-O3", "-static", "-fno-pie", "-no-pie",
+        "-O0", "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
         "-S",
         str(src_path),
         "-o", str(output_dir / f"{name}.s")
@@ -49,7 +49,7 @@ def analyze_one_file(
     subprocess.run(get_asm, shell=False)
 
     emit_llvm = [clang_str] + include_para + [
-        "-O3", "-static", "-fno-pie", "-no-pie",
+        "-O0", "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
         "-S", "-emit-llvm",
         str(src_path),
         "-o", str(output_dir / f"{name}.ll")
@@ -101,7 +101,7 @@ def main():
     analyze_one_file(
         func_list=[
             "sha512_block_data_order",
-            "SHA512_Update",
+            # "SHA512_Update",
         ],
         src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain_pub_stack.c"),
         output_dir=(analysis_dir / "boringssl_sha512"),
