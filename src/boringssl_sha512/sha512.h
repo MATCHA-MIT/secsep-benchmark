@@ -168,6 +168,15 @@ struct sha512_state_st {
     uint8_t p[128];
     unsigned num, md_len;
 };
+
+// Andres's idea:
+// PROBLEM: ABI/API compatibility
+//struct sha512_state_st_pub {
+//    struct sha512_state_st *priv;
+//    uint64_t Nl, Nh;
+//    unsigned num, md_len;
+//};
+
 typedef struct sha512_state_st SHA512_CTX;
 
 int SHA512_Init(SHA512_CTX *sha);
