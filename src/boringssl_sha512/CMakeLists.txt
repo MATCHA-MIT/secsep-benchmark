@@ -11,7 +11,7 @@ setup_bench(
 
 setup_bench(
         "bench"
-        ""
+        "-fno-asynchronous-unwind-tables"
         ""
         "${CMAKE_SOURCE_DIR}/third_party/valgrind/include"
 )
