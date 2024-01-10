@@ -12,6 +12,27 @@ src_dir = proj_dir / "src"
 out_dir = proj_dir / "out"
 
 
+reg_name_dict = {
+    "rax": [0, 8], "eax": [0, 4], "ax": [0, 2], "al": [0, 1],
+    "rcx": [1, 8], "ecx": [1, 4], "cx": [1, 2], "cl": [1, 1],
+    "rdx": [2, 8], "edx": [2, 4], "dx": [2, 2], "dl": [2, 1],
+    "rbx": [3, 8], "ebx": [3, 4], "bx": [3, 2], "bl": [3, 1],
+    "rsp": [4, 8], "esp": [4, 4], "sp": [4, 2], "spl": [4, 1],
+    "rbp": [5, 8], "ebp": [5, 4], "bp": [5, 2], "bpl": [5, 1],
+    "rsi": [6, 8], "esi": [6, 4], "si": [6, 2], "sil": [6, 1],
+    "rdi": [7, 8], "edi": [7, 4], "di": [7, 2], "dil": [7, 1],
+    "r8": [8, 8], "r8d": [8, 4], "r8w": [8, 2], "r8b": [8, 1],
+    "r9": [9, 8], "r9d": [9, 4], "r9w": [9, 2], "r9b": [9, 1],
+    "r10": [10, 8], "r10d": [10, 4], "r10w": [10, 2], "r10b": [10, 1],
+    "r11": [11, 8], "r11d": [11, 4], "r11w": [11, 2], "r11b": [11, 1],
+    "r12": [12, 8], "r12d": [12, 4], "r12w": [12, 2], "r12b": [12, 1],
+    "r13": [13, 8], "r13d": [13, 4], "r13w": [13, 2], "r13b": [13, 1],
+    "r14": [14, 8], "r14d": [14, 4], "r14w": [14, 2], "r14b": [14, 1],
+    "r15": [15, 8], "r15d": [15, 4], "r15w": [15, 2], "r15b": [15, 1],
+    "fs": [16, 8]  # Temp dirty fix
+}
+
+
 class OpType(Enum):
     IMM = 0
     REG = 1
@@ -20,6 +41,13 @@ class OpType(Enum):
 
 
 class Operand:
+    type: None | OpType
+    imm1: None | int
+    reg1: None | str
+    reg2: None | str
+    imm2: None | int
+    label: None | str
+
     def __init__(self, s: str):
         self.type = None
         self.imm1 = None
@@ -39,6 +67,7 @@ class Operand:
             self.reg1 = m.group(1)
             return
 
+        # TODO: Check whether scale in EFF formula must be const!!!
         m = re.fullmatch(r"([\d-]*)\(%([a-z\d]*),%([a-z\d]*),(\d*)\)", s)
         if m is not None:
             self.type = OpType.EFF
@@ -114,6 +143,15 @@ class Operand:
 
 
 class Inst:
+    opcode: str
+    operand_list: list[Operand]
+    asm_id: (int, int)
+    is_cond_jmp: bool
+    is_uncond_jmp: bool
+    is_call: bool
+    is_ret: bool
+    is_hlt: bool
+
     def __init__(self, s: str, line_num: int = 0, sub_num: int = 0):
         self.asm_id = (line_num, sub_num)
         words = s.strip().split("\t")
@@ -131,6 +169,13 @@ class Inst:
         self.is_call = "call" in self.opcode
         self.is_ret = "ret" in self.opcode
         self.is_hlt = "hlt" in self.opcode
+
+    def is_branch(self):
+        return (self.is_cond_jmp or
+                self.is_uncond_jmp or
+                self.is_call or
+                self.is_ret or
+                self.is_hlt)
 
     def cfg_to_next(self):
         return (not self.is_uncond_jmp) and (not self.is_ret) and (not self.is_hlt)
@@ -243,4 +288,17 @@ def is_inst(line: str):
     if line.strip() and line.strip()[0] == "#":
         return False
     return True
+
+
+def get_size(size_code: str):
+    if size_code == "q":
+        return 8
+    if size_code == "l":
+        return 4
+    if size_code == "w":
+        return 2
+    if size_code == "b":
+        return 1
+    print("Error: size code not supported", size_code)
+    exit(1)
 
