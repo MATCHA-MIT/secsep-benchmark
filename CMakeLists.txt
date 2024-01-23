@@ -19,3 +19,5 @@ if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
 endif()
 
 add_subdirectory(src)
+
+add_subdirectory(static_analysis)
