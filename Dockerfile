@@ -7,7 +7,8 @@ RUN --mount=type=cache,target=/var/cache/apt \
     rm -rf /var/cache/apt/archives/lock && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     software-properties-common \
-    curl zsh git pipx
+    curl zsh git pipx \
+    bison ccache doxygen flex g++ g++-multilib ghc libghc-regex-tdfa-dev libghc-regex-compat-dev libghc-split-dev
 
 # Install and use oh-my-zsh
 RUN curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh > install.sh && \
