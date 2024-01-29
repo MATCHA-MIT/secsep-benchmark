@@ -3,4 +3,4 @@
 	url = git@github.mit.edu:arch-sec/boringssl-mirror.git
 [submodule "third_party/x64asm"]
 	path = third_party/x64asm
-	url = https://github.com/StanfordPL/x64asm.git
+	url = git@github.mit.edu:shixins/sechw-const-time-x64asm.git
