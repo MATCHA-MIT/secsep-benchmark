@@ -110,8 +110,8 @@ void _start() {
 
 	salsa20(msg, sizeof(msg), key, nonce);
 
-    __asm__ volatile("mov $60, %%eax\n"
-                     "xor %%edi, %%edi\n"
+    __asm__ volatile("movl $60, %%eax\n"
+                     "xorl %%edi, %%edi\n"
                      "syscall\n"
                      "hlt\n"
                      :

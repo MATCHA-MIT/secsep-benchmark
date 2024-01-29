@@ -16,7 +16,7 @@ int main() {
     Assembler assm;
     Code c;
 
-    ifstream ifs("/root/benchmarks/build/src/salsa20/standalone_salsa20.s");
+    ifstream ifs("/root/benchmarks/build/src/salsa20/CMakeFiles/standalone_salsa20.dir/standalone_salsa20.c.s");
     ifs >> c;
 
     if (c.check()) {
@@ -24,6 +24,8 @@ int main() {
     } else {
         std::cout << "Code is not well-formed" << std::endl;
     }
+
+    std::cout << c;
 
 //    std::cout << c << std::endl;
 }
