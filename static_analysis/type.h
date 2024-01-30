@@ -1,7 +1,13 @@
+#ifndef GEM5_BENCHMARKS_TYPE_H
+#define GEM5_BENCHMARKS_TYPE_H
+
 #include <utility>
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <iostream>
+#include <regex>
+
 
 class DataType {
 public:
@@ -11,7 +17,7 @@ public:
         UNKNOWN
     };
 
-private:
+protected:
     uint64_t _size = 0;
     TaintStatus _taint = UNKNOWN;
 
@@ -24,15 +30,85 @@ public:
 
     [[nodiscard]] TaintStatus taint() const { return _taint; }
     void taint(TaintStatus val) { _taint = val; }
+
+    virtual std::ostream &write_mem(std::ostream &os) const {
+        os << "Data[size: " << _size << ", taint: " << _taint << "]";
+        return os;
+    }
 };
 
-typedef std::map<uint64_t, std::shared_ptr<DataType>> GroupType;
-typedef std::map<uint64_t, GroupType> MemType;
-const uint64_t STACK_ID = 0;
+/** iostream overload. */
+inline std::ostream& operator<<(std::ostream& os, const DataType& op) {
+    return op.write_mem(os);
+}
+
+class MemType {
+    /** Stack is a group of continuous objects, so stack type is represented by GroupType. */
+    typedef std::map<uint64_t, std::shared_ptr<DataType>> GroupType;
+    /** Memory consists of stack, static data and other memory objects, so the whole memory type is like this. */
+    std::map<uint64_t, GroupType> mem;
+    std::unordered_map<std::string, uint64_t> var_to_hash;
+    std::unordered_map<uint64_t, std::string> hash_to_var;
+
+public:
+    static const uint64_t NULL_ID = 0;
+    static const uint64_t STACK_ID = 1;
+
+    MemType() = default;
+
+    void add_static_var(std::ifstream &ifs) {
+        std::vector<std::pair<std::string, uint64_t>> static_var_list;
+        std::string line;
+        std::regex size_regex(".size\t([a-z_]+), (\\d+)");
+        std::smatch size_match;
+        while (std::getline(ifs, line)) {
+            if (std::regex_search(line, size_match, size_regex)) {
+                static_var_list.emplace_back(size_match[1].str(), std::strtol(size_match[2].str().c_str(), nullptr, 10));
+            }
+        }
+
+        // Find the first available key
+        uint64_t key;
+        if (mem.empty()) {
+            key = STACK_ID + 1;
+        } else {
+            key = mem.rbegin()->first + 1;
+        }
+        for (auto &var_info : static_var_list) {
+            var_to_hash.emplace(var_info.first, key);
+            hash_to_var.emplace(key, var_info.first);
+            GroupType group;
+            group.emplace(0, std::make_shared<DataType>(var_info.second));
+            mem.emplace(key, std::move(group));
+            key++;
+        }
+    }
+
+    std::ostream &write_mem(std::ostream &os) const {
+        for (auto &group : mem) {
+            auto name_it = hash_to_var.find(group.first);
+            if (name_it != hash_to_var.end()) {
+                os << "Group " << name_it->second << std::endl;
+            } else {
+                os << "Group " << group.first << std::endl;
+            }
+            for (auto &data : group.second) {
+                os << "\t" << data.first << " " << *(data.second) << std::endl;
+            }
+        }
+        return os;
+    }
+};
+
+/** iostream overload. */
+inline std::ostream& operator<<(std::ostream& os, const MemType& op) {
+    return op.write_mem(os);
+}
 
 class Idx : public DataType {
     // Dirty implementation: if min > max, then the idx value is unknown
     // For an array, its data range should be [array+min, array+max)
+    // TODO: Consider using symbolic idx (just like symbolic Imm in x64asm).
     uint64_t min = 1;
     uint64_t max = 0;
 
@@ -60,16 +136,29 @@ public:
         min = min_val;
         max = max_val;
     }
+
+    std::ostream &write_mem(std::ostream &os) const override {
+        os << "Idx[size: " << _size
+            << ", taint: " << _taint
+            << ", min: " << min
+            << ", max: " << max
+            << "]";
+        return os;
+    }
 };
 
 class Ptr : public DataType {
-    uint64_t _obj_id;
-    uint64_t _offset;
-    bool _is_group;
+    uint64_t _obj_id = MemType::NULL_ID;
+    // TODO: Considering adding symbolic offset (just like symbolic Imm in x64asm).
+    uint64_t _offset = 0;
+    bool _is_group = false;
 
 public:
-    Ptr(uint64_t obj_id, uint64_t offset, bool is_group) : _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
-    Ptr(Ptr &base, int diff, bool is_group) : _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
+    Ptr() : DataType() {}
+    Ptr(uint64_t obj_id, uint64_t offset, bool is_group) : DataType(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(Ptr &base, int diff, bool is_group) : DataType(), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
+    Ptr(uint64_t obj_id, uint64_t offset, bool is_group, uint64_t size) : DataType(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(Ptr &base, int diff, bool is_group, uint64_t size) : DataType(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
 
     Ptr operator+(int diff) {
         return Ptr(*this, diff, false);
@@ -79,24 +168,47 @@ public:
         return Ptr(*this, diff, false);
     }
 
-    std::pair<std::shared_ptr<DataType>, uint64_t> get_mem_type(MemType &mem) {
-        auto group_it = mem.find(_obj_id);
-        if (group_it == mem.end()) {
-            return std::make_pair(nullptr, 0);
-        }
-        auto &group = group_it->second;
-        // Goal: find the obj in the group such that _offset is in its [key, key+size)
-        // Note: it is the one after the object that we want to find
-        auto it = group.upper_bound(_offset);
-        if (it == group.begin()) {
-            return std::make_pair(nullptr, 0);
-        }
-        auto obj_it = it--;
-        uint64_t obj_offset = _offset - obj_it->first;
-        if (obj_offset >= it->second->size()) {
-            return std::make_pair(nullptr, 0);
-        }
-        return std::make_pair(obj_it->second, obj_offset);
+    // TODO: Check how to make this less ugly
+    void update(Ptr &base, int diff, bool is_group) {
+        _obj_id = base._obj_id;
+        _offset = base._offset + diff;
+        _is_group = is_group;
+    }
+
+    uint64_t obj_id() const {
+        return _obj_id;
+    }
+
+//    std::pair<std::shared_ptr<DataType>, uint64_t> get_mem_type(MemType &mem) {
+//        auto group_it = mem.find(_obj_id);
+//        if (group_it == mem.end()) {
+//            return std::make_pair(nullptr, 0);
+//        }
+//        auto &group = group_it->second;
+//        // Goal: find the obj in the group such that _offset is in its [key, key+size)
+//        // Note: it is the one after the object that we want to find
+//        auto it = group.upper_bound(_offset);
+//        if (it == group.begin()) {
+//            return std::make_pair(nullptr, 0);
+//        }
+//        auto obj_it = it--;
+//        uint64_t obj_offset = _offset - obj_it->first;
+//        if (obj_offset >= it->second->size()) {
+//            return std::make_pair(nullptr, 0);
+//        }
+//        return std::make_pair(obj_it->second, obj_offset);
+//    }
+
+    std::ostream &write_mem(std::ostream &os) const override {
+        os << "Ptr[size: " << _size
+           << ", taint: " << _taint
+           << ", obj: " << _obj_id
+           << ", offset: " << _offset
+           << ", is_group: " << _is_group
+           << "]";
+        return os;
     }
 };
+
+#endif //GEM5_BENCHMARKS_TYPE_H
 
