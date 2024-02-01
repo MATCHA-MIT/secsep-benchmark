@@ -14,9 +14,6 @@
 using namespace x64asm;
 
 class CodeType {
-public:
-    Code code;
-
 private:
     static const uint64_t TOTAL_REG = 16;
 
@@ -34,6 +31,8 @@ private:
     }
 
 public:
+    Code code;
+
     MemType mem;
 
     CodeType() = default;
