@@ -9,7 +9,7 @@
 #include <regex>
 
 
-class DataType {
+class Data {
 public:
     enum TaintStatus {
         UNTAINT,
@@ -22,8 +22,8 @@ protected:
     TaintStatus _taint = UNKNOWN;
 
 public:
-    DataType() = default;
-    explicit DataType(uint64_t size) : _size(size) {}
+    Data() = default;
+    explicit Data(uint64_t size) : _size(size) {}
 
     [[nodiscard]] uint64_t size() const { return _size; }
     void size(uint64_t val) { _size = val; }
@@ -38,13 +38,13 @@ public:
 };
 
 /** iostream overload. */
-inline std::ostream& operator<<(std::ostream& os, const DataType& op) {
+inline std::ostream& operator<<(std::ostream& os, const Data& op) {
     return op.write_mem(os);
 }
 
 class MemType {
     /** Stack is a group of continuous objects, so stack type is represented by GroupType. */
-    typedef std::map<uint64_t, std::shared_ptr<DataType>> GroupType;
+    typedef std::map<uint64_t, std::shared_ptr<Data>> GroupType;
     /** Memory consists of stack, static data and other memory objects, so the whole memory type is like this. */
     std::map<uint64_t, GroupType> mem;
     std::unordered_map<std::string, uint64_t> var_to_hash;
@@ -78,7 +78,7 @@ public:
             var_to_hash.emplace(var_info.first, key);
             hash_to_var.emplace(key, var_info.first);
             GroupType group;
-            group.emplace(0, std::make_shared<DataType>(var_info.second));
+            group.emplace(0, std::make_shared<Data>(var_info.second));
             mem.emplace(key, std::move(group));
             key++;
         }
@@ -105,7 +105,7 @@ inline std::ostream& operator<<(std::ostream& os, const MemType& op) {
     return op.write_mem(os);
 }
 
-class Idx : public DataType {
+class Idx : public Data {
     // Dirty implementation: if min > max, then the idx value is unknown
     // For an array, its data range should be [array+min, array+max)
     // TODO: Consider using symbolic idx (just like symbolic Imm in x64asm).
@@ -114,8 +114,8 @@ class Idx : public DataType {
 
 public:
     Idx() = default;
-    explicit Idx(uint64_t val) : DataType(), min(val), max(val) {}
-    Idx(uint64_t val, uint64_t size) : DataType(size), min(val), max(val) {}
+    explicit Idx(uint64_t val) : Data(), min(val), max(val) {}
+    Idx(uint64_t val, uint64_t size) : Data(size), min(val), max(val) {}
 
     [[nodiscard]] bool val_defined() const {
         return min <= max;
@@ -147,18 +147,18 @@ public:
     }
 };
 
-class Ptr : public DataType {
+class Ptr : public Data {
     uint64_t _obj_id = MemType::NULL_ID;
     // TODO: Considering adding symbolic offset (just like symbolic Imm in x64asm).
     uint64_t _offset = 0;
     bool _is_group = false;
 
 public:
-    Ptr() : DataType() {}
-    Ptr(uint64_t obj_id, uint64_t offset, bool is_group) : DataType(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
-    Ptr(Ptr &base, int diff, bool is_group) : DataType(), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
-    Ptr(uint64_t obj_id, uint64_t offset, bool is_group, uint64_t size) : DataType(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
-    Ptr(Ptr &base, int diff, bool is_group, uint64_t size) : DataType(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
+    Ptr() : Data() {}
+    Ptr(uint64_t obj_id, uint64_t offset, bool is_group) : Data(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(Ptr &base, int diff, bool is_group) : Data(), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
+    Ptr(uint64_t obj_id, uint64_t offset, bool is_group, uint64_t size) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(Ptr &base, int diff, bool is_group, uint64_t size) : Data(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
 
     Ptr operator+(int diff) {
         return Ptr(*this, diff, false);
@@ -169,7 +169,7 @@ public:
     }
 
     // TODO: Check how to make this less ugly
-    void update(Ptr &base, int diff, bool is_group) {
+    bool update(Ptr &base, int diff, bool is_group) {
         _obj_id = base._obj_id;
         _offset = base._offset + diff;
         _is_group = is_group;
@@ -179,7 +179,7 @@ public:
         return _obj_id;
     }
 
-//    std::pair<std::shared_ptr<DataType>, uint64_t> get_mem_type(MemType &mem) {
+//    std::pair<std::shared_ptr<Data>, uint64_t> get_mem_type(MemType &mem) {
 //        auto group_it = mem.find(_obj_id);
 //        if (group_it == mem.end()) {
 //            return std::make_pair(nullptr, 0);
@@ -209,6 +209,29 @@ public:
         return os;
     }
 };
+
+
+enum DataType {
+    UNINITIALIZED,
+    DATA,
+    IDX,
+    PTR
+};
+
+DataType determine_data_type(const std::shared_ptr<Data> &type_data) {
+    auto type_idx = std::dynamic_pointer_cast<Idx>(type_data);
+    auto type_ptr = std::dynamic_pointer_cast<Ptr>(type_data);
+    if (type_ptr != nullptr) {
+        return PTR;
+    } else if (type_idx != nullptr) {
+        return IDX;
+    } else if (type_data != nullptr) {
+        return DATA;
+    } else {
+        return UNINITIALIZED;
+    }
+}
+
 
 #endif //GEM5_BENCHMARKS_TYPE_H
 

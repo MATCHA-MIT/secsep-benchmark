@@ -8,7 +8,6 @@ target_link_libraries(parse_bench_test x64asm)
 
 add_executable(static_analysis_main main.cpp type.h
         helper.h
-        code_type.cpp
         code_type.h
 )
 target_link_libraries(static_analysis_main x64asm)

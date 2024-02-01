@@ -14,11 +14,18 @@ using namespace x64asm;
 
 int main() {
     MemType mem;
-    CodeType code_type;
+    Code code;
+    std::unordered_map<std::string, CodeType> code_type_map;
 
     std::ifstream ifs("/root/benchmarks/build/src/salsa20/CMakeFiles/standalone_salsa20.dir/standalone_salsa20.c.s");
 
-    code_type.init(ifs);
+    ifs >> code;
+    split_functions(code, code_type_map);
+
+    for(auto &a : code_type_map) {
+        std::cout << "Function " << a.first << std::endl;
+        std::cout << a.second.code << std::endl;
+    }
 
     ifs.clear();
     ifs.seekg(0);
@@ -28,7 +35,7 @@ int main() {
 
     ifs.close();
 
-    code_type.naive_type();
+//    code_type.naive_type();
 
 
     return 0;

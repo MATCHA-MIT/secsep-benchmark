@@ -14,17 +14,34 @@
 using namespace x64asm;
 
 class CodeType {
+public:
     Code code;
 
+private:
     static const uint64_t TOTAL_REG = 16;
 
     /** type[i] refers to reg type after executing code[i] */
-    std::vector<std::array<std::shared_ptr<DataType>, TOTAL_REG>> type;
+    std::vector<std::array<std::shared_ptr<Data>, TOTAL_REG>> type;
+
+    void partial_init() {
+        // Init type with nullptr
+        type.resize(code.size());
+
+        // Init rsp type
+        for (auto &type_array : type) {
+            type_array[rsp.hash()] = std::make_shared<Ptr>(MemType::STACK_ID, 0, true);
+        }
+    }
 
 public:
     MemType mem;
 
     CodeType() = default;
+
+    template <typename InItr>
+    CodeType(InItr begin, InItr end) : code(begin, end) {
+        partial_init();
+    }
 
     void init(std::ifstream &ifs) {
         // Init code
@@ -83,7 +100,6 @@ public:
                 if (j == dest_reg || j == rsp.hash()) continue;
                 std::shared_ptr<Ptr> curr_type_ptr = std::dynamic_pointer_cast<Ptr>(curr_type[j]);
                 if (curr_type_ptr == nullptr) continue;
-                std::shared_ptr<DataType> last_type_data = std::dynamic_pointer_cast<DataType>(last_type[j]);
                 std::shared_ptr<Idx> last_type_idx = std::dynamic_pointer_cast<Idx>(last_type[j]);
                 std::shared_ptr<Ptr> last_type_ptr = std::dynamic_pointer_cast<Ptr>(last_type[j]);
                 if (last_type_ptr != nullptr) {
@@ -115,12 +131,13 @@ public:
                 if (curr_inst.get_opcode() == MOV_R64_R64 || curr_inst.get_opcode() == MOV_R64_R64_1) {
                     prop_src = curr_inst.get_operand<R>(1).hash();
                 }
+                // TODO: add idx ptr
+                //
                 // TODO: Any other cases?
             }
             // NOTE: VERY IMPORTANT! We should never udpate rsp from this!!!
             if (prop_src == rsp.hash()) continue;
             // TODO: Change this into a function to make code cleaner
-            std::shared_ptr<DataType> last_type_data = std::dynamic_pointer_cast<DataType>(last_type[prop_src]);
             std::shared_ptr<Idx> last_type_idx = std::dynamic_pointer_cast<Idx>(last_type[prop_src]);
             std::shared_ptr<Ptr> last_type_ptr = std::dynamic_pointer_cast<Ptr>(last_type[prop_src]);
             if (last_type_ptr != nullptr) {
@@ -152,11 +169,35 @@ public:
 
     }
 
-    void init_func_para(std::unordered_map<uint64_t, std::shared_ptr<DataType>> &para_reg_type) {
+    void init_func_para(std::unordered_map<uint64_t, std::shared_ptr<Data>> &para_reg_type) {
         for (auto &t : para_reg_type) {
 
         }
     }
 };
+
+void split_functions(Code &code, std::unordered_map<std::string, CodeType> &function_map) {
+    auto function_begin = code.begin();
+    auto it = code.begin();
+    if (!function_begin->is_label_defn()) {
+        std::cout << "First inst is not a label stop." << std::endl;
+        return;
+    }
+    auto curr_label = function_begin->get_operand<Label>(0).get_text();
+    if (curr_label[0] == '.') {
+        std::cout << curr_label << std::endl;
+        std::cout << "First inst is not function label,stop." << std::endl;
+        return;
+    }
+    for (it = code.begin() + 1; it != code.end(); it++) {
+        if (!it->is_label_defn()) continue;
+        auto &label = it->get_operand<Label>(0).get_text();
+        if (label[0] == '.') continue;
+        function_map.emplace(curr_label, CodeType(function_begin, it));
+        function_begin = it;
+        curr_label = label;
+    }
+    function_map.emplace(curr_label, CodeType(function_begin, it));
+}
 
 #endif //GEM5_BENCHMARKS_CODE_TYPE_H
