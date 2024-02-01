@@ -22,10 +22,16 @@ int main() {
     ifs >> code;
     split_functions(code, code_type_map);
 
-    for(auto &a : code_type_map) {
-        std::cout << "Function " << a.first << std::endl;
-        std::cout << a.second.code << std::endl;
-    }
+//    for(auto &a : code_type_map) {
+//        std::cout << "Function " << a.first << std::endl;
+//        std::cout << a.second.code << std::endl;
+//    }
+
+    auto &salsa20_block_type = code_type_map["salsa20_block"];
+    std::cout << salsa20_block_type.code << std::endl;
+    salsa20_block_type.naive_type();
+    salsa20_block_type.type_prop_bb();
+    salsa20_block_type.write_label_type(std::cout);
 
     ifs.clear();
     ifs.seekg(0);

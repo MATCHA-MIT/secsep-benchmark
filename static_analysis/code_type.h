@@ -63,7 +63,6 @@ public:
     void naive_type() {
         for (size_t i = 1; i < code.size(); i++) {
             auto &inst = code[i];
-            std::cout << inst << " " << inst.get_opcode() << std::endl;
             auto &type_array = type[i - 1];
             if (!inst.is_explicit_memory_dereference()) {
              continue;
@@ -172,6 +171,21 @@ public:
         for (auto &t : para_reg_type) {
 
         }
+    }
+
+    std::ostream &write_label_type(std::ostream &os) {
+        for (size_t i = 0; i < code.size(); i++) {
+            if (code[i].is_label_defn()) {
+                os << code[i];
+                for (size_t j = 0; j < type[i].size(); j++) {
+                    auto &a = type[i][j];
+                    if (a == nullptr) continue;
+                    os << "\t" << r64s[j] << *a;
+                }
+                os << std::endl;
+            }
+        }
+        return os;
     }
 };
 
