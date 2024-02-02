@@ -7,10 +7,76 @@
 #include <memory>
 #include <iostream>
 #include <regex>
+#include <set>
 
 
 typedef int64_t GroupOffset;
 typedef uint64_t GroupKey;
+
+
+class SVal {
+    bool initialized = false;
+    bool is_symbolic = false;
+
+    GroupOffset min = 0;
+    GroupOffset max = 0;
+
+    typedef uint64_t SymbolicVal;
+    static constexpr SymbolicVal UNDEFINED_SYM = 0;
+    SymbolicVal sym_min = UNDEFINED_SYM; // 0 means undefined
+    SymbolicVal sym_max = UNDEFINED_SYM; // 0 means undefined
+
+    SymbolicVal find_new_sym() {
+        static SymbolicVal max_sym = 0;
+        return ++max_sym;
+    }
+
+public:
+    SVal(GroupOffset val, bool symbolic = false) : initialized(true), is_symbolic(symbolic), min(val), max(val) {
+        if (symbolic) {
+            sym = find_new_sym();
+        }
+    }
+
+    Sval(const Sval &other, GroupOffset diff) :
+        initialized(other.initialized),
+        is_symbolic(other.is_symbolic),
+        min(other.min + diff),
+        max(other.max + diff),
+        sym(other.sym) {}
+
+    Sval operator+(GroupOffset diff) {
+        return Sval(*this, diff);
+    }
+
+    Sval operator-(GroupOffset diff) {
+        return Sval(*this, diff);
+    }
+
+    bool init_sym_val() {
+        if (initialized) return false;
+        initialized = true;
+        is_symbolic = true;
+        sym = find_new_sym();
+    }
+
+    bool update_val(GroupOffset val, int element_size = 0) {
+        if (!initialized) {
+            initialized = true;
+            min = val;
+            max = val + element_size;
+            return true;
+        }
+        if (is_symbolic) {
+            return false;
+        }
+        min = val < min ? val : min;
+        max = val + element_size > max ? val + element_size : max;
+        return true;
+    }
+
+    void replace_val(GroupOffset val) {}
+};
 
 
 class Data {
