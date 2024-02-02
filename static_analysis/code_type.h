@@ -257,7 +257,7 @@ public:
         }
     }
 
-    void init_func_para(std::unordered_map<uint64_t, std::shared_ptr<Data>> &para_reg_type) {
+    void init_func_para(std::unordered_map<GroupKey, std::shared_ptr<Data>> &para_reg_type) {
         for (auto &t : para_reg_type) {
 
         }

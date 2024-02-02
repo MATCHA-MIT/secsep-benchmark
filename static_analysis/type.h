@@ -9,6 +9,10 @@
 #include <regex>
 
 
+typedef int64_t GroupOffset;
+typedef uint64_t GroupKey;
+
+
 class Data {
 public:
     enum TaintStatus {
@@ -35,7 +39,7 @@ public:
         return false;
     }
 
-    virtual bool update_ptr(uint64_t obj, int offset, bool is_group) {
+    virtual bool update_ptr(GroupKey obj, GroupOffset offset, bool is_group) {
         return false;
     }
 
@@ -52,14 +56,14 @@ inline std::ostream& operator<<(std::ostream& os, const Data& op) {
 
 class MemType {
     /** Stack is a group of continuous objects, so stack type is represented by GroupType. */
-    typedef std::map<uint64_t, std::shared_ptr<Data>> GroupType;
+    typedef std::map<GroupOffset, std::shared_ptr<Data>> GroupType;
     /** Memory consists of stack, static data and other memory objects, so the whole memory type is like this. */
-    std::map<uint64_t, GroupType> mem;
-    std::unordered_map<std::string, uint64_t> var_to_hash;
-    std::unordered_map<uint64_t, std::string> hash_to_var;
+    std::map<GroupKey, GroupType> mem;
+    std::unordered_map<std::string, GroupKey> var_to_hash;
+    std::unordered_map<GroupKey, std::string> hash_to_var;
 
-    uint64_t first_available_key() {
-        uint64_t key;
+    GroupKey first_available_key() {
+        GroupKey key;
         if (mem.empty()) {
             key = STACK_ID + 1;
         } else {
@@ -69,8 +73,8 @@ class MemType {
     }
 
 public:
-    static constexpr uint64_t NULL_ID = 0;
-    static constexpr uint64_t STACK_ID = 1;
+    static constexpr GroupKey NULL_ID = 0;
+    static constexpr GroupKey STACK_ID = 1;
 
     MemType() = default;
 
@@ -88,7 +92,7 @@ public:
     }
 
     void add_static_var(const std::vector<std::pair<std::string, uint64_t>> &static_var_list) {
-        uint64_t key = first_available_key();
+        GroupKey key = first_available_key();
         for (auto &var_info : static_var_list) {
             var_to_hash.emplace(var_info.first, key);
             hash_to_var.emplace(key, var_info.first);
@@ -105,7 +109,7 @@ public:
         add_static_var(static_var_list);
     }
 
-    uint64_t add_group() {
+    GroupKey add_group() {
         auto key = first_available_key();
         GroupType group;
         group.emplace(0, std::make_shared<Data>());
@@ -138,19 +142,19 @@ class Idx : public Data {
     // Dirty implementation: if min > max, then the idx value is unknown
     // For an array, its data range should be [array+min, array+max)
     // TODO: Consider using symbolic idx (just like symbolic Imm in x64asm).
-    uint64_t min = 1;
-    uint64_t max = 0;
+    GroupOffset min = 1;
+    GroupOffset max = 0;
 
 public:
     Idx() = default;
-    explicit Idx(uint64_t val) : Data(), min(val), max(val) {}
-    Idx(uint64_t val, uint64_t size) : Data(size), min(val), max(val) {}
+    explicit Idx(GroupOffset val) : Data(), min(val), max(val) {}
+    Idx(GroupOffset val, uint64_t size) : Data(size), min(val), max(val) {}
 
     [[nodiscard]] bool val_defined() const {
         return min <= max;
     }
 
-    void set_val(uint64_t val, uint64_t element_size) {
+    void set_val(GroupOffset val, uint64_t element_size) {
         if (!val_defined()) {
             min = val;
             max = val;
@@ -161,7 +165,7 @@ public:
         }
     }
 
-    void set_range(uint64_t min_val, uint64_t max_val) {
+    void set_range(GroupOffset min_val, GroupOffset max_val) {
         min = min_val;
         max = max_val;
     }
@@ -177,16 +181,16 @@ public:
 };
 
 class Ptr : public Data {
-    uint64_t _obj_id = MemType::NULL_ID;
+    GroupKey _obj_id = MemType::NULL_ID;
     // TODO: Considering adding symbolic offset (just like symbolic Imm in x64asm).
-    uint64_t _offset = 0;
+    GroupOffset _offset = 0;
     bool _is_group = false;
 
 public:
     Ptr() : Data() {}
-    Ptr(uint64_t obj_id, uint64_t offset, bool is_group) : Data(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group) : Data(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
     Ptr(Ptr &base, int diff, bool is_group) : Data(), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
-    Ptr(uint64_t obj_id, uint64_t offset, bool is_group, uint64_t size) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group, uint64_t size) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
     Ptr(Ptr &base, int diff, bool is_group, uint64_t size) : Data(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
 
     Ptr operator+(int diff) {
@@ -212,18 +216,18 @@ public:
         return true;
     }
 
-    bool update_ptr(uint64_t obj, int offset, bool is_group) override {
+    bool update_ptr(GroupKey obj, GroupOffset offset, bool is_group) override {
         _obj_id = obj;
         _offset = offset;
         _is_group = is_group;
         return true;
     }
 
-    uint64_t obj_id() const {
+    GroupKey obj_id() const {
         return _obj_id;
     }
 
-//    std::pair<std::shared_ptr<Data>, uint64_t> get_mem_type(MemType &mem) {
+//    std::pair<std::shared_ptr<Data>, GroupKey> get_mem_type(MemType &mem) {
 //        auto group_it = mem.find(_obj_id);
 //        if (group_it == mem.end()) {
 //            return std::make_pair(nullptr, 0);
@@ -236,7 +240,7 @@ public:
 //            return std::make_pair(nullptr, 0);
 //        }
 //        auto obj_it = it--;
-//        uint64_t obj_offset = _offset - obj_it->first;
+//        GroupKey obj_offset = _offset - obj_it->first;
 //        if (obj_offset >= it->second->size()) {
 //            return std::make_pair(nullptr, 0);
 //        }
