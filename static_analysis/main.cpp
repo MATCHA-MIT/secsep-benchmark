@@ -17,10 +17,30 @@ int main() {
     Code code;
     std::unordered_map<std::string, CodeType> code_type_map;
 
-    std::ifstream ifs("/root/benchmarks/build/src/salsa20/CMakeFiles/standalone_salsa20.dir/standalone_salsa20.c.s");
+    std::ifstream ifs("src/salsa20/CMakeFiles/standalone_salsa20.dir/standalone_salsa20.c.s");
+    std::ofstream ofs("../static_analysis/test/salsa20_block.tsv");
+
+    if (!ifs.is_open()) {
+        std::cout << "Cannot open file" << std::endl;
+    }
 
     ifs >> code;
     split_functions(code, code_type_map);
+
+    ifs.clear();
+    ifs.seekg(0);
+
+    std::vector<std::pair<std::string, uint64_t>> static_var_list;
+    MemType::get_static_var_list(ifs, static_var_list);
+
+    mem.add_static_var(static_var_list);
+    std::cout << mem;
+
+    for (auto &a : code_type_map) {
+        a.second.init_static_mem(static_var_list);
+    }
+
+    ifs.close();
 
 //    for(auto &a : code_type_map) {
 //        std::cout << "Function " << a.first << std::endl;
@@ -32,17 +52,15 @@ int main() {
     salsa20_block_type.naive_type();
     salsa20_block_type.type_prop_bb();
     salsa20_block_type.write_label_type(std::cout);
+    salsa20_block_type.type_prop_across_branch();
+    salsa20_block_type.init_para_mem_raw();
+    salsa20_block_type.mem.write_mem(std::cout);
 
-    ifs.clear();
-    ifs.seekg(0);
+    if (ofs.is_open()) {
+        salsa20_block_type.write_type(ofs);
+    }
 
-    mem.add_static_var(ifs);
-    std::cout << mem;
-
-    ifs.close();
-
-//    code_type.naive_type();
-
+    ofs.close();
 
     return 0;
 }

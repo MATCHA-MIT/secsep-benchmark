@@ -31,6 +31,14 @@ public:
     [[nodiscard]] TaintStatus taint() const { return _taint; }
     void taint(TaintStatus val) { _taint = val; }
 
+    virtual bool update_ptr(std::shared_ptr<Data> &base_ptr, int diff, bool is_group) {
+        return false;
+    }
+
+    virtual bool update_ptr(uint64_t obj, int offset, bool is_group) {
+        return false;
+    }
+
     virtual std::ostream &write_mem(std::ostream &os) const {
         os << "Data[size: " << _size << ", taint: " << _taint << "]";
         return os;
@@ -50,14 +58,25 @@ class MemType {
     std::unordered_map<std::string, uint64_t> var_to_hash;
     std::unordered_map<uint64_t, std::string> hash_to_var;
 
+    uint64_t first_available_key() {
+        uint64_t key;
+        if (mem.empty()) {
+            key = STACK_ID + 1;
+        } else {
+            key = mem.rbegin()->first + 1;
+        }
+        return key;
+    }
+
 public:
-    static const uint64_t NULL_ID = 0;
-    static const uint64_t STACK_ID = 1;
+    static constexpr uint64_t NULL_ID = 0;
+    static constexpr uint64_t STACK_ID = 1;
 
     MemType() = default;
 
-    void add_static_var(std::ifstream &ifs) {
-        std::vector<std::pair<std::string, uint64_t>> static_var_list;
+    static void get_static_var_list(
+            std::ifstream &ifs,
+            std::vector<std::pair<std::string, uint64_t>> &static_var_list) {
         std::string line;
         std::regex size_regex(".size\t([a-z_]+), (\\d+)");
         std::smatch size_match;
@@ -66,14 +85,10 @@ public:
                 static_var_list.emplace_back(size_match[1].str(), std::strtol(size_match[2].str().c_str(), nullptr, 10));
             }
         }
+    }
 
-        // Find the first available key
-        uint64_t key;
-        if (mem.empty()) {
-            key = STACK_ID + 1;
-        } else {
-            key = mem.rbegin()->first + 1;
-        }
+    void add_static_var(const std::vector<std::pair<std::string, uint64_t>> &static_var_list) {
+        uint64_t key = first_available_key();
         for (auto &var_info : static_var_list) {
             var_to_hash.emplace(var_info.first, key);
             hash_to_var.emplace(key, var_info.first);
@@ -82,6 +97,20 @@ public:
             mem.emplace(key, std::move(group));
             key++;
         }
+    }
+
+    void add_static_var(std::ifstream &ifs) {
+        std::vector<std::pair<std::string, uint64_t>> static_var_list;
+        get_static_var_list(ifs, static_var_list);
+        add_static_var(static_var_list);
+    }
+
+    uint64_t add_group() {
+        auto key = first_available_key();
+        GroupType group;
+        group.emplace(0, std::make_shared<Data>());
+        mem.emplace(key, std::move(group));
+        return key;
     }
 
     std::ostream &write_mem(std::ostream &os) const {
@@ -169,10 +198,25 @@ public:
     }
 
     // TODO: Check how to make this less ugly
-    bool update(Ptr &base, int diff, bool is_group) {
-        _obj_id = base._obj_id;
+    bool update_ptr(std::shared_ptr<Data> &base_ptr, int diff, bool is_group) override {
+        auto &base = *(std::dynamic_pointer_cast<Ptr>(base_ptr));
+        if (base._obj_id != MemType::NULL_ID) {
+            if (_obj_id != MemType::NULL_ID && _obj_id != base._obj_id) {
+                return false;
+            } else {
+                _obj_id = base._obj_id;
+            }
+        }
         _offset = base._offset + diff;
         _is_group = is_group;
+        return true;
+    }
+
+    bool update_ptr(uint64_t obj, int offset, bool is_group) override {
+        _obj_id = obj;
+        _offset = offset;
+        _is_group = is_group;
+        return true;
     }
 
     uint64_t obj_id() const {
@@ -200,12 +244,13 @@ public:
 //    }
 
     std::ostream &write_mem(std::ostream &os) const override {
-        os << "Ptr[size: " << _size
-           << ", taint: " << _taint
-           << ", obj: " << _obj_id
-           << ", offset: " << _offset
-           << ", is_group: " << _is_group
-           << "]";
+        os << "Ptr[" << _obj_id << "," << _offset << "]";
+//        os << "Ptr[size: " << _size
+//           << ", taint: " << _taint
+//           << ", obj: " << _obj_id
+//           << ", offset: " << _offset
+//           << ", is_group: " << _is_group
+//           << "]";
         return os;
     }
 };
