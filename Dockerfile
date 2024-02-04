@@ -9,6 +9,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
     software-properties-common \
     curl zsh git pipx \
     gdb \
+    libboost-all-dev \
     bison ccache doxygen flex g++ g++-multilib ghc libghc-regex-tdfa-dev libghc-regex-compat-dev libghc-split-dev
 
 # Install and use oh-my-zsh

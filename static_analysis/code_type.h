@@ -7,6 +7,15 @@
 
 #include <fstream>
 #include <array>
+#include <set>
+#include <boost/graph/adjacency_list.hpp>
+#include <boost/graph/breadth_first_search.hpp>
+#include <boost/graph/depth_first_search.hpp>
+#include <boost/graph/dominator_tree.hpp>
+#include <boost/graph/subgraph.hpp>
+#include <boost/graph/reverse_graph.hpp>
+#include <boost/graph/copy.hpp>
+#include <boost/graph/graphviz.hpp>
 
 #include "include/x64asm.h"
 #include "type.h"
@@ -28,7 +37,202 @@ private:
         for (auto &type_array : type) {
             type_array[rsp.hash()] = std::make_shared<Ptr>(MemType::STACK_ID, 0, true);
         }
+
+        // Init control flow graph
+        control_flow_init();
+
+        dom_tree_init();
+        loop_init();
     }
+
+    /** Control flow graph */
+    typedef boost::adjacency_list<
+                boost::vecS, boost::vecS,
+                boost::bidirectionalS,
+                boost::property<boost::vertex_index_t, std::size_t>,
+                boost::property<boost::edge_index_t, std::size_t>>
+            SingleGraph;
+    typedef boost::subgraph<SingleGraph> Graph;
+    typedef boost::graph_traits<Graph>::vertex_descriptor Vertex;
+    typedef boost::property_map<Graph, boost::vertex_index_t>::type
+            IndexMap;
+    typedef boost::iterator_property_map<std::vector<Vertex>::iterator, IndexMap>
+            PredMap;
+    Graph control_flow_graph;
+    Graph control_flow_dom_tree;
+    std::unordered_map<std::string, uint64_t> label_map;
+    std::unordered_map<std::string, std::vector<uint64_t>> jump_map;
+    std::unordered_map<uint64_t, std::vector<uint64_t>> label_dom_map;
+
+    struct Loop {
+        uint64_t head;
+        uint64_t back;
+        std::set<uint64_t> body;
+
+        Loop(uint64_t h, uint64_t b) : head(h), back(b) {}
+    };
+    std::unordered_map<uint64_t, std::vector<Loop>> label_loop;
+
+    void control_flow_init() {
+        for (size_t i = 0; i < code.size(); i++) {
+            if (code[i].is_label_defn()) {
+                auto &label = code[i].get_operand<Label>(0).get_text();
+                label_map.emplace(label, i);
+            }
+            if (code[i].is_any_jump()) {
+                auto &label = code[i].get_operand<Label>(0).get_text();
+                auto it = jump_map.find(label);
+                if (it == jump_map.end()) {
+                    jump_map.emplace(label, std::vector<uint64_t>({i}));
+                } else {
+                    it->second.push_back(i);
+                }
+            }
+        }
+
+        for (auto &a : jump_map) {
+            std::cout << a.first;
+            for (auto b : a.second) {
+                std::cout << " " << code[b];
+            }
+            std::cout << std::endl;
+        }
+
+        control_flow_graph = Graph(code.size());
+        for (size_t i = 0; i < code.size(); i++) {
+            if (i + 1 < code.size() && !code[i].is_uncond_jump() && !code[i].is_return()) {
+                boost::add_edge(i, i + 1, control_flow_graph);
+            }
+            if (code[i].is_any_jump()) {
+                auto &label = code[i].get_operand<Label>(0).get_text();
+                auto it = label_map.find(label);
+                if (it == label_map.end()) {
+                    std::cerr << "Cannot find jump destination\n" << std::endl;
+                    continue;
+                }
+                boost::add_edge(i, it->second, control_flow_graph);
+            }
+        }
+    }
+
+    void dom_tree_init() {
+        std::vector<Vertex> domTreePredVector =
+                std::vector<Vertex>(num_vertices(control_flow_graph), boost::graph_traits<Graph>::null_vertex());
+        IndexMap indexMap(get(boost::vertex_index, control_flow_graph));
+        PredMap domTreePredMap =
+                make_iterator_property_map(domTreePredVector.begin(), indexMap);
+        boost::lengauer_tarjan_dominator_tree(control_flow_graph, boost::vertex(0, control_flow_graph), domTreePredMap);
+        std::vector<std::set<uint64_t>> dom_set(num_vertices(control_flow_graph));
+        control_flow_dom_tree = Graph(num_vertices(control_flow_graph));
+        for (size_t i = 0; i < num_vertices(control_flow_graph); i++) {
+            if (domTreePredMap[i] != boost::graph_traits<Graph>::null_vertex()) {
+                boost::add_edge(domTreePredMap[i], i, control_flow_dom_tree);
+            }
+        }
+    }
+
+    class BFSVisitor : public boost::default_bfs_visitor {
+    public:
+        struct done {
+        };
+
+        uint64_t exclude;
+        std::vector<uint64_t> &path;
+
+        explicit BFSVisitor(uint64_t e, std::vector<uint64_t> &p) : exclude(e), path(p) {}
+
+        void discover_vertex(const Graph::vertex_descriptor &v, const Graph &g) {
+            if (exclude != (uint64_t) v)
+                path.emplace_back((uint64_t) v);
+        }
+    };
+
+    void label_find_loop(uint64_t label_idx, const std::vector<uint64_t> &dom, std::vector<Loop> &loop_vec) {
+        Graph sub_graph = control_flow_graph.create_subgraph();
+        for (auto dom_idx : dom) {
+            add_vertex(dom_idx, sub_graph);
+        }
+        Graph reverse_sub_graph;
+        boost::copy_graph(boost::make_reverse_graph(sub_graph), reverse_sub_graph);
+        for (uint64_t sub_idx = 0; sub_idx < dom.size(); sub_idx++) {
+            uint64_t global_idx = dom[sub_idx];
+            auto back_edge = boost::edge(global_idx, label_idx, control_flow_graph);
+            if (back_edge.second) {
+                std::cout << "Found loop " << label_idx << " " << global_idx << " " << sub_idx << std::endl;
+                loop_vec.emplace_back(label_idx, global_idx);
+                std::vector<uint64_t> loop_body;
+                BFSVisitor visitor(sub_idx, loop_body);
+                boost::breadth_first_search(reverse_sub_graph, sub_idx, boost::visitor(visitor));
+                for (auto i : loop_body) {
+                    assert(i < dom.size());
+                    loop_vec.back().body.emplace(dom[i]);
+                }
+            }
+        }
+    }
+
+    void loop_init() {
+        for (auto &a : label_map) {
+            auto label_idx = a.second;
+            label_dom_map.emplace(label_idx, std::vector<uint64_t>());
+            auto &dom_vec = label_dom_map[label_idx];
+            auto visitor = BFSVisitor(label_idx, dom_vec);
+            boost::breadth_first_search(control_flow_dom_tree, label_idx, boost::visitor(visitor));
+
+            std::cout << label_idx << "[" << code[label_idx] << "]";
+            for (auto i : dom_vec) {
+                std::cout << " " << i;
+            }
+            std::cout << std::endl;
+
+            label_loop.emplace(label_idx, std::vector<Loop>());
+            label_find_loop(label_idx, dom_vec, label_loop[label_idx]);
+            for (auto &loop : label_loop[label_idx]) {
+                std::cout << "Loop " << loop.head << "[" << code[loop.head] << "] " << loop.back << "[" << code[loop.back] << "]" << std::endl;
+                for (auto i : loop.body) {
+                    std::cout << "\t" << code[i] << std::endl;
+                }
+                std::cout << std::endl;
+            }
+        }
+    }
+
+/*    class DFSVisitor : public boost::default_dfs_visitor {
+    public:
+        struct done {
+        };
+
+        std::vector<uint64_t> path;
+
+        explicit DFSVisitor(const Graph::vertex_descriptor &v) : goal(v) {}
+
+        void discover_vertex(const Graph::vertex_descriptor &v, const Graph &g) {
+            path.emplace_back((uint64_t) v);
+            if (v == goal) {
+                std::cout << "path: ";
+                for (auto &vv : path) {
+                    std::cout << vv << " ";
+                }
+                std::cout << std::endl;
+                throw done{};
+            }
+        }
+
+    protected:
+        const Graph::vertex_descriptor goal;
+    };
+
+    bool find_loop(uint64_t label_idx, uint64_t jump_idx) {
+        auto visitor = DFSVisitor(jump_idx);
+        try {
+            boost::depth_first_search(control_flow_graph,
+                                      boost::root_vertex(label_idx).
+                                      visitor(visitor));
+        } catch (...) {
+            return true;
+        }
+        return false;
+    }*/
 
 public:
     Code code;
@@ -46,13 +250,7 @@ public:
         // Init code
         ifs >> code;
 
-        // Init type with nullptr
-        type.resize(code.size());
-
-        // Init rsp type
-        for (auto &type_array : type) {
-            type_array[rsp.hash()] = std::make_shared<Ptr>(MemType::STACK_ID, 0, true);
-        }
+        partial_init();
     }
 
     /** Plan to generate the type
@@ -256,6 +454,55 @@ public:
             }
         }
     }
+
+/*    void find_loops() {
+        std::vector<Vertex> domTreePredVector =
+                std::vector<Vertex>(num_vertices(control_flow_graph), boost::graph_traits<Graph>::null_vertex());
+        IndexMap indexMap(get(boost::vertex_index, control_flow_graph));
+        PredMap domTreePredMap =
+                make_iterator_property_map(domTreePredVector.begin(), indexMap);
+        boost::lengauer_tarjan_dominator_tree(control_flow_graph, boost::vertex(0, control_flow_graph), domTreePredMap);
+        boost::graph_traits<Graph>::vertex_iterator uItr, uEnd;
+        std::vector<int> idom(num_vertices(control_flow_graph));
+        std::vector<std::set<uint64_t>> dom_set(num_vertices(control_flow_graph));
+        size_t i = 0;
+        for (boost::tie(uItr, uEnd) = vertices(control_flow_graph); uItr != uEnd; ++uItr, i++)
+        {
+            if (domTreePredMap[i] == boost::graph_traits<Graph>::null_vertex()) {
+                std::cout << " ROOT";
+            } else {
+                std::cout << " " << domTreePredMap[i];
+            }
+            if (get(domTreePredMap, *uItr) != boost::graph_traits<Graph>::null_vertex())
+                idom[get(indexMap, *uItr)] =
+                        get(indexMap, get(domTreePredMap, *uItr));
+            else
+                idom[get(indexMap, *uItr)] = -1;
+        }
+        std::cout << std::endl;
+        copy(idom.begin(), idom.end(), std::ostream_iterator<int>(std::cout, " "));
+        std::cout << std::endl;
+
+
+//        for (boost::tie(uItr, uEnd) = vertices(control_flow_graph); uItr != uEnd; ++uItr) {
+//            if (get(domTreePredMap, *uItr) != boost::graph_traits<Graph>::null_vertex())
+//                idom[get(indexMap, *uItr)] =
+//                        get(indexMap, get(domTreePredMap, *uItr));
+//            else
+//                idom[get(indexMap, *uItr)] = -1;
+//        }
+        return;
+        // For now, this function is only used to test find_loop(...)
+        for (auto &a : label_map) {
+            auto &label = a.first;
+            auto &label_idx = a.second;
+            auto it = jump_map.find(label);
+            if (it == jump_map.end()) continue;
+            for (auto &jump_idx : it->second) {
+                find_loop(label_idx, jump_idx);
+            }
+        }
+    }*/
 
     void init_func_para(std::unordered_map<GroupKey, std::shared_ptr<Data>> &para_reg_type) {
         for (auto &t : para_reg_type) {
