@@ -9,6 +9,10 @@
 #include <regex>
 #include <set>
 
+#include "include/x64asm.h"
+
+using namespace x64asm;
+
 
 typedef int64_t GroupOffset;
 typedef uint64_t GroupKey;
@@ -16,7 +20,7 @@ typedef uint64_t GroupKey;
 
 class SVal {
     bool initialized = false;
-    bool is_symbolic = false;
+//    bool is_symbolic = false;
 
     GroupOffset min = 0;
     GroupOffset max = 0;
@@ -26,57 +30,192 @@ class SVal {
     SymbolicVal sym_min = UNDEFINED_SYM; // 0 means undefined
     SymbolicVal sym_max = UNDEFINED_SYM; // 0 means undefined
 
-    SymbolicVal find_new_sym() {
+    double sym_min_coeff = 1.0;
+    double sym_max_coeff = 1.0;
+
+    static SymbolicVal find_new_sym() {
         static SymbolicVal max_sym = 0;
         return ++max_sym;
     }
 
 public:
-    SVal(GroupOffset val, bool symbolic = false) : initialized(true), is_symbolic(symbolic), min(val), max(val) {
+    enum MathOp {
+        ADD,
+        SUB,
+        MUL,
+        SAL,
+        SAR
+    };
+
+    SVal() = default;
+
+    explicit SVal(GroupOffset val, bool symbolic = false) : initialized(true), min(val), max(val) {
         if (symbolic) {
-            sym = find_new_sym();
+            sym_min = find_new_sym();
+            sym_max = sym_min;
         }
     }
 
-    Sval(const Sval &other, GroupOffset diff) :
+    SVal(const SVal &other, GroupOffset val, MathOp op) :
         initialized(other.initialized),
-        is_symbolic(other.is_symbolic),
-        min(other.min + diff),
-        max(other.max + diff),
-        sym(other.sym) {}
-
-    Sval operator+(GroupOffset diff) {
-        return Sval(*this, diff);
+        sym_min(other.sym_min),
+        sym_max(other.sym_max) {
+        if (op == ADD) {
+            min = other.min + val;
+            max = other.max + val;
+            sym_min_coeff = other.sym_min_coeff;
+            sym_max_coeff = other.sym_max_coeff;
+        } else if (op == SUB) {
+            min = other.min - val;
+            max = other.max - val;
+            sym_min_coeff = other.sym_min_coeff;
+            sym_max_coeff = other.sym_max_coeff;
+        } else if (op == MUL) {
+            min = other.min * val;
+            max = other.max * val;
+            sym_min_coeff = other.sym_min_coeff * ((double) val);
+            sym_max_coeff = other.sym_max_coeff * ((double) val);
+        } else if (op == SAL) {
+            min = other.min << val;
+            max = other.max << val;
+            sym_min_coeff = other.sym_min_coeff * ((double) (1 << val));
+            sym_max_coeff = other.sym_max_coeff * ((double) (1 << val));
+        } else if (op == SAR) {
+            min = other.min >> val;
+            max = other.max >> val;
+            sym_min_coeff = other.sym_min_coeff / ((double) (1 << val));
+            sym_max_coeff = other.sym_max_coeff / ((double) (1 << val));
+        } else {
+            assert(false);
+        }
     }
 
-    Sval operator-(GroupOffset diff) {
-        return Sval(*this, diff);
+    SVal(const SVal &in, const SVal &out, Instruction &br, GroupOffset step) {
+        // TODO: Support more loop conditions.
+        if (br.get_opcode() >= JNE_LABEL && br.get_opcode() <= JNE_REL8_HINT) {
+            if (step > 0) {
+                if (in.sym_min == out.sym_max && in.min > out.max - step) {
+                    std::cerr << "Loop invariance error: invalid loop cond at branch " << br << std::endl;
+                    return;
+                }
+                initialized = true;
+                min = in.min;
+                sym_min = in.sym_min;
+                max = out.max - step;
+                sym_max = out.max;
+            } else if (step < 0) {
+                if (out.sym_min == in.sym_max && out.min > in.max - step) {
+                    std::cerr << "Loop invariance error: invalid loop cond at branch " << br << std::endl;
+                    return;
+                }
+                initialized = true;
+                min = out.min;
+                sym_min = out.sym_min;
+                max = in.max - step;
+                sym_max = in.max;
+            } else {
+                std::cerr << "Loop invariance error: step zero before branch " << br << std::endl;
+            }
+        } else {
+            std::cerr << "Loop invariance error: unsupported branch " << br << std::endl;
+        }
+    }
+
+    SVal operator+(GroupOffset val) {
+        return SVal{*this, val, ADD};
+    }
+
+    SVal operator-(GroupOffset val) {
+        return SVal{*this, val, SUB};
+    }
+
+    SVal operator*(GroupOffset val) {
+        return SVal{*this, val, MUL};
+    }
+
+    SVal operator<<(GroupOffset val) {
+        return SVal{*this, val, SAL};
+    }
+
+    SVal operator>>(GroupOffset val) {
+        return SVal{*this, val, SAR};
     }
 
     bool init_sym_val() {
         if (initialized) return false;
         initialized = true;
-        is_symbolic = true;
-        sym = find_new_sym();
-    }
-
-    bool update_val(GroupOffset val, int element_size = 0) {
-        if (!initialized) {
-            initialized = true;
-            min = val;
-            max = val + element_size;
-            return true;
-        }
-        if (is_symbolic) {
-            return false;
-        }
-        min = val < min ? val : min;
-        max = val + element_size > max ? val + element_size : max;
+        sym_min = find_new_sym();
+        sym_max = sym_min;
         return true;
     }
 
-    void replace_val(GroupOffset val) {}
+    [[nodiscard]] bool is_initialized() const {
+        return initialized;
+    }
+
+    [[nodiscard]] bool is_symbolic() const {
+        return sym_min != UNDEFINED_SYM || sym_max != UNDEFINED_SYM;
+    }
+
+    [[nodiscard]] bool is_range() const {
+        return min != max || sym_min != sym_max || (is_symbolic() && sym_min_coeff != sym_max_coeff);
+    }
+
+    std::ostream &write_mem(std::ostream &os) const {
+        if (is_range()) {
+            os << "[";
+            if (sym_min != UNDEFINED_SYM) {
+                os << sym_min_coeff << "sym(" << sym_min << ")";
+                if (min > 0) os << "+" << min;
+                else if (min < 0) os << min;
+            } else {
+                os << min;
+            }
+            os << ",";
+            if (sym_max != UNDEFINED_SYM) {
+                os << sym_max_coeff << "sym(" << sym_max << ")";
+                if (max > 0) os << "+" << max;
+                else if (max < 0) os << max;
+            } else {
+                os << max;
+            }
+            os << "]";
+        } else {
+            os << "(";
+            if (sym_min != UNDEFINED_SYM) {
+                os << sym_min_coeff << "sym(" << sym_min << ")";
+                if (min > 0) os << "+" << min;
+                else if (min < 0) os << min;
+            } else {
+                os << min;
+            }
+            os << ")";
+        }
+        return os;
+    }
+
+//    bool update_val(GroupOffset val, int element_size = 0) {
+//        if (!initialized) {
+//            initialized = true;
+//            min = val;
+//            max = val + element_size;
+//            return true;
+//        }
+//        if (is_symbolic) {
+//            return false;
+//        }
+//        min = val < min ? val : min;
+//        max = val + element_size > max ? val + element_size : max;
+//        return true;
+//    }
+//
+//    void replace_val(GroupOffset val) {}
 };
+
+/** iostream overload. */
+inline std::ostream& operator<<(std::ostream& os, const SVal& op) {
+    return op.write_mem(os);
+}
 
 
 class Data {
@@ -88,15 +227,15 @@ public:
     };
 
 protected:
-    uint64_t _size = 0;
+    SVal _size = SVal(0);
     TaintStatus _taint = UNKNOWN;
 
 public:
     Data() = default;
-    explicit Data(uint64_t size) : _size(size) {}
+    explicit Data(int64_t size) : _size(size) {}
 
-    [[nodiscard]] uint64_t size() const { return _size; }
-    void size(uint64_t val) { _size = val; }
+    [[nodiscard]] const SVal &size() const { return _size; }
+    void size(int64_t val) { _size = SVal(val); }
 
     [[nodiscard]] TaintStatus taint() const { return _taint; }
     void taint(TaintStatus val) { _taint = val; }
@@ -110,7 +249,7 @@ public:
     }
 
     virtual std::ostream &write_mem(std::ostream &os) const {
-        os << "Data[size: " << _size << ", taint: " << _taint << "]";
+        os << "Data{size: " << _size << ", taint: " << _taint << "}";
         return os;
     }
 };
@@ -175,6 +314,12 @@ public:
         add_static_var(static_var_list);
     }
 
+    GroupKey get_var_hash(const std::string &label) {
+        auto it = var_to_hash.find(label);
+        if (it == var_to_hash.end()) return NULL_ID;
+        return it->second;
+    }
+
     GroupKey add_group() {
         auto key = first_available_key();
         GroupType group;
@@ -205,22 +350,18 @@ inline std::ostream& operator<<(std::ostream& os, const MemType& op) {
 }
 
 class Idx : public Data {
-    // Dirty implementation: if min > max, then the idx value is unknown
-    // For an array, its data range should be [array+min, array+max)
-    // TODO: Consider using symbolic idx (just like symbolic Imm in x64asm).
-    GroupOffset min = 1;
-    GroupOffset max = 0;
+    SVal _val;
 
 public:
     Idx() = default;
-    explicit Idx(GroupOffset val) : Data(), min(val), max(val) {}
-    Idx(GroupOffset val, uint64_t size) : Data(size), min(val), max(val) {}
+    explicit Idx(GroupOffset v) : Data(), _val(v) {}
+    Idx(GroupOffset v, int64_t size) : Data(size), _val(v) {}
 
     [[nodiscard]] bool val_defined() const {
-        return min <= max;
+        return _val.is_initialized();
     }
 
-    void set_val(GroupOffset val, uint64_t element_size) {
+/*    void set_val(GroupOffset val, int64_t element_size) {
         if (!val_defined()) {
             min = val;
             max = val;
@@ -234,14 +375,14 @@ public:
     void set_range(GroupOffset min_val, GroupOffset max_val) {
         min = min_val;
         max = max_val;
-    }
+    }*/
 
     std::ostream &write_mem(std::ostream &os) const override {
-        os << "Idx[size: " << _size
-            << ", taint: " << _taint
-            << ", min: " << min
-            << ", max: " << max
-            << "]";
+        os << "Idx{" << _val << "}";
+//        os << "Idx{size: " << _size
+//            << ", taint: " << _taint
+//            << ", val: " << _val
+//            << "}";
         return os;
     }
 };
@@ -249,15 +390,15 @@ public:
 class Ptr : public Data {
     GroupKey _obj_id = MemType::NULL_ID;
     // TODO: Considering adding symbolic offset (just like symbolic Imm in x64asm).
-    GroupOffset _offset = 0;
+    SVal _offset;
     bool _is_group = false;
 
 public:
     Ptr() : Data() {}
     Ptr(GroupKey obj_id, GroupOffset offset, bool is_group) : Data(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
     Ptr(Ptr &base, int diff, bool is_group) : Data(), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
-    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group, uint64_t size) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
-    Ptr(Ptr &base, int diff, bool is_group, uint64_t size) : Data(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
+    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group, int64_t size) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(Ptr &base, int diff, bool is_group, int64_t size) : Data(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
 
     Ptr operator+(int diff) {
         return Ptr(*this, diff, false);
@@ -284,12 +425,12 @@ public:
 
     bool update_ptr(GroupKey obj, GroupOffset offset, bool is_group) override {
         _obj_id = obj;
-        _offset = offset;
+        _offset = SVal(offset);
         _is_group = is_group;
         return true;
     }
 
-    GroupKey obj_id() const {
+    [[nodiscard]] GroupKey obj_id() const {
         return _obj_id;
     }
 
@@ -314,7 +455,7 @@ public:
 //    }
 
     std::ostream &write_mem(std::ostream &os) const override {
-        os << "Ptr[" << _obj_id << "," << _offset << "]";
+        os << "Ptr{" << _obj_id << "," << _offset << "}";
 //        os << "Ptr[size: " << _size
 //           << ", taint: " << _taint
 //           << ", obj: " << _obj_id
