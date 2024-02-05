@@ -306,7 +306,7 @@ public:
                         std::cerr << curr_inst << " bwd ptr obj id conflict at reg " << r64s[j] << std::endl;
                     }
                 } else {
-                    last_type[j] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(curr_type[j])), 0, false);
+                    last_type[j] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(curr_type[j])), 0, SVal::ADD, false);
                 }
             }
             // Bwd propagate types of dest reg
@@ -340,7 +340,7 @@ public:
                     std::cerr << curr_inst << " bwd ptr obj id conflict at reg " << r64s[prop_src] << std::endl;
                 }
             } else {
-                last_type[prop_src] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(curr_type[dest_reg])), 0, false);
+                last_type[prop_src] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(curr_type[dest_reg])), 0, SVal::ADD, false);
             }
         }
 
@@ -368,7 +368,7 @@ public:
                         std::cerr << curr_inst << " bwd ptr obj id conflict at reg " << r64s[j] << std::endl;
                     }
                 } else {
-                    curr_type[j] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(last_type[j])), 0, false);
+                    curr_type[j] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(last_type[j])), 0, SVal::ADD, false);
                 }
             }
             // Fwd propagate of dest reg
@@ -401,7 +401,7 @@ public:
                     std::cerr << curr_inst << " bwd ptr obj id conflict at reg " << r64s[dest_reg] << std::endl;
                 }
             } else {
-                curr_type[dest_reg] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(last_type[prop_src])), 0, false);
+                curr_type[dest_reg] = std::make_shared<Ptr>(*(std::dynamic_pointer_cast<Ptr>(last_type[prop_src])), 0, SVal::ADD, false);
             }
         }
     }
@@ -503,6 +503,219 @@ public:
             }
         }
     }*/
+
+    std::shared_ptr<Data> get_op_type(const std::array<std::shared_ptr<Data>, TOTAL_REG> &all_reg_type,
+                                      Instruction &inst, uint64_t op_idx) {
+        auto inst_op_type = inst.type(op_idx);
+        if (is_type_gp_register(inst_op_type)) {
+            auto reg_idx = inst.get_operand<R>(op_idx).hash();
+            return all_reg_type[reg_idx];
+        } else if (is_type_immediate(inst_op_type)) {
+            auto &imm_op = inst.get_operand<Imm>(op_idx);
+            if (imm_op.is_label()) {
+                auto &label = imm_op.get_text();
+                int offset = imm_op.offset();
+                auto obj_id = mem.get_var_hash(label);
+                return std::make_shared<Ptr>(obj_id, offset, false);
+            } else {
+                auto val = (GroupOffset) imm_op.hash();
+                return std::make_shared<Idx>(val);
+            }
+        } else if (is_type_typical_memory(inst_op_type)) {
+            auto &mem_op = inst.get_operand<Mem>(op_idx);
+
+            // Get base
+            std::shared_ptr<Data> base_type;
+            if (mem_op.contains_base()) {
+                auto base = mem_op.get_base().hash();
+                base_type = all_reg_type[base];
+            } else {
+                base_type = std::make_shared<Idx>(0);
+            }
+            auto base_type_type = determine_data_type(base_type);
+
+            // Get idx
+            std::shared_ptr<Data> idx_type;
+            if (mem_op.contains_index()) {
+                auto idx = mem_op.get_index().hash();
+                idx_type = all_reg_type[idx];
+            } else {
+                idx_type = std::make_shared<Idx>(0);
+            }
+            auto idx_type_type = determine_data_type(idx_type);
+
+            // Get scale
+            auto scale = mem_op.get_scale();
+
+            // Get disp
+            auto disp = mem_op.get_disp();
+            GroupOffset disp_val = 0;
+            std::shared_ptr<Ptr> disp_type;
+            DataType disp_type_type;
+            if (disp.is_label()) {
+                auto &label = disp.get_text();
+                int offset = disp.offset();
+                auto obj_id = mem.get_var_hash(label);
+                disp_type = std::make_shared<Ptr>(obj_id, offset, false);
+                disp_type_type = PTR;
+            } else {
+                disp_val = (GroupOffset) disp.hash();
+//                disp_type = std::make_shared<Idx>(disp_val);
+                disp_type_type = IDX;
+            }
+
+            if (base_type_type == PTR) {
+                if (idx_type_type == PTR || disp_type_type == PTR) {
+                    std::cerr << "Type conflict at inst " << inst << " op " << op_idx << std::endl;
+                    return std::make_shared<Data>();
+                }
+                if (idx_type_type != IDX) {
+                    return std::make_shared<Data>();
+                }
+                auto &base_val = *(std::dynamic_pointer_cast<Ptr>(base_type));
+                auto &idx_val = *(std::dynamic_pointer_cast<Idx>(idx_type));
+                auto final_type = std::make_shared<Ptr>(base_val + (idx_val * (GroupOffset) scale) + disp_val);
+                return final_type;
+            } else if (disp_type_type== PTR) {
+                if (idx_type_type == PTR) {
+                    std::cerr << "Type conflict at inst " << inst << " op " << op_idx << std::endl;
+                    return std::make_shared<Data>();
+                }
+                // TODO: Must include idx calculation here!
+                if (idx_type_type != IDX) {
+                    return std::make_shared<Data>();
+                }
+                auto &idx_val = *(std::dynamic_pointer_cast<Idx>(idx_type));
+                auto final_type = std::make_shared<Ptr>((*disp_type) + (idx_val * (GroupOffset) scale));
+                return final_type;
+            } else {
+                // TODO: Maybe not accurate enough!
+                return std::make_shared<Data>();
+            }
+        } else {
+            return std::make_shared<Data>();
+        }
+    }
+
+    void gen_type() {
+        for (uint64_t i = 1; i < code.size(); i++) {
+            auto &inst = code[i];
+            auto opcode = inst.get_opcode();
+            auto &curr_type = type[i];
+            auto &last_type = type[i - 1];
+
+            uint64_t dest_reg = TOTAL_REG;
+            // TODO: We should handle push later.
+            if (is_type_gp_register(inst.type(0))) {
+                dest_reg = inst.get_operand<R>(0).hash();
+            }
+            for (size_t j = 0; j < TOTAL_REG; j++) {
+                if (j == dest_reg || j == rsp.hash()) continue;
+                auto last_type_type = determine_data_type(last_type[j]);
+                auto curr_type_type = determine_data_type(curr_type[j]);
+                // TODO: Improve checking type conflict later
+                if (last_type_type == PTR) {
+                    assert(curr_type_type != IDX);
+                    curr_type[j] = std::make_shared<Ptr>(*std::dynamic_pointer_cast<Ptr>(last_type[j]));
+                } else if (last_type_type == IDX) {
+                    assert(curr_type_type != PTR);
+                    curr_type[j] = std::make_shared<Idx>(*std::dynamic_pointer_cast<Idx>(last_type[j]));
+                } else if (last_type_type == DATA) {
+                    curr_type[j] = std::make_shared<Data>(*last_type[j]);
+                }
+            }
+
+            if (inst.is_push()) {
+                auto size = inst.mem_dereference_size();
+                auto last_rsp_ptr = std::dynamic_pointer_cast<Ptr>(last_type[rsp.hash()]);
+                curr_type[rsp.hash()] = std::make_shared<Ptr>((*last_rsp_ptr), size, SVal::SUB, true);
+                // TODO: Update mem here
+            } else if (inst.is_pop()) {
+                auto size = inst.mem_dereference_size();
+                auto last_rsp_ptr = std::dynamic_pointer_cast<Ptr>(last_type[rsp.hash()]);
+                curr_type[rsp.hash()] = std::make_shared<Ptr>((*last_rsp_ptr), size, SVal::ADD, true);
+                // TODO: Update mem here
+            } else if (opcode >= MOV_M16_IMM16 && opcode <= MOV_SREG_R64) {
+                // Mov
+                if (is_type_gp_register(inst.type(0)) && !is_type_typical_memory(inst.type(1))) {
+                    auto dest = inst.get_operand<R>(0).hash();
+                    auto src_type = get_op_type(last_type, inst, 1);
+                    if (determine_data_type(src_type) == PTR) {
+                        std::shared_ptr<Ptr> src_ptr = std::dynamic_pointer_cast<Ptr>(src_type);
+                        assert(src_ptr);
+                        curr_type[dest] = std::make_shared<Ptr>(*src_ptr, 0, SVal::ADD, dest == rsp.hash());
+                    } else if (determine_data_type(src_type) == IDX) {
+                        std::shared_ptr<Idx> src_idx = std::dynamic_pointer_cast<Idx>(src_type);
+                        assert(src_idx);
+                        curr_type[dest] = std::make_shared<Idx>(*src_idx);
+                    } else if (determine_data_type(src_type) == DATA) {
+                        curr_type[dest] = std::make_shared<Data>(*src_type);
+                    }
+                }
+            } else if (inst.is_lea()) {
+                if (is_type_gp_register(inst.type(0))) {
+                    assert(is_type_typical_memory(inst.type(1)));
+                    auto dest = inst.get_operand<R>(0).hash();
+                    auto src_type = get_op_type(last_type, inst, 1);
+                    if (determine_data_type(src_type) == PTR) {
+                        std::shared_ptr<Ptr> src_ptr = std::dynamic_pointer_cast<Ptr>(src_type);
+                        assert(src_ptr);
+                        curr_type[dest] = std::make_shared<Ptr>(*src_ptr, 0, SVal::ADD, dest == rsp.hash());
+                    } else if (determine_data_type(src_type) == IDX) {
+                        std::shared_ptr<Idx> src_idx = std::dynamic_pointer_cast<Idx>(src_type);
+                        assert(src_idx);
+                        curr_type[dest] = std::make_shared<Idx>(*src_idx);
+                    } else if (determine_data_type(src_type) == DATA) {
+                        curr_type[dest] = std::make_shared<Data>(*src_type);
+                    }
+                }
+            } else if (inst.is_xor_reg_reg()) {
+                if (is_type_gp_register(inst.type(0))) {
+                    auto dest = inst.get_operand<R>(0).hash();
+                    curr_type[dest] = std::make_shared<Idx>(0);
+                }
+            } else if (inst.is_sval_op()) {
+                SVal::MathOp op;
+                if (inst.is_add()) {
+                    op = SVal::ADD;
+                } else if (inst.is_sub()) {
+                    op = SVal::SUB;
+                } else if (inst.is_sal()) {
+                    op = SVal::SAL;
+                } else if (inst.is_sar()) {
+                    op = SVal::SAR;
+                } else {
+                    assert(false);
+                }
+                if (is_type_gp_register(inst.type(0)) && !is_type_typical_memory(inst.type(1))) {
+                    auto dest = inst.get_operand<R>(0).hash();
+                    auto dest_type = get_op_type(last_type, inst, 0);
+                    auto src_type = get_op_type(last_type, inst, 1);
+                    auto dest_type_type = determine_data_type(dest_type);
+                    auto src_type_type = determine_data_type(src_type);
+                    if (dest_type_type == PTR && src_type_type == IDX) {
+                        if (op == SVal::ADD || op == SVal::SUB) {
+                            curr_type[dest] =
+                                std::make_shared<Ptr>(
+                                        *(std::dynamic_pointer_cast<Ptr>(dest_type)),
+                                        *(std::dynamic_pointer_cast<Idx>(src_type)),
+                                        op, dest == rsp.hash());
+                        } else {
+                            std::cerr << "Error: apply op " << op << " to PTR" << std::endl;
+                        }
+                    } else if (dest_type_type == IDX && src_type_type == IDX) {
+                        curr_type[dest] =
+                                std::make_shared<Idx>(
+                                        *(std::dynamic_pointer_cast<Idx>(dest_type)),
+                                        *(std::dynamic_pointer_cast<Idx>(src_type)),
+                                        op);
+                    } else {
+                        // TODO: Handle this later
+                    }
+                }
+            }
+        }
+    }
 
     void init_func_para(std::unordered_map<GroupKey, std::shared_ptr<Data>> &para_reg_type) {
         for (auto &t : para_reg_type) {

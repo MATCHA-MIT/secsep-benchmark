@@ -56,6 +56,8 @@ public:
         }
     }
 
+    SVal(const SVal &other) = default;
+
     SVal(const SVal &other, GroupOffset val, MathOp op) :
         initialized(other.initialized),
         sym_min(other.sym_min),
@@ -85,6 +87,70 @@ public:
             max = other.max >> val;
             sym_min_coeff = other.sym_min_coeff / ((double) (1 << val));
             sym_max_coeff = other.sym_max_coeff / ((double) (1 << val));
+        } else {
+            assert(false);
+        }
+    }
+
+    SVal(const SVal &left, const SVal &right, MathOp op) {
+        if (!left.is_initialized() || !right.is_initialized()) {
+            return;
+        }
+        if (left.is_symbolic() && right.is_symbolic()) {
+            std::cerr << "SVal error: do not support mathop on two symbolic values!" << std::endl;
+            return;
+        }
+        if ((right.is_symbolic() || right.is_range()) && op != ADD && op != SUB) {
+            std::cerr << "SVal error: do not support mathop on two range values!" << std::endl;
+            return;
+        }
+        bool is_sym = true;
+        if (left.is_symbolic()) {
+            sym_min = left.sym_min;
+            sym_max = left.sym_max;
+            sym_min_coeff = left.sym_min_coeff;
+            sym_max_coeff = left.sym_max_coeff;
+        } else if (right.is_symbolic()) {
+            sym_min = right.sym_min;
+            sym_max = right.sym_max;
+            sym_min_coeff = right.sym_min_coeff;
+            sym_max_coeff = right.sym_max_coeff;
+        } else {
+            is_sym = false;
+        }
+        if (op == ADD) {
+            min = left.min + right.min;
+            max = left.max + right.max;
+        } else if (op == SUB) {
+            min = left.min - right.max;
+            max = left.max - right.min;
+        } else if (op == MUL) {
+            assert(!right.is_symbolic());
+            assert(right.min == right.max);
+            min = left.min * right.min;
+            max = left.max * right.min;
+            if (is_sym) {
+                sym_min_coeff *= (double) right.min;
+                sym_max_coeff *= (double) right.min;
+            }
+        } else if (op == SAL) {
+            assert(!right.is_symbolic());
+            assert(right.min == right.max);
+            min = left.min << right.min;
+            max = left.max << right.max;
+            if (is_sym){
+                sym_min_coeff *= (double) (1 << right.min);
+                sym_max_coeff *= (double) (1 << right.min);
+            }
+        } else if (op == SAR) {
+            assert(!right.is_symbolic());
+            assert(right.min == right.max);
+            min = left.min >> right.min;
+            max = left.max >> right.max;
+            if (is_sym){
+                sym_min_coeff /= (double) (1 << right.min);
+                sym_max_coeff /= (double) (1 << right.min);
+            }
         } else {
             assert(false);
         }
@@ -139,6 +205,26 @@ public:
 
     SVal operator>>(GroupOffset val) {
         return SVal{*this, val, SAR};
+    }
+
+    SVal operator+(const SVal &right) {
+        return SVal{*this, right, ADD};
+    }
+
+    SVal operator-(const SVal &right) {
+        return SVal{*this, right, SUB};
+    }
+
+    SVal operator*(const SVal &right) {
+        return SVal{*this, right, MUL};
+    }
+
+    SVal operator<<(const SVal &right) {
+        return SVal{*this, right, SAL};
+    }
+
+    SVal operator>>(const SVal &right) {
+        return SVal{*this, right, SAR};
     }
 
     bool init_sym_val() {
@@ -213,8 +299,30 @@ public:
 };
 
 /** iostream overload. */
-inline std::ostream& operator<<(std::ostream& os, const SVal& op) {
-    return op.write_mem(os);
+inline std::ostream& operator<<(std::ostream& os, const SVal& val) {
+    return val.write_mem(os);
+}
+
+/** iostream overload. */
+inline std::ostream& operator<<(std::ostream& os, const SVal::MathOp op) {
+    switch (op) {
+        case SVal::ADD:
+            os << "+";
+            break;
+        case SVal::SUB:
+            os << "-";
+            break;
+        case SVal::MUL:
+            os << "*";
+            break;
+        case SVal::SAL:
+            os << "<<";
+            break;
+        case SVal::SAR:
+            os << ">>";
+            break;
+    }
+    return os;
 }
 
 
@@ -354,8 +462,55 @@ class Idx : public Data {
 
 public:
     Idx() = default;
-    explicit Idx(GroupOffset v) : Data(), _val(v) {}
-    Idx(GroupOffset v, int64_t size) : Data(size), _val(v) {}
+    explicit Idx(GroupOffset v, int64_t size = 0) : Data(size), _val(v) {}
+    Idx(const Idx &base, GroupOffset diff, SVal::MathOp op, int64_t size = 0) :
+            Data(size), _val(base._val, diff, op) {}
+    Idx(const Idx &base, const Idx &diff, SVal::MathOp op, int64_t size = 0) :
+            Data(size), _val(base._val, diff._val, op) {}
+
+    Idx operator+(GroupOffset diff) {
+        return Idx{*this, diff, SVal::ADD, false};
+    }
+
+    Idx operator-(GroupOffset diff) {
+        return Idx{*this, diff, SVal::SUB, false};
+    }
+
+    Idx operator*(GroupOffset diff) {
+        return Idx{*this, diff, SVal::MUL, false};
+    }
+
+    Idx operator<<(GroupOffset diff) {
+        return Idx{*this, diff, SVal::SAL, false};
+    }
+
+    Idx operator>>(GroupOffset diff) {
+        return Idx{*this, diff, SVal::SAR, false};
+    }
+
+    Idx operator+(const Idx &diff) {
+        return Idx{*this, diff, SVal::ADD, false};
+    }
+
+    Idx operator-(const Idx &diff) {
+        return Idx{*this, diff, SVal::SUB, false};
+    }
+
+    Idx operator*(const Idx &diff) {
+        return Idx{*this, diff, SVal::MUL, false};
+    }
+
+    Idx operator<<(const Idx &diff) {
+        return Idx{*this, diff, SVal::SAL, false};
+    }
+
+    Idx operator>>(const Idx &diff) {
+        return Idx{*this, diff, SVal::SAR, false};
+    }
+
+    [[nodiscard]] const SVal &val() const {
+        return _val;
+    }
 
     [[nodiscard]] bool val_defined() const {
         return _val.is_initialized();
@@ -395,17 +550,30 @@ class Ptr : public Data {
 
 public:
     Ptr() : Data() {}
-    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group) : Data(), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
-    Ptr(Ptr &base, int diff, bool is_group) : Data(), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
-    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group, int64_t size) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
-    Ptr(Ptr &base, int diff, bool is_group, int64_t size) : Data(size), _obj_id(base._obj_id), _offset(base._offset + diff), _is_group(is_group) {}
+    Ptr(GroupKey obj_id, GroupOffset offset, bool is_group, int64_t size = 0) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(const Ptr &base, GroupOffset diff, SVal::MathOp op, bool is_group, int64_t size = 0) :
+            Data(size), _obj_id(base._obj_id), _offset(base._offset, diff, op), _is_group(is_group) {}
+    Ptr(const Ptr &base, const Idx &diff, SVal::MathOp op, bool is_group, int64_t size = 0) :
+            Data(size), _obj_id(base._obj_id), _offset(base._offset, diff.val(), op), _is_group(is_group) {}
 
-    Ptr operator+(int diff) {
-        return Ptr(*this, diff, false);
+    Ptr operator+(GroupOffset diff) {
+        return Ptr{*this, diff, SVal::ADD, false};
     }
 
-    Ptr operator-(int diff) {
-        return Ptr(*this, diff, false);
+    Ptr operator-(GroupOffset diff) {
+        return Ptr{*this, diff, SVal::SUB, false};
+    }
+
+    Ptr operator+(const Idx &diff) {
+        return Ptr{*this, diff, SVal::ADD, false};
+    }
+
+    Ptr operator-(const Idx &diff) {
+        return Ptr{*this, diff, SVal::SUB, false};
+    }
+
+    void is_group(bool b) {
+        _is_group = b;
     }
 
     // TODO: Check how to make this less ugly
