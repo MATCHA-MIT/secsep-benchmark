@@ -57,6 +57,8 @@ int main() {
     salsa20_block_type.mem.write_mem(std::cout);
 
     salsa20_block_type.gen_type();
+    salsa20_block_type.gen_all_loop_invariance();
+    salsa20_block_type.gen_all_loop_invariance();
 
     if (ofs.is_open()) {
         salsa20_block_type.write_type(ofs);

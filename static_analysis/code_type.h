@@ -8,6 +8,7 @@
 #include <fstream>
 #include <array>
 #include <set>
+#include <cstdlib>
 #include <boost/graph/adjacency_list.hpp>
 #include <boost/graph/breadth_first_search.hpp>
 #include <boost/graph/depth_first_search.hpp>
@@ -195,6 +196,183 @@ private:
                 std::cout << std::endl;
             }
         }
+    }
+
+    enum LoopCounterChange {
+        NO_CHANGE,
+        INCREASE,
+        DECREASE,
+        CHANGE_NOT_IMPL
+    };
+
+    std::pair<LoopCounterChange, GroupOffset> check_change(uint64_t reg_idx, std::set<uint64_t> &body) {
+        // TODO: Currently we cannot handle the case where
+        bool changed = false;
+        auto result = NO_CHANGE;
+        GroupOffset step = 1;
+        for (auto idx : body) {
+            assert(idx >= 1 && idx < code.size());
+            auto &inst = code[idx];
+            if (is_type_gp_register(inst.type(0)) && !inst.is_cmp() && !inst.is_test()) {
+                auto dest_reg = inst.get_operand<R>(0).hash();
+                if (dest_reg != reg_idx) continue;
+                if (changed) {
+                    std::cerr << "We cannot handle change loop cond more than once at inst " << inst << std::endl;
+                    return {CHANGE_NOT_IMPL, 0};
+                }
+                changed = true;
+                auto last_type0 = get_op_type(type[idx - 1], inst, 0);
+                auto last_type1 = get_op_type(type[idx - 1], inst, 1);
+                if (determine_data_type(last_type0) != PTR && determine_data_type(last_type0) != IDX) {
+                    std::cerr << "We cannot handle loop cond change at inst " << inst << std::endl;
+                    return {CHANGE_NOT_IMPL, 0};
+                }
+                auto last_idx1 = std::dynamic_pointer_cast<Idx>(last_type1);
+                if (!last_idx1) {
+                    std::cerr << "We cannot handle loop cond change at inst " << inst << std::endl;
+                    return {CHANGE_NOT_IMPL, 0};
+                }
+                auto &val = last_idx1->val();
+                if (val.is_symbolic()) {
+                    std::cerr << "We cannot handle loop cond change at inst " << inst << " with type " << last_idx1 << std::endl;
+                    return {CHANGE_NOT_IMPL, 0};
+                }
+                auto min = val.get_min();
+                auto max = val.get_max();
+                bool is_negative;
+                if (min <= 0 && max <= 0) {
+                    is_negative = true;
+                } else if (min >= 0 && max >= 0) {
+                    is_negative = false;
+                } else {
+                    std::cerr << "We cannot handle loop cond change at inst " << inst << " with type " << last_idx1 << std::endl;
+                    return {CHANGE_NOT_IMPL, 0};
+                }
+                if (inst.is_add()) {
+                    result = is_negative ? DECREASE : INCREASE;
+                    if (min == max) step = std::abs(min);
+                } else if (inst.is_sub()) {
+                    result = is_negative ? INCREASE : DECREASE;
+                    if (min == max) step = std::abs(min);
+                } else if (inst.is_sal()) {
+                    if (is_negative) {
+                        std::cerr << "We cannot handle loop cond change at inst " << inst << " with type " << last_idx1 << std::endl;
+                        return {CHANGE_NOT_IMPL, 0};
+                    }
+                    result = INCREASE;
+                } else if (inst.is_sar()) {
+                    if (is_negative) {
+                        std::cerr << "We cannot handle loop cond change at inst " << inst << " with type " << last_idx1 << std::endl;
+                        return {CHANGE_NOT_IMPL, 0};
+                    }
+                    result = DECREASE;
+                } else {
+                    std::cerr << "We cannot handle loop cond change at inst " << inst << std::endl;
+                    return {CHANGE_NOT_IMPL, 0};
+                }
+            }
+        }
+        return {result, step};
+    }
+
+    bool gen_loop_invariance_one_loop(Loop &loop) {
+        auto left_idx = TOTAL_REG;
+        auto left_change = std::make_pair(NO_CHANGE, 0);
+        auto right_idx = TOTAL_REG;
+        auto right_change = std::make_pair(NO_CHANGE, 0);
+        assert(loop.head >= 0 && loop.head < code.size());
+        auto head_type = type[loop.head];
+        assert(loop.back >= 1 && loop.back < code.size());
+        auto back_inst = code[loop.back];
+        auto cmp_idx = loop.back - 1;
+        auto cmp_inst = code[cmp_idx];
+        if (loop.body.find(cmp_idx) == loop.body.end() || (!code[cmp_idx].is_cmp() && !code[cmp_idx].is_test())) {
+            std::cerr << "Error: cannot find cmp inst!" << std::endl;
+            return false;
+        }
+        if (is_type_gp_register(cmp_inst.type(0))) {
+            left_idx = cmp_inst.get_operand<R>(0).hash();
+            left_change = check_change(left_idx, loop.body);
+        } else if (is_type_typical_memory(cmp_inst.type(0))) {
+            // TODO
+            left_change = {CHANGE_NOT_IMPL, 0};
+        } else if (is_type_immediate(cmp_inst.type(0))) {
+            // Nothing need to do
+        } else {
+            assert(false);
+        }
+        if (left_change.first == CHANGE_NOT_IMPL) return false;
+
+        bool right_is_zero = false;
+        if ((!cmp_inst.is_test()) && is_type_gp_register(cmp_inst.type(1))) {
+            right_idx = cmp_inst.get_operand<R>(1).hash();
+            right_change = check_change(right_idx, loop.body);
+        } else if ((!cmp_inst.is_test()) && is_type_typical_memory(cmp_inst.type(1))) {
+            // TODO
+            right_change = {CHANGE_NOT_IMPL, 0};
+        } else if ((!cmp_inst.is_test()) && is_type_immediate(cmp_inst.type(1))) {
+            // Nothing need to do
+        } else if (cmp_inst.is_test() && is_type_gp_register(cmp_inst.type(1))) {
+            right_idx = cmp_inst.get_operand<R>(1).hash();
+            if (right_idx != left_idx) {
+                // TODO: Consider more types of branch later
+                right_change = {CHANGE_NOT_IMPL, 0};
+            } else {
+                // test reg reg is equivalent to cmp 0 reg
+                right_is_zero = true;
+            }
+        } else {
+            right_change = {CHANGE_NOT_IMPL, 0};
+        }
+        if (right_change.first == CHANGE_NOT_IMPL) return false;
+        if (left_change.first != NO_CHANGE && right_change.first != NO_CHANGE) {
+            std::cerr << "Error: both sides changed on cmp/test instruction" << std::endl;
+            return false;
+        }
+        assert(loop.head >= 0 && loop.head < code.size());
+        if (left_change.first != NO_CHANGE) {
+            // TODO: Consider more types of branch later
+            if (left_change.first == INCREASE && !back_inst.is_jne() && !back_inst.is_jl() && !back_inst.is_jle()) {
+                return false;
+            }
+            if (left_change.first == DECREASE && !back_inst.is_jne() && !back_inst.is_jg() && !back_inst.is_jge()) {
+                return false;
+            }
+            GroupOffset step = (back_inst.is_jle() || back_inst.is_jge()) ? 0 : left_change.second;
+
+            auto label_type = type[loop.head][left_idx];
+            auto bound_type = right_is_zero ? std::make_shared<Idx>(0) : get_op_type(type[cmp_idx], cmp_inst, 1);
+            return label_type->update_bound(bound_type, left_change.first == INCREASE, step);
+        } else if (right_change.first != NO_CHANGE) {
+            assert(!right_is_zero);
+
+            // TODO: Consider more types of branch later
+            if (right_change.first == DECREASE && !back_inst.is_jne() && !back_inst.is_jl() && !back_inst.is_jle()) {
+                return false;
+            }
+            if (right_change.first == INCREASE && !back_inst.is_jne() && !back_inst.is_jg() && !back_inst.is_jge()) {
+                return false;
+            }
+            GroupOffset step = (back_inst.is_jle() || back_inst.is_jge()) ? 0 : right_change.second;
+
+            auto label_type = type[loop.head][right_idx];
+            auto bound_type = get_op_type(type[cmp_idx], cmp_inst, 0);
+            return label_type->update_bound(bound_type, right_change.first == INCREASE, step);
+        } else {
+            return true;
+        }
+    }
+
+    bool gen_loop_invariance_one_label(std::vector<Loop> &loop_vec) {
+        if (loop_vec.empty()) return true;
+
+        bool success = true;
+        auto head = loop_vec.front().head;
+        for (auto &l : loop_vec) {
+            assert(head == l.head);
+            success &= gen_loop_invariance_one_loop(l);
+        }
+        return success;
     }
 
 /*    class DFSVisitor : public boost::default_dfs_visitor {
@@ -518,8 +696,11 @@ public:
                 auto obj_id = mem.get_var_hash(label);
                 return std::make_shared<Ptr>(obj_id, offset, false);
             } else {
-                auto val = (GroupOffset) imm_op.hash();
-                return std::make_shared<Idx>(val);
+                // NOTE: This is copied from x64asm code to get imm with correct sign!!!
+                uint16_t w = bit_width_of_type(inst.type(op_idx));
+                auto se_bits = (GroupOffset) imm_op.hash();
+                if (w != 64) se_bits = (se_bits << (64-w)) >> (64-w);
+                return std::make_shared<Idx>(se_bits);
             }
         } else if (is_type_typical_memory(inst_op_type)) {
             auto &mem_op = inst.get_operand<Mem>(op_idx);
@@ -597,8 +778,8 @@ public:
         }
     }
 
-    void gen_type() {
-        for (uint64_t i = 1; i < code.size(); i++) {
+    void gen_type(uint64_t start = 0) {
+        for (uint64_t i = start + 1; i < code.size(); i++) {
             auto &inst = code[i];
             auto opcode = inst.get_opcode();
             auto &curr_type = type[i];
@@ -606,11 +787,11 @@ public:
 
             uint64_t dest_reg = TOTAL_REG;
             // TODO: We should handle push later.
-            if (is_type_gp_register(inst.type(0))) {
+            if (is_type_gp_register(inst.type(0)) && !inst.is_cmp() && !inst.is_test()) {
                 dest_reg = inst.get_operand<R>(0).hash();
             }
             for (size_t j = 0; j < TOTAL_REG; j++) {
-                if (j == dest_reg || j == rsp.hash()) continue;
+                if (j == dest_reg) continue; // NOTE: rsp should also be updated here!
                 auto last_type_type = determine_data_type(last_type[j]);
                 auto curr_type_type = determine_data_type(curr_type[j]);
                 // TODO: Improve checking type conflict later
@@ -713,6 +894,17 @@ public:
                         // TODO: Handle this later
                     }
                 }
+            }
+        }
+    }
+
+    void gen_all_loop_invariance() {
+        for (auto &a : label_loop) {
+            auto success = gen_loop_invariance_one_label(a.second);
+            if (!success) {
+                std::cerr << "Error: cannot generate loop invariance for " << code[a.first] << std::endl;
+            } else if (!a.second.empty()) {
+                gen_type(a.first);
             }
         }
     }

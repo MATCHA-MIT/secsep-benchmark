@@ -92,7 +92,7 @@ public:
         }
     }
 
-    SVal(const SVal &left, const SVal &right, MathOp op) {
+    SVal(const SVal &left, const SVal &right, MathOp op) : initialized(true) {
         if (!left.is_initialized() || !right.is_initialized()) {
             return;
         }
@@ -127,6 +127,7 @@ public:
         } else if (op == MUL) {
             assert(!right.is_symbolic());
             assert(right.min == right.max);
+            assert(right.min > 0);
             min = left.min * right.min;
             max = left.max * right.min;
             if (is_sym) {
@@ -247,6 +248,67 @@ public:
         return min != max || sym_min != sym_max || (is_symbolic() && sym_min_coeff != sym_max_coeff);
     }
 
+    [[nodiscard]] GroupOffset get_min() const {
+        return min;
+    }
+
+    [[nodiscard]] GroupOffset get_max() const {
+        return max;
+    }
+
+    static bool mod_step_zero(uint64_t val, uint64_t sym, double sym_coeff, GroupOffset step) {
+        assert(step > 0);
+        if (val % step != 0) return false;
+        if (sym == UNDEFINED_SYM) return true;
+        auto coeff = (GroupOffset) sym_coeff;
+        return coeff % step == 0;
+    }
+
+    bool update_bound(SVal &other, bool is_upper, GroupOffset step) {
+        if (is_upper) {
+            if (this->sym_max != UNDEFINED_SYM && other.sym_max != UNDEFINED_SYM) {
+                if (this->sym_max == other.sym_max && (this->max > other.max || this->sym_max_coeff > other.sym_max_coeff)) {
+                    return true;
+                }
+            } else if (this->sym_max == UNDEFINED_SYM && other.sym_max == UNDEFINED_SYM) {
+                if (this->max > other.max) {
+                    return true;
+                }
+            }
+            this->max = other.max;
+            this->sym_max = other.sym_max;
+            this->sym_max_coeff = other.sym_max_coeff;
+
+            if (step != 0) {
+                if (!mod_step_zero(min, sym_min, sym_min_coeff, step) || !mod_step_zero(max, sym_max, sym_max_coeff, step)) {
+                    return false;
+                }
+                max -= step;
+            }
+        } else {
+            if (this->sym_min != UNDEFINED_SYM && other.sym_min != UNDEFINED_SYM) {
+                if (this->sym_min == other.sym_min && (this->min < other.min || this->sym_min_coeff < other.sym_min_coeff)) {
+                    return true;
+                }
+            } else if (this->sym_min == UNDEFINED_SYM && other.sym_min == UNDEFINED_SYM) {
+                if (this->min < other.min) {
+                    return true;
+                }
+            }
+            this->min = other.min;
+            this->sym_min = other.sym_min;
+            this->sym_min_coeff = other.sym_min_coeff;
+
+            if (step != 0) {
+                if (!mod_step_zero(min, sym_min, sym_min_coeff, step) || !mod_step_zero(max, sym_max, sym_max_coeff, step)) {
+                    return false;
+                }
+                min += step;
+            }
+        }
+        return true;
+    }
+
     std::ostream &write_mem(std::ostream &os) const {
         if (is_range()) {
             os << "[";
@@ -353,6 +415,10 @@ public:
     }
 
     virtual bool update_ptr(GroupKey obj, GroupOffset offset, bool is_group) {
+        return false;
+    }
+
+    virtual bool update_bound(std::shared_ptr<Data> &other, bool is_upper, GroupOffset step) {
         return false;
     }
 
@@ -516,6 +582,18 @@ public:
         return _val.is_initialized();
     }
 
+    bool update_bound(std::shared_ptr<Data> &other, bool is_upper, GroupOffset step) override {
+        auto other_idx = std::dynamic_pointer_cast<Idx>(other);
+        if (other_idx == nullptr) return false;
+        auto update_result = _val.update_bound(other_idx->_val, is_upper, step);
+        if (!update_result) {
+            std::cerr << "SVal error: cannot update "
+                << (is_upper ? "upper bound of " : "lower bound of ")
+                << _val << " with " << other << std::endl;
+        }
+        return update_result;
+    }
+
 /*    void set_val(GroupOffset val, int64_t element_size) {
         if (!val_defined()) {
             min = val;
@@ -596,6 +674,18 @@ public:
         _offset = SVal(offset);
         _is_group = is_group;
         return true;
+    }
+
+    bool update_bound(std::shared_ptr<Data> &other, bool is_upper, GroupOffset step) override {
+        auto other_ptr = std::dynamic_pointer_cast<Ptr>(other);
+        if (other_ptr == nullptr) return false;
+        auto update_result = _offset.update_bound(other_ptr->_offset, is_upper, step);
+        if (!update_result) {
+            std::cerr << "SVal error: cannot update "
+                      << (is_upper ? "upper bound of " : "lower bound of ")
+                      << _offset << " with " << other << std::endl;
+        }
+        return update_result;
     }
 
     [[nodiscard]] GroupKey obj_id() const {
