@@ -25,14 +25,18 @@ using namespace x64asm;
 
 class CodeType {
 private:
-    static const uint64_t TOTAL_REG = 16;
+    static constexpr uint64_t TOTAL_REG = 16;
 
     /** type[i] refers to reg type after executing code[i] */
     std::vector<std::array<std::shared_ptr<Data>, TOTAL_REG>> type;
+    std::vector<std::array<std::shared_ptr<Data>, 2>> load_type;
+    std::vector<std::shared_ptr<Data>> store_type;
 
     void partial_init() {
         // Init type with nullptr
         type.resize(code.size());
+        load_type.resize(code.size());
+        store_type.resize(code.size());
 
         // Init rsp type
         for (auto &type_array : type) {
@@ -282,7 +286,7 @@ private:
         auto right_change = std::make_pair(NO_CHANGE, 0);
         assert(loop.head >= 0 && loop.head < code.size());
         auto head_type = type[loop.head];
-        assert(loop.back >= 1 && loop.back < code.size());
+        assert(loop.back >= 2 && loop.back < code.size());
         auto back_inst = code[loop.back];
         auto cmp_idx = loop.back - 1;
         auto cmp_inst = code[cmp_idx];
@@ -341,7 +345,7 @@ private:
             GroupOffset step = (back_inst.is_jle() || back_inst.is_jge()) ? 0 : left_change.second;
 
             auto label_type = type[loop.head][left_idx];
-            auto bound_type = right_is_zero ? std::make_shared<Idx>(0) : get_op_type(type[cmp_idx], cmp_inst, 1);
+            auto bound_type = right_is_zero ? std::make_shared<Idx>(0) : get_op_type(type[cmp_idx - 1], cmp_inst, 1);
             return label_type->update_bound(bound_type, left_change.first == INCREASE, step);
         } else if (right_change.first != NO_CHANGE) {
             assert(!right_is_zero);
@@ -356,7 +360,7 @@ private:
             GroupOffset step = (back_inst.is_jle() || back_inst.is_jge()) ? 0 : right_change.second;
 
             auto label_type = type[loop.head][right_idx];
-            auto bound_type = get_op_type(type[cmp_idx], cmp_inst, 0);
+            auto bound_type = get_op_type(type[cmp_idx - 1], cmp_inst, 0);
             return label_type->update_bound(bound_type, right_change.first == INCREASE, step);
         } else {
             return true;
@@ -726,7 +730,20 @@ public:
             auto idx_type_type = determine_data_type(idx_type);
 
             // Get scale
-            auto scale = mem_op.get_scale();
+            GroupOffset scale = 0;
+            switch (mem_op.get_scale()) {
+                case Scale::TIMES_1:
+                    scale = 1;
+                    break;
+                case Scale::TIMES_2:
+                    scale = 2;
+                    break;
+                case Scale::TIMES_4:
+                    scale = 4;
+                    break;
+                case Scale::TIMES_8:
+                    scale = 8;
+            }
 
             // Get disp
             auto disp = mem_op.get_disp();
@@ -816,7 +833,8 @@ public:
                 auto last_rsp_ptr = std::dynamic_pointer_cast<Ptr>(last_type[rsp.hash()]);
                 curr_type[rsp.hash()] = std::make_shared<Ptr>((*last_rsp_ptr), size, SVal::ADD, true);
                 // TODO: Update mem here
-            } else if (opcode >= MOV_M16_IMM16 && opcode <= MOV_SREG_R64) {
+            } else if (opcode >= MOV_AL_MOFFS8 && opcode <= MOVZX_R64_R8) {
+                // TODO: Study these movs later / make this a function in x64asm
                 // Mov
                 if (is_type_gp_register(inst.type(0)) && !is_type_typical_memory(inst.type(1))) {
                     auto dest = inst.get_operand<R>(0).hash();
@@ -909,6 +927,24 @@ public:
         }
     }
 
+    void gen_mem_access() {
+        for (size_t i = 1; i < code.size(); i++) {
+            auto &inst = code[i];
+            if (inst.is_lea()) continue;
+            if (is_type_typical_memory(inst.type(0))) {
+                store_type[i] = get_op_type(type[i - 1], inst, 0);
+                if (!(inst.get_opcode() >= MOV_AL_MOFFS8 && inst.get_opcode() <= MOVZX_R64_R8)) {
+                    // TODO: Study these movs later / make this a function in x64asm
+                    // Is not mov
+                    load_type[i][0] = get_op_type(type[i - 1], inst, 0);
+                }
+            }
+            if (is_type_typical_memory(inst.type(1))) {
+                load_type[i][1] = get_op_type(type[i - 1], inst, 1);
+            }
+        }
+    }
+
     void init_func_para(std::unordered_map<GroupKey, std::shared_ptr<Data>> &para_reg_type) {
         for (auto &t : para_reg_type) {
 
@@ -932,15 +968,29 @@ public:
 
     std::ostream &write_type(std::ostream &os) {
         os << "Inst";
+        os << "\tLoad 0\tLoad 1\tStore";
         for (size_t j = 0; j < TOTAL_REG; j++) {
             os << "\t" << r64s[j];
         }
         os << std::endl;
+
         for (size_t i = 0; i < code.size(); i++) {
             if (!code[i].is_label_defn()) {
                 os << "  ";
             }
             os << code[i];
+            os << "\t";
+            if (load_type[i][0] != nullptr) {
+                os << *load_type[i][0];
+            }
+            os << "\t";
+            if (load_type[i][1] != nullptr) {
+                os << *load_type[i][1];
+            }
+            os << "\t";
+            if (store_type[i] != nullptr) {
+                os << *store_type[i];
+            }
             for (auto & a : type[i]) {
                 os << "\t";
                 if (a == nullptr) continue;

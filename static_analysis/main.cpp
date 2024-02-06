@@ -60,6 +60,8 @@ int main() {
     salsa20_block_type.gen_all_loop_invariance();
     salsa20_block_type.gen_all_loop_invariance();
 
+    salsa20_block_type.gen_mem_access();
+
     if (ofs.is_open()) {
         salsa20_block_type.write_type(ofs);
     }
