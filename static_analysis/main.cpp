@@ -17,11 +17,11 @@ int main() {
     Code code;
     std::unordered_map<std::string, CodeType> code_type_map;
 
-    std::ifstream ifs("src/salsa20/CMakeFiles/standalone_salsa20.dir/standalone_salsa20.c.s");
-    std::ofstream ofs("../static_analysis/test/salsa20_block.tsv");
+    std::ifstream ifs("build/src/salsa20/CMakeFiles/standalone_salsa20.dir/standalone_salsa20.c.s");
+    std::ofstream ofs("static_analysis/test/salsa20_block.tsv");
 
     if (!ifs.is_open()) {
-        std::cout << "Cannot open file" << std::endl;
+        std::cout << "Cannot open input file" << std::endl;
     }
 
     ifs >> code;
@@ -64,6 +64,8 @@ int main() {
 
     if (ofs.is_open()) {
         salsa20_block_type.write_type(ofs);
+    } else {
+        std::cout << "Cannot open output file" << std::endl;
     }
 
     ofs.close();
