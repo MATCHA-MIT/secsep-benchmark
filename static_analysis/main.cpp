@@ -49,6 +49,7 @@ int main() {
 
     auto &salsa20_block_type = code_type_map["salsa20_block"];
     std::cout << salsa20_block_type.code << std::endl;
+    salsa20_block_type.init_reg_is_para();
     salsa20_block_type.naive_type();
     salsa20_block_type.type_prop_bb();
     salsa20_block_type.write_label_type(std::cout);

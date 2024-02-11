@@ -32,6 +32,8 @@ private:
     std::vector<std::array<std::shared_ptr<Data>, 2>> load_type;
     std::vector<std::shared_ptr<Data>> store_type;
 
+    std::array<bool, TOTAL_REG> reg_is_para;
+
     void partial_init() {
         // Init type with nullptr
         type.resize(code.size());
@@ -64,6 +66,7 @@ private:
     typedef boost::iterator_property_map<std::vector<Vertex>::iterator, IndexMap>
             PredMap;
     Graph control_flow_graph;
+    std::vector<Vertex> control_flow_dom_vec;
     Graph control_flow_dom_tree;
     std::unordered_map<std::string, uint64_t> label_map;
     std::unordered_map<std::string, std::vector<uint64_t>> jump_map;
@@ -121,11 +124,11 @@ private:
     }
 
     void dom_tree_init() {
-        std::vector<Vertex> domTreePredVector =
+        control_flow_dom_vec =
                 std::vector<Vertex>(num_vertices(control_flow_graph), boost::graph_traits<Graph>::null_vertex());
         IndexMap indexMap(get(boost::vertex_index, control_flow_graph));
         PredMap domTreePredMap =
-                make_iterator_property_map(domTreePredVector.begin(), indexMap);
+                make_iterator_property_map(control_flow_dom_vec.begin(), indexMap);
         boost::lengauer_tarjan_dominator_tree(control_flow_graph, boost::vertex(0, control_flow_graph), domTreePredMap);
         std::vector<std::set<uint64_t>> dom_set(num_vertices(control_flow_graph));
         control_flow_dom_tree = Graph(num_vertices(control_flow_graph));
@@ -136,11 +139,39 @@ private:
         }
     }
 
+    class RegInitBFSVisitor : public boost::default_bfs_visitor {
+    public:
+        std::array<bool, TOTAL_REG> reg_init{};
+        std::array<bool, TOTAL_REG> &access_without_init;
+        Code &code;
+
+        RegInitBFSVisitor(Code &c, std::array<bool, TOTAL_REG> &a) : code(c), access_without_init(a) {
+            reg_init.fill(false);
+            access_without_init.fill(false);
+        }
+
+        void discover_vertex(const Graph::vertex_descriptor &v, const Graph &g) {
+            auto idx = (uint64_t) v;
+            assert(idx >= 0 && idx < code.size());
+            auto &inst = code[idx];
+            std::array<bool, TOTAL_REG> read{}, write{};
+            auto success = inst.gen_inst_rw_reg(read, write);
+            if (!success) {
+                std::cerr << "Error: gen_inst_rw_reg does not support " << inst << std::endl;
+            }
+            for (size_t i = 0; i < TOTAL_REG; i++) {
+                if (!reg_init[i] & read[i]) {
+                    access_without_init[i] = true;
+                }
+                if (write[i]) {
+                    reg_init[i] = true;
+                }
+            }
+        }
+    };
+
     class BFSVisitor : public boost::default_bfs_visitor {
     public:
-        struct done {
-        };
-
         uint64_t exclude;
         std::vector<uint64_t> &path;
 
@@ -435,6 +466,18 @@ public:
         partial_init();
     }
 
+    void init_reg_is_para() {
+        auto visitor = RegInitBFSVisitor(code, reg_is_para);
+        boost::breadth_first_search(control_flow_dom_tree, 0, boost::visitor(visitor));
+        std::set<size_t> argument_set = {rdi.hash(), rsi.hash(), rdx.hash(), rcx.hash(), r8.hash(), r9.hash()};
+        for (size_t i = 0; i < TOTAL_REG; i++) {
+            if (!argument_set.count(i)) {
+                reg_is_para[i] = false;
+            }
+        }
+    }
+
+    // TODO: Rewrite the following dirty code with inst.arity(), must_read(), must_write(), etc.
     /** Plan to generate the type
      * 1. For each inst, if ld/st, addr base reg -> ptr (what if two reg in the addr?)
      * 2. Init function para type?
@@ -638,11 +681,11 @@ public:
     }
 
 /*    void find_loops() {
-        std::vector<Vertex> domTreePredVector =
+        std::vector<Vertex> control_flow_dom_vec =
                 std::vector<Vertex>(num_vertices(control_flow_graph), boost::graph_traits<Graph>::null_vertex());
         IndexMap indexMap(get(boost::vertex_index, control_flow_graph));
         PredMap domTreePredMap =
-                make_iterator_property_map(domTreePredVector.begin(), indexMap);
+                make_iterator_property_map(control_flow_dom_vec.begin(), indexMap);
         boost::lengauer_tarjan_dominator_tree(control_flow_graph, boost::vertex(0, control_flow_graph), domTreePredMap);
         boost::graph_traits<Graph>::vertex_iterator uItr, uEnd;
         std::vector<int> idom(num_vertices(control_flow_graph));
