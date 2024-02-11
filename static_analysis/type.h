@@ -341,23 +341,6 @@ public:
         }
         return os;
     }
-
-//    bool update_val(GroupOffset val, int element_size = 0) {
-//        if (!initialized) {
-//            initialized = true;
-//            min = val;
-//            max = val + element_size;
-//            return true;
-//        }
-//        if (is_symbolic) {
-//            return false;
-//        }
-//        min = val < min ? val : min;
-//        max = val + element_size > max ? val + element_size : max;
-//        return true;
-//    }
-//
-//    void replace_val(GroupOffset val) {}
 };
 
 /** iostream overload. */
@@ -662,22 +645,6 @@ public:
         return update_result;
     }
 
-/*    void set_val(GroupOffset val, int64_t element_size) {
-        if (!val_defined()) {
-            min = val;
-            max = val;
-        } else if (val < min) {
-            min = val;
-        } else if (val + element_size > max) {
-            max = val + element_size;
-        }
-    }
-
-    void set_range(GroupOffset min_val, GroupOffset max_val) {
-        min = min_val;
-        max = max_val;
-    }*/
-
     std::ostream &write_mem(std::ostream &os) const override {
         os << "Idx{" << _val << "}";
 //        os << "Idx{size: " << _size
@@ -759,26 +726,6 @@ public:
     [[nodiscard]] GroupKey obj_id() const {
         return _obj_id;
     }
-
-//    std::pair<std::shared_ptr<Data>, GroupKey> get_mem_type(MemType &mem) {
-//        auto group_it = mem.find(_obj_id);
-//        if (group_it == mem.end()) {
-//            return std::make_pair(nullptr, 0);
-//        }
-//        auto &group = group_it->second;
-//        // Goal: find the obj in the group such that _offset is in its [key, key+size)
-//        // Note: it is the one after the object that we want to find
-//        auto it = group.upper_bound(_offset);
-//        if (it == group.begin()) {
-//            return std::make_pair(nullptr, 0);
-//        }
-//        auto obj_it = it--;
-//        GroupKey obj_offset = _offset - obj_it->first;
-//        if (obj_offset >= it->second->size()) {
-//            return std::make_pair(nullptr, 0);
-//        }
-//        return std::make_pair(obj_it->second, obj_offset);
-//    }
 
     std::ostream &write_mem(std::ostream &os) const override {
         os << "Ptr{" << _obj_id << "," << _offset << "}";
