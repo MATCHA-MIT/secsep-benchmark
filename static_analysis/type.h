@@ -16,7 +16,8 @@ using namespace x64asm;
 
 typedef int64_t GroupOffset;
 typedef uint64_t GroupKey;
-
+constexpr GroupKey NULL_ID = 0;
+constexpr GroupKey STACK_ID = 1;
 
 class SVal {
     bool initialized = false;
@@ -38,6 +39,17 @@ class SVal {
         return ++max_sym;
     }
 
+    explicit SVal(const SVal &other, GroupOffset val) :
+            initialized(other.initialized),
+            min(other.min),
+            max(other.max + val),
+            sym_min(other.sym_min),
+            sym_max(other.sym_max),
+            sym_min_coeff(other.sym_min_coeff),
+            sym_max_coeff(other.sym_max_coeff) {
+        // NOTE: This constructor is only used for constructing range from ptr and memory access size
+    }
+
 public:
     enum MathOp {
         ADD,
@@ -55,6 +67,8 @@ public:
             sym_max = sym_min;
         }
     }
+
+    explicit SVal(const std::pair<GroupOffset, GroupOffset> &&range) : initialized(true), min(range.first), max(range.second) {}
 
     SVal(const SVal &other) = default;
 
@@ -228,6 +242,52 @@ public:
         return SVal{*this, right, SAR};
     }
 
+    SVal get_range(GroupOffset size) {
+        return SVal{*this, size};
+    }
+
+    [[nodiscard]] bool overlap(const SVal &other) const {
+        // Be conservative on overlap judgement for data dependency analysis.
+        if (!is_symbolic() && !other.is_symbolic()) {
+            return (min <= other.min && max > other.min) || (min < other.max && max >= other.max);
+        }
+
+        // For symbolic range, we only know that in this the two must not overlap :)
+        // TODO: Handle the issue about range of sym value later!!!
+        if ((sym_min == other.sym_max && sym_min_coeff == other.sym_max_coeff && min >= other.max) ||
+                (other.sym_min == sym_max && other.sym_min_coeff == sym_max_coeff && other.min >= max))
+            return false;
+
+        // TODO: Re-think about this later. For now we are just being conservative.
+        return true;
+    }
+
+    [[nodiscard]] bool cover(const SVal &other) const {
+        if (sym_min != other.sym_min || sym_max != other.sym_max ||
+            sym_min_coeff != other.sym_min_coeff ||
+            sym_max_coeff != other.sym_max_coeff) {
+            return false;
+        }
+        return min <= other.min && max >= other.max;
+    }
+
+    [[nodiscard]] bool operator<(const SVal &other) const {
+        if (sym_min != other.sym_min || sym_max != other.sym_max ||
+            sym_min_coeff != other.sym_min_coeff ||
+            sym_max_coeff != other.sym_max_coeff) {
+            return false;
+        }
+        if (min < other.min) return true;
+        if (min == other.min && max < other.max) return true;
+        return false;
+    }
+
+    [[nodiscard]] bool operator==(const SVal &other) const {
+        return min == other.min && max == other.max &&
+            sym_min == other.sym_min && sym_max == other.sym_max &&
+            sym_min_coeff == other.sym_min_coeff && sym_max_coeff == other.sym_max_coeff;
+    }
+
     bool init_sym_val() {
         if (initialized) return false;
         initialized = true;
@@ -382,7 +442,7 @@ public:
 
     explicit STaint(bool t) : initialized(true), taint(t) {}
 
-    STaint(STaint &left, STaint &right) {
+    STaint(const STaint &left, const STaint &right) {
         // new = left or right
         if (!left.initialized || !right.initialized) {
             return;
@@ -404,11 +464,13 @@ public:
             }
         } else {
             sym_taint = left.sym_taint;
-            sym_taint.merge(right.sym_taint);
+            for (auto a : right.sym_taint) {
+                sym_taint.insert(a);
+            }
         }
     }
 
-    STaint operator|(STaint &other) {
+    STaint operator|(const STaint &other) const {
         return STaint{*this, other};
     }
 
@@ -454,6 +516,7 @@ protected:
 public:
     Data() = default;
     explicit Data(int64_t size) : _size(size) {}
+    explicit Data(const SVal &size) : _size(size) {}
 
     [[nodiscard]] const SVal &size() const { return _size; }
     void size(int64_t val) { _size = SVal(val); }
@@ -685,6 +748,10 @@ public:
         return Ptr{*this, diff, SVal::SUB, false};
     }
 
+    SVal get_range(GroupOffset size) {
+        return _offset.get_range(size);
+    }
+
     void is_group(bool b) {
         _is_group = b;
     }
@@ -741,6 +808,7 @@ public:
 
 
 enum DataType {
+    // TODO: Maybe we should remove UNINITIALIZED.
     UNINITIALIZED,
     DATA,
     IDX,

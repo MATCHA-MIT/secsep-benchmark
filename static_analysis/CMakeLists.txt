@@ -13,6 +13,7 @@ link_directories(${Boost_LIBRARY_DIR})
 
 add_executable(static_analysis_main main.cpp type.h
         code_type.h
+        mem_type.h
 )
 target_link_libraries(static_analysis_main x64asm)
 target_link_libraries(static_analysis_main ${Boost_LIBRARIES} )

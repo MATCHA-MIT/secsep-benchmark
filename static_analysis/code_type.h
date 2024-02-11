@@ -80,7 +80,7 @@ private:
 
         // Init rsp type
         for (auto &type_array : type) {
-            type_array[rsp.hash()] = std::make_shared<Ptr>(MemType::STACK_ID, 0, true);
+            type_array[rsp.hash()] = std::make_shared<Ptr>(STACK_ID, 0, true);
         }
 
         // Init control flow graph
