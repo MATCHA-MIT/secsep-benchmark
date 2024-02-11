@@ -388,17 +388,85 @@ inline std::ostream& operator<<(std::ostream& os, const SVal::MathOp op) {
 }
 
 
-class Data {
-public:
-    enum TaintStatus {
-        UNTAINT,
-        TAINT,
-        UNKNOWN
-    };
+class STaint {
+    bool initialized = false;
+    bool taint = true;
+    typedef uint64_t SymbolicTaint;
+    std::set<SymbolicTaint> sym_taint;
 
+public:
+    STaint() = default;
+
+    explicit STaint(bool t) : initialized(true), taint(t) {}
+
+    STaint(STaint &left, STaint &right) {
+        // new = left or right
+        if (!left.initialized || !right.initialized) {
+            return;
+        }
+        initialized = true;
+        if (!left.is_symbolic() && !right.is_symbolic()) {
+            taint = left.taint | right.taint;
+        } else if (!left.is_symbolic() && right.is_symbolic()) {
+            if (left.taint) {
+                taint = true;
+            } else {
+                sym_taint = right.sym_taint;
+            }
+        } else if (left.is_symbolic() && right.is_symbolic()) {
+            if (right.taint) {
+                taint = true;
+            } else {
+                sym_taint = left.sym_taint;
+            }
+        } else {
+            sym_taint = left.sym_taint;
+            sym_taint.merge(right.sym_taint);
+        }
+    }
+
+    STaint operator|(STaint &other) {
+        return STaint{*this, other};
+    }
+
+    [[nodiscard]] bool is_initialized() const {
+        return initialized;
+    }
+
+    [[nodiscard]] bool is_symbolic() const {
+        return !sym_taint.empty();
+    }
+
+    std::ostream &write_mem(std::ostream &os) const {
+        if (!initialized) {
+            os << "UN";
+        } else if (!is_symbolic()) {
+            if (taint) {
+                os << "T";
+            } else {
+                os << "UT";
+            }
+        } else {
+            os << "ST(";
+            for (auto a : sym_taint) {
+                os << a << ",";
+            }
+            os << ")";
+        }
+        return os;
+    }
+};
+
+/** iostream overload. */
+inline std::ostream& operator<<(std::ostream& os, const STaint& val) {
+    return val.write_mem(os);
+}
+
+
+class Data {
 protected:
     SVal _size = SVal(0);
-    TaintStatus _taint = UNKNOWN;
+    STaint _taint;
 
 public:
     Data() = default;
@@ -407,8 +475,8 @@ public:
     [[nodiscard]] const SVal &size() const { return _size; }
     void size(int64_t val) { _size = SVal(val); }
 
-    [[nodiscard]] TaintStatus taint() const { return _taint; }
-    void taint(TaintStatus val) { _taint = val; }
+    [[nodiscard]] const STaint &taint() const { return _taint; }
+    void taint(const STaint &val) { _taint = val; }
 
     virtual bool update_ptr(std::shared_ptr<Data> &base_ptr, int diff, bool is_group) {
         return false;
