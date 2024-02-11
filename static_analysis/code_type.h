@@ -32,7 +32,45 @@ private:
     std::vector<std::array<std::shared_ptr<Data>, 2>> load_type;
     std::vector<std::shared_ptr<Data>> store_type;
 
-    std::array<bool, TOTAL_REG> reg_is_para;
+    class ObjKey : public std::pair<GroupKey, std::pair<GroupOffset, size_t>> {
+    public:
+        [[nodiscard]] GroupKey obj_key() const {
+            return first;
+        }
+        [[nodiscard]] GroupOffset start() const {
+            return second.first;
+        }
+        [[nodiscard]] size_t size() const {
+            return second.second;
+        }
+        [[nodiscard]] GroupOffset end() const {
+            return start() + (GroupOffset) size();
+        }
+
+        bool overlap(ObjKey &other) const {
+            return (obj_key() == other.obj_key() &&
+                    ((start() <= other.start() && end() > other.start()) ||
+                     (start() < other.end() && end() >= other.end())));
+        }
+
+        bool covered_by(std::vector<ObjKey> &key_vec) const {
+            if (key_vec.empty()) return false;
+            // TODO: Check whether this sort is correct
+            std::sort(key_vec.begin(), key_vec.end());
+            if (key_vec.front().start() > start()) return false;
+            auto curr_end = key_vec.front().end();
+            for (auto &a : key_vec) {
+                if (curr_end >= end()) return true;
+                if (a.start() > end()) return false;
+                if (a.end() > end()) curr_end = a.end();
+            }
+            return curr_end >= end();
+        }
+    };
+
+    std::vector<std::map<ObjKey, std::shared_ptr<Data>>> mem_type;
+
+    std::array<bool, TOTAL_REG> reg_is_para{};
 
     void partial_init() {
         // Init type with nullptr
