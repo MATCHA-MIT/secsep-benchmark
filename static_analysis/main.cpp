@@ -63,6 +63,8 @@ int main() {
 
     salsa20_block_type.gen_mem_access();
 
+    salsa20_block_type.final_init();
+
     if (ofs.is_open()) {
         salsa20_block_type.write_type(ofs);
     } else {

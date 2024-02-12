@@ -373,7 +373,8 @@ public:
         if (is_range()) {
             os << "[";
             if (sym_min != UNDEFINED_SYM) {
-                os << sym_min_coeff << "sym(" << sym_min << ")";
+                if (sym_min_coeff != 1) os << sym_min_coeff;
+                os << "sym(" << sym_min << ")";
                 if (min > 0) os << "+" << min;
                 else if (min < 0) os << min;
             } else {
@@ -381,7 +382,8 @@ public:
             }
             os << ",";
             if (sym_max != UNDEFINED_SYM) {
-                os << sym_max_coeff << "sym(" << sym_max << ")";
+                if (sym_max_coeff != 1) os << sym_max_coeff;
+                os << "sym(" << sym_max << ")";
                 if (max > 0) os << "+" << max;
                 else if (max < 0) os << max;
             } else {
@@ -391,7 +393,8 @@ public:
         } else {
             os << "(";
             if (sym_min != UNDEFINED_SYM) {
-                os << sym_min_coeff << "sym(" << sym_min << ")";
+                if (sym_min_coeff != 1) os << sym_min_coeff;
+                os << "sym(" << sym_min << ")";
                 if (min > 0) os << "+" << min;
                 else if (min < 0) os << min;
             } else {
@@ -437,10 +440,17 @@ class STaint {
     typedef uint64_t SymbolicTaint;
     std::set<SymbolicTaint> sym_taint;
 
+    static SymbolicTaint find_new_sym() {
+        static SymbolicTaint max_sym = 0;
+        return ++max_sym;
+    }
+
 public:
     STaint() = default;
 
-    explicit STaint(bool t) : initialized(true), taint(t) {}
+    explicit STaint(bool t, bool is_sym = false) : initialized(true), taint(t) {
+        if (is_sym) sym_taint.emplace(find_new_sym());
+    }
 
     STaint(const STaint &left, const STaint &right) {
         // new = left or right
@@ -493,8 +503,11 @@ public:
             }
         } else {
             os << "ST(";
+            bool b = false;
             for (auto a : sym_taint) {
-                os << a << ",";
+                if (b) os << ",";
+                else b = true;
+                os << a;
             }
             os << ")";
         }
@@ -643,6 +656,7 @@ class Idx : public Data {
 public:
     Idx() = default;
     explicit Idx(GroupOffset v, int64_t size = 0) : Data(size), _val(v) {}
+    explicit Idx(const SVal &v, int64_t size = 0) : Data(size), _val(v) {}
     Idx(const Idx &base, GroupOffset diff, SVal::MathOp op, int64_t size = 0) :
             Data(size), _val(base._val, diff, op) {}
     Idx(const Idx &base, const Idx &diff, SVal::MathOp op, int64_t size = 0) :
@@ -727,6 +741,7 @@ class Ptr : public Data {
 public:
     Ptr() : Data() {}
     Ptr(GroupKey obj_id, GroupOffset offset, bool is_group, int64_t size = 0) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
+    Ptr(GroupKey obj_id, const SVal &offset, bool is_group, int64_t size = 0) : Data(size), _obj_id(obj_id), _offset(offset), _is_group(is_group) {}
     Ptr(const Ptr &base, GroupOffset diff, SVal::MathOp op, bool is_group, int64_t size = 0) :
             Data(size), _obj_id(base._obj_id), _offset(base._offset, diff, op), _is_group(is_group) {}
     Ptr(const Ptr &base, const Idx &diff, SVal::MathOp op, bool is_group, int64_t size = 0) :
@@ -814,6 +829,24 @@ enum DataType {
     IDX,
     PTR
 };
+
+inline std::ostream& operator<<(std::ostream& os, DataType val) {
+    switch (val) {
+        case UNINITIALIZED:
+            os << "UN";
+            break;
+        case DATA:
+            os << "Data";
+            break;
+        case IDX:
+            os << "Idx";
+            break;
+        case PTR:
+            os << "Ptr";
+            break;
+    }
+    return os;
+}
 
 DataType determine_data_type(const std::shared_ptr<Data> &type_data) {
     auto type_idx = std::dynamic_pointer_cast<Idx>(type_data);

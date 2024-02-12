@@ -20,6 +20,7 @@
 
 #include "include/x64asm.h"
 #include "type.h"
+#include "mem_type.h"
 
 using namespace x64asm;
 
@@ -31,6 +32,8 @@ private:
     std::vector<std::array<std::shared_ptr<Data>, TOTAL_REG>> type;
     std::vector<std::array<std::shared_ptr<Data>, 2>> load_type;
     std::vector<std::shared_ptr<Data>> store_type;
+
+    std::vector<MemTypeMap> mem_type;
 
     class ObjKey : public std::pair<GroupKey, std::pair<GroupOffset, size_t>> {
     public:
@@ -68,7 +71,7 @@ private:
         }
     };
 
-    std::vector<std::map<ObjKey, std::shared_ptr<Data>>> mem_type;
+//    std::vector<std::map<ObjKey, std::shared_ptr<Data>>> mem_type;
 
     std::array<bool, TOTAL_REG> reg_is_para{};
 
@@ -77,6 +80,8 @@ private:
         type.resize(code.size());
         load_type.resize(code.size());
         store_type.resize(code.size());
+
+        mem_type.resize(code.size());
 
         // Init rsp type
         for (auto &type_array : type) {
@@ -1026,6 +1031,40 @@ public:
         }
     }
 
+    void final_init() {
+        assert(!code.empty());
+        auto &init_type = type.front();
+        auto &init_mem_type = mem_type.front();
+
+        for (size_t i = 0; i < TOTAL_REG; i++) {
+            if (i == rsp.hash()) continue;
+            auto &type_data = init_type[i];
+            if (!reg_is_para[i]) {
+                assert(init_type[i] == nullptr);
+                continue;
+            }
+            auto type_ptr = std::dynamic_pointer_cast<Ptr>(type_data);
+            auto type_idx = std::dynamic_pointer_cast<Idx>(type_data);
+            if (type_ptr != nullptr) {
+                auto sym_sval = SVal(0, true);
+                auto sym_staint = STaint(false, true);
+                auto data_type = std::make_shared<Data>(sym_sval);
+                data_type->taint(sym_staint);
+                auto ptr = Ptr(type_ptr->obj_id(), sym_sval, false);
+                init_mem_type.write(ptr, 0, data_type);
+            } else if (type_idx != nullptr) {
+                auto sym_sval = SVal(0, true);
+                auto sym_staint = STaint(false, true);
+                *type_idx = Idx(sym_sval);
+                type_idx->taint(sym_staint);
+            }
+            if (type_data == nullptr) type_data = std::make_shared<Data>();
+            type_data->taint(STaint(false, true));
+        }
+
+        // TODO: Init parameter on stack in the similar way to init registers.
+    }
+
     void init_func_para(std::unordered_map<GroupKey, std::shared_ptr<Data>> &para_reg_type) {
         for (auto &t : para_reg_type) {
 
@@ -1049,6 +1088,7 @@ public:
 
     std::ostream &write_type(std::ostream &os) {
         os << "Inst";
+        os << "\tMem";
         os << "\tLoad 0\tLoad 1\tStore";
         for (size_t j = 0; j < TOTAL_REG; j++) {
             os << "\t" << r64s[j];
@@ -1060,6 +1100,8 @@ public:
                 os << "  ";
             }
             os << code[i];
+            os << "\t";
+            os << mem_type[i];
             os << "\t";
             if (load_type[i][0] != nullptr) {
                 os << *load_type[i][0];

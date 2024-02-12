@@ -21,6 +21,9 @@ class MemTypeMap : private std::map<std::pair<GroupKey, SVal>, std::shared_ptr<D
     }
 
 public:
+    MemTypeMap() = default;
+    MemTypeMap(const MemTypeMap &other) = default;
+
     // NOTE: For MemTypeMap, we assume that any two keys do not overlap each other!
     // TODO: Maybe handle some ignored cases with symbolic values later.
 
@@ -131,6 +134,8 @@ public:
         } else if (cover_key_vec.size() > 1) {
             assert(false);
             return false;
+        } else if (overlap_key_vec.empty()) {
+            this->emplace(std::make_pair(obj_id, access_range), write_type);
         } else {
             // For this case, we can only write "Data" to memory instead of Ptr or Idx.
             // We need to merge overlapped keys in this case.
@@ -158,6 +163,34 @@ public:
             return true;
         }
     }
+
+    std::ostream &write_mem(std::ostream &os) const {
+        std::map<GroupKey, std::map<SVal, DataType>> print_map;
+        for (auto &a : *this) {
+            auto obj_id = a.first.first;
+            auto &offset = a.first.second;
+            auto type = determine_data_type(a.second);
+            auto it = print_map.find(obj_id);
+            if (it == print_map.end()) print_map.emplace(obj_id, std::map<SVal, DataType>());
+            print_map[obj_id].emplace(offset, type);
+        }
+        os << "M{";
+        bool f = false;
+        for (auto &a : print_map) {
+            if (f) os << ", ";
+            else f = true;
+            os << a.first << ":";
+            for (auto &b : a.second) {
+                os << " " << b.second << b.first;
+            }
+        }
+        os << "}";
+        return os;
+    }
 };
+
+inline std::ostream& operator<<(std::ostream& os, const MemTypeMap& val) {
+    return val.write_mem(os);
+}
 
 #endif //GEM5_BENCHMARKS_MEM_TYPE_H
