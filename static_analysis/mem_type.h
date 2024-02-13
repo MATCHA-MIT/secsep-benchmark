@@ -9,8 +9,7 @@
 
 #include "type.h"
 
-// NOTE: Why private inheritance: avoid using map's original member functions by accident.
-class MemTypeMap : private std::map<std::pair<GroupKey, SVal>, std::shared_ptr<Data>> {
+class MemTypeMap : public std::map<std::pair<GroupKey, SVal>, std::shared_ptr<Data>> {
     template<class Test>
     auto where(Test &&test) -> std::vector<std::pair<GroupKey, SVal>> {
         std::vector<std::pair<GroupKey, SVal>> ret;
@@ -27,7 +26,7 @@ public:
     // NOTE: For MemTypeMap, we assume that any two keys do not overlap each other!
     // TODO: Maybe handle some ignored cases with symbolic values later.
 
-    std::shared_ptr<Data> read(Ptr &ptr, GroupOffset size) {
+    std::shared_ptr<Data> read(const Ptr &ptr, GroupOffset size) {
         // Return nullptr if our analysis failed.
         auto obj_id = ptr.obj_id();
         auto access_range = ptr.get_range(size);
@@ -88,7 +87,7 @@ public:
         return t;
     }
 
-    bool write(Ptr &ptr, GroupOffset size, std::shared_ptr<Data> &write_type) {
+    bool write(const Ptr &ptr, GroupOffset size, const std::shared_ptr<Data> &write_type) {
         // Return false if our analysis failed.
         // We use explicit const size since it can be determined by instruction type.
         if (write_type == nullptr) return false;
@@ -136,6 +135,7 @@ public:
             return false;
         } else if (overlap_key_vec.empty()) {
             this->emplace(std::make_pair(obj_id, access_range), write_type);
+            return true;
         } else {
             // For this case, we can only write "Data" to memory instead of Ptr or Idx.
             // We need to merge overlapped keys in this case.

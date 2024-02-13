@@ -202,47 +202,55 @@ public:
         }
     }
 
-    SVal operator+(GroupOffset val) {
+    SVal(const SVal &left, const SVal &right) :
+        min(left.min), sym_min(left.sym_min), sym_min_coeff(left.sym_min_coeff),
+        max(right.max), sym_max(right.sym_max), sym_max_coeff(right.sym_max_coeff) {}
+
+    SVal operator+(GroupOffset val) const {
         return SVal{*this, val, ADD};
     }
 
-    SVal operator-(GroupOffset val) {
+    SVal operator-(GroupOffset val) const {
         return SVal{*this, val, SUB};
     }
 
-    SVal operator*(GroupOffset val) {
+    SVal operator*(GroupOffset val) const {
         return SVal{*this, val, MUL};
     }
 
-    SVal operator<<(GroupOffset val) {
+    SVal operator<<(GroupOffset val) const {
         return SVal{*this, val, SAL};
     }
 
-    SVal operator>>(GroupOffset val) {
+    SVal operator>>(GroupOffset val) const {
         return SVal{*this, val, SAR};
     }
 
-    SVal operator+(const SVal &right) {
+    SVal operator+(const SVal &right) const {
         return SVal{*this, right, ADD};
     }
 
-    SVal operator-(const SVal &right) {
+    SVal operator-(const SVal &right) const {
         return SVal{*this, right, SUB};
     }
 
-    SVal operator*(const SVal &right) {
+    SVal operator*(const SVal &right) const {
         return SVal{*this, right, MUL};
     }
 
-    SVal operator<<(const SVal &right) {
+    SVal operator<<(const SVal &right) const {
         return SVal{*this, right, SAL};
     }
 
-    SVal operator>>(const SVal &right) {
+    SVal operator>>(const SVal &right) const {
         return SVal{*this, right, SAR};
     }
 
-    SVal get_range(GroupOffset size) {
+    bool operator!=(const SVal &other) const {
+        return !((*this) == other);
+    }
+
+    [[nodiscard]] SVal get_range(GroupOffset size) const {
         return SVal{*this, size};
     }
 
@@ -662,43 +670,43 @@ public:
     Idx(const Idx &base, const Idx &diff, SVal::MathOp op, int64_t size = 0) :
             Data(size), _val(base._val, diff._val, op) {}
 
-    Idx operator+(GroupOffset diff) {
+    Idx operator+(GroupOffset diff) const {
         return Idx{*this, diff, SVal::ADD, false};
     }
 
-    Idx operator-(GroupOffset diff) {
+    Idx operator-(GroupOffset diff) const {
         return Idx{*this, diff, SVal::SUB, false};
     }
 
-    Idx operator*(GroupOffset diff) {
+    Idx operator*(GroupOffset diff) const {
         return Idx{*this, diff, SVal::MUL, false};
     }
 
-    Idx operator<<(GroupOffset diff) {
+    Idx operator<<(GroupOffset diff) const {
         return Idx{*this, diff, SVal::SAL, false};
     }
 
-    Idx operator>>(GroupOffset diff) {
+    Idx operator>>(GroupOffset diff) const {
         return Idx{*this, diff, SVal::SAR, false};
     }
 
-    Idx operator+(const Idx &diff) {
+    Idx operator+(const Idx &diff) const {
         return Idx{*this, diff, SVal::ADD, false};
     }
 
-    Idx operator-(const Idx &diff) {
+    Idx operator-(const Idx &diff) const {
         return Idx{*this, diff, SVal::SUB, false};
     }
 
-    Idx operator*(const Idx &diff) {
+    Idx operator*(const Idx &diff) const {
         return Idx{*this, diff, SVal::MUL, false};
     }
 
-    Idx operator<<(const Idx &diff) {
+    Idx operator<<(const Idx &diff) const {
         return Idx{*this, diff, SVal::SAL, false};
     }
 
-    Idx operator>>(const Idx &diff) {
+    Idx operator>>(const Idx &diff) const {
         return Idx{*this, diff, SVal::SAR, false};
     }
 
@@ -747,23 +755,31 @@ public:
     Ptr(const Ptr &base, const Idx &diff, SVal::MathOp op, bool is_group, int64_t size = 0) :
             Data(size), _obj_id(base._obj_id), _offset(base._offset, diff.val(), op), _is_group(is_group) {}
 
-    Ptr operator+(GroupOffset diff) {
+    Ptr operator+(GroupOffset diff) const {
         return Ptr{*this, diff, SVal::ADD, false};
     }
 
-    Ptr operator-(GroupOffset diff) {
+    Ptr operator-(GroupOffset diff) const {
         return Ptr{*this, diff, SVal::SUB, false};
     }
 
-    Ptr operator+(const Idx &diff) {
+    Ptr operator+(const Idx &diff) const {
         return Ptr{*this, diff, SVal::ADD, false};
     }
 
-    Ptr operator-(const Idx &diff) {
+    Ptr operator-(const Idx &diff) const {
         return Ptr{*this, diff, SVal::SUB, false};
     }
 
-    SVal get_range(GroupOffset size) {
+    bool operator==(const Ptr &other) const {
+        return _obj_id == other._obj_id && _offset == other._offset;
+    }
+
+    bool operator!=(const Ptr &other) const {
+        return !((*this) == other);
+    }
+
+    [[nodiscard]] SVal get_range(GroupOffset size) const {
         return _offset.get_range(size);
     }
 
