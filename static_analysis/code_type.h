@@ -1175,6 +1175,9 @@ public:
     }
 
     void gen_type(uint64_t start = 0) {
+        // TODO: This function is broken since:
+        //  1. incorrect control flow analysis
+        //  2. ignore mem operands on stack (spill) slots.
         for (uint64_t i = start + 1; i < code.size(); i++) {
             auto &inst = code[i];
             auto opcode = inst.get_opcode();

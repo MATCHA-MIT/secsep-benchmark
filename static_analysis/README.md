@@ -52,11 +52,16 @@ Ideally, we expect each pointer can only be used to access a single data object,
 
 ## Derive Type
 
+### Workflow
+1. Control flow analysis: generate control flow graph, dom tree and loops.
+2. RSP init: generate detailed type of rsp (including its offset). Note we only support func with fixed stack size.
+3. 
+
 ### Determine Function Parameters
 The following functions are used to determine function parameters that are pointers to initialize memory objects (not all parameters):
 ```c++
 CodeType::naive_type();
-CodeType::type_prop_bb();
+CodeType::naive_type_prop();
 ```
 The basic rules are:
 1. If a register is used as ld/st address, then it should be `Ptr` type if the code is typed correctly.
