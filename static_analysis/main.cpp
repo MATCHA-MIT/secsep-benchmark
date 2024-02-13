@@ -54,9 +54,9 @@ int main() {
     salsa20_block_type.naive_type_prop();
 //    salsa20_block_type.write_label_type(std::cout);
 //    salsa20_block_type.type_prop_across_branch();
-//    salsa20_block_type.init_para_mem_raw();
-//    salsa20_block_type.mem.write_mem(std::cout);
-//
+    salsa20_block_type.init_para_raw();
+    salsa20_block_type.mem.write_mem(std::cout);
+
 //    salsa20_block_type.gen_type();
 //    salsa20_block_type.gen_all_loop_invariance();
 //    salsa20_block_type.gen_all_loop_invariance();

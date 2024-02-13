@@ -975,15 +975,43 @@ public:
         mem.add_static_var(static_var_list);
     }
 
-    void init_para_mem_raw() {
-        if (type.empty()) return;
-        auto &init_type = type[0];
+    /** For each parameter that is ptr, we assign it a unique obj_id.
+     * For each parameter that is idx, we assign it a symbolic value.
+     * Since size of array passed by ptr is actually not explicitly specified in assembly,
+     * we do not assign symbolic value to it. In stead, it should be derived later.
+     * For init_mem_type, we only init ptr/idx parameters. */
+    void init_para_raw() {
+        assert(!code.empty());
+        auto &init_type = type.front();
+        auto &init_mem_type = mem_type.front();
         for (size_t i = 0; i < TOTAL_REG; i++) {
             if (i == rsp.hash()) continue;
-            if (determine_data_type(init_type[i]) == PTR) {
+            if (!reg_is_para[i]) {
+                assert(init_type[i] == nullptr);
+                continue;
+            }
+            auto &i_type = init_type[i];
+            auto init_type_type = determine_data_type(i_type);
+            if (init_type_type == PTR) {
                 auto key = mem.add_group();
-                auto success = init_type[i]->update_ptr(key, 0, false);
+                auto success = i_type->update_ptr(key, 0, false);
                 assert(success);
+            } else if (init_type_type == IDX) {
+                i_type = std::make_shared<Idx>(SVal(0, true));
+            }
+        }
+        for (auto &a : init_mem_type) {
+            if (a.first.first != STACK_ID) continue;
+            auto &m_type = a.second;
+            auto m_type_type = determine_data_type(m_type);
+            if (m_type_type == PTR) {
+                auto key = mem.add_group();
+                auto success = init_mem_type.write(Ptr(STACK_ID, a.first.second, true), 0,
+                                                   std::make_shared<Ptr>(key, 0, false));
+                assert(success);
+            } else if (m_type_type == IDX) {
+                init_mem_type.write(Ptr(STACK_ID, a.first.second, true), 0,
+                                    std::make_shared<Idx>(SVal(0, true)));
             }
         }
     }
@@ -1305,11 +1333,12 @@ public:
             if (i == rsp.hash()) continue;
             auto &type_data = init_type[i];
             if (!reg_is_para[i]) {
-                assert(init_type[i] == nullptr);
+                assert(type_data == nullptr);
                 continue;
             }
             auto type_ptr = std::dynamic_pointer_cast<Ptr>(type_data);
             auto type_idx = std::dynamic_pointer_cast<Idx>(type_data);
+            // TODO: Remove init of sval here! It should be init in either init_para_raw or other stages
             if (type_ptr != nullptr) {
                 auto sym_sval = SVal(0, true);
                 auto sym_staint = STaint(false, true);
