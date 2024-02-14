@@ -539,6 +539,10 @@ public:
     explicit Data(int64_t size) : _size(size) {}
     explicit Data(const SVal &size) : _size(size) {}
 
+    virtual std::shared_ptr<Data> copy() {
+        return std::make_shared<Data>(*this);
+    }
+
     [[nodiscard]] const SVal &size() const { return _size; }
     void size(int64_t val) { _size = SVal(val); }
 
@@ -670,6 +674,10 @@ public:
     Idx(const Idx &base, const Idx &diff, SVal::MathOp op, int64_t size = 0) :
             Data(size), _val(base._val, diff._val, op) {}
 
+    std::shared_ptr<Data> copy() override {
+        return std::make_shared<Idx>(*this);
+    }
+
     Idx operator+(GroupOffset diff) const {
         return Idx{*this, diff, SVal::ADD, false};
     }
@@ -754,6 +762,10 @@ public:
             Data(size), _obj_id(base._obj_id), _offset(base._offset, diff, op), _is_group(is_group) {}
     Ptr(const Ptr &base, const Idx &diff, SVal::MathOp op, bool is_group, int64_t size = 0) :
             Data(size), _obj_id(base._obj_id), _offset(base._offset, diff.val(), op), _is_group(is_group) {}
+
+    std::shared_ptr<Data> copy() override {
+        return std::make_shared<Ptr>(*this);
+    }
 
     Ptr operator+(GroupOffset diff) const {
         return Ptr{*this, diff, SVal::ADD, false};
