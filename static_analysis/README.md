@@ -7,6 +7,11 @@ This tool aims at using type system to analyze data flow and memory taint status
 
 We are going to assign type to registers and data objects in memory.
 
+### Symbolic Value
+To support explict calculation on pointers and array indices, we define `SVal`, which can be a single value or a range.
+Plus, the single value or the bounds of the ranges can be either a const or a symbolic formula like `ax+b` 
+(`a` and `b` are constants and `x` is a symbolic term).
+
 ### Basic Types
 We have three basic types, and they are defined as follows:
 ```
@@ -54,8 +59,25 @@ Ideally, we expect each pointer can only be used to access a single data object,
 
 ### Workflow
 1. Control flow analysis: generate control flow graph, dom tree and loops.
+    ```
+    control_flow_init();
+    dom_tree_init();
+    loop_init();
+    ```
 2. RSP init: generate detailed type of rsp (including its offset). Note we only support func with fixed stack size.
-3. 
+    ```
+    init_rsp();
+    ```
+3. Init raw type of function parameters:
+   * Data
+   * Ptr: get `obj_id`
+   * Idx: assign `SVal`
+4. Fine type propagation while only track stack memory
+5. Determine size of array passed by ptr
+6. Init fine type of function parameters:
+   * Data: assign `STaint`
+   * 
+6. Fine type propagation with full data flow tracking.
 
 ### Determine Function Parameters
 The following functions are used to determine function parameters that are pointers to initialize memory objects (not all parameters):

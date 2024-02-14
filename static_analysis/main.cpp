@@ -47,7 +47,7 @@ int main() {
 //        std::cout << a.second.code << std::endl;
 //    }
 
-    auto &salsa20_block_type = code_type_map["salsa20"];
+    auto &salsa20_block_type = code_type_map["salsa20_block"];
     std::cout << salsa20_block_type.code << std::endl;
     salsa20_block_type.init_reg_is_para();
     salsa20_block_type.naive_type();
@@ -57,12 +57,14 @@ int main() {
     salsa20_block_type.init_para_raw();
     salsa20_block_type.mem.write_mem(std::cout);
 
-    salsa20_block_type.gen_type();
-    salsa20_block_type.gen_all_loop_invariance();
+    salsa20_block_type.fine_type_prop();
+
+//    salsa20_block_type.gen_type();
+//    salsa20_block_type.gen_all_loop_invariance();
 //    salsa20_block_type.gen_all_loop_invariance();
 //
 //    salsa20_block_type.gen_mem_access();
-//
+
 //    salsa20_block_type.final_init();
 
     if (ofs.is_open()) {
