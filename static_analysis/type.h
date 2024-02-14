@@ -271,6 +271,12 @@ public:
     }
 
     [[nodiscard]] bool cover(const SVal &other) const {
+        if (!other.is_range()) {
+            if (min == other.min && sym_min == other.sym_min && sym_min_coeff == other.sym_min_coeff)
+                return true;
+            if (max == other.max && sym_max == other.sym_max && sym_max_coeff == other.sym_max_coeff)
+                return true;
+        }
         if (sym_min != other.sym_min || sym_max != other.sym_max ||
             sym_min_coeff != other.sym_min_coeff ||
             sym_max_coeff != other.sym_max_coeff) {
@@ -500,6 +506,14 @@ public:
         return !sym_taint.empty();
     }
 
+    [[nodiscard]] bool cover(const STaint &other) const {
+        if (!initialized || taint) return true;
+        if (!other.initialized || other.taint) return false;
+        return std::all_of(other.sym_taint.begin(), other.sym_taint.end(),
+                           [this](SymbolicTaint a)
+                           { return this->sym_taint.find(a) != this->sym_taint.end(); });
+    }
+
     std::ostream &write_mem(std::ostream &os) const {
         if (!initialized) {
             os << "UN";
@@ -531,7 +545,7 @@ inline std::ostream& operator<<(std::ostream& os, const STaint& val) {
 
 class Data {
 protected:
-    SVal _size = SVal(0);
+    SVal _size = SVal(0); // TODO: random thought: maybe we do not need to store size here!!!
     STaint _taint;
 
 public:
@@ -561,8 +575,10 @@ public:
         return false;
     }
 
+    virtual bool cover(const std::shared_ptr<Data> &other) const;
+
     virtual std::ostream &write_mem(std::ostream &os) const {
-        os << "Data{size: " << _size << ", taint: " << _taint << "}";
+        os << "Data{sz:" << _size << ", tt:" << _taint << "}";
         return os;
     }
 };
@@ -738,8 +754,10 @@ public:
         return update_result;
     }
 
+    [[nodiscard]] bool cover(const std::shared_ptr<Data> &other) const override;
+
     std::ostream &write_mem(std::ostream &os) const override {
-        os << "Idx{" << _val << "}";
+        os << "Idx{tt:" << _taint << ", v:" << _val << "}";
 //        os << "Idx{size: " << _size
 //            << ", taint: " << _taint
 //            << ", val: " << _val
@@ -837,8 +855,10 @@ public:
         return _obj_id;
     }
 
+    [[nodiscard]] bool cover(const std::shared_ptr<Data> &other) const override;
+
     std::ostream &write_mem(std::ostream &os) const override {
-        os << "Ptr{" << _obj_id << "," << _offset << "}";
+        os << "Ptr{tt:" << _taint << ", obj:" << _obj_id << "," << _offset << "}";
 //        os << "Ptr[size: " << _size
 //           << ", taint: " << _taint
 //           << ", obj: " << _obj_id
@@ -888,6 +908,48 @@ DataType determine_data_type(const std::shared_ptr<Data> &type_data) {
     } else {
         return UNINITIALIZED;
     }
+}
+
+bool Data::cover(const std::shared_ptr<Data> &other) const {
+    // Note: we do not compare size here!!!
+    // Check basic type
+    if (other == nullptr) return false;
+
+    // Check taint
+    if (!taint().cover(other->taint())) return false;
+
+    return true;
+}
+
+bool Idx::cover(const std::shared_ptr<Data> &other) const {
+    // Note: we do not compare size here!!!
+    // Check basic type
+    auto other_idx = std::dynamic_pointer_cast<Idx>(other);
+    if (other_idx == nullptr) return false;
+
+    // Check val
+    if (!val().cover(other_idx->val())) return false;
+
+    // Check taint
+    if (!taint().cover(other->taint())) return false;
+
+    return true;
+}
+
+bool Ptr::cover(const std::shared_ptr<Data> &other) const {
+    // Note: we do not compare size here!!!
+    // Check basic type
+    auto other_ptr = std::dynamic_pointer_cast<Ptr>(other);
+    if (other_ptr == nullptr) return false;
+
+    // Check obj_id and offset
+    if (obj_id() != other_ptr->obj_id()) return false;
+    if (!_offset.cover(other_ptr->_offset)) return false;
+
+    // Check taint
+    if (!taint().cover(other->taint())) return false;
+
+    return true;
 }
 
 

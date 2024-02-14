@@ -307,189 +307,224 @@ private:
                 }
             }
 
-            auto &start_type = code_type.type[start];
-            auto &end_type = code_type.type[end];
-            auto &start_mem_type = code_type.mem_type[start];
-            auto &end_mem_type = code_type.mem_type[end];
+            bool success = code_type.inst_type_prop(start, end, merge_type);
 
-            auto &inst = code_type.code[end];
-
-            // Find dest reg
-            uint64_t dest_reg = TOTAL_REG;
-            if (inst.arity() >= 1 && is_type_gp_register(inst.type(0)) && inst.maybe_write(0)) {
-                dest_reg = inst.get_operand<R>(0).hash();
-            }
-
-            // Find dest mem write on stack
-            bool write_mem = false;
-            std::shared_ptr<Ptr> write_ptr;
-            if (inst.arity() >= 1 && is_type_typical_memory(inst.type(0)) && inst.maybe_write_memory()) {
-                write_ptr = std::dynamic_pointer_cast<Ptr>(code_type.get_op_type(start_type, inst, 0));
-                if (write_ptr == nullptr) {
-                    cannot_handle.emplace(start, end);
-                    return;
-                }
-                write_mem = true;
-            }
-
-            // Unchanged reg propagate
-            for (size_t j = 0; j < TOTAL_REG; j++) {
-                if (j == dest_reg || j == rsp.hash()) continue;
-                auto &st = start_type[j];
-                auto &et = end_type[j];
-                if (st == nullptr) continue;
-                if (!merge_type) {
-                    et = st->copy();
-                } else {
-                    assert(et != nullptr);
-                    auto new_taint = st->taint() | et->taint();
-                    auto start_type_type = determine_data_type(start_type[j]);
-                    auto end_type_type = determine_data_type(end_type[j]);
-                    if (start_type_type == PTR) {
-                        if (end_type_type == IDX) {
-                            et = std::make_shared<Data>();
-                        } else {
-                            // TODO: implement merge ptr later
-                        }
-                    } else if (start_type_type == IDX) {
-                        if (end_type_type == PTR) {
-                            et = std::make_shared<Data>();
-                        } else {
-                            // TODO: implement merge idx later
-                        }
-                    }
-                    et->taint(new_taint);
-                }
-            }
-            // Unchanged mem_propagate
-            if (write_mem) {
-                if (!merge_type) {
-                    end_mem_type = start_mem_type;
-                } else {
-                    // TODO: Implement merge mem later
-                }
-            }
-
-            auto old_rsp_ptr = std::dynamic_pointer_cast<Ptr>(start_type[rsp.hash()]);
-            auto new_rsp_ptr = std::dynamic_pointer_cast<Ptr>(end_type[rsp.hash()]);
-            assert(new_rsp_ptr != nullptr);
-            if (inst.is_push()) {
-                auto size = inst.mem_dereference_size() / 8;
-                assert(is_type_gp_register(inst.type(0)));
-                auto reg_idx = inst.get_operand<R>(0).hash();
-                if (start_type[reg_idx] == nullptr) {
-                    auto data = std::make_shared<Data>(size);
-                    data->taint(STaint(true));
-                    end_mem_type.write(*new_rsp_ptr, size, data);
-                } else {
-                    end_mem_type.write(*new_rsp_ptr, size, start_type[reg_idx]);
-                }
-            } else if (inst.is_pop()) {
-                auto size = inst.mem_dereference_size() / 8;
-                assert(is_type_gp_register(inst.type(0)));
-                auto reg_idx = inst.get_operand<R>(0).hash();
-                end_type[reg_idx] = start_mem_type.read(*old_rsp_ptr, size);
-            } else if (inst.is_mov()) {
-                std::shared_ptr<Data> src_type;
-                if (is_type_typical_memory(inst.type(1))) {
-                    auto ptr_type = std::dynamic_pointer_cast<Ptr>(code_type.get_op_type(start_type, inst, 1));
-                    if (ptr_type == nullptr) {
-                        cannot_handle.emplace(start, end);
-                        return;
-                    }
-                    src_type = start_mem_type.read(*ptr_type, inst.mem_dereference_size());
-                } else {
-                    src_type = code_type.get_op_type(start_type, inst, 1);
-                }
-                if (src_type == nullptr) {
-                    src_type = std::make_shared<Data>();
-                    src_type->taint(STaint(true));
-                }
-                if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
-                    end_type[dest_reg] = src_type->copy();
-                } else if (write_mem) {
-                    end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, src_type);
-                }
-            } else if (inst.is_lea()) {
-                assert(is_type_typical_memory(inst.type(1)));
-                auto src_type = code_type.get_op_type(start_type, inst, 1);
-                if (src_type == nullptr) {
-                    src_type = std::make_shared<Data>();
-                    src_type->taint(STaint(true));
-                }
-                if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
-                    end_type[dest_reg] = src_type->copy();
-                } else if (write_mem) {
-                    end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, src_type);
-                }
-            } else if (inst.is_xor_reg_reg()) {
-                assert(dest_reg != TOTAL_REG && dest_reg != rsp.hash());
-                end_type[dest_reg] = std::make_shared<Idx>(0);
-                end_type[dest_reg]->taint(STaint(false));
-            } else if (inst.is_sval_op()) {
-                SVal::MathOp op;
-                if (inst.is_add()) {
-                    op = SVal::ADD;
-                } else if (inst.is_sub()) {
-                    op = SVal::SUB;
-                } else if (inst.is_sal()) {
-                    op = SVal::SAL;
-                } else if (inst.is_sar()) {
-                    op = SVal::SAR;
-                } else {
-                    assert(false);
-                }
-                std::shared_ptr<Data> op_type[2];
-                STaint new_taint(false);
-                for (size_t k = 0; k < 2; k++) {
-                    if (is_type_typical_memory(inst.type(k))) {
-                        auto ptr_type = std::dynamic_pointer_cast<Ptr>(code_type.get_op_type(start_type, inst, k));
-                        if (ptr_type == nullptr) {
-                            cannot_handle.emplace(start, end);
-                            return;
-                        }
-                        op_type[k] = start_mem_type.read(*ptr_type, inst.mem_dereference_size());
-                    } else {
-                        op_type[k] = code_type.get_op_type(start_type, inst, k);
-                    }
-                    if (op_type[k] == nullptr) {
-                        op_type[k] = std::make_shared<Data>();
-                        op_type[k]->taint(STaint(true));
-                    }
-                    new_taint = new_taint | op_type[k]->taint();
-                }
-                auto dest_type_type = determine_data_type(op_type[0]);
-                auto src_type_type = determine_data_type(op_type[1]);
-                std::shared_ptr<Data> dest_type;
-                if (dest_type_type == PTR && src_type_type == IDX) {
-                    if (op == SVal::ADD || op == SVal::SUB) {
-                        dest_type =
-                                std::make_shared<Ptr>(
-                                        *(std::dynamic_pointer_cast<Ptr>(op_type[0])),
-                                        *(std::dynamic_pointer_cast<Idx>(op_type[1])),
-                                        op, dest_reg == rsp.hash());
-                    } else {
-                        std::cerr << "Error: apply op " << op << " to PTR" << std::endl;
-                    }
-                } else if (dest_type_type == IDX && src_type_type == IDX) {
-                    dest_type =
-                            std::make_shared<Idx>(
-                                    *(std::dynamic_pointer_cast<Idx>(op_type[0])),
-                                    *(std::dynamic_pointer_cast<Idx>(op_type[1])),
-                                    op);
-                } else {
-                    // TODO: Handle this later
-                    dest_type = std::make_shared<Data>();
-                }
-                dest_type->taint(new_taint);
-                if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
-                    end_type[dest_reg] = dest_type;
-                } else if (write_mem) {
-                    end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, dest_type);
-                }
+            if (!success) {
+                cannot_handle.emplace(start, end);
             }
         }
     };
+
+    bool inst_type_prop(uint64_t start, uint64_t end, bool merge_type) {
+        auto &last_inst = code[start];
+//        if (last_inst.is_cond_jump() && end != start + 1)
+
+        auto &start_type = type[start];
+        auto &end_type = type[end];
+        auto &start_mem_type = mem_type[start];
+        auto &end_mem_type = mem_type[end];
+
+        auto &inst = code[end];
+
+        // Find dest reg
+        uint64_t dest_reg = TOTAL_REG;
+        if (inst.arity() >= 1 && is_type_gp_register(inst.type(0)) && inst.maybe_write(0)) {
+            dest_reg = inst.get_operand<R>(0).hash();
+        }
+
+        // Find dest mem write
+        bool write_mem = false;
+        std::shared_ptr<Ptr> write_ptr;
+        if (inst.arity() >= 1 && is_type_typical_memory(inst.type(0)) && inst.maybe_write_memory()) {
+            write_ptr = std::dynamic_pointer_cast<Ptr>(get_op_type(start_type, inst, 0));
+            if (write_ptr == nullptr) {
+                return false;
+            }
+            write_mem = true;
+        }
+
+        // Unchanged reg propagate
+        for (size_t j = 0; j < TOTAL_REG; j++) {
+            if (j == dest_reg || j == rsp.hash()) continue;
+            auto &st = start_type[j];
+            auto &et = end_type[j];
+            if (st == nullptr) continue;
+            if (!merge_type) {
+                et = st->copy();
+            } else {
+                assert(et != nullptr);
+                auto new_taint = st->taint() | et->taint();
+                auto start_type_type = determine_data_type(start_type[j]);
+                auto end_type_type = determine_data_type(end_type[j]);
+                if (start_type_type == PTR) {
+                    if (end_type_type == IDX) {
+                        et = std::make_shared<Data>();
+                    } else {
+                        // TODO: implement merge ptr later
+                    }
+                } else if (start_type_type == IDX) {
+                    if (end_type_type == PTR) {
+                        et = std::make_shared<Data>();
+                    } else {
+                        // TODO: implement merge idx later
+                    }
+                }
+                et->taint(new_taint);
+            }
+        }
+        // Unchanged mem_propagate
+        if (!merge_type) {
+            end_mem_type = start_mem_type;
+        } else {
+            // TODO: Implement merge mem later
+        }
+
+        auto old_rsp_ptr = std::dynamic_pointer_cast<Ptr>(start_type[rsp.hash()]);
+        auto new_rsp_ptr = std::dynamic_pointer_cast<Ptr>(end_type[rsp.hash()]);
+        assert(new_rsp_ptr != nullptr);
+        if (inst.is_push()) {
+            auto size = inst.mem_dereference_size() / 8;
+            assert(is_type_gp_register(inst.type(0)));
+            auto reg_idx = inst.get_operand<R>(0).hash();
+            if (start_type[reg_idx] == nullptr) {
+                auto data = std::make_shared<Data>(size);
+                data->taint(STaint(true));
+                end_mem_type.write(*new_rsp_ptr, size, data);
+            } else {
+                end_mem_type.write(*new_rsp_ptr, size, start_type[reg_idx]);
+            }
+        } else if (inst.is_pop()) {
+            auto size = inst.mem_dereference_size() / 8;
+            assert(is_type_gp_register(inst.type(0)));
+            auto reg_idx = inst.get_operand<R>(0).hash();
+            end_type[reg_idx] = start_mem_type.read(*old_rsp_ptr, size);
+        } else if (inst.is_mov() || inst.is_movs()) {
+            std::shared_ptr<Data> src_type;
+            if (is_type_typical_memory(inst.type(1))) {
+                auto ptr_type = std::dynamic_pointer_cast<Ptr>(get_op_type(start_type, inst, 1));
+                if (ptr_type == nullptr) {
+                    return false;
+                }
+                src_type = start_mem_type.read(*ptr_type, inst.mem_dereference_size() / 8);
+            } else {
+                src_type = get_op_type(start_type, inst, 1);
+            }
+            if (src_type == nullptr) {
+                src_type = std::make_shared<Data>();
+                src_type->taint(STaint(true));
+            }
+            if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
+                end_type[dest_reg] = src_type->copy();
+            } else if (write_mem) {
+                end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, src_type);
+            }
+        } else if (inst.is_lea()) {
+            assert(is_type_typical_memory(inst.type(1)));
+            auto src_type = get_op_type(start_type, inst, 1);
+            if (src_type == nullptr) {
+                src_type = std::make_shared<Data>();
+                src_type->taint(STaint(true));
+            }
+            if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
+                end_type[dest_reg] = src_type->copy();
+            } else if (write_mem) {
+                end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, src_type);
+            }
+        } else if (inst.is_xor_reg_reg()) {
+            assert(dest_reg != TOTAL_REG && dest_reg != rsp.hash());
+            end_type[dest_reg] = std::make_shared<Idx>(0);
+            end_type[dest_reg]->taint(STaint(false));
+        } else if (inst.is_sval_op()) {
+            SVal::MathOp op;
+            if (inst.is_add()) {
+                op = SVal::ADD;
+            } else if (inst.is_sub()) {
+                op = SVal::SUB;
+            } else if (inst.is_sal()) {
+                op = SVal::SAL;
+            } else if (inst.is_sar()) {
+                op = SVal::SAR;
+            } else {
+                assert(false);
+            }
+            std::shared_ptr<Data> op_type[2];
+            STaint new_taint(false);
+            for (size_t k = 0; k < 2; k++) {
+                if (is_type_typical_memory(inst.type(k))) {
+                    auto ptr_type = std::dynamic_pointer_cast<Ptr>(get_op_type(start_type, inst, k));
+                    if (ptr_type == nullptr) {
+                        return false;
+                    }
+                    op_type[k] = start_mem_type.read(*ptr_type, inst.mem_dereference_size() / 8);
+                } else {
+                    op_type[k] = get_op_type(start_type, inst, k);
+                }
+                if (op_type[k] == nullptr) {
+                    op_type[k] = std::make_shared<Data>();
+                    op_type[k]->taint(STaint(true));
+                }
+                new_taint = new_taint | op_type[k]->taint();
+            }
+            auto dest_type_type = determine_data_type(op_type[0]);
+            auto src_type_type = determine_data_type(op_type[1]);
+            std::shared_ptr<Data> dest_type;
+            if (dest_type_type == PTR && src_type_type == IDX) {
+                if (op == SVal::ADD || op == SVal::SUB) {
+                    dest_type =
+                            std::make_shared<Ptr>(
+                                    *(std::dynamic_pointer_cast<Ptr>(op_type[0])),
+                                    *(std::dynamic_pointer_cast<Idx>(op_type[1])),
+                                    op, dest_reg == rsp.hash());
+                } else {
+                    std::cerr << "Error: apply op " << op << " to PTR" << std::endl;
+                }
+            } else if (dest_type_type == IDX && src_type_type == IDX) {
+                dest_type =
+                        std::make_shared<Idx>(
+                                *(std::dynamic_pointer_cast<Idx>(op_type[0])),
+                                *(std::dynamic_pointer_cast<Idx>(op_type[1])),
+                                op);
+            } else {
+                // TODO: Handle this later
+                dest_type = std::make_shared<Data>();
+            }
+            dest_type->taint(new_taint);
+            if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
+                end_type[dest_reg] = dest_type;
+            } else if (write_mem) {
+                end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, dest_type);
+            }
+        } else {
+            std::vector<std::shared_ptr<Data>> op_type(inst.arity());
+            STaint new_taint(false);
+            for (size_t k = 0; k < inst.arity(); k++) {
+                if (is_type_typical_memory(inst.type(k))) {
+                    auto ptr_type = std::dynamic_pointer_cast<Ptr>(get_op_type(start_type, inst, k));
+                    if (ptr_type == nullptr) {
+                        return false;
+                    }
+                    op_type[k] = start_mem_type.read(*ptr_type, inst.mem_dereference_size() / 8);
+                } else {
+                    op_type[k] = get_op_type(start_type, inst, k);
+                }
+                if (op_type[k] == nullptr) {
+                    op_type[k] = std::make_shared<Data>();
+                    op_type[k]->taint(STaint(true));
+                }
+                if (inst.maybe_read(k)) {
+                    new_taint = new_taint | op_type[k]->taint();
+                }
+            }
+            auto dest_type = std::make_shared<Data>();
+            dest_type->taint(new_taint);
+            if (dest_reg != TOTAL_REG && dest_reg != rsp.hash()) {
+                end_type[dest_reg] = dest_type;
+            } else if (write_mem) {
+                end_mem_type.write(*write_ptr, inst.mem_dereference_size() / 8, dest_type);
+            }
+        }
+        return true;
+    }
 
     class BFSVisitor : public boost::default_bfs_visitor {
     public:
@@ -888,12 +923,13 @@ public:
                     auto &mem_op = curr_inst.get_operand<Mem>(0);
                     if (mem_op.contains_base() && mem_op.get_base().hash() == rsp.hash() && !mem_op.contains_index() && !mem_op.get_disp().is_label()) {
                         auto d = (int32_t)(mem_op.get_disp() & 0x00000000ffffffff);
-                        curr_write_sval = (*last_rsp_type + d).get_range(curr_inst.mem_dereference_size());
+                        curr_write_sval = (*last_rsp_type + d).get_range(curr_inst.mem_dereference_size() / 8);
                         curr_write_mem = true;
                     }
                 }
 
                 // Bwd propagate types of reg that is not changed by curr_inst
+                // NOTE: Maybe we can also propagate types that is changed by curr_inst and overwrite it later.
                 for (size_t j = 0; j < TOTAL_REG; j++) {
                     if (j == dest_reg || j == rsp.hash()) continue;
                     auto curr_type_type = determine_data_type(curr_type[j]);
@@ -914,11 +950,7 @@ public:
                 }
 
                 // Bwd propagate types of stack (spill) slot that is not changed by curr_inst
-                for (auto &a : curr_mem_type) {
-                    if (!(curr_write_mem && a.first.first == STACK_ID && a.first.second == curr_write_sval)) {
-                        last_mem_type.write(Ptr(a.first.first, a.first.second, true), 0, a.second);
-                    }
-                }
+                last_mem_type = curr_mem_type;
 
 
                 // Bwd propagate types of dest reg
@@ -967,7 +999,7 @@ public:
                             if (mem_op.contains_base() && mem_op.get_base().hash() == rsp.hash() &&
                                 !mem_op.contains_index() && !mem_op.get_disp().is_label()) {
                                 auto d = (int32_t)(mem_op.get_disp() & 0x00000000ffffffff);
-                                mem_prop_src.emplace_back((*last_rsp_type + d).get_range(curr_inst.mem_dereference_size()), operand_type1);
+                                mem_prop_src.emplace_back((*last_rsp_type + d).get_range(curr_inst.mem_dereference_size() / 8), operand_type1);
                             }
                         }
                         // TODO: Any other cases?
@@ -1034,7 +1066,7 @@ public:
                     auto &mem_op = curr_inst.get_operand<Mem>(0);
                     if (mem_op.contains_base() && mem_op.get_base().hash() == rsp.hash() && !mem_op.contains_index() && !mem_op.get_disp().is_label()) {
                         auto d = (int32_t)(mem_op.get_disp() & 0x00000000ffffffff);
-                        curr_write_sval = (*last_rsp_type + d).get_range(curr_inst.mem_dereference_size());
+                        curr_write_sval = (*last_rsp_type + d).get_range(curr_inst.mem_dereference_size() / 8);
                         curr_write_mem = true;
                     }
                 }
@@ -1060,11 +1092,7 @@ public:
                 }
 
                 // Fwd propagate types of stack (spill) slot that is not changed by curr_int
-                for (auto &a : last_mem_type) {
-                    if (!(curr_write_mem && a.first.first == STACK_ID && a.first.second == curr_write_sval)) {
-                        curr_mem_type.write(Ptr(a.first.first, a.first.second, true), 0, a.second);
-                    }
-                }
+                curr_mem_type = last_mem_type;
 
                 // Fwd propagate of dest reg
                 if ((dest_reg != TOTAL_REG && dest_reg != rsp.hash()) || curr_write_mem) {
@@ -1098,7 +1126,7 @@ public:
                                 if (mem_op.contains_base() && mem_op.get_base().hash() == rsp.hash() &&
                                     !mem_op.contains_index() && !mem_op.get_disp().is_label()) {
                                     auto d = (int32_t)(mem_op.get_disp() & 0x00000000ffffffff);
-                                    auto ptr = Ptr(STACK_ID, (*last_rsp_type + d).get_range(curr_inst.mem_dereference_size()), true);
+                                    auto ptr = Ptr(STACK_ID, (*last_rsp_type + d).get_range(curr_inst.mem_dereference_size() / 8), true);
                                     operand_type[k] = determine_data_type(last_mem_type.read(ptr, 0));
                                 }
                             } else if (is_type_immediate(curr_inst.type(k))) {
@@ -1294,13 +1322,17 @@ public:
                 auto &label = imm_op.get_text();
                 int offset = imm_op.offset();
                 auto obj_id = mem.get_var_hash(label);
-                return std::make_shared<Ptr>(obj_id, offset, false);
+                auto result = std::make_shared<Ptr>(obj_id, offset, false);
+                result->taint(STaint(false));
+                return result;
             } else {
                 // NOTE: This is copied from x64asm code to get imm with correct sign!!!
                 uint16_t w = bit_width_of_type(inst.type(op_idx));
                 auto se_bits = (GroupOffset) imm_op.hash();
                 if (w != 64) se_bits = (se_bits << (64-w)) >> (64-w);
-                return std::make_shared<Idx>(se_bits);
+                auto result = std::make_shared<Idx>(se_bits);
+                result->taint(STaint(false));
+                return result;
             }
         } else if (is_type_typical_memory(inst_op_type)) {
             auto &mem_op = inst.get_operand<Mem>(op_idx);
@@ -1544,6 +1576,7 @@ public:
         }
     }
 
+    /** (Hopefuly) finalize types at each label. */
     void fine_type_prop() {
         assert(!code.empty());
         assert(!type.empty());
@@ -1551,11 +1584,43 @@ public:
         TypePropBFSVisitor visitor(*this, cannot_handle);
         boost::breadth_first_search(control_flow_graph, 0, boost::visitor(visitor));
         if (!cannot_handle.empty()) {
-            std::cerr << "Error: Init rsp cannot handle the following insts:" << std::endl;
+            std::cerr << "Error: fine_type_prop cannot handle the following insts:" << std::endl;
             for (auto i : cannot_handle) {
-                std::cerr << code[i.first] << "\t" << code[i.second] << std::endl;
+                std::cerr << code[i.first] << "->" << code[i.second] << std::endl;
             }
-            std::cerr << "Init rsp cannot handle end." << std::endl;
+            std::cerr << "fine_type_prop cannot handle end." << std::endl;
+        }
+    }
+
+    /** After type of labels are determined, update type of insts inside each block. */
+    void fine_type_bb_prop() {
+        for (size_t i = 1; i < code.size(); i++) {
+            auto &inst = code[i];
+            // We do not update label type here.
+            if (inst.is_label_defn()) continue;
+
+            inst_type_prop(i - 1, i, false);
+
+            if (inst.is_any_jump()) {
+                auto &target = inst.get_operand<Label>(0).get_text();
+                auto it = label_map.find(target);
+                assert(it != label_map.end());
+                auto &jump_type = type[i];
+                auto &jump_mem_type = mem_type[i];
+                auto target_idx = it->second;
+                auto &target_type = type[target_idx];
+                auto &target_mem_type = mem_type[target_idx];
+                // Type check at branch -> label
+                for (size_t j = 0; j < TOTAL_REG; j++) {
+                    if (target_type[j] == nullptr) continue;
+                    if (!target_type[j]->cover(jump_type[j])) {
+                        std::cerr << "Type check fail at " << inst << " reg " << r64s[j] << std::endl;
+                    }
+                }
+                if (!target_mem_type.cover(jump_mem_type)) {
+                    std::cerr << "Type check fail at " << inst << std::endl;
+                }
+            }
         }
     }
 

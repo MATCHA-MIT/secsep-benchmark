@@ -58,6 +58,7 @@ int main() {
     salsa20_block_type.mem.write_mem(std::cout);
 
     salsa20_block_type.fine_type_prop();
+    salsa20_block_type.fine_type_bb_prop();
 
 //    salsa20_block_type.gen_type();
 //    salsa20_block_type.gen_all_loop_invariance();

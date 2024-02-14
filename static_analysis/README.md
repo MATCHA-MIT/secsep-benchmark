@@ -79,6 +79,11 @@ Ideally, we expect each pointer can only be used to access a single data object,
    * 
 6. Fine type propagation with full data flow tracking.
 
+Problem: Currently my design cannot track relation between two variables.
+For example, if b = 4a and later we know a = 0, we cannot derive b = 0 from this.
+On the contrary, if we introduce pure symbolic variables and add constraints on it,
+we may solve this problem!!!
+
 ### Determine Function Parameters
 The following functions are used to determine function parameters that are pointers to initialize memory objects (not all parameters):
 ```c++

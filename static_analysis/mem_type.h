@@ -11,7 +11,7 @@
 
 class MemTypeMap : public std::map<std::pair<GroupKey, SVal>, std::shared_ptr<Data>> {
     template<class Test>
-    auto where(Test &&test) -> std::vector<std::pair<GroupKey, SVal>> {
+    auto where(Test &&test) const -> std::vector<std::pair<GroupKey, SVal>> {
         std::vector<std::pair<GroupKey, SVal>> ret;
         for (auto &&a : *this) {
             if (test(a.first)) ret.emplace_back(a.first);
@@ -19,17 +19,7 @@ class MemTypeMap : public std::map<std::pair<GroupKey, SVal>, std::shared_ptr<Da
         return ret;
     }
 
-public:
-    MemTypeMap() = default;
-    MemTypeMap(const MemTypeMap &other) = default;
-
-    // NOTE: For MemTypeMap, we assume that any two keys do not overlap each other!
-    // TODO: Maybe handle some ignored cases with symbolic values later.
-
-    std::shared_ptr<Data> read(const Ptr &ptr, GroupOffset size) {
-        // Return nullptr if our analysis failed.
-        auto obj_id = ptr.obj_id();
-        auto access_range = ptr.get_range(size);
+    [[nodiscard]] std::shared_ptr<Data> read(GroupKey obj_id, const SVal &access_range, GroupOffset size) const {
         auto overlap_key_vec = where([&](auto&& x){
             return x.first == obj_id && x.second.overlap(access_range);
         });
@@ -85,6 +75,20 @@ public:
         auto t = std::make_shared<Data>(size);
         t->taint(taint);
         return t;
+    }
+
+public:
+    MemTypeMap() = default;
+    MemTypeMap(const MemTypeMap &other) = default;
+
+    // NOTE: For MemTypeMap, we assume that any two keys do not overlap each other!
+    // TODO: Maybe handle some ignored cases with symbolic values later.
+
+    [[nodiscard]] std::shared_ptr<Data> read(const Ptr &ptr, GroupOffset size) const {
+        // Return nullptr if our analysis failed.
+        auto obj_id = ptr.obj_id();
+        auto access_range = ptr.get_range(size);
+        return read(obj_id, access_range, size);
     }
 
     bool write(const Ptr &ptr, GroupOffset size, const std::shared_ptr<Data> &write_type) {
@@ -164,6 +168,16 @@ public:
         }
     }
 
+    /** Return true if this covers other. */
+    bool cover(MemTypeMap &other) {
+        bool c = true;
+        for (auto &a : *this) {
+            auto other_type = other.read(a.first.first, a.first.second, 0);
+            if (!a.second->cover(other_type)) c = false;
+        }
+        return c;
+    }
+
     std::ostream &write_mem(std::ostream &os) const {
         std::map<GroupKey, std::map<SVal, DataType>> print_map;
         for (auto &a : *this) {
@@ -181,7 +195,7 @@ public:
             else f = true;
             os << a.first << ":";
             for (auto &b : a.second) {
-                os << " " << b.second << b.first;
+                os << " " << b.first << b.second;
             }
         }
         os << "}";
