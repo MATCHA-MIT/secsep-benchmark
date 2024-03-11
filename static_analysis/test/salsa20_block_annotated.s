@@ -1,7 +1,7 @@
 salsa20_block:
 # Variables in the function:
 #     Taint variables: t1, t2, t3, t4, t5, t6
-#     Value variables:
+#     Type variables: alpha
 .LFB3:
 # Type at .LFB3
 # Reg Type: {
@@ -12,7 +12,8 @@ salsa20_block:
 #     rsi: ptr(5, 0, t3),
 #     rdi: ptr(6, 0, t4)
 #     }
-# Other registers are uninitialized, and we do not allow read uninitialized reg.
+# Other registers are uninitialized, and we should not allow read uninitialized reg.
+# But for verification, you may just consider types not mentioned as data(T).
 # Mem Type: {
 #     (1, -8, 8): alpha
 #     (1, -136, 64): data(UT),
@@ -45,7 +46,7 @@ salsa20_block:
 # Type at .L7
 # Reg Type: {
 #     rax: idx([0, 64), UT),
-#     rbx: ptr(6, 0, t2),
+#     rbx: ptr(6, 0, t4),
 #     rsp: ptr(1, -136, UT),
 #     }
 # Mem Type: {
