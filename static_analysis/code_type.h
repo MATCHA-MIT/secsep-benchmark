@@ -1240,9 +1240,14 @@ public:
             if (init_type_type == PTR) {
                 auto key = mem.add_group();
                 auto success = i_type->update_ptr(key, 0, false);
+                i_type->taint(STaint(true, true));
                 assert(success);
             } else if (init_type_type == IDX) {
                 i_type = std::make_shared<Idx>(SVal(0, true));
+                i_type->taint(STaint(true, true));
+            } else {
+                i_type = std::make_shared<Data>();
+                i_type->taint(STaint(true, true));
             }
         }
         for (auto &a : init_mem_type) {
