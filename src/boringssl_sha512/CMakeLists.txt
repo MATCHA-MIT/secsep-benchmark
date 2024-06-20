@@ -15,3 +15,10 @@ setup_bench(
         ""
         "${CMAKE_SOURCE_DIR}/third_party/valgrind/include"
 )
+
+setup_bench(
+    "novec"
+    "-fno-stack-protector -fno-tree-vectorize -mno-avx -mno-avx2 -mno-avx512f -mno-mmx -mno-sse2"
+    ""
+    "${CMAKE_SOURCE_DIR}/third_party/valgrind/include"
+)
