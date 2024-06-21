@@ -176,15 +176,15 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX_PRIM *sha, 
 
     p[n] = 0x80;  // There always is a room for one
     n++;
-    if (n > (sizeof(sha_p) - 16)) {
-        OPENSSL_memset(p + n, 0, sizeof(sha_p) - n);
+    if (n > (sizeof(SHA512_CTX_P) - 16)) {
+        OPENSSL_memset(p + n, 0, sizeof(SHA512_CTX_P) - n);
         n = 0;
         sha512_block_data_order(sha_h, p, 1);
     }
 
-    OPENSSL_memset(p + n, 0, sizeof(sha_p) - 16 - n);
-    CRYPTO_store_u64_be(p + sizeof(sha_p) - 16, sha->Nh);
-    CRYPTO_store_u64_be(p + sizeof(sha_p) - 8, sha->Nl);
+    OPENSSL_memset(p + n, 0, sizeof(SHA512_CTX_P) - 16 - n);
+    CRYPTO_store_u64_be(p + sizeof(SHA512_CTX_P) - 16, sha->Nh);
+    CRYPTO_store_u64_be(p + sizeof(SHA512_CTX_P) - 8, sha->Nl);
 
     sha512_block_data_order(sha_h, p, 1);
 

@@ -276,4 +276,6 @@ int main() {
         SHA512_Update(&ctx, message, len);
         SHA512_Final(out, &ctx);
     }
+
+    return 0;
 }
