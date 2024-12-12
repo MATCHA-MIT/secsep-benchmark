@@ -210,7 +210,7 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
         return 0;
     }
 
-    assert(md_len % 8 == 0);
+//    assert(md_len % 8 == 0);
     const size_t out_words = md_len / 8;
     for (size_t i = 0; i < out_words; i++) {
         CRYPTO_store_u64_be(out, sha->h[i]);
@@ -230,6 +230,7 @@ int SHA512_Final(uint8_t out[SHA512_DIGEST_LENGTH], SHA512_CTX *sha) {
     return sha512_final_impl(out, sha->md_len, sha);
 }
 
+__attribute__((noinline))
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
     SHA512_CTX ctx;
@@ -267,15 +268,15 @@ int main() {
     len = sizeof(message);
 
     // If call SHA512 directly, too many subfunctions becomes inline.
-//    SHA512(message, sizeof(message), out);
+    SHA512(message, sizeof(message), out);
 
-    SHA512_CTX ctx;
-
-    for (int i = 0; i < 10; i++) {
-        SHA512_Init(&ctx);
-        SHA512_Update(&ctx, message, len);
-        SHA512_Final(out, &ctx);
-    }
+//    SHA512_CTX ctx;
+//
+//    for (int i = 0; i < 10; i++) {
+//        SHA512_Init(&ctx);
+//        SHA512_Update(&ctx, message, len);
+//        SHA512_Final(out, &ctx);
+//    }
 
     return 0;
 }
