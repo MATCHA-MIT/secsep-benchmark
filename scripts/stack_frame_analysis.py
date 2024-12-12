@@ -24,7 +24,7 @@ def analyze_one_file(
 
     to_binary = [clang_str] + include_para + [
         optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
-        "-mllvm", "-debug-pass=Structure",
+        # "-mllvm", "-debug-pass=Structure",
         str(src_path),
         "-o", str(output_dir / f"{name}")
     ]
@@ -44,6 +44,7 @@ def analyze_one_file(
 
     get_asm = [clang_str] + include_para + [
         optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
+        # "-g",
         "-S",
         str(src_path),
         "-o", str(output_dir / f"{name}.s")
@@ -103,41 +104,45 @@ def parse_one_result_file(
 
 
 def main():
-    # analyze_one_file(
-    #     func_list=[
-    #         "sha512_block_data_order",
-    #         # "SHA512_Update",
-    #     ],
-    #     src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain_pub_stack.c"),
-    #     output_dir=(analysis_dir / "boringssl_sha512"),
-    #     include_dirs=[
-    #         proj_dir / "src" / "boringssl_sha512",
-    #         # boringssl_dir / "src" / "include",
-    #         # boringssl_dir / "src" / "crypto",
-    #         lib_dir / "valgrind" / "include"
-    #     ],
-    #     clang_str="clang",
-    #     llc_str="llc"
-    # )
-
     analyze_one_file(
         func_list=[
-            # "sc_muladd",
-            "x25519_sc_reduce",
-            "ED25519_sign",
+            "sha512_block_data_order",
+            "SHA512_Final",
+            "SHA512",
+            "main",
         ],
-        src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain.c"),
-        output_dir=(analysis_dir / "boringssl_ed25519"),
+        src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain.c"),
+        output_dir=(analysis_dir / "boringssl_sha512"),
         include_dirs=[
-            proj_dir / "src" / "boringssl_ed25519",
-            boringssl_dir / "src" / "include",
-            boringssl_dir / "src" / "crypto",
+            proj_dir / "src" / "boringssl_sha512",
+            # boringssl_dir / "src" / "include",
+            # boringssl_dir / "src" / "crypto",
             lib_dir / "valgrind" / "include"
         ],
         clang_str="clang",
         llc_str="llc",
-        optimize_option="-O1",
+        optimize_option="-O3",
     )
+
+    # analyze_one_file(
+    #     func_list=[
+    #         # "sc_muladd",
+    #         "SHA512_Init",
+    #         "SHA512_Update",
+    #         "ED25519_sign",
+    #     ],
+    #     src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain.c"),
+    #     output_dir=(analysis_dir / "boringssl_ed25519"),
+    #     include_dirs=[
+    #         proj_dir / "src" / "boringssl_ed25519",
+    #         boringssl_dir / "src" / "include",
+    #         boringssl_dir / "src" / "crypto",
+    #         lib_dir / "valgrind" / "include"
+    #     ],
+    #     clang_str="clang",
+    #     llc_str="llc",
+    #     optimize_option="-O3",
+    # )
 
     # analyze_one_file(
     #     func_list=[
