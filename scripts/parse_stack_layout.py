@@ -48,7 +48,7 @@ def parse_one_line(lines: list, special_struct_map: dict):
                 curr_stack.reverse()
                 print(len(curr_stack))
                 stack_str_list = resolve_one_func_stack(curr_stack, special_struct_map)
-                result.append(f"\t({curr_func}\n\t\t({'\n\t\t\t'.join(stack_str_list)}))\n")
+                result.append("\t({}\n\t\t({}))\n".format(curr_func, '\n\t\t\t'.join(stack_str_list)))
                 # result[curr_func] = curr_stack
             curr_func = func_match.group(1)
             curr_stack = [ (0, "Other", 8) ]
@@ -58,11 +58,11 @@ def parse_one_line(lines: list, special_struct_map: dict):
                 continue
             # off, type, size
             # print((int(x.group(1)), x.group(2), int(x.group(3))))
-            curr_stack.append((int(x.group(1)), x.group(2), int(x.group(3))))
+            curr_stack.append((int(x.group(1)), x.group(2), int(x.group(4))))
     if curr_func is not None:
         curr_stack.reverse()
         stack_str_list = resolve_one_func_stack(curr_stack, special_struct_map)
-        result.append(f"\t({curr_func}\n\t\t({'\n\t\t\t'.join(stack_str_list)}))\n")
+        result.append("\t({}\n\t\t({}))\n".format(curr_func, '\n\t\t\t'.join(stack_str_list)))
     return result
 
 
