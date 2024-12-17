@@ -1,6 +1,9 @@
 //
 // Created by Shixin Song on 2023/12/22.
 //
+
+#define NDEBUG
+
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -210,7 +213,7 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
         return 0;
     }
 
-//    assert(md_len % 8 == 0);
+    assert(md_len % 8 == 0);
     const size_t out_words = md_len / 8;
     for (size_t i = 0; i < out_words; i++) {
         CRYPTO_store_u64_be(out, sha->h[i]);
