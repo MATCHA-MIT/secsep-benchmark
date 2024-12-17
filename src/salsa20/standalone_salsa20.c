@@ -91,7 +91,7 @@ uint8_t key[32] = {
         7, 6, 5, 4, 3, 2, 1, 8
 };
 uint64_t nonce = 0;
-uint8_t msg[64] = {
+uint8_t msg[128] = {
         8, 1, 2, 3, 4, 5, 6, 7,
         7, 6, 5, 4, 3, 2, 1, 8,
         8, 1, 2, 3, 4, 5, 6, 7,
@@ -99,7 +99,15 @@ uint8_t msg[64] = {
         8, 1, 2, 3, 4, 5, 6, 7,
         7, 6, 5, 4, 3, 2, 1, 8,
         8, 1, 2, 3, 4, 5, 6, 7,
-        7, 6, 5, 4, 3, 2, 1, 8
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
+        8, 1, 2, 3, 4, 5, 6, 7,
+        7, 6, 5, 4, 3, 2, 1, 8,
 };
 
 void _start() {
@@ -109,7 +117,7 @@ void _start() {
     VALGRIND_MAKE_MEM_UNDEFINED(msg, sizeof(msg)); // Should be source of taint, right?
 
     for (int t = 0; t < 50; t++)
-	    salsa20(msg, sizeof(msg), key, nonce);
+	    salsa20(msg, sizeof(msg) - t, key, nonce);
 
     __asm__ volatile("movl $60, %%eax\n"
                      "xorl %%edi, %%edi\n"
