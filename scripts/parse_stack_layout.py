@@ -66,13 +66,7 @@ def parse_one_line(lines: list, special_struct_map: dict):
     return result
 
 
-def main():
-    special_struct_map = {
-        216: [64, 8, 8, 128, 4, 4]
-    }
-
-    bench_dir = "boringssl_sha512"
-    bench_name = "bench_sha512_plain"
+def gen(special_struct_map, bench_dir, bench_name):
     input_path = analysis_dir / bench_dir / f"{bench_name}.log"
     output_path = root_dir / "sechw-const-time-type" / "out" / f"{bench_name}.stack_layout"
     with input_path.open() as input_file:
@@ -85,4 +79,14 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    gen({}, "salsa20", "standalone_salsa20")
+
+    gen({
+        216: [64, 8, 8, 128, 4, 4]
+    }, "boringssl_sha512", "bench_sha512_plain")
+
+    gen({
+        216: [64, 8, 8, 128, 4, 4],
+        160: [40, 40, 40, 40],
+        120: [40, 40, 40],
+    }, "boringssl_ed25519", "bench_ed25519_plain")

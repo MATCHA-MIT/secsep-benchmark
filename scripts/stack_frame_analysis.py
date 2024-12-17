@@ -124,25 +124,39 @@ def main():
         optimize_option="-O3",
     )
 
-    # analyze_one_file(
-    #     func_list=[
-    #         # "sc_muladd",
-    #         "SHA512_Init",
-    #         "SHA512_Update",
-    #         "ED25519_sign",
-    #     ],
-    #     src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain.c"),
-    #     output_dir=(analysis_dir / "boringssl_ed25519"),
-    #     include_dirs=[
-    #         proj_dir / "src" / "boringssl_ed25519",
-    #         boringssl_dir / "src" / "include",
-    #         boringssl_dir / "src" / "crypto",
-    #         lib_dir / "valgrind" / "include"
-    #     ],
-    #     clang_str="clang",
-    #     llc_str="llc",
-    #     optimize_option="-O3",
-    # )
+    analyze_one_file(
+        func_list=[
+            "SHA512_Init",
+            "SHA512_Final",
+            "OPENSSL_cleanse",
+            "x25519_ge_p1p1_to_p2",
+            "x25519_ge_p1p1_to_p3",
+            "CRYPTO_memcmp",
+            "SHA512_Update",
+            "sha512_block_data_order",
+            "SHA512",
+            "x25519_sc_reduce",
+            "x25519_ge_scalarmult_base",
+            "table_select",
+            "ge_madd",
+            "ge_p2_dbl",
+            "ED25519_sign",
+            "main",
+            "fe_mul_impl",
+            "fe_tobytes",
+        ],
+        src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain.c"),
+        output_dir=(analysis_dir / "boringssl_ed25519"),
+        include_dirs=[
+            proj_dir / "src" / "boringssl_ed25519",
+            boringssl_dir / "src" / "include",
+            boringssl_dir / "src" / "crypto",
+            lib_dir / "valgrind" / "include"
+        ],
+        clang_str="clang",
+        llc_str="llc",
+        optimize_option="-O3",
+    )
 
     # analyze_one_file(
     #     func_list=[
@@ -159,6 +173,24 @@ def main():
     #     clang_str="clang",
     #     llc_str="llc"
     # )
+
+    analyze_one_file(
+        func_list=[
+            "salsa20_words",
+            "salsa20_block",
+            "salsa20",
+            "_start"
+        ],
+        src_path=(proj_dir / "src" / "salsa20" / "standalone_salsa20.c"),
+        output_dir=(analysis_dir / "salsa20"),
+        include_dirs=[
+            proj_dir / "src" / "salsa20",
+            lib_dir / "valgrind" / "include"
+        ],
+        clang_str="clang",
+        llc_str="llc",
+        optimize_option="-O3",
+    )
 
 
 if __name__ == '__main__':

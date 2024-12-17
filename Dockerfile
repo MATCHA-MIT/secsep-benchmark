@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM silkeh/clang:latest
+FROM silkeh/clang:16
 
 RUN --mount=type=cache,target=/var/cache/apt \
     apt-get update && \

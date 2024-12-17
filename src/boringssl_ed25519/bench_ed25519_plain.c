@@ -1,6 +1,8 @@
 //
 // Created by Shixin Song on 2023/12/22.
 //
+#define NDEBUG
+
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
