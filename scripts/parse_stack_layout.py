@@ -79,7 +79,9 @@ def gen(special_struct_map, bench_dir, bench_name):
 
 
 if __name__ == '__main__':
-    gen({}, "salsa20", "standalone_salsa20")
+    gen({
+        48: [8, 8, 8, 8, 8, 8]
+    }, "salsa20", "standalone_salsa20")
 
     gen({
         216: [64, 8, 8, 128, 4, 4]

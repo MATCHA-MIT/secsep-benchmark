@@ -23,7 +23,7 @@ def analyze_one_file(
     include_para = list(map(lambda x: f"-I{x}", include_dirs))
 
     to_binary = [clang_str] + include_para + [
-        optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
+        optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables", "-fno-optimize-sibling-calls",
         # "-mllvm", "-debug-pass=Structure",
         str(src_path),
         "-o", str(output_dir / f"{name}")
@@ -43,7 +43,7 @@ def analyze_one_file(
         )
 
     get_asm = [clang_str] + include_para + [
-        optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
+        optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables", "-fno-optimize-sibling-calls",
         # "-g",
         "-S",
         str(src_path),
@@ -53,7 +53,7 @@ def analyze_one_file(
     subprocess.run(get_asm, shell=False)
 
     emit_llvm = [clang_str] + include_para + [
-        optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables",
+        optimize_option, "-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables", "-fno-optimize-sibling-calls",
         "-S", "-emit-llvm",
         str(src_path),
         "-o", str(output_dir / f"{name}.ll")
