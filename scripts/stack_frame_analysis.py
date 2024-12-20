@@ -158,6 +158,41 @@ def main():
         optimize_option="-O3",
     )
 
+    analyze_one_file(
+        func_list=[
+            "SHA512_Init",
+            "SHA512_Final",
+            "OPENSSL_cleanse",
+            "x25519_ge_p1p1_to_p2",
+            "x25519_ge_p1p1_to_p3",
+            "CRYPTO_memcmp",
+            "SHA512_Update",
+            "sha512_block_data_order",
+            "SHA512",
+            "x25519_sc_reduce",
+            "x25519_ge_scalarmult_base",
+            "table_select",
+            "ge_madd",
+            "ge_p2_dbl",
+            "sc_muladd",
+            "ED25519_sign",
+            "fe_mul_impl",
+            "fe_tobytes",
+            "main",
+        ],
+        src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain_noinline.c"),
+        output_dir=(analysis_dir / "boringssl_ed25519"),
+        include_dirs=[
+            proj_dir / "src" / "boringssl_ed25519",
+            boringssl_dir / "src" / "include",
+            boringssl_dir / "src" / "crypto",
+            lib_dir / "valgrind" / "include"
+        ],
+        clang_str="clang",
+        llc_str="llc",
+        optimize_option="-O3",
+    )
+
     # analyze_one_file(
     #     func_list=[
     #         "x25519_ge_scalarmult",
