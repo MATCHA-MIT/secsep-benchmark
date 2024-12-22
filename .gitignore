@@ -1,6 +1,7 @@
 .vscode/
 build/
 out/
+compiler_pass/
 
 .idea
 

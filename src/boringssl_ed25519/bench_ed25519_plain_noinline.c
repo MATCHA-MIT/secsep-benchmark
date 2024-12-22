@@ -1252,6 +1252,7 @@ static void ge_p3_dbl(ge_p1p1 *r, const ge_p3 *p) {
     ge_p2_dbl(r, &q);
 }
 
+NOINLINE
 static void ge_p3_tobytes(uint8_t s[32], const ge_p3 *h) {
     fe recip;
     fe x;

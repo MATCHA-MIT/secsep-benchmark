@@ -174,6 +174,7 @@ def main():
             "table_select",
             "ge_madd",
             "ge_p2_dbl",
+            "ge_p3_tobytes",
             "sc_muladd",
             "ED25519_sign",
             "fe_mul_impl",
@@ -227,6 +228,23 @@ def main():
         optimize_option="-O3",
     )
 
+    analyze_one_file(
+        func_list=[
+            "salsa20_words",
+            "salsa20_block",
+            "salsa20",
+            "_start"
+        ],
+        src_path=(proj_dir / "src" / "salsa20" / "standalone_salsa20_noinline.c"),
+        output_dir=(analysis_dir / "salsa20"),
+        include_dirs=[
+            proj_dir / "src" / "salsa20",
+            lib_dir / "valgrind" / "include"
+        ],
+        clang_str="clang",
+        llc_str="llc",
+        optimize_option="-O3",
+    )
 
 if __name__ == '__main__':
     main()
