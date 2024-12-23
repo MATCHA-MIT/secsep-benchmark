@@ -183,7 +183,6 @@ def main():
             "fe_mul_ttt_self1",
             "fe_tobytes",
             "main",
-            "ge_p3_tobytes",
         ],
         src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain_noinline.c"),
         output_dir=(analysis_dir / "boringssl_ed25519"),
