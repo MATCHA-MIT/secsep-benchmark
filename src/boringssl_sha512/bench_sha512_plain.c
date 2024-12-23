@@ -271,7 +271,9 @@ int main() {
     len = sizeof(message);
 
     // If call SHA512 directly, too many subfunctions becomes inline.
-    SHA512(message, sizeof(message), out);
+    for (int t = 0; t < 50; t++) {
+        SHA512(message, sizeof(message) - t, out);
+    }
 
 //    SHA512_CTX ctx;
 //
