@@ -1069,50 +1069,50 @@ static void fe_loose_invert(fe *out, const fe_loose *z) {
     fe_sq_tl(&t0, z);
     fe_sq_tt(&t1, &t0);
     for (i = 1; i < 2; ++i) {
-        fe_sq_tt(&t1, &t1);
+        fe_sq_tt_self(&t1); // fe_sq_tt(&t1, &t1);
     }
-    fe_mul_tlt(&t1, z, &t1);
-    fe_mul_ttt(&t0, &t0, &t1);
+    fe_mul_tlt_self2(&t1, z); // fe_mul_tlt(&t1, z, &t1);
+    fe_mul_ttt_self1(&t0, &t1); // fe_mul_ttt(&t0, &t0, &t1);
     fe_sq_tt(&t2, &t0);
-    fe_mul_ttt(&t1, &t1, &t2);
+    fe_mul_ttt_self1(&t1, &t2); // fe_mul_ttt(&t1, &t1, &t2);
     fe_sq_tt(&t2, &t1);
     for (i = 1; i < 5; ++i) {
-        fe_sq_tt(&t2, &t2);
+        fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     }
-    fe_mul_ttt(&t1, &t2, &t1);
+    fe_mul_ttt_self2(&t1, &t2); // fe_mul_ttt(&t1, &t2, &t1);
     fe_sq_tt(&t2, &t1);
     for (i = 1; i < 10; ++i) {
-        fe_sq_tt(&t2, &t2);
+        fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     }
-    fe_mul_ttt(&t2, &t2, &t1);
+    fe_mul_ttt_self1(&t2, &t1); // fe_mul_ttt(&t2, &t2, &t1);
     fe_sq_tt(&t3, &t2);
     for (i = 1; i < 20; ++i) {
-        fe_sq_tt(&t3, &t3);
+        fe_sq_tt_self(&t3); // fe_sq_tt(&t3, &t3);
     }
-    fe_mul_ttt(&t2, &t3, &t2);
-    fe_sq_tt(&t2, &t2);
+    fe_mul_ttt_self2(&t2, &t3); // fe_mul_ttt(&t2, &t3, &t2);
+    fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     for (i = 1; i < 10; ++i) {
-        fe_sq_tt(&t2, &t2);
+        fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     }
-    fe_mul_ttt(&t1, &t2, &t1);
+    fe_mul_ttt_self2(&t1, &t2); // fe_mul_ttt(&t1, &t2, &t1);
     fe_sq_tt(&t2, &t1);
     for (i = 1; i < 50; ++i) {
-        fe_sq_tt(&t2, &t2);
+        fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     }
-    fe_mul_ttt(&t2, &t2, &t1);
+    fe_mul_ttt_self1(&t2, &t1); // fe_mul_ttt(&t2, &t2, &t1);
     fe_sq_tt(&t3, &t2);
     for (i = 1; i < 100; ++i) {
-        fe_sq_tt(&t3, &t3);
+        fe_sq_tt_self(&t3); // fe_sq_tt(&t3, &t3);
     }
-    fe_mul_ttt(&t2, &t3, &t2);
-    fe_sq_tt(&t2, &t2);
+    fe_mul_ttt_self2(&t2, &t3); // fe_mul_ttt(&t2, &t3, &t2);
+    fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     for (i = 1; i < 50; ++i) {
-        fe_sq_tt(&t2, &t2);
+        fe_sq_tt_self(&t2); // fe_sq_tt(&t2, &t2);
     }
-    fe_mul_ttt(&t1, &t2, &t1);
-    fe_sq_tt(&t1, &t1);
+    fe_mul_ttt_self2(&t1, &t2); // fe_mul_ttt(&t1, &t2, &t1);
+    fe_sq_tt_self(&t1); // fe_sq_tt(&t1, &t1);
     for (i = 1; i < 5; ++i) {
-        fe_sq_tt(&t1, &t1);
+        fe_sq_tt_self(&t1); // fe_sq_tt(&t1, &t1);
     }
     fe_mul_ttt(out, &t1, &t0);
 }
