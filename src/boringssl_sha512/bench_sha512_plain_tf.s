@@ -2899,7 +2899,11 @@ SHA512:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	subq	$72, %rsp
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -1048576(%rsp)
+
+	subq	$64, %rsp
 	movq	$1296236545, 16(%rsp)
 	movq	$message, 24(%rsp)
 	movq	$256, 32(%rsp)
@@ -2931,12 +2935,28 @@ main:
 	movq	%rdx, 8(%rsp)
 	movq	8(%rsp), %rax
 	movq	$256, 16(%rsp)
+	movl	$256, %ebx
+	.p2align	4, 0x90
+.LBB7_1:
 	movl	$message, %edi
-	movl	$256, %esi
 	movl	$out, %edx
+	movq	%rbx, %rsi
+
+#   callq	SHA512
+	mov		%rbx, 64(%rsp)
 	callq	SHA512
+	mov		64(%rsp), %rbx
+
+	decq	%rbx
+	cmpq	$206, %rbx
+	jne	.LBB7_1
 	xorl	%eax, %eax
-	addq	$72, %rsp
+	addq	$64, %rsp
+
+#   popq	%rbx
+	mov		-1048576(%rsp), %rbx
+	add		$8, %rsp
+
 	retq
 .Lfunc_end7:
 	.size	main, .Lfunc_end7-main

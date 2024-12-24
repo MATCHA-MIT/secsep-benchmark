@@ -116,8 +116,8 @@ void _start() {
     VALGRIND_MAKE_MEM_UNDEFINED(&nonce, sizeof(nonce));  // source of taint
     VALGRIND_MAKE_MEM_UNDEFINED(msg, sizeof(msg)); // Should be source of taint, right?
 
-    for (int t = 0; t < 50; t++)
-	    salsa20(msg, sizeof(msg) - t, key, nonce);
+    for (int t = 0; t < 100; t++)
+	    salsa20(msg, sizeof(msg) - (t & 15), key, nonce);
 
     __asm__ volatile("movl $60, %%eax\n"
                      "xorl %%edi, %%edi\n"

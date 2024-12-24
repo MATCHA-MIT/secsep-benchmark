@@ -298,79 +298,38 @@ salsa20_words:
 	.p2align	4, 0x90
 	.type	salsa20_block,@function
 salsa20_block:
-#   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
-
+	pushq	%rbx
 	subq	$128, %rsp
 	movq	%rdi, %rbx
-
-#   movl	$1634760805, (%rsp)
-	movl	$1634760805, -1048576(%rsp)
-
+	movl	$1634760805, (%rsp)
 	movups	(%rsi), %xmm0
-
-#   movups	%xmm0, 4(%rsp)
-	movups	%xmm0, -1048572(%rsp)
-
-#   movl	$857760878, 20(%rsp)
-	movl	$857760878, -1048556(%rsp)
-
-#   movl	%edx, 24(%rsp)
-	movl	%edx, -1048552(%rsp)
-
+	movups	%xmm0, 4(%rsp)
+	movl	$857760878, 20(%rsp)
+	movl	%edx, 24(%rsp)
 	shrq	$32, %rdx
-
-#   movl	%edx, 28(%rsp)
-	movl	%edx, -1048548(%rsp)
-
-#   movl	%ecx, 32(%rsp)
-	movl	%ecx, -1048544(%rsp)
-
+	movl	%edx, 28(%rsp)
+	movl	%ecx, 32(%rsp)
 	shrq	$32, %rcx
-
-#   movl	%ecx, 36(%rsp)
-	movl	%ecx, -1048540(%rsp)
-
-#   movl	$2036477234, 40(%rsp)
-	movl	$2036477234, -1048536(%rsp)
-
+	movl	%ecx, 36(%rsp)
+	movl	$2036477234, 40(%rsp)
 	movups	16(%rsi), %xmm0
-
-#   movups	%xmm0, 44(%rsp)
-	movups	%xmm0, -1048532(%rsp)
-
-#   movl	$1797285236, 60(%rsp)
-	movl	$1797285236, -1048516(%rsp)
-
+	movups	%xmm0, 44(%rsp)
+	movl	$1797285236, 60(%rsp)
 	leaq	64(%rsp), %rdi
 	movq	%rsp, %rsi
-
-#   callq	salsa20_words
-	mov		%rbx, 128(%rsp)
-	add		$-1048576, %rdi
-	add		$-1048576, %rsi
 	callq	salsa20_words
-	mov		128(%rsp), %rbx
-
 	movl	$8, %eax
 	xorl	%edx, %edx
 	.p2align	4, 0x90
 .LBB1_1:
 	movl	%edx, %esi
 	andl	$-4, %esi
-
-#   movl	64(%rsp,%rsi), %edi
-	movl	-1048512(%rsp, %rsi, ), %edi
-
+	movl	64(%rsp,%rsi), %edi
 	leal	-8(%rax), %ecx
 	andb	$16, %cl
 	shrl	%cl, %edi
 	movb	%dil, (%rbx,%rdx)
-
-#   movl	64(%rsp,%rsi), %esi
-	movl	-1048512(%rsp, %rsi, ), %esi
-
+	movl	64(%rsp,%rsi), %esi
 	movl	%eax, %ecx
 	andb	$24, %cl
 	shrl	%cl, %esi
@@ -380,11 +339,7 @@ salsa20_block:
 	cmpq	$64, %rdx
 	jne	.LBB1_1
 	addq	$128, %rsp
-
-#   popq	%rbx
-	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
-
+	popq	%rbx
 	retq
 .Lfunc_end1:
 	.size	salsa20_block, .Lfunc_end1-salsa20_block
@@ -577,6 +532,7 @@ _start:
 	movq	$0, 40(%rsp)
 	movq	$0, 48(%rsp)
 	movq	$0, 56(%rsp)
+	xorl	%r14d, %r14d
 	leaq	16(%rsp), %rax
 	xorl	%edx, %edx
 	rolq	$3, %rdi
@@ -616,14 +572,16 @@ _start:
 	xchgq	%rbx, %rbx
 	movq	%rdx, 8(%rsp)
 	movq	8(%rsp), %rax
-	movl	$128, %ebx
-	movq	nonce(%rip), %r14
+	movq	nonce(%rip), %rbx
 	.p2align	4, 0x90
 .LBB3_1:
+	movl	%r14d, %eax
+	andl	$50, %eax
+	movl	$128, %esi
+	subl	%eax, %esi
 	movl	$msg, %edi
 	movl	$key, %edx
-	movq	%rbx, %rsi
-	movq	%r14, %rcx
+	movq	%rbx, %rcx
 
 #   callq	salsa20
 	mov		%rbx, 72(%rsp)
@@ -632,8 +590,8 @@ _start:
 	mov		72(%rsp), %rbx
 	mov		80(%rsp), %r14
 
-	decq	%rbx
-	cmpq	$78, %rbx
+	incl	%r14d
+	cmpl	$100, %r14d
 	jne	.LBB3_1
 	movl	$60, %eax
 	xorl	%edi, %edi
@@ -673,7 +631,7 @@ nonce:
 msg:
 	.ascii	"\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b"
 	.size	msg, 128
-	.ident	"Debian clang version 16.0.6 (++20230610113325+7cbf1a259152-1~exp1~20230610233413.4)"
+	.ident	"Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)"
 	.section	".note.GNU-stack","",@progbits
 	.addrsig
 	.addrsig_sym key
