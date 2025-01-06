@@ -19,12 +19,13 @@ def resolve_special_struct(type: str, size: int, special_struct_map: dict):
         return [size]
 
 
-def resolve_one_stack_slot(off: int, size_list: list[int]):
+def resolve_one_stack_slot(off: int, type: str, size_list: list[int]):
     result = []
+    is_spill = "true" if type == "Spill" else "false"
     for size in size_list:
         s = (f"(((SingleConst {off}) "
              f"(SingleConst {off + size})) "
-             f"(RangeConst ()) SingleTop)")
+             f"(RangeConst ()) (SingleTop {is_spill}))")
         result.append(s)
         off += size
     return result
@@ -33,7 +34,7 @@ def resolve_one_stack_slot(off: int, size_list: list[int]):
 def resolve_one_func_stack(entry_list: list, special_struct_map: dict):
     result = []
     for off, type, size in entry_list:
-        result.extend(resolve_one_stack_slot(off, resolve_special_struct(type, size, special_struct_map)))
+        result.extend(resolve_one_stack_slot(off, type, resolve_special_struct(type, size, special_struct_map)))
     return result
 
 
