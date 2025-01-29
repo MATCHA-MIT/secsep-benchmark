@@ -43,6 +43,14 @@ def main():
         "clang",
         "-O3",
         "-static", "-fno-pie", "-no-pie",
+        "-o", "out/boringssl_ed25519/bin/bench_ed25519_plain_noinline",
+        "compiler_pass/boringssl_ed25519/bench_ed25519_plain_noinline.s"
+    ])
+
+    run([
+        "clang",
+        "-O3",
+        "-static", "-fno-pie", "-no-pie",
         "-o", "out/boringssl_ed25519/bin/bench_ed25519_plain_noinline_tf",
         "src/boringssl_ed25519/bench_ed25519_plain_noinline_tf.s"
     ])
