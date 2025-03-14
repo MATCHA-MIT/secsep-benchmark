@@ -372,6 +372,7 @@ static void fe_carry(fe *h, const fe_loose* f) {
     assert_fe(h->v);
 }
 
+NOINLINE
 static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
                         const fe_limb_t in1[FE_NUM_LIMBS],
                         const fe_limb_t in2[FE_NUM_LIMBS]) {
@@ -381,25 +382,7 @@ static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
     assert_fe(out);
 }
 
-static void fe_mul_impl_self1(fe_limb_t out[FE_NUM_LIMBS],
-                        const fe_limb_t in2[FE_NUM_LIMBS]) {
-    // out = in1
-    assert_fe_loose(out);
-    assert_fe_loose(in2);
-    fiat_25519_carry_mul(out, out, in2);
-    assert_fe(out);
-}
-
-static void fe_mul_impl_self2(fe_limb_t out[FE_NUM_LIMBS],
-                        const fe_limb_t in1[FE_NUM_LIMBS]) {
-    // out = in2
-    assert_fe_loose(in1);
-    assert_fe_loose(out);
-    fiat_25519_carry_mul(out, in1, out);
-    assert_fe(out);
-}
-
-static FIAT_25519_FIAT_INLINE void fe_mul_ltt(fe_loose *h, const fe *f, const fe *g) {
+static void fe_mul_ltt(fe_loose *h, const fe *f, const fe *g) {
     fe_mul_impl(h->v, f->v, g->v);
 }
 
@@ -407,36 +390,16 @@ static void fe_mul_llt(fe_loose *h, const fe_loose *f, const fe *g) {
     fe_mul_impl(h->v, f->v, g->v);
 }
 
-static void fe_mul_llt_self1(fe_loose *h, const fe *g) {
-    fe_mul_impl_self1(h->v, g->v);
-}
-
 static void fe_mul_ttt(fe *h, const fe *f, const fe *g) {
     fe_mul_impl(h->v, f->v, g->v);
-}
-
-static void fe_mul_ttt_self1(fe *h, const fe *g) {
-    fe_mul_impl_self1(h->v, g->v);
-}
-
-static void fe_mul_ttt_self2(fe *h, const fe *f) {
-    fe_mul_impl_self2(h->v, f->v);
 }
 
 static void fe_mul_tlt(fe *h, const fe_loose *f, const fe *g) {
     fe_mul_impl(h->v, f->v, g->v);
 }
 
-static void fe_mul_tlt_self2(fe *h, const fe_loose *f) {
-    fe_mul_impl_self2(h->v, f->v);
-}
-
 static void fe_mul_ttl(fe *h, const fe *f, const fe_loose *g) {
     fe_mul_impl(h->v, f->v, g->v);
-}
-
-static void fe_mul_ttl_self1(fe *h, const fe_loose *g) {
-    fe_mul_impl_self1(h->v, g->v);
 }
 
 static void fe_mul_tll(fe *h, const fe_loose *f, const fe_loose *g) {
@@ -452,12 +415,6 @@ static void fe_sq_tl(fe *h, const fe_loose *f) {
 static void fe_sq_tt(fe *h, const fe *f) {
     assert_fe_loose(f->v);
     fiat_25519_carry_square(h->v, f->v);
-    assert_fe(h->v);
-}
-
-static void fe_sq_tt_self(fe *h) {
-    assert_fe_loose(h->v);
-    fiat_25519_carry_square(h->v, h->v);
     assert_fe(h->v);
 }
 
