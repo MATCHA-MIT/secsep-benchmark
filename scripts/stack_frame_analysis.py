@@ -22,7 +22,7 @@ def analyze_one_file(
 
     include_para = list(map(lambda x: f"-I{x}", include_dirs))
 
-    compiler_option = ["-static", "-fno-pie", "-no-pie", "-fno-asynchronous-unwind-tables", "-fno-optimize-sibling-calls"]
+    compiler_option = ["-static", "-fno-asynchronous-unwind-tables", "-fno-optimize-sibling-calls"]
 
     to_binary = [clang_str] + include_para + [
         optimize_option, *compiler_option,
