@@ -82,23 +82,23 @@ def gen(special_struct_map, bench_dir, bench_name):
 if __name__ == '__main__':
     gen({
         48: [8, 8, 8, 8, 8, 8]
-    }, "salsa20", "standalone_salsa20")
+    }, "salsa20", "bench_salsa20")
 
-    gen({
-        48: [8, 8, 8, 8, 8, 8]
-    }, "salsa20", "standalone_salsa20_noinline")
+    # gen({
+    #     48: [8, 8, 8, 8, 8, 8]
+    # }, "salsa20", "standalone_salsa20_noinline")
 
     gen({
         48: [8, 8, 8, 8, 8, 8],
         216: [64, 8, 8, 128, 4, 4]
     }, "boringssl_sha512", "bench_sha512_plain")
 
-    gen({
-        48: [8, 8, 8, 8, 8, 8],
-        216: [64, 8, 8, 128, 4, 4],
-        160: [40, 40, 40, 40],
-        120: [40, 40, 40],
-    }, "boringssl_ed25519", "bench_ed25519_plain")
+    # gen({
+    #     48: [8, 8, 8, 8, 8, 8],
+    #     216: [64, 8, 8, 128, 4, 4],
+    #     160: [40, 40, 40, 40],
+    #     120: [40, 40, 40],
+    # }, "boringssl_ed25519", "bench_ed25519_plain")
 
     gen({
         48: [8, 8, 8, 8, 8, 8],
