@@ -3,6 +3,8 @@ build/
 out/
 compiler_pass/
 
+scripts/analysis/
+
 .idea
 
 cmake-build-debug
