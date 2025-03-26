@@ -1,5 +1,3 @@
-#include "valgrind/memcheck.h"
-
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
@@ -119,12 +117,6 @@ uint8_t msg[128] = {
 };
 
 void _start() {
-
-  VALGRIND_MAKE_MEM_UNDEFINED(key, sizeof(key));      // source of taint
-  VALGRIND_MAKE_MEM_UNDEFINED(&nonce, sizeof(nonce)); // source of taint
-  VALGRIND_MAKE_MEM_UNDEFINED(msg,
-                              sizeof(msg)); // Should be source of taint, right?
-
   for (int t = 0; t < 100; t++)
     salsa20(msg, sizeof(msg) - (t & 15), key, nonce);
 

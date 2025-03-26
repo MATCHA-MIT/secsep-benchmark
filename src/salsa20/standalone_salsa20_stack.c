@@ -22,8 +22,8 @@ typedef unsigned long uint64_t;
  * @scale in : @size(u32, 16);
  */
 void salsa20_words(uint32_t *out, uint32_t in[16]) {
-  uint32_t x[4][4];
-  __attribute__((section("public"))) static int i;
+  SECRET_VAR uint32_t x[4][4];
+  PUBLIC_VAR int i;
   for (i = 0; i < 16; ++i)
     x[i / 4][i % 4] = in[i];
   for (i = 0; i < 10; ++i) { // 10 double rounds = 20 rounds
@@ -51,9 +51,9 @@ void salsa20_words(uint32_t *out, uint32_t in[16]) {
 // transormation
 void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
                    uint64_t index) {
-  static char c[17] = "expand 32-byte k"; // arbitrary constant
+  SECRET_VAR char c[17] = "expand 32-byte k"; // arbitrary constant
 #define LE(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
-  uint32_t in[16];
+  SECRET_VAR uint32_t in[16];
   in[0]  = (uint32_t)LE(c);
   in[1]  = (uint32_t)LE(key);
   in[2]  = (uint32_t)LE(key + 4);
@@ -70,9 +70,9 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
   in[13] = (uint32_t)LE(key + 24);
   in[14] = (uint32_t)LE(key + 28);
   in[15] = (uint32_t)LE(c + 12);
-  uint32_t wordout[16];
+  SECRET_VAR uint32_t wordout[16];
   salsa20_words(wordout, in);
-  __attribute__((section("public"))) static int i;
+  PUBLIC_VAR int i;
   for (i = 0; i < 64; ++i)
     out[i] = 0xff & (wordout[i / 4] >> (8 * (i % 4)));
 }
@@ -84,8 +84,8 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
 // enc/dec: xor a message with transformations of key, a per-message nonce and
 // block index
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
-  __attribute__((section("public"))) static int i;
-  uint8_t block[64];
+  PUBLIC_VAR int i;
+  SECRET_VAR uint8_t block[64];
   for (i = 0; i < mlen; i++) {
     if (i % 64 == 0)
       salsa20_block(block, key, nonce, i / 64);

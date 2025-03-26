@@ -33,14 +33,14 @@ def pub_stack_search(base_line: str, edit_line: str):
     """
     Returns whether or not the `edit_line` contains a secret section attribute.
     """
-    return "__attribute__((section(\"secret\")))" in edit_line
+    return "PUBLIC_VAR" in edit_line
 
 
 def sec_stack_search(base_line: str, edit_line: str):
     """
     Returns whether or not the `edit_line` contains a public section attribute.
     """
-    return "__attribute__((section(\"public\")))" in edit_line
+    return "SECRET_VAR" in edit_line
 
 
 def trim_line(inp: str, commenting: bool):
@@ -146,8 +146,8 @@ def analyze_one_set(base_file: Path, pub_file: Path, sec_file: Path):
     pub_edits = compare_lines(base_contents, pub_contents, pub_stack_search)
     sec_edits = compare_lines(base_contents, sec_contents, sec_stack_search)
 
-    print(f"Found {len(pub_edits)} between the base and public file")
-    print(f"Found {len(sec_edits)} between the base and secret file")
+    print(f"Found {len(pub_edits)} variables marked public")
+    print(f"Found {len(sec_edits)} variables marked secret")
 
     return pub_edits, sec_edits
 
@@ -162,8 +162,8 @@ def generate_fileset(directory: Path, base_name: str):
     file_dir = src_dir / directory
     return (
         file_dir / f"{base_name}.c",
-        file_dir / f"{base_name}_pub_stack.c",
-        file_dir / f"{base_name}_sec_stack.c"
+        file_dir / f"{base_name}_stack.c",
+        file_dir / f"{base_name}_stack.c"
     )
 
 
@@ -176,17 +176,20 @@ def plot_results(results, labels, save_dir):
 
     publics = [len(result[0]) for result in results]
     secrets = [len(result[1]) for result in results]
+    totals = [pub + sec for pub, sec in zip(publics, secrets)]
 
     bars1 = np.arange(len(publics))
     bars2 = [position + bar_width for position in bars1]
+    bars3 = [position + bar_width for position in bars2]
 
     plt.bar(bars1, publics, color="r", width=bar_width, label="Public Stack")
     plt.bar(bars2, secrets, color="b", width=bar_width, label="Secret Stack")
+    plt.bar(bars3, totals,  color="g", width=bar_width, label="Total Changes")
 
     plt.title("Changes Required to Manually Initialize Benchmarks", fontweight="bold", fontsize=24)
     plt.xlabel("Benchmark", fontsize=15)
     plt.ylabel("Number of Changes", fontsize=15)
-    plt.xticks([r + bar_width / 2 for r in range(len(publics))], labels)
+    plt.xticks([r + bar_width for r in range(len(publics))], labels)
 
     if not os.path.exists(save_dir):
         os.makedirs(save_dir)
