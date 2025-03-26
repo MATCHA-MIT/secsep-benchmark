@@ -5,13 +5,13 @@
 
 // Usage: Compile with -DPUBLIC_STACK (or -DSECRET_STACK) will define PUBLIC_STACK (or SECRET_STACK)
 
-#ifdef PUBLIC_STACK
+#ifdef SECRET_STACK
 #define PUBLIC_VAR __attribute__((section("public"))) static
 #else
 #define PUBLIC_VAR
 #endif
 
-#ifdef SECRET_STACK
+#ifdef PUBLIC_STACK
 #define SECRET_VAR __attribute__((section("secret"))) static
 #else
 #define SECRET_VAR
