@@ -3,6 +3,18 @@ typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 typedef unsigned long uint64_t;
 
+#ifdef SECRET_STACK
+#define PUBLIC_VAR __attribute__((section("public"))) static
+#else
+#define PUBLIC_VAR
+#endif
+
+#ifdef PUBLIC_STACK
+#define SECRET_VAR __attribute__((section("secret"))) static
+#else
+#define SECRET_VAR
+#endif
+
 // rotate x to left by n bits, the bits that go over the left edge reappear on
 // the right
 #define R(x, n) (((x) << (n)) | ((x) >> (32 - (n))))

@@ -32,15 +32,17 @@ Editing these will edit the way the comparator evaluates its lines.
 def pub_stack_search(base_line: str, edit_line: str):
     """
     Returns whether or not the `edit_line` contains a secret section attribute.
+    This only counts towards the total if the two lines are not identical.
     """
-    return "PUBLIC_VAR" in edit_line
+    return "PUBLIC_VAR" in edit_line and base_line != edit_line
 
 
 def sec_stack_search(base_line: str, edit_line: str):
     """
     Returns whether or not the `edit_line` contains a public section attribute.
+    This only counts towards the total if the two lines are not identical.
     """
-    return "SECRET_VAR" in edit_line
+    return "SECRET_VAR" in edit_line and base_line != edit_line
 
 
 def trim_line(inp: str, commenting: bool):
