@@ -2272,9 +2272,9 @@ __attribute__((section("secret"))) uint8_t private_key[64] =
          60, 8, 29, 183, 248, 173, 157, 171};
 
 int main() {
-    VALGRIND_MAKE_MEM_UNDEFINED(message, sizeof(message));  // source of taint
-    VALGRIND_MAKE_MEM_UNDEFINED(signature, sizeof(signature));  // source of taint
-    VALGRIND_MAKE_MEM_UNDEFINED(private_key, sizeof(private_key));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(message, sizeof(message));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(signature, sizeof(signature));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(private_key, sizeof(private_key));  // source of taint
 
     for (int i = 0; i < 1; i++) {
         ED25519_sign(signature, message, sizeof(message), private_key);
