@@ -10,7 +10,7 @@
 
 #include "ed25519_noinline.h"
 #include "curve25519/curve25519_tables.h"
-#include "valgrind/memcheck.h"
+// #include "valgrind/memcheck.h"
 
 
 static inline uint64_t CRYPTO_load_u64_be(const void *ptr) {

@@ -124,7 +124,7 @@ def main():
             proj_dir / "src" / "boringssl_sha512",
             # boringssl_dir / "src" / "include",
             # boringssl_dir / "src" / "crypto",
-            lib_dir / "valgrind" / "include"
+            # lib_dir / "valgrind" / "include"
         ],
         clang_str="clang",
         llc_str="llc",
@@ -173,17 +173,17 @@ def main():
             "salsa20_words",
             "salsa20_block",
             "salsa20",
-            "_start"
+            "main"
         ],
         src_path=(proj_dir / "src" / "salsa20" / "bench_salsa20.c"),
         output_dir=(analysis_dir / "salsa20"),
         include_dirs=[
             proj_dir / "src" / "salsa20",
-            lib_dir / "valgrind" / "include"
+            # lib_dir / "valgrind" / "include"
         ],
         clang_str="clang",
         llc_str="llc",
-        compiler_option=["-O3"] + standalone_option,
+        compiler_option=["-O3"],
     )
 
     analyze_one_file(

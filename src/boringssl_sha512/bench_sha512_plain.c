@@ -10,7 +10,7 @@
 #include <assert.h>
 
 #include "sha512.h"
-#include "valgrind/memcheck.h"
+// #include "valgrind/memcheck.h"
 
 
 static inline uint64_t CRYPTO_load_u64_be(const void *ptr) {
@@ -264,8 +264,8 @@ __attribute__((section("secret"))) uint8_t message[256] =
 __attribute__((section("secret"))) uint8_t out[SHA512_DIGEST_LENGTH];
 
 int main() {
-    VALGRIND_MAKE_MEM_UNDEFINED(message, sizeof(message));  // source of taint
-    VALGRIND_MAKE_MEM_UNDEFINED(out, sizeof(out));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(message, sizeof(message));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(out, sizeof(out));  // source of taint
 
     volatile size_t len;
     len = sizeof(message);
