@@ -451,18 +451,14 @@ salsa20:
 	movq	%rsp, %rsi
 
 #   callq	salsa20_words
-	mov		%rbx, 200(%rsp)
 	mov		%r12, 208(%rsp)
-	mov		%r13, 216(%rsp)
 	mov		%r14, 224(%rsp)
 	mov		%r15, 232(%rsp)
 	mov		%rbp, 240(%rsp)
 	add		$-1048576, %rdi
 	add		$-1048576, %rsi
 	callq	salsa20_words
-	mov		200(%rsp), %rbx
 	mov		208(%rsp), %r12
-	mov		216(%rsp), %r13
 	mov		224(%rsp), %r14
 	mov		232(%rsp), %r15
 	mov		240(%rsp), %rbp
@@ -566,12 +562,10 @@ main:
 	movq	%rbx, %rcx
 
 #   callq	salsa20
-	mov		%rbx, 8(%rsp)
 	mov		%r14, 16(%rsp)
 	mov		%r15, 24(%rsp)
 	mov		%rbp, 32(%rsp)
 	callq	salsa20
-	mov		8(%rsp), %rbx
 	mov		16(%rsp), %r14
 	mov		24(%rsp), %r15
 	mov		32(%rsp), %rbp

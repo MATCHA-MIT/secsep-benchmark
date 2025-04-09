@@ -2718,14 +2718,12 @@ SHA512:
 #   callq	sha512_block_data_order
 	mov		%rbx, 224(%rsp)
 	mov		%r12, 232(%rsp)
-	mov		%r13, 240(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
 	add		$-1048576, %rdi
 	callq	sha512_block_data_order
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
-	mov		240(%rsp), %r13
 	mov		248(%rsp), %r14
 	mov		256(%rsp), %r15
 
@@ -2833,16 +2831,12 @@ SHA512:
 #   callq	memset@PLT
 	mov		%rbx, 224(%rsp)
 	mov		%r12, 232(%rsp)
-	mov		%r13, 240(%rsp)
 	mov		%r14, 248(%rsp)
-	mov		%r15, 256(%rsp)
 	add		$-1048576, %rdi
 	callq	memset@PLT
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
-	mov		240(%rsp), %r13
 	mov		248(%rsp), %r14
-	mov		256(%rsp), %r15
 
 .LBB6_13:
 	movq	64(%rsp), %rax
@@ -2865,7 +2859,6 @@ SHA512:
 #   callq	sha512_block_data_order
 	mov		%rbx, 224(%rsp)
 	mov		%r12, 232(%rsp)
-	mov		%r13, 240(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
 	add		$-1048576, %rdi
@@ -2873,7 +2866,6 @@ SHA512:
 	callq	sha512_block_data_order
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
-	mov		240(%rsp), %r13
 	mov		248(%rsp), %r14
 	mov		256(%rsp), %r15
 

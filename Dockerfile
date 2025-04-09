@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     software-properties-common \
     curl zsh git pipx \
-    gdb \
+    gdb vim \
     libboost-all-dev \
     bison ccache doxygen flex g++ g++-multilib ghc libghc-regex-tdfa-dev libghc-regex-compat-dev libghc-split-dev
 
@@ -20,7 +20,7 @@ ENV THEME="agnoster"
 RUN sed -i s/^ZSH_THEME=".\+"$/ZSH_THEME=\"$THEME\"/g ~/.zshrc
 RUN echo "zsh" >> ~/.bashrc
 
-WORKDIR /root
+WORKDIR /root/benchmarks
 
 # Install Poetry
 RUN --mount=type=cache,target=/root/.cache pipx install poetry
@@ -31,9 +31,9 @@ ENV VIRTUAL_ENV=/root/.venv
 RUN virtualenv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 # Install dependencies
-COPY pyproject.toml poetry.lock README.md /root/
+# COPY pyproject.toml poetry.lock README.md /root/
 # Install dependencies
-RUN --mount=type=cache,target=/root/.cache poetry install
+# RUN --mount=type=cache,target=/root/.cache poetry install
 
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8
