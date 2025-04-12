@@ -135,6 +135,14 @@ SHA512_Init:
 	movq	%rax, 208(%rdi)
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rdi)
+	movups	%xmm0, 80(%rdi)
+	movups	%xmm0, 96(%rdi)
+	movups	%xmm0, 112(%rdi)
+	movups	%xmm0, 128(%rdi)
+	movups	%xmm0, 144(%rdi)
+	movups	%xmm0, 160(%rdi)
+	movups	%xmm0, 176(%rdi)
+	movups	%xmm0, 192(%rdi)
 	movl	$1, %eax
 	retq
 .Lfunc_end2:
@@ -2699,6 +2707,31 @@ SHA512:
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rsp)
 	leaq	80(%rsp), %r14
+
+#   movups	%xmm0, 80(%rsp)
+	movups	%xmm0, -1048496(%rsp)
+
+#   movups	%xmm0, 96(%rsp)
+	movups	%xmm0, -1048480(%rsp)
+
+#   movups	%xmm0, 112(%rsp)
+	movups	%xmm0, -1048464(%rsp)
+
+#   movups	%xmm0, 128(%rsp)
+	movups	%xmm0, -1048448(%rsp)
+
+#   movups	%xmm0, 144(%rsp)
+	movups	%xmm0, -1048432(%rsp)
+
+#   movups	%xmm0, 160(%rsp)
+	movups	%xmm0, -1048416(%rsp)
+
+#   movups	%xmm0, 176(%rsp)
+	movups	%xmm0, -1048400(%rsp)
+
+#   movups	%xmm0, 192(%rsp)
+	movups	%xmm0, -1048384(%rsp)
+
 	testq	%rsi, %rsi
 	je	.LBB6_1
 	movq	%rsi, %r12

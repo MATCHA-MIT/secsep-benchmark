@@ -138,6 +138,9 @@ int SHA512_Init(SHA512_CTX *sha) {
     sha->Nh = 0;
     sha->num = 0;
     sha->md_len = SHA512_DIGEST_LENGTH;
+
+    OPENSSL_memset(sha->p, 0, sizeof(sha->p));
+
     return 1;
 }
 
