@@ -4,6 +4,8 @@
 
 #define NDEBUG
 
+#define NOINLINE __attribute__((noinline))
+
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -236,7 +238,7 @@ int SHA512_Final(uint8_t out[SHA512_DIGEST_LENGTH], SHA512_CTX *sha) {
     return sha512_final_impl(out, sha->md_len, sha);
 }
 
-__attribute__((noinline))
+NOINLINE
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
     SHA512_CTX ctx;
@@ -267,9 +269,6 @@ __attribute__((section("secret"))) uint8_t message[256] =
 __attribute__((section("secret"))) uint8_t out[SHA512_DIGEST_LENGTH];
 
 int main() {
-    // VALGRIND_MAKE_MEM_UNDEFINED(message, sizeof(message));  // source of taint
-    // VALGRIND_MAKE_MEM_UNDEFINED(out, sizeof(out));  // source of taint
-
     volatile size_t len;
     len = sizeof(message);
 

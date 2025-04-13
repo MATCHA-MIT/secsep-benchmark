@@ -5,28 +5,23 @@
 	.type	salsa20_words,@function
 salsa20_words:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	movq	%rdi, -64(%rsp)
 	movl	(%rsi), %r12d
@@ -269,27 +264,22 @@ salsa20_words:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end0:
@@ -348,28 +338,23 @@ salsa20_block:
 	.type	salsa20,@function
 salsa20:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$200, %rsp
 	xorps	%xmm0, %xmm0
@@ -498,27 +483,22 @@ salsa20:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end2:
@@ -528,24 +508,20 @@ salsa20:
 	.type	main,@function
 main:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048608(%rsp)
 
 #   pushq	%rax
-	add		$-8, %rsp
-	mov		%rax, -1048576(%rsp)
+	mov		%rax, -1048616(%rsp)
+	add		$-40, %rsp
 
 	xorl	%ebp, %ebp
 	movq	nonce(%rip), %rbx
@@ -578,41 +554,36 @@ main:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048552(%rsp), %rbp
+	add		$32, %rsp
 
 	retq
 .Lfunc_end3:
 	.size	main, .Lfunc_end3-main
 	.type	key,@object                     # @key
-	.data
+	.section	secret,"aw",@progbits
 	.globl	key
-	.p2align	4, 0x0
+	.p2align	4, 0x90
 key:
 	.ascii	"\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b"
 	.size	key, 32
 	.type	nonce,@object                   # @nonce
-	.bss
 	.globl	nonce
-	.p2align	3, 0x0
+	.p2align	3, 0x90
 nonce:
 	.quad	0                               # 0x0
 	.size	nonce, 8
 	.type	msg,@object                     # @msg
-	.data
 	.globl	msg
-	.p2align	4, 0x0
+	.p2align	4, 0x90
 msg:
 	.ascii	"\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b\b\001\002\003\004\005\006\007\007\006\005\004\003\002\001\b"
 	.size	msg, 128
