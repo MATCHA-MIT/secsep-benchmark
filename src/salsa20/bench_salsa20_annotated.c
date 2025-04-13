@@ -1,4 +1,4 @@
-#include "valgrind/memcheck.h"
+// #include "valgrind/memcheck.h"
 
 #define NOINLINE __attribute__((noinline))
 
@@ -7,17 +7,7 @@ typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 typedef unsigned long uint64_t;
 
-#ifdef SECRET_STACK
-#define PUBLIC_VAR __attribute__((section("public"))) static
-#else
-#define PUBLIC_VAR
-#endif
-
-#ifdef PUBLIC_STACK
-#define SECRET_VAR __attribute__((section("secret"))) static
-#else
-#define SECRET_VAR
-#endif
+#include "secrecy_annotation.h"
 
 // rotate x to left by n bits, the bits that go over the left edge reappear on the right
 #define R(x,n) (((x) << (n)) | ((x) >> (32-(n))))
@@ -52,7 +42,7 @@ void salsa20_words(uint32_t *out, uint32_t in[16]) {
 
 // inputting a key, message nonce, keystream index and constants to that transormation
 void salsa20_block(uint8_t* out, uint8_t key[32], uint64_t nonce, uint64_t index) {
-    static const char c[17] = "expand 32-byte k"; // arbitrary constant
+    PUBLIC_VAR char c[17] = "expand 32-byte k"; // arbitrary constant
 #define LE(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
     SECRET_VAR uint32_t in[16];
     in[0]  = (uint32_t)LE(c);
@@ -82,7 +72,7 @@ void salsa20_block(uint8_t* out, uint8_t key[32], uint64_t nonce, uint64_t index
 NOINLINE
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
     PUBLIC_VAR int i;
-    SECRET_VAR uint8_t block[64] = {0};
+    SECRET_VAR uint8_t block[64];
 	for (i=0; i<mlen; i++) {
 		if (i%64 == 0) salsa20_block(block, key, nonce, i/64);
 		message[i] ^= block[i%64];
@@ -100,14 +90,14 @@ void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
 //                               3DE9C0DA2BD7F91EBCB2639BF989C625
 //                               1B29BF38D39A9BDCE7C55F4B2AC12A39
 
-uint8_t key[32] = {
+SECRET_VAR uint8_t key[32] = {
         8, 1, 2, 3, 4, 5, 6, 7,
         7, 6, 5, 4, 3, 2, 1, 8,
         8, 1, 2, 3, 4, 5, 6, 7,
         7, 6, 5, 4, 3, 2, 1, 8
 };
-uint64_t nonce = 0;
-uint8_t msg[128] = {
+SECRET_VAR uint64_t nonce = 0;
+SECRET_VAR uint8_t msg[128] = {
         8, 1, 2, 3, 4, 5, 6, 7,
         7, 6, 5, 4, 3, 2, 1, 8,
         8, 1, 2, 3, 4, 5, 6, 7,
@@ -126,19 +116,14 @@ uint8_t msg[128] = {
         7, 6, 5, 4, 3, 2, 1, 8,
 };
 
-void _start() {
+int main() {
+    // VALGRIND_MAKE_MEM_UNDEFINED(key, sizeof(key));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(&nonce, sizeof(nonce));  // source of taint
+    // VALGRIND_MAKE_MEM_UNDEFINED(msg, sizeof(msg)); // Should be source of taint, right?
 
-    VALGRIND_MAKE_MEM_UNDEFINED(key, sizeof(key));  // source of taint
-    VALGRIND_MAKE_MEM_UNDEFINED(&nonce, sizeof(nonce));  // source of taint
-    VALGRIND_MAKE_MEM_UNDEFINED(msg, sizeof(msg)); // Should be source of taint, right?
-
-    for (int t = 0; t < 100; t++)
+    PUBLIC_VAR int t;
+    for (t = 0; t < 100; t++)
 	    salsa20(msg, sizeof(msg) - (t & 15), key, nonce);
 
-    __asm__ volatile("movl $60, %%eax\n"
-                     "xorl %%edi, %%edi\n"
-                     "syscall\n"
-                     "hlt\n"
-                     :
-                     :);
+    return 0;
 }

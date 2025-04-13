@@ -7,8 +7,6 @@ lib_dir = proj_dir / "third_party"
 boringssl_dir = lib_dir / "boringssl"
 analysis_dir = proj_dir / "compiler_pass"
 
-standalone_option = ["-ffreestanding", "-nostdlib"]
-
 
 def analyze_one_file(
         func_list: list,
@@ -111,75 +109,49 @@ def parse_one_result_file(
 
 
 def main():
-    analyze_one_file(
-        func_list=[
-            "sha512_block_data_order",
-            "SHA512_Final",
-            "SHA512",
-            "main",
-        ],
-        src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain.c"),
-        output_dir=(analysis_dir / "boringssl_sha512"),
-        include_dirs=[
-            proj_dir / "src" / "boringssl_sha512",
-            # boringssl_dir / "src" / "include",
-            # boringssl_dir / "src" / "crypto",
-            # lib_dir / "valgrind" / "include"
-        ],
-        clang_str="clang",
-        llc_str="llc",
-        compiler_option=["-O3"],
-    )
+    salsa20_func_list = [
+        "salsa20_words",
+        "salsa20_block",
+        "salsa20",
+        "main"
+    ]
+    sha512_func_list = [
+        "sha512_block_data_order",
+        "SHA512_Final",
+        "SHA512",
+        "main",
+    ]
+    ed25519_func_list = [
+        "SHA512_Init",
+        "SHA512_Final",
+        "OPENSSL_cleanse",
+        "x25519_ge_p1p1_to_p2",
+        "x25519_ge_p1p1_to_p3",
+        "CRYPTO_memcmp",
+        "SHA512_Update",
+        "sha512_block_data_order",
+        "SHA512",
+        "x25519_sc_reduce",
+        "x25519_ge_scalarmult_base",
+        "table_select",
+        "ge_madd",
+        "ge_p2_dbl",
+        "ge_p3_tobytes",
+        "sc_muladd",
+        "ED25519_sign",
+        "fe_mul_impl",
+        "fe_mul_ttt",
+        "fe_tobytes",
+        "main",
+    ]
 
     analyze_one_file(
-        func_list=[
-            "SHA512_Init",
-            "SHA512_Final",
-            "OPENSSL_cleanse",
-            "x25519_ge_p1p1_to_p2",
-            "x25519_ge_p1p1_to_p3",
-            "CRYPTO_memcmp",
-            "SHA512_Update",
-            "sha512_block_data_order",
-            "SHA512",
-            "x25519_sc_reduce",
-            "x25519_ge_scalarmult_base",
-            "table_select",
-            "ge_madd",
-            "ge_p2_dbl",
-            "ge_p3_tobytes",
-            "sc_muladd",
-            "ED25519_sign",
-            "fe_mul_impl",
-            "fe_mul_ttt",
-            "fe_tobytes",
-            "main",
-        ],
-        src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain_noinline.c"),
-        output_dir=(analysis_dir / "boringssl_ed25519"),
-        include_dirs=[
-            proj_dir / "src" / "boringssl_ed25519",
-            boringssl_dir / "src" / "include",
-            boringssl_dir / "src" / "crypto",
-            lib_dir / "valgrind" / "include"
-        ],
-        clang_str="clang",
-        llc_str="llc",
-        compiler_option=["-O3"],
-    )
-
-    analyze_one_file(
-        func_list=[
-            "salsa20_words",
-            "salsa20_block",
-            "salsa20",
-            "main"
-        ],
+        func_list=salsa20_func_list,
         src_path=(proj_dir / "src" / "salsa20" / "bench_salsa20.c"),
         output_dir=(analysis_dir / "salsa20"),
         include_dirs=[
+            proj_dir / "src" / "include",
             proj_dir / "src" / "salsa20",
-            # lib_dir / "valgrind" / "include"
         ],
         clang_str="clang",
         llc_str="llc",
@@ -187,42 +159,77 @@ def main():
     )
 
     analyze_one_file(
-        func_list=[
-            "salsa20_words",
-            "salsa20_block",
-            "salsa20",
-            "_start"
-        ],
-        src_path=(proj_dir / "src" / "salsa20" / "bench_salsa20_annotate.c"),
-        output_dir=(analysis_dir / "salsa20"),
+        func_list=sha512_func_list,
+        src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain.c"),
+        output_dir=(analysis_dir / "boringssl_sha512"),
         include_dirs=[
-            proj_dir / "src" / "salsa20",
-            lib_dir / "valgrind" / "include"
+            proj_dir / "src" / "include",
+            proj_dir / "src" / "boringssl_sha512",
         ],
         clang_str="clang",
         llc_str="llc",
-        compiler_option=["-O3", "-DSECRET_STACK"] + standalone_option,
-        name_suffix="_sec_stack",
+        compiler_option=["-O3"],
     )
 
     analyze_one_file(
-        func_list=[
-            "salsa20_words",
-            "salsa20_block",
-            "salsa20",
-            "_start"
-        ],
-        src_path=(proj_dir / "src" / "salsa20" / "bench_salsa20_annotate.c"),
-        output_dir=(analysis_dir / "salsa20"),
+        func_list=ed25519_func_list,
+        src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain_noinline.c"),
+        output_dir=(analysis_dir / "boringssl_ed25519"),
         include_dirs=[
-            proj_dir / "src" / "salsa20",
-            lib_dir / "valgrind" / "include"
+            proj_dir / "src" / "include",
+            proj_dir / "src" / "boringssl_ed25519",
+            boringssl_dir / "src" / "include",
+            boringssl_dir / "src" / "crypto",
         ],
         clang_str="clang",
         llc_str="llc",
-        compiler_option=["-O3", "-DPUBLIC_STACK"] + standalone_option,
-        name_suffix="_pub_stack",
+        compiler_option=["-O3"],
     )
+
+    for stack_def_flag, suffix in [("-DSECRET_STACK", "_sec_stack"), ("-DPUBLIC_STACK", "_pub_stack")]:
+
+        analyze_one_file(
+            func_list=salsa20_func_list,
+            src_path=(proj_dir / "src" / "salsa20" / "bench_salsa20_annotated.c"),
+            output_dir=(analysis_dir / "salsa20"),
+            include_dirs=[
+                proj_dir / "src" / "include",
+                proj_dir / "src" / "salsa20",
+            ],
+            clang_str="clang",
+            llc_str="llc",
+            compiler_option=["-O3", stack_def_flag],
+            name_suffix=suffix,
+        )
+
+        analyze_one_file(
+            func_list=sha512_func_list,
+            src_path=(proj_dir / "src" / "boringssl_sha512" / "bench_sha512_plain_annotated.c"),
+            output_dir=(analysis_dir / "boringssl_sha512"),
+            include_dirs=[
+                proj_dir / "src" / "include",
+                proj_dir / "src" / "boringssl_sha512",
+            ],
+            clang_str="clang",
+            llc_str="llc",
+            compiler_option=["-O3", stack_def_flag],
+            name_suffix=suffix,
+        )
+
+        analyze_one_file(
+            func_list=ed25519_func_list,
+            src_path=(proj_dir / "src" / "boringssl_ed25519" / "bench_ed25519_plain_noinline_annotated.c"),
+            output_dir=(analysis_dir / "boringssl_ed25519"),
+            include_dirs=[
+                proj_dir / "src" / "include",
+                proj_dir / "src" / "boringssl_ed25519",
+            ],
+            clang_str="clang",
+            llc_str="llc",
+            compiler_option=["-O3", stack_def_flag],
+            name_suffix=suffix,
+        )
+
 
 if __name__ == '__main__':
     main()

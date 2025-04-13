@@ -48,6 +48,31 @@ SHA512_Init:
 	movq	%rax, 208(%rdi)
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rdi)
+
+#   movups	%xmm0, 80(%rdi)
+	movups	%xmm0, -1048496(%rdi)
+
+#   movups	%xmm0, 96(%rdi)
+	movups	%xmm0, -1048480(%rdi)
+
+#   movups	%xmm0, 112(%rdi)
+	movups	%xmm0, -1048464(%rdi)
+
+#   movups	%xmm0, 128(%rdi)
+	movups	%xmm0, -1048448(%rdi)
+
+#   movups	%xmm0, 144(%rdi)
+	movups	%xmm0, -1048432(%rdi)
+
+#   movups	%xmm0, 160(%rdi)
+	movups	%xmm0, -1048416(%rdi)
+
+#   movups	%xmm0, 176(%rdi)
+	movups	%xmm0, -1048400(%rdi)
+
+#   movups	%xmm0, 192(%rdi)
+	movups	%xmm0, -1048384(%rdi)
+
 	movl	$1, %eax
 	retq
 .Lfunc_end0:
@@ -57,24 +82,20 @@ SHA512_Init:
 	.type	SHA512_Final,@function
 SHA512_Final:
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048584(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048592(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048600(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048608(%rsp)
 
 #   pushq	%rax
-	add		$-8, %rsp
-	mov		%rax, (%rsp)
+	mov		%rax, -40(%rsp)
+	add		$-40, %rsp
 
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
@@ -246,19 +267,16 @@ SHA512_Final:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r15
+	add		$32, %rsp
 
 	retq
 .Lfunc_end1:
@@ -285,16 +303,14 @@ OPENSSL_cleanse:
 	.type	x25519_ge_p1p1_to_p2,@function
 x25519_ge_p1p1_to_p2:
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048584(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048592(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048600(%rsp)
+	add		$-24, %rsp
 
 	movq	%rsi, %rbx
 	movq	%rdi, %r14
@@ -340,15 +356,13 @@ x25519_ge_p1p1_to_p2:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r15
+	add		$24, %rsp
 
 	retq
 .Lfunc_end3:
@@ -358,24 +372,20 @@ x25519_ge_p1p1_to_p2:
 	.type	x25519_ge_p1p1_to_p3,@function
 x25519_ge_p1p1_to_p3:
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048584(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048592(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048600(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048608(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048616(%rsp)
+	add		$-40, %rsp
 
 	movq	%rsi, %rbx
 	movq	%rdi, %r14
@@ -447,23 +457,19 @@ x25519_ge_p1p1_to_p3:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
+	add		$40, %rsp
 
 	retq
 .Lfunc_end4:
@@ -567,24 +573,20 @@ CRYPTO_memcmp:
 	.type	SHA512_Update,@function
 SHA512_Update:
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048584(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048592(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048600(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048608(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048616(%rsp)
+	add		$-40, %rsp
 
 	testq	%rdx, %rdx
 	je	.LBB6_12
@@ -718,23 +720,19 @@ SHA512_Update:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
+	add		$40, %rsp
 
 	retq
 .Lfunc_end6:
@@ -743,28 +741,23 @@ SHA512_Update:
 	.type	sha512_block_data_order,@function
 sha512_block_data_order:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$192, %rsp
 	movq	%rdi, 64(%rsp)
@@ -3013,27 +3006,22 @@ sha512_block_data_order:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end7:
@@ -3043,20 +3031,17 @@ sha512_block_data_order:
 	.type	SHA512,@function
 SHA512:
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048584(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048592(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048600(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048608(%rsp)
+	add		$-32, %rsp
 
 	subq	$216, %rsp
 	movq	%rdx, %rbx
@@ -3151,19 +3136,16 @@ SHA512:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r15
+	add		$32, %rsp
 
 	retq
 .Lfunc_end8:
@@ -3173,28 +3155,23 @@ SHA512:
 	.type	x25519_sc_reduce,@function
 x25519_sc_reduce:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	movq	%rdi, %r13
 	movzwl	(%rdi), %eax
@@ -4050,27 +4027,22 @@ x25519_sc_reduce:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end9:
@@ -4102,28 +4074,23 @@ x25519_sc_reduce:
 	.type	x25519_ge_scalarmult_base,@function
 x25519_ge_scalarmult_base:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$488, %rsp
 	movq	%rdi, %rbx
@@ -4572,27 +4539,22 @@ x25519_ge_scalarmult_base:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end10:
@@ -4601,28 +4563,23 @@ x25519_ge_scalarmult_base:
 	.type	table_select,@function
 table_select:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$40, %rsp
 	movslq	%edx, %rax
@@ -5589,27 +5546,22 @@ table_select:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end11:
@@ -5627,28 +5579,23 @@ table_select:
 	.type	ge_madd,@function
 ge_madd:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$152, %rsp
 	movq	%rdx, %r15
@@ -5902,27 +5849,22 @@ ge_madd:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end12:
@@ -5940,28 +5882,23 @@ ge_madd:
 	.type	ge_p2_dbl,@function
 ge_p2_dbl:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$168, %rsp
 	movq	%rsi, %r15
@@ -7267,27 +7204,22 @@ ge_p2_dbl:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end13:
@@ -7297,28 +7229,23 @@ ge_p2_dbl:
 	.type	ED25519_sign,@function
 ED25519_sign:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$584, %rsp
 	movq	%rcx, %r13
@@ -7621,27 +7548,22 @@ ED25519_sign:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end14:
@@ -7656,28 +7578,23 @@ ED25519_sign:
 	.type	ge_p3_tobytes,@function
 ge_p3_tobytes:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$440, %rsp
 	movq	112(%rsi), %r15
@@ -13586,27 +13503,22 @@ ge_p3_tobytes:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end15:
@@ -13615,28 +13527,23 @@ ge_p3_tobytes:
 	.type	sc_muladd,@function
 sc_muladd:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$232, %rsp
 	movq	%rdx, %rbx
@@ -16017,27 +15924,22 @@ sc_muladd:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end16:
@@ -16047,24 +15949,20 @@ sc_muladd:
 	.type	main,@function
 main:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048608(%rsp)
 
 #   pushq	%rax
-	add		$-8, %rsp
-	mov		%rax, -1048576(%rsp)
+	mov		%rax, -1048616(%rsp)
+	add		$-40, %rsp
 
 	xorl	%ebp, %ebp
 	leaq	signature(%rip), %rbx
@@ -16099,19 +15997,16 @@ main:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048552(%rsp), %rbp
+	add		$32, %rsp
 
 	retq
 .Lfunc_end17:
@@ -16126,28 +16021,23 @@ main:
 	.type	fe_mul_impl,@function
 fe_mul_impl:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	subq	$192, %rsp
 	movq	%rdx, %r11
@@ -16563,27 +16453,22 @@ fe_mul_impl:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end18:
@@ -16592,28 +16477,23 @@ fe_mul_impl:
 	.type	fe_tobytes,@function
 fe_tobytes:
 #   pushq	%rbp
-	add		$-8, %rsp
-	mov		%rbp, -1048576(%rsp)
+	mov		%rbp, -1048584(%rsp)
 
 #   pushq	%r15
-	add		$-8, %rsp
-	mov		%r15, -1048576(%rsp)
+	mov		%r15, -1048592(%rsp)
 
 #   pushq	%r14
-	add		$-8, %rsp
-	mov		%r14, -1048576(%rsp)
+	mov		%r14, -1048600(%rsp)
 
 #   pushq	%r13
-	add		$-8, %rsp
-	mov		%r13, -1048576(%rsp)
+	mov		%r13, -1048608(%rsp)
 
 #   pushq	%r12
-	add		$-8, %rsp
-	mov		%r12, -1048576(%rsp)
+	mov		%r12, -1048616(%rsp)
 
 #   pushq	%rbx
-	add		$-8, %rsp
-	mov		%rbx, -1048576(%rsp)
+	mov		%rbx, -1048624(%rsp)
+	add		$-48, %rsp
 
 	movq	(%rsi), %rax
 	movabsq	$-2251799813685247, %r9
@@ -16844,27 +16724,22 @@ fe_tobytes:
 
 #   popq	%rbx
 	mov		-1048576(%rsp), %rbx
-	add		$8, %rsp
 
 #   popq	%r12
-	mov		-1048576(%rsp), %r12
-	add		$8, %rsp
+	mov		-1048568(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048576(%rsp), %r13
-	add		$8, %rsp
+	mov		-1048560(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048576(%rsp), %r14
-	add		$8, %rsp
+	mov		-1048552(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048576(%rsp), %r15
-	add		$8, %rsp
+	mov		-1048544(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048576(%rsp), %rbp
-	add		$8, %rsp
+	mov		-1048536(%rsp), %rbp
+	add		$48, %rsp
 
 	retq
 .Lfunc_end19:
