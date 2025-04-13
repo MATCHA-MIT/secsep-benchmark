@@ -458,7 +458,8 @@ static int sha512_final_impl(uint8_t *out, size_t md_len) {
     }
 
     assert(md_len % 8 == 0);
-    const size_t out_words = md_len / 8;
+    SECRET_VAR size_t out_words;
+    out_words   = md_len / 8;
     for (size_t i = 0; i < out_words; i++) {
         CRYPTO_store_u64_be(out, ctx.h[i]);
         out += 8;
