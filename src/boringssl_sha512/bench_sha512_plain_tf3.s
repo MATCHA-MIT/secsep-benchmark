@@ -2695,7 +2695,11 @@ SHA512:
 	shrq	$7, %rdx
 	movq	%rsp, %rdi
 	movq	%r15, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
 	callq	sha512_block_data_order
+
 	movl	%r12d, %r13d
 	andl	$127, %r13d
 	je	.LBB6_23
@@ -2716,7 +2720,11 @@ SHA512:
 	movq	%r14, %rdi
 	movq	%r15, %rsi
 	movq	%r13, %rdx
+
+#   callq	memcpy@PLT
+	add		$-1048576, %rdi
 	callq	memcpy@PLT
+
 	movl	%r13d, 208(%rsp)
 	jmp	.LBB6_7
 .LBB6_23:
@@ -2737,12 +2745,21 @@ SHA512:
 	subq	%rax, %rdx
 	addq	%r14, %rdi
 	xorl	%esi, %esi
+
+#   callq	memset@PLT
+	add		$-1048576, %rdi
 	callq	memset@PLT
+
 .LBB6_10:
 	movq	%rsp, %rdi
 	movl	$1, %edx
 	movq	%r14, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	sha512_block_data_order
+
 	xorl	%edi, %edi
 	jmp	.LBB6_12
 .LBB6_11:
@@ -2753,7 +2770,11 @@ SHA512:
 	subq	%rdi, %rdx
 	addq	%r14, %rdi
 	xorl	%esi, %esi
+
+#   callq	memset@PLT
+	add		$-1048576, %rdi
 	callq	memset@PLT
+
 .LBB6_13:
 	movq	64(%rsp), %rax
 	movq	72(%rsp), %rcx
@@ -2771,7 +2792,12 @@ SHA512:
 	movl	$1, %edx
 	movq	%r15, %rdi
 	movq	%r14, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	sha512_block_data_order
+
 	testq	%rbx, %rbx
 	je	.LBB6_22
 	cmpl	$8, %r12d

@@ -434,7 +434,12 @@ salsa20:
 
 	leaq	128(%rsp), %rdi
 	movq	%rsp, %rsi
+
+#   callq	salsa20_words
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	salsa20_words
+
 	movl	$8, %eax
 	xorl	%edx, %edx
 	.p2align	4, 0x90

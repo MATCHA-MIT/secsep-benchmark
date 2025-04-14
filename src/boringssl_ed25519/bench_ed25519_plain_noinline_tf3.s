@@ -104,12 +104,21 @@ SHA512_Final:
 	subq	%rax, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
+
+#   callq	memset@PLT
+	add		$-1048576, %rdi
 	callq	memset@PLT
+
 .LBB1_3:
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	sha512_block_data_order
+
 	xorl	%edi, %edi
 	jmp	.LBB1_5
 .LBB1_4:
@@ -120,7 +129,11 @@ SHA512_Final:
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
+
+#   callq	memset@PLT
+	add		$-1048576, %rdi
 	callq	memset@PLT
+
 .LBB1_6:
 	movq	64(%r14), %rax
 	movq	72(%r14), %rcx
@@ -137,7 +150,12 @@ SHA512_Final:
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	sha512_block_data_order
+
 	testq	%rbx, %rbx
 	je	.LBB1_7
 	movl	$1, %eax
@@ -417,7 +435,11 @@ SHA512_Update:
 	movq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%rbx, %rdx
+
+#   callq	memcpy@PLT
+	add		$-1048576, %rdi
 	callq	memcpy@PLT
+
 	addl	208(%r14), %ebx
 	jmp	.LBB6_11
 .LBB6_4:
@@ -426,7 +448,11 @@ SHA512_Update:
 	addq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%r13, %rdx
+
+#   callq	memcpy@PLT
+	add		$-1048576, %rdi
 	callq	memcpy@PLT
+
 .LBB6_6:
 	movl	$0, 208(%r14)
 	subq	%r13, %rbx
@@ -434,7 +460,12 @@ SHA512_Update:
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r12, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	sha512_block_data_order
+
 .LBB6_7:
 	cmpq	$128, %rbx
 	jb	.LBB6_9
@@ -442,7 +473,11 @@ SHA512_Update:
 	shrq	$7, %rdx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
+
+#   callq	sha512_block_data_order
+	add		$-1048576, %rdi
 	callq	sha512_block_data_order
+
 	addq	%rbx, %r15
 	andl	$127, %ebx
 	subq	%rbx, %r15
@@ -452,7 +487,11 @@ SHA512_Update:
 	movq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%rbx, %rdx
+
+#   callq	memcpy@PLT
+	add		$-1048576, %rdi
 	callq	memcpy@PLT
+
 .LBB6_11:
 	movl	%ebx, 208(%r14)
 .LBB6_12:
@@ -3808,14 +3847,27 @@ x25519_ge_scalarmult_base:
 
 	movq	%r14, %rdi
 	movl	%ebp, %esi
+
+#   callq	table_select
+	add		$-1048576, %rdi
 	callq	table_select
+
 	movq	%r15, %rdi
 	movq	%rbx, %rsi
 	movq	%r14, %rdx
+
+#   callq	ge_madd
+	add		$-1048576, %rdi
+	add		$-1048576, %rdx
 	callq	ge_madd
+
 	movq	%rbx, %rdi
 	movq	%r15, %rsi
+
+#   callq	x25519_ge_p1p1_to_p3
+	add		$-1048576, %rsi
 	callq	x25519_ge_p1p1_to_p3
+
 	addq	$2, %r12
 	incl	%ebp
 	cmpq	$62, %r12
@@ -3866,29 +3918,68 @@ x25519_ge_scalarmult_base:
 	leaq	328(%rsp), %r14
 	leaq	80(%rsp), %rsi
 	movq	%r14, %rdi
+
+#   callq	ge_p2_dbl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	ge_p2_dbl
+
 	leaq	80(%rsp), %r15
 	movq	%r15, %rdi
 	movq	%r14, %rsi
+
+#   callq	x25519_ge_p1p1_to_p2
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	x25519_ge_p1p1_to_p2
+
 	movq	%r14, %rdi
 	movq	%r15, %rsi
+
+#   callq	ge_p2_dbl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	ge_p2_dbl
+
 	movq	%r15, %rdi
 	movq	%r14, %rsi
+
+#   callq	x25519_ge_p1p1_to_p2
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	x25519_ge_p1p1_to_p2
+
 	movq	%r14, %rdi
 	movq	%r15, %rsi
+
+#   callq	ge_p2_dbl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	ge_p2_dbl
+
 	movq	%r15, %rdi
 	movq	%r14, %rsi
+
+#   callq	x25519_ge_p1p1_to_p2
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	x25519_ge_p1p1_to_p2
+
 	movq	%r14, %rdi
 	movq	%r15, %rsi
+
+#   callq	ge_p2_dbl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	ge_p2_dbl
+
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
+
+#   callq	x25519_ge_p1p1_to_p3
+	add		$-1048576, %rsi
 	callq	x25519_ge_p1p1_to_p3
+
 	movq	$-2, %r12
 	xorl	%ebp, %ebp
 	leaq	208(%rsp), %r15
@@ -3899,14 +3990,27 @@ x25519_ge_scalarmult_base:
 
 	movq	%r15, %rdi
 	movl	%ebp, %esi
+
+#   callq	table_select
+	add		$-1048576, %rdi
 	callq	table_select
+
 	movq	%r14, %rdi
 	movq	%rbx, %rsi
 	movq	%r15, %rdx
+
+#   callq	ge_madd
+	add		$-1048576, %rdi
+	add		$-1048576, %rdx
 	callq	ge_madd
+
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
+
+#   callq	x25519_ge_p1p1_to_p3
+	add		$-1048576, %rsi
 	callq	x25519_ge_p1p1_to_p3
+
 	addq	$2, %r12
 	incl	%ebp
 	cmpq	$62, %r12
@@ -4952,16 +5056,28 @@ ge_madd:
 	movq	%rax, 72(%rdi)
 	leaq	72(%rsp), %rdi
 	movq	%rbx, %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
 	callq	fe_mul_impl
+
 	leaq	40(%r15), %rdx
 	leaq	112(%rsp), %rdi
 	movq	%r12, %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
 	callq	fe_mul_impl
+
 	addq	$80, %r15
 	leaq	120(%r14), %rdx
 	leaq	32(%rsp), %rdi
 	movq	%r15, %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
 	callq	fe_mul_impl
+
 	movq	80(%r14), %rsi
 	movq	88(%r14), %rax
 
@@ -6482,6 +6598,9 @@ ED25519_sign:
 	leaq	16(%rsp), %rdx
 	movl	$32, %esi
 	movq	%rcx, %rdi
+
+#   callq	SHA512
+	add		$-1048576, %rdx
 	callq	SHA512
 
 #   andb	$-8, 16(%rsp)
@@ -6502,7 +6621,11 @@ ED25519_sign:
 	leaq	48(%rsp), %rsi
 	movl	$32, %edx
 	movq	%rbp, %rdi
+
+#   callq	SHA512_Update
+	add		$-1048576, %rsi
 	callq	SHA512_Update
+
 	movq	%rbp, %rdi
 	movq	%r12, %rsi
 	movq	%r14, %rdx
@@ -6510,16 +6633,33 @@ ED25519_sign:
 	leaq	144(%rsp), %r14
 	movq	%r14, %rdi
 	movq	%rbp, %rsi
+
+#   callq	SHA512_Final
+	add		$-1048576, %rdi
 	callq	SHA512_Final
+
 	movq	%r14, %rdi
+
+#   callq	x25519_sc_reduce
+	add		$-1048576, %rdi
 	callq	x25519_sc_reduce
+
 	leaq	208(%rsp), %r15
 	movq	%r15, %rdi
 	movq	%r14, %rsi
+
+#   callq	x25519_ge_scalarmult_base
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	x25519_ge_scalarmult_base
+
 	movq	%rbx, %rdi
 	movq	%r15, %rsi
+
+#   callq	ge_p3_tobytes
+	add		$-1048576, %rsi
 	callq	ge_p3_tobytes
+
 	movq	%rbp, %rdi
 	callq	SHA512_Init
 	movl	$32, %edx
@@ -6538,15 +6678,29 @@ ED25519_sign:
 	leaq	80(%rsp), %r15
 	movq	%r15, %rdi
 	movq	%rbp, %rsi
+
+#   callq	SHA512_Final
+	add		$-1048576, %rdi
 	callq	SHA512_Final
+
 	movq	%r15, %rdi
+
+#   callq	x25519_sc_reduce
+	add		$-1048576, %rdi
 	callq	x25519_sc_reduce
+
 	addq	$32, %rbx
 	movq	%rbx, %rdi
 	movq	%r15, %rsi
 	leaq	16(%rsp), %rdx
 	movq	%r14, %rcx
+
+#   callq	sc_muladd
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
+	add		$-1048576, %rcx
 	callq	sc_muladd
+
 	movl	$1, %eax
 	addq	$584, %rsp
 	popq	%rbx
@@ -7304,10 +7458,21 @@ ge_p3_tobytes:
 	leaq	192(%rsp), %rbx
 	movq	%rbx, %rdi
 	movq	%rbx, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
+
 	leaq	264(%rsp), %rdi
 	movq	%rdi, %rsi
 	movq	%rbx, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	296(%rsp), %rbx
@@ -7548,6 +7713,11 @@ ge_p3_tobytes:
 	leaq	144(%rsp), %rdx
 	leaq	192(%rsp), %rdi
 	movq	%rdi, %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	224(%rsp), %rbx
@@ -8602,6 +8772,11 @@ ge_p3_tobytes:
 	leaq	192(%rsp), %rdi
 	leaq	144(%rsp), %rsi
 	movq	%rdi, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	224(%rsp), %rbx
@@ -9046,6 +9221,11 @@ ge_p3_tobytes:
 	leaq	144(%rsp), %rdi
 	leaq	192(%rsp), %rdx
 	movq	%rdi, %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	176(%rsp), %rbx
@@ -9490,6 +9670,11 @@ ge_p3_tobytes:
 	leaq	304(%rsp), %rsi
 	leaq	144(%rsp), %rdi
 	movq	%rdi, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	176(%rsp), %rbx
@@ -9934,6 +10119,11 @@ ge_p3_tobytes:
 	leaq	144(%rsp), %rsi
 	leaq	192(%rsp), %rdi
 	movq	%rdi, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	224(%rsp), %rbx
@@ -10378,6 +10568,11 @@ ge_p3_tobytes:
 	leaq	144(%rsp), %rdi
 	leaq	192(%rsp), %rdx
 	movq	%rdi, %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	176(%rsp), %rbx
@@ -10822,6 +11017,11 @@ ge_p3_tobytes:
 	leaq	304(%rsp), %rsi
 	leaq	144(%rsp), %rdi
 	movq	%rdi, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	176(%rsp), %rbx
@@ -11266,6 +11466,11 @@ ge_p3_tobytes:
 	leaq	144(%rsp), %rsi
 	leaq	192(%rsp), %rdi
 	movq	%rdi, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
 
 #   movq	224(%rsp), %rbx
@@ -12327,25 +12532,49 @@ ge_p3_tobytes:
 	leaq	264(%rsp), %rdx
 	movq	%rbx, %rdi
 	leaq	192(%rsp), %rsi
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
+
 	leaq	264(%rsp), %r14
 	movq	%r14, %rdi
 	movq	344(%rsp), %r12
 	movq	%r12, %rsi
 	movq	%rbx, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
+
 	addq	$40, %r12
 	leaq	192(%rsp), %r15
 	movq	%r15, %rdi
 	movq	%r12, %rsi
 	movq	%rbx, %rdx
+
+#   callq	fe_mul_impl
+	add		$-1048576, %rdi
+	add		$-1048576, %rdx
 	callq	fe_mul_impl
+
 	movq	184(%rsp), %rbx
 	movq	%rbx, %rdi
 	movq	%r15, %rsi
+
+#   callq	fe_tobytes
+	add		$-1048576, %rsi
 	callq	fe_tobytes
+
 	leaq	144(%rsp), %rdi
 	movq	%r14, %rsi
+
+#   callq	fe_tobytes
+	add		$-1048576, %rdi
+	add		$-1048576, %rsi
 	callq	fe_tobytes
 
 #   movzbl	144(%rsp), %eax

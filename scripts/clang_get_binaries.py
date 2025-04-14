@@ -9,15 +9,10 @@ def run(cmd: list, shell: bool = False):
 
     
 def compile(options: list, app_name: str, bench_name: str):
-    if bench_name.find("_tf") == -1:
-        src_asm_file = f"compiler_pass/{app_name}/{bench_name}.s"
-        if not Path(src_asm_file).exists():
-            exit (f"{Fore.RED}Source assembly {src_asm_file} does not exist{Fore.RESET}")
-    else:
-        src_asm_file = f"src/{app_name}/{bench_name}.s"
-        if not Path(src_asm_file).exists():
-            print(f"{Fore.YELLOW}Skipping {bench_name} (transformed assembly does not exist){Fore.RESET}")
-            return
+    src_asm_file = f"src/{app_name}/{bench_name}.s"
+    if not Path(src_asm_file).exists():
+        print(f"{Fore.YELLOW}Skipping {bench_name} (transformed assembly does not exist){Fore.RESET}")
+        return
 
     bin_file = f"out/{app_name}/bin/{bench_name}"
     asm_file = f"out/{app_name}/asm/{bench_name}.asm"
@@ -45,18 +40,24 @@ def main():
     compile(compiler_option, "salsa20", "bench_salsa20_tf1")
     compile(compiler_option, "salsa20", "bench_salsa20_tf2")
     compile(compiler_option, "salsa20", "bench_salsa20_tf3")
+    compile(compiler_option, "salsa20", "bench_salsa20_annotated_pub_stack")
+    compile(compiler_option, "salsa20", "bench_salsa20_annotated_sec_stack")
 
     compile(compiler_option, "boringssl_sha512", "bench_sha512_plain")
     compile(compiler_option, "boringssl_sha512", "bench_sha512_plain_tf")
     compile(compiler_option, "boringssl_sha512", "bench_sha512_plain_tf1")
     compile(compiler_option, "boringssl_sha512", "bench_sha512_plain_tf2")
     compile(compiler_option, "boringssl_sha512", "bench_sha512_plain_tf3")
+    compile(compiler_option, "boringssl_sha512", "bench_sha512_plain_annotated_pub_stack")
+    compile(compiler_option, "boringssl_sha512", "bench_sha512_plain_annotated_sec_stack")
 
     compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline")
     compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline_tf")
     compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline_tf1")
     compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline_tf2")
     compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline_tf3")
+    compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline_annotated_pub_stack")
+    compile(compiler_option, "boringssl_ed25519", "bench_ed25519_plain_noinline_annotated_sec_stack")
 
 
 if __name__ == '__main__':
