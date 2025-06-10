@@ -6,72 +6,59 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.poly1305_state_st = type { i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, [16 x i8], i64, [16 x i8] }
 
 @key = dso_local local_unnamed_addr global [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", section "secret", align 16
-@message = dso_local global [2048 x i8] c"$\8A\C3\10\85\B6\C2\AD\AA\A3\82Y\A0\D7\19,\\5\D1\BBN\F3\9A\D9L8\D1\C8$y\E2\DD!Y\A0w\02K\05\89\BC\8A \10\1BPo\0A\1A\D0\BB\ABv\E8:\83\F1\B9K\E6\BE\AEt\E8t\CA\B6\92\C5\96:uCkwa!\EC\9Fb9\9A>f\B2\D2'\07\DA\E8\193\B6'\7F<\85\16\BC\BE&\DB\BD\86\F3s\10=|\F4\CA\D1\88\8C\95!\18\FB\FB\D0\D7\B4\BE\DCJ\E4\93j\FF\91\15~z\A4|TD.\A7\8Dj\C2Q\D3$\A0\FB\E4\9D\89\CC5!\B6m\16\E9\C6j7\09\89NN\B0\A4\EE\DCJ\E1\94h\E6k\81\F2q5\1B\1D\92\1E\A5Q\04z\BC\C6\B8z\90\1F\DE}\B7\9F\A1\81\8C\113m\BC\07$J@\EB\14\CFw\BD\E3^x\AE\9A\D7\D3\F5~\D7\E7\F29&\C9\17/\82\D7v\84\EA^\D7\D7N\BCo\14+\99p6\BC\B7\CC\E8\DF\1B\BC\0D[5\A4e\09\C9T\FC\94i\D2\14\D6#\8F\16l\BF\87!V\B4\C4\1Dz\ACYB\CF\FB\17P#\07\82R\A3\F3n1\\]L\E0\E3\99(\A0\18%(b\BE\CA\CE\F9j\19\F0;\DC\F4muXB\99\D1\F8\B0<\01i\E9\E4\07\D97\14[^P$\13\9Ep\22\A1\97\8F\11O$\CD\FA#x\0A\11\975\C4\1D\A8\FBu\9B\BB?\02\\n\C3\0Eln\9B\CE\86\15\BEh\E3\92\FC\E5\9F\D2j\8Ejl\C5\C6\06\E3\84\81\16\E4\D0\1D)VZ\1F\AC\FBRKm)d;\82n\EE\1EB\86\9F\C7m\F2)\DDy\B3\9A+\1D\F2\8B\B35\C3\A5\F1Z\85]\01!\E4\A6\DA4\B5\E4\D5\B7\B5\D5tj\03\EC\FFp\81\1E\15\16\FC\EC\1B\F7F.\88v\A2\D2\17\10\AA\16\8Cx\F4Zj\15\01YP\E2!\DA\85\D3\EC\82*\D6\D0\A6\93\1B%\A0k{\B5\F3\C1\0B\B3l\D4\D6G\F9V\19\82\FD\E9\81\8D\E5\D4\BF\8D\B7\F8lS\B4\FF\14\92\8A\C1_y\02;a\86\1Es\E4B\16T\0B\B3\02\157p\DA%3\DE\97\95%*\B5\FBw\AD\92L\938\C8\14L#\D4\C9\0D\AB\9A\18\FE\AC\1A\15t\D4T^\145\EB@^lLC\9F\C7$\FC\E9\92\AE\85\BA\DF4[\AD\16\D8_\BD3\8F\04C7\03aGT\D0\E7\E5LL\CD\E2g\05\87\D5.\CF\B5\A7\0A\14\A5\01\BA\CCrw\22d\991\D8Q[\13\D0 \A7\8EQ\1F\E16\D4_\BF\97\F9\C7\F6\89\FC\C6w\CF\B3h7#\87\83P\FF\E9\D0\810\CCnV{ay\E0\1B~\B2\B3\BB\CF\08s\E10\8E\EC\01\8E\DE\B8\CC\E9F3\8E\15\D5\BFh\C7\19\16\A8:\995\809\EF\07\1E\00\95F\A2\DF\93hy\DF\FB\BA9z\93\92]\22\9AF\9F\D1}q\B7\F5$\E0:0\DAn\E9'T/\8B6\9B\EDG4\FE%\DB\D6=$\FF\D2\A2\22\F5\F8Ou\D8X\AB\98\9B\E9%\AFW\0A\D6\D4[\D2\8C\E6\1BQ9\E1\DD/\0Bw\95\FE\07.n\83\AC\BB^{wzp\C6A\E4\CA\B2\AF@\EE\D6\9A\BC3L\D2p<2s O\ACX\0Cj=f\80B~_}\05\1E\83\80\A5?\93\A1\80\F4Un\CE\A4S\0B\9A-YH\DA\D6=A[ht\F6\B9\0Ev}m&[\E8cQ\B5;\A6\90x\0B\B5|!\B5t\18\C5\B9uY\E8@\C6\82W\F89\E7X:K\F7\C7d\\Y\87\D4\0C\C1\BAy\A2\18\C3^\DF\AC\DA\BEX\1D\95\0EK\B7\A4\81\EB\E6Ma\D0\0Eu\B1\F2_\1C\E5\F5F#4\A5\B9\03\8Aiz\A0\93z?\80\17\E0],\9C\05\DC\B0\\\0B\02P\8D\EAa\9B\13\7FTD\B6\F0\88\EB<\B2\C6g\88\F8\8A\FD\FB\BA\8F\AA\1CI\04\85bL\88\AE\11\E5sG\A6v\90.uS\F0V\18\84\93 \9B\DB\B3\0A\CCc\C9\E4\1E\16\A9\D6\C0\09AkR\0Av\BA8\F5v(\17\0CCbk\\\B4ay\DC[\F6]\E8e\08_\84\BFt\1C\22?\BEGM-\19\D8\F49\14\FB\D6XcQ\08\9Es\BA\BF4O\98\8Byc\FEDR\84W\D7\AA\D3\C5d\F6\BC\BD\0Dw*L\9F\D3(\E6\02-\1C|\9F\86ro\8DZ#y}0\9C\0Fe:\B1\AChx3\EB'\00\F1V)`b\A8\B3w\07\8FE\F6\B6\8C=\07\CA\E1\91;\A8\D5\A6\F9\BFu%\A3C\9E\B92\D4\CE\FCK\F8\E1\B0{H\CA\13\EC\E3f\CB\C3\E08\89\15\91]\17WGQ\03\A9\E9EN~cU\DE-j\CB\F4q\0F\9Ac\E4\F6\D3\CDp\C2\D6\FC\A8\8D\D8\A1DH\FD\B6<\E95\0F\DA\AF\BE\0B\8B\D1\C5\D3\07\DA\E7m\FE\D7\99\AE\F2\D8\F2=V\08\D3}\130\DD8\B9H`\90]\BE\EB\F7\8D{s\18\B7\D4*\ED@\D3\F9\89\9E\9FB\0C\BD\92\A6\EE\AE0&\F7rV\94\E0\E4\BE\E0\16\BA4o\ED,!\17+\DBJF\1C\EB\E0\CF\E3\8EvdR&\AC\12z%\9C\192d\D75\CE\8C\8AW\E1}\D3\F0W\9E.\86\DC)Z\D1\F4[\A2\D8]\B3PD\DAa\F7\D4\01'K1\EE\FB\EB4\E8\D2\AEYn\9BEA\AA\E1\17\BD\AC^\D0\B3$\C2\059\C2|\07\A4\11\D5(\8B\0B_o\A1n\9A}\F8]\C3\19\FAkq\CD\08\A8Y\C0j?{\02\89\E1u\0A\DB\F1\82\F9u\0F\EA\96\FE\A5\ABz\A3G3@`|\D7\ED,boS\82I\1C&\D5\D5\BE\A6\14\01\DE\E71\9C\94\D4\18\F2\97\E6\1C\EA\C8\F2X\EE\8C#\83\1B\DA\08\15\91\F5\A9\18\E9hUwM\DE\DF\FCQ\E5\B1\80\F1\97\18\06\D4/\C33\02\0BsJ\EBE\AD\B0\BCG2]\0C\EA_g\13\A7\86U\80\22\AF\C3\9DW8\92\AA65\EF\BF\D8\BC\B1\1CW\F3\06\C7!F\AF\E8\B4S\88\12\\\B7\BF\9E\CF\96Z{\A4\F7h\C7{\E3fG\0D\CD\CF!K\7FjZ\94`\EDO\E4J\E5Y\D8^/\DC \94\DE\83\FF\F1.\A8\80M\B1!\\L\A8e\87\1B\DD\7F\8E\F3*\B7\99\BF\92?\FB\02\C1\DE\D7\D1)\BE\AD\ADF\C5\ED\A3\1A\B1\A6\F4=\A0^\A0\8B\FF\7F\FA\88\D8\96cS\D0\180U\8C9\B90\B0\1D\17^Cq$\D8\ED\D0\D2i\8F\D8\93/+,\9B\14tnR\87\9CW\A3\95S\81P\F3\90&O\00\E6\0DG\07\11 /A\94I\9F\F7\907\CA\98\85\DC\8Di_}\91z0\86\CA\88\E8\F8\D0$>\FE\E0\93\02\CF9\E09\EB|\C8\DD\19\D2\81 \D5\FES;W'\CD9\131\81\C7)\CAo\90\A0\15\ED0\BEvh\D5\CB^\CC3\A5>\E6\9B\F7\D1\A5\EC\BD\B1S\807C\C6\AD\AA\AB\D3k\F8N[\E3\8D?\04\A5\D5\DB\FDg\BD\CD;\17ne\BD\13\91\AD\E7u\CC2\CEC\A8G\FBlg*?\E9z]@\81\C4\98iY\EC_\B8\98\F4*\93\97\BA+>\C2\C1\01\8F\8Dv\D0W\F26k\D0\E4FU\14\ADe`\C5\99fO\B8V!\FEw\1E\00\F4=9\B5\91\B2\A6\A3!\10\0FM\1E\F2:7mZ\E3\EE\ED\BF\E2=\A7=\FF\0E\E4\D1k4\EB\DD\D8\F5\F0S\DB\98$\10_\C70\0D\BE\E7\EAj\F5k\11#\19\E3\E2\15\A0\FCy\AE\94okR'E>\C7\FC\AF\17\CFvQ\F7\14\99\A5\0D\81\22\14\04\D5\F1)\ACP\EAu(\FF\0E\00i\ECJ\B8\AC\B7\91\9D\81t\9A\B3z\87\0C^\F2\CCZ\15\CF\96p\9D<e\B4\AD\DCw\E7AhG\16\0B\CA\BB\94\EA67~\0E\F7\1B\E8\0B\\\C5>\FF\D5DH\88\04J55t\C7,\92K\BA*\8BN\83T\18\8E\BF\ED", section "public", align 16
+@message = dso_local local_unnamed_addr global [2048 x i8] c"$\8A\C3\10\85\B6\C2\AD\AA\A3\82Y\A0\D7\19,\\5\D1\BBN\F3\9A\D9L8\D1\C8$y\E2\DD!Y\A0w\02K\05\89\BC\8A \10\1BPo\0A\1A\D0\BB\ABv\E8:\83\F1\B9K\E6\BE\AEt\E8t\CA\B6\92\C5\96:uCkwa!\EC\9Fb9\9A>f\B2\D2'\07\DA\E8\193\B6'\7F<\85\16\BC\BE&\DB\BD\86\F3s\10=|\F4\CA\D1\88\8C\95!\18\FB\FB\D0\D7\B4\BE\DCJ\E4\93j\FF\91\15~z\A4|TD.\A7\8Dj\C2Q\D3$\A0\FB\E4\9D\89\CC5!\B6m\16\E9\C6j7\09\89NN\B0\A4\EE\DCJ\E1\94h\E6k\81\F2q5\1B\1D\92\1E\A5Q\04z\BC\C6\B8z\90\1F\DE}\B7\9F\A1\81\8C\113m\BC\07$J@\EB\14\CFw\BD\E3^x\AE\9A\D7\D3\F5~\D7\E7\F29&\C9\17/\82\D7v\84\EA^\D7\D7N\BCo\14+\99p6\BC\B7\CC\E8\DF\1B\BC\0D[5\A4e\09\C9T\FC\94i\D2\14\D6#\8F\16l\BF\87!V\B4\C4\1Dz\ACYB\CF\FB\17P#\07\82R\A3\F3n1\\]L\E0\E3\99(\A0\18%(b\BE\CA\CE\F9j\19\F0;\DC\F4muXB\99\D1\F8\B0<\01i\E9\E4\07\D97\14[^P$\13\9Ep\22\A1\97\8F\11O$\CD\FA#x\0A\11\975\C4\1D\A8\FBu\9B\BB?\02\\n\C3\0Eln\9B\CE\86\15\BEh\E3\92\FC\E5\9F\D2j\8Ejl\C5\C6\06\E3\84\81\16\E4\D0\1D)VZ\1F\AC\FBRKm)d;\82n\EE\1EB\86\9F\C7m\F2)\DDy\B3\9A+\1D\F2\8B\B35\C3\A5\F1Z\85]\01!\E4\A6\DA4\B5\E4\D5\B7\B5\D5tj\03\EC\FFp\81\1E\15\16\FC\EC\1B\F7F.\88v\A2\D2\17\10\AA\16\8Cx\F4Zj\15\01YP\E2!\DA\85\D3\EC\82*\D6\D0\A6\93\1B%\A0k{\B5\F3\C1\0B\B3l\D4\D6G\F9V\19\82\FD\E9\81\8D\E5\D4\BF\8D\B7\F8lS\B4\FF\14\92\8A\C1_y\02;a\86\1Es\E4B\16T\0B\B3\02\157p\DA%3\DE\97\95%*\B5\FBw\AD\92L\938\C8\14L#\D4\C9\0D\AB\9A\18\FE\AC\1A\15t\D4T^\145\EB@^lLC\9F\C7$\FC\E9\92\AE\85\BA\DF4[\AD\16\D8_\BD3\8F\04C7\03aGT\D0\E7\E5LL\CD\E2g\05\87\D5.\CF\B5\A7\0A\14\A5\01\BA\CCrw\22d\991\D8Q[\13\D0 \A7\8EQ\1F\E16\D4_\BF\97\F9\C7\F6\89\FC\C6w\CF\B3h7#\87\83P\FF\E9\D0\810\CCnV{ay\E0\1B~\B2\B3\BB\CF\08s\E10\8E\EC\01\8E\DE\B8\CC\E9F3\8E\15\D5\BFh\C7\19\16\A8:\995\809\EF\07\1E\00\95F\A2\DF\93hy\DF\FB\BA9z\93\92]\22\9AF\9F\D1}q\B7\F5$\E0:0\DAn\E9'T/\8B6\9B\EDG4\FE%\DB\D6=$\FF\D2\A2\22\F5\F8Ou\D8X\AB\98\9B\E9%\AFW\0A\D6\D4[\D2\8C\E6\1BQ9\E1\DD/\0Bw\95\FE\07.n\83\AC\BB^{wzp\C6A\E4\CA\B2\AF@\EE\D6\9A\BC3L\D2p<2s O\ACX\0Cj=f\80B~_}\05\1E\83\80\A5?\93\A1\80\F4Un\CE\A4S\0B\9A-YH\DA\D6=A[ht\F6\B9\0Ev}m&[\E8cQ\B5;\A6\90x\0B\B5|!\B5t\18\C5\B9uY\E8@\C6\82W\F89\E7X:K\F7\C7d\\Y\87\D4\0C\C1\BAy\A2\18\C3^\DF\AC\DA\BEX\1D\95\0EK\B7\A4\81\EB\E6Ma\D0\0Eu\B1\F2_\1C\E5\F5F#4\A5\B9\03\8Aiz\A0\93z?\80\17\E0],\9C\05\DC\B0\\\0B\02P\8D\EAa\9B\13\7FTD\B6\F0\88\EB<\B2\C6g\88\F8\8A\FD\FB\BA\8F\AA\1CI\04\85bL\88\AE\11\E5sG\A6v\90.uS\F0V\18\84\93 \9B\DB\B3\0A\CCc\C9\E4\1E\16\A9\D6\C0\09AkR\0Av\BA8\F5v(\17\0CCbk\\\B4ay\DC[\F6]\E8e\08_\84\BFt\1C\22?\BEGM-\19\D8\F49\14\FB\D6XcQ\08\9Es\BA\BF4O\98\8Byc\FEDR\84W\D7\AA\D3\C5d\F6\BC\BD\0Dw*L\9F\D3(\E6\02-\1C|\9F\86ro\8DZ#y}0\9C\0Fe:\B1\AChx3\EB'\00\F1V)`b\A8\B3w\07\8FE\F6\B6\8C=\07\CA\E1\91;\A8\D5\A6\F9\BFu%\A3C\9E\B92\D4\CE\FCK\F8\E1\B0{H\CA\13\EC\E3f\CB\C3\E08\89\15\91]\17WGQ\03\A9\E9EN~cU\DE-j\CB\F4q\0F\9Ac\E4\F6\D3\CDp\C2\D6\FC\A8\8D\D8\A1DH\FD\B6<\E95\0F\DA\AF\BE\0B\8B\D1\C5\D3\07\DA\E7m\FE\D7\99\AE\F2\D8\F2=V\08\D3}\130\DD8\B9H`\90]\BE\EB\F7\8D{s\18\B7\D4*\ED@\D3\F9\89\9E\9FB\0C\BD\92\A6\EE\AE0&\F7rV\94\E0\E4\BE\E0\16\BA4o\ED,!\17+\DBJF\1C\EB\E0\CF\E3\8EvdR&\AC\12z%\9C\192d\D75\CE\8C\8AW\E1}\D3\F0W\9E.\86\DC)Z\D1\F4[\A2\D8]\B3PD\DAa\F7\D4\01'K1\EE\FB\EB4\E8\D2\AEYn\9BEA\AA\E1\17\BD\AC^\D0\B3$\C2\059\C2|\07\A4\11\D5(\8B\0B_o\A1n\9A}\F8]\C3\19\FAkq\CD\08\A8Y\C0j?{\02\89\E1u\0A\DB\F1\82\F9u\0F\EA\96\FE\A5\ABz\A3G3@`|\D7\ED,boS\82I\1C&\D5\D5\BE\A6\14\01\DE\E71\9C\94\D4\18\F2\97\E6\1C\EA\C8\F2X\EE\8C#\83\1B\DA\08\15\91\F5\A9\18\E9hUwM\DE\DF\FCQ\E5\B1\80\F1\97\18\06\D4/\C33\02\0BsJ\EBE\AD\B0\BCG2]\0C\EA_g\13\A7\86U\80\22\AF\C3\9DW8\92\AA65\EF\BF\D8\BC\B1\1CW\F3\06\C7!F\AF\E8\B4S\88\12\\\B7\BF\9E\CF\96Z{\A4\F7h\C7{\E3fG\0D\CD\CF!K\7FjZ\94`\EDO\E4J\E5Y\D8^/\DC \94\DE\83\FF\F1.\A8\80M\B1!\\L\A8e\87\1B\DD\7F\8E\F3*\B7\99\BF\92?\FB\02\C1\DE\D7\D1)\BE\AD\ADF\C5\ED\A3\1A\B1\A6\F4=\A0^\A0\8B\FF\7F\FA\88\D8\96cS\D0\180U\8C9\B90\B0\1D\17^Cq$\D8\ED\D0\D2i\8F\D8\93/+,\9B\14tnR\87\9CW\A3\95S\81P\F3\90&O\00\E6\0DG\07\11 /A\94I\9F\F7\907\CA\98\85\DC\8Di_}\91z0\86\CA\88\E8\F8\D0$>\FE\E0\93\02\CF9\E09\EB|\C8\DD\19\D2\81 \D5\FES;W'\CD9\131\81\C7)\CAo\90\A0\15\ED0\BEvh\D5\CB^\CC3\A5>\E6\9B\F7\D1\A5\EC\BD\B1S\807C\C6\AD\AA\AB\D3k\F8N[\E3\8D?\04\A5\D5\DB\FDg\BD\CD;\17ne\BD\13\91\AD\E7u\CC2\CEC\A8G\FBlg*?\E9z]@\81\C4\98iY\EC_\B8\98\F4*\93\97\BA+>\C2\C1\01\8F\8Dv\D0W\F26k\D0\E4FU\14\ADe`\C5\99fO\B8V!\FEw\1E\00\F4=9\B5\91\B2\A6\A3!\10\0FM\1E\F2:7mZ\E3\EE\ED\BF\E2=\A7=\FF\0E\E4\D1k4\EB\DD\D8\F5\F0S\DB\98$\10_\C70\0D\BE\E7\EAj\F5k\11#\19\E3\E2\15\A0\FCy\AE\94okR'E>\C7\FC\AF\17\CFvQ\F7\14\99\A5\0D\81\22\14\04\D5\F1)\ACP\EAu(\FF\0E\00i\ECJ\B8\AC\B7\91\9D\81t\9A\B3z\87\0C^\F2\CCZ\15\CF\96p\9D<e\B4\AD\DCw\E7AhG\16\0B\CA\BB\94\EA67~\0E\F7\1B\E8\0B\\\C5>\FF\D5DH\88\04J55t\C7,\92K\BA*\8BN\83T\18\8E\BF\ED", section "public", align 16
 @mac = dso_local global [16 x i8] zeroinitializer, section "public", align 16
-@.str.1 = private unnamed_addr constant [22 x i8] c"src/crypto/internal.h\00", align 1
-@__PRETTY_FUNCTION__.align_pointer = private unnamed_addr constant [36 x i8] c"void *align_pointer(void *, size_t)\00", align 1
-@.str.2 = private unnamed_addr constant [40 x i8] c"((uintptr_t)ptr & (alignment - 1)) == 0\00", align 1
 
-; Function Attrs: nounwind
+; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(argmem: readwrite)
 define dso_local void @CRYPTO_poly1305_init(ptr noundef %0, ptr nocapture noundef readonly %1) local_unnamed_addr #0 {
   %3 = ptrtoint ptr %0 to i64
   %4 = sub i64 0, %3
   %5 = and i64 %4, 63
   %6 = getelementptr inbounds i8, ptr %0, i64 %5
-  %7 = ptrtoint ptr %6 to i64
-  %8 = and i64 %7, 63
-  %9 = icmp eq i64 %8, 0
-  br i1 %9, label %11, label %10
-
-10:                                               ; preds = %2
-  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.1, i32 noundef 299, ptr noundef nonnull @__PRETTY_FUNCTION__.align_pointer) #7
-  unreachable
-
-11:                                               ; preds = %2
-  %12 = load i32, ptr %1, align 1
-  %13 = getelementptr inbounds i8, ptr %1, i64 4
-  %14 = load i32, ptr %13, align 1
-  %15 = getelementptr inbounds i8, ptr %1, i64 8
-  %16 = load i32, ptr %15, align 1
-  %17 = getelementptr inbounds i8, ptr %1, i64 12
-  %18 = load i32, ptr %17, align 1
-  %19 = and i32 %12, 67108863
-  store i32 %19, ptr %6, align 8, !tbaa !4
-  %20 = call i32 @llvm.fshl.i32(i32 %14, i32 %12, i32 6)
-  %21 = and i32 %20, 67108611
-  %22 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 1
-  store i32 %21, ptr %22, align 4, !tbaa !10
-  %23 = call i32 @llvm.fshl.i32(i32 %16, i32 %14, i32 12)
-  %24 = and i32 %23, 67092735
-  %25 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 2
-  store i32 %24, ptr %25, align 8, !tbaa !11
-  %26 = call i32 @llvm.fshl.i32(i32 %18, i32 %16, i32 18)
-  %27 = and i32 %26, 66076671
-  %28 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 3
-  store i32 %27, ptr %28, align 4, !tbaa !12
-  %29 = lshr i32 %18, 8
-  %30 = and i32 %29, 1048575
-  %31 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 4
-  store i32 %30, ptr %31, align 8, !tbaa !13
-  %32 = mul nuw nsw i32 %21, 5
-  %33 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 5
-  store i32 %32, ptr %33, align 4, !tbaa !14
-  %34 = mul nuw nsw i32 %24, 5
-  %35 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 6
-  store i32 %34, ptr %35, align 8, !tbaa !15
-  %36 = mul nuw nsw i32 %27, 5
-  %37 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 7
-  store i32 %36, ptr %37, align 4, !tbaa !16
-  %38 = mul nuw nsw i32 %30, 5
-  %39 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 8
-  store i32 %38, ptr %39, align 8, !tbaa !17
-  %40 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 9
-  %41 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 15
-  store i64 0, ptr %41, align 8, !tbaa !18
-  %42 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16
-  %43 = getelementptr inbounds i8, ptr %1, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %40, i8 0, i64 20, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %42, ptr noundef nonnull align 1 dereferenceable(16) %43, i64 16, i1 false)
+  %7 = load i32, ptr %1, align 1
+  %8 = getelementptr inbounds i8, ptr %1, i64 4
+  %9 = load i32, ptr %8, align 1
+  %10 = getelementptr inbounds i8, ptr %1, i64 8
+  %11 = load i32, ptr %10, align 1
+  %12 = getelementptr inbounds i8, ptr %1, i64 12
+  %13 = load i32, ptr %12, align 1
+  %14 = and i32 %7, 67108863
+  store i32 %14, ptr %6, align 8, !tbaa !4
+  %15 = call i32 @llvm.fshl.i32(i32 %9, i32 %7, i32 6)
+  %16 = and i32 %15, 67108611
+  %17 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 1
+  store i32 %16, ptr %17, align 4, !tbaa !10
+  %18 = call i32 @llvm.fshl.i32(i32 %11, i32 %9, i32 12)
+  %19 = and i32 %18, 67092735
+  %20 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 2
+  store i32 %19, ptr %20, align 8, !tbaa !11
+  %21 = call i32 @llvm.fshl.i32(i32 %13, i32 %11, i32 18)
+  %22 = and i32 %21, 66076671
+  %23 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 3
+  store i32 %22, ptr %23, align 4, !tbaa !12
+  %24 = lshr i32 %13, 8
+  %25 = and i32 %24, 1048575
+  %26 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 4
+  store i32 %25, ptr %26, align 8, !tbaa !13
+  %27 = mul nuw nsw i32 %16, 5
+  %28 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 5
+  store i32 %27, ptr %28, align 4, !tbaa !14
+  %29 = mul nuw nsw i32 %19, 5
+  %30 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 6
+  store i32 %29, ptr %30, align 8, !tbaa !15
+  %31 = mul nuw nsw i32 %22, 5
+  %32 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 7
+  store i32 %31, ptr %32, align 4, !tbaa !16
+  %33 = mul nuw nsw i32 %25, 5
+  %34 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 8
+  store i32 %33, ptr %34, align 8, !tbaa !17
+  %35 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 9
+  %36 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 15
+  store i64 0, ptr %36, align 8, !tbaa !18
+  %37 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16
+  %38 = getelementptr inbounds i8, ptr %1, i64 16
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %35, i8 0, i64 20, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %37, ptr noundef nonnull align 1 dereferenceable(16) %38, i64 16, i1 false)
   ret void
 }
 
@@ -81,203 +68,193 @@ declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #1
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #1
 
-; Function Attrs: nounwind
-define dso_local void @CRYPTO_poly1305_update(ptr noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #0 {
+; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
+define dso_local void @CRYPTO_poly1305_update(ptr noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #2 {
   %4 = ptrtoint ptr %0 to i64
   %5 = sub i64 0, %4
   %6 = and i64 %5, 63
   %7 = getelementptr inbounds i8, ptr %0, i64 %6
-  %8 = ptrtoint ptr %7 to i64
-  %9 = and i64 %8, 63
-  %10 = icmp eq i64 %9, 0
-  br i1 %10, label %12, label %11
+  %8 = icmp eq i64 %2, 0
+  br i1 %8, label %126, label %9
 
-11:                                               ; preds = %3
-  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.1, i32 noundef 299, ptr noundef nonnull @__PRETTY_FUNCTION__.align_pointer) #7
-  unreachable
+9:                                                ; preds = %3
+  %10 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 15
+  %11 = load i64, ptr %10, align 8, !tbaa !18
+  %12 = icmp eq i64 %11, 0
+  br i1 %12, label %75, label %13
 
-12:                                               ; preds = %3
-  %13 = icmp eq i64 %2, 0
-  br i1 %13, label %131, label %14
+13:                                               ; preds = %9
+  %14 = sub i64 16, %11
+  %15 = call i64 @llvm.umin.i64(i64 %14, i64 %2)
+  %16 = icmp eq i64 %15, 0
+  br i1 %16, label %38, label %17
 
-14:                                               ; preds = %12
-  %15 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 15
-  %16 = load i64, ptr %15, align 8, !tbaa !18
-  %17 = icmp eq i64 %16, 0
-  br i1 %17, label %80, label %18
+17:                                               ; preds = %13
+  %18 = and i64 %15, 3
+  %19 = icmp ult i64 %15, 4
+  br i1 %19, label %22, label %20
 
-18:                                               ; preds = %14
-  %19 = sub i64 16, %16
-  %20 = call i64 @llvm.umin.i64(i64 %19, i64 %2)
-  %21 = icmp eq i64 %20, 0
-  br i1 %21, label %43, label %22
+20:                                               ; preds = %17
+  %21 = and i64 %15, -4
+  br label %44
 
-22:                                               ; preds = %18
-  %23 = and i64 %20, 3
-  %24 = icmp ult i64 %20, 4
-  br i1 %24, label %27, label %25
+22:                                               ; preds = %44, %17
+  %23 = phi i64 [ 0, %17 ], [ %70, %44 ]
+  %24 = icmp eq i64 %18, 0
+  br i1 %24, label %36, label %25
 
-25:                                               ; preds = %22
-  %26 = and i64 %20, -4
-  br label %49
+25:                                               ; preds = %22, %25
+  %26 = phi i64 [ %33, %25 ], [ %23, %22 ]
+  %27 = phi i64 [ %34, %25 ], [ 0, %22 ]
+  %28 = getelementptr inbounds i8, ptr %1, i64 %26
+  %29 = load i8, ptr %28, align 1, !tbaa !19
+  %30 = load i64, ptr %10, align 8, !tbaa !18
+  %31 = add i64 %30, %26
+  %32 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %31
+  store i8 %29, ptr %32, align 1, !tbaa !19
+  %33 = add nuw i64 %26, 1
+  %34 = add i64 %27, 1
+  %35 = icmp eq i64 %34, %18
+  br i1 %35, label %36, label %25, !llvm.loop !20
 
-27:                                               ; preds = %49, %22
-  %28 = phi i64 [ 0, %22 ], [ %75, %49 ]
-  %29 = icmp eq i64 %23, 0
-  br i1 %29, label %41, label %30
+36:                                               ; preds = %25, %22
+  %37 = load i64, ptr %10, align 8, !tbaa !18
+  br label %38
 
-30:                                               ; preds = %27, %30
-  %31 = phi i64 [ %38, %30 ], [ %28, %27 ]
-  %32 = phi i64 [ %39, %30 ], [ 0, %27 ]
-  %33 = getelementptr inbounds i8, ptr %1, i64 %31
-  %34 = load i8, ptr %33, align 1, !tbaa !19
-  %35 = load i64, ptr %15, align 8, !tbaa !18
-  %36 = add i64 %35, %31
-  %37 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %36
-  store i8 %34, ptr %37, align 1, !tbaa !19
-  %38 = add nuw i64 %31, 1
-  %39 = add i64 %32, 1
-  %40 = icmp eq i64 %39, %23
-  br i1 %40, label %41, label %30, !llvm.loop !20
+38:                                               ; preds = %36, %13
+  %39 = phi i64 [ %37, %36 ], [ %11, %13 ]
+  %40 = add i64 %39, %15
+  store i64 %40, ptr %10, align 8, !tbaa !18
+  %41 = sub i64 %2, %15
+  %42 = getelementptr inbounds i8, ptr %1, i64 %15
+  %43 = icmp eq i64 %40, 16
+  br i1 %43, label %73, label %75
 
-41:                                               ; preds = %30, %27
-  %42 = load i64, ptr %15, align 8, !tbaa !18
-  br label %43
+44:                                               ; preds = %44, %20
+  %45 = phi i64 [ 0, %20 ], [ %70, %44 ]
+  %46 = phi i64 [ 0, %20 ], [ %71, %44 ]
+  %47 = getelementptr inbounds i8, ptr %1, i64 %45
+  %48 = load i8, ptr %47, align 1, !tbaa !19
+  %49 = load i64, ptr %10, align 8, !tbaa !18
+  %50 = add i64 %49, %45
+  %51 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %50
+  store i8 %48, ptr %51, align 1, !tbaa !19
+  %52 = or i64 %45, 1
+  %53 = getelementptr inbounds i8, ptr %1, i64 %52
+  %54 = load i8, ptr %53, align 1, !tbaa !19
+  %55 = load i64, ptr %10, align 8, !tbaa !18
+  %56 = add i64 %55, %52
+  %57 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %56
+  store i8 %54, ptr %57, align 1, !tbaa !19
+  %58 = or i64 %45, 2
+  %59 = getelementptr inbounds i8, ptr %1, i64 %58
+  %60 = load i8, ptr %59, align 1, !tbaa !19
+  %61 = load i64, ptr %10, align 8, !tbaa !18
+  %62 = add i64 %61, %58
+  %63 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %62
+  store i8 %60, ptr %63, align 1, !tbaa !19
+  %64 = or i64 %45, 3
+  %65 = getelementptr inbounds i8, ptr %1, i64 %64
+  %66 = load i8, ptr %65, align 1, !tbaa !19
+  %67 = load i64, ptr %10, align 8, !tbaa !18
+  %68 = add i64 %67, %64
+  %69 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %68
+  store i8 %66, ptr %69, align 1, !tbaa !19
+  %70 = add nuw i64 %45, 4
+  %71 = add i64 %46, 4
+  %72 = icmp eq i64 %71, %21
+  br i1 %72, label %22, label %44, !llvm.loop !22
 
-43:                                               ; preds = %41, %18
-  %44 = phi i64 [ %42, %41 ], [ %16, %18 ]
-  %45 = add i64 %44, %20
-  store i64 %45, ptr %15, align 8, !tbaa !18
-  %46 = sub i64 %2, %20
-  %47 = getelementptr inbounds i8, ptr %1, i64 %20
-  %48 = icmp eq i64 %45, 16
-  br i1 %48, label %78, label %80
+73:                                               ; preds = %38
+  %74 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14
+  call fastcc void @poly1305_update(ptr noundef nonnull %7, ptr noundef nonnull %74, i64 noundef 16)
+  store i64 0, ptr %10, align 8, !tbaa !18
+  br label %75
 
-49:                                               ; preds = %49, %25
-  %50 = phi i64 [ 0, %25 ], [ %75, %49 ]
-  %51 = phi i64 [ 0, %25 ], [ %76, %49 ]
-  %52 = getelementptr inbounds i8, ptr %1, i64 %50
-  %53 = load i8, ptr %52, align 1, !tbaa !19
-  %54 = load i64, ptr %15, align 8, !tbaa !18
-  %55 = add i64 %54, %50
-  %56 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %55
-  store i8 %53, ptr %56, align 1, !tbaa !19
-  %57 = or i64 %50, 1
-  %58 = getelementptr inbounds i8, ptr %1, i64 %57
-  %59 = load i8, ptr %58, align 1, !tbaa !19
-  %60 = load i64, ptr %15, align 8, !tbaa !18
-  %61 = add i64 %60, %57
-  %62 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %61
-  store i8 %59, ptr %62, align 1, !tbaa !19
-  %63 = or i64 %50, 2
-  %64 = getelementptr inbounds i8, ptr %1, i64 %63
-  %65 = load i8, ptr %64, align 1, !tbaa !19
-  %66 = load i64, ptr %15, align 8, !tbaa !18
-  %67 = add i64 %66, %63
-  %68 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %67
-  store i8 %65, ptr %68, align 1, !tbaa !19
-  %69 = or i64 %50, 3
-  %70 = getelementptr inbounds i8, ptr %1, i64 %69
-  %71 = load i8, ptr %70, align 1, !tbaa !19
-  %72 = load i64, ptr %15, align 8, !tbaa !18
-  %73 = add i64 %72, %69
-  %74 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %73
-  store i8 %71, ptr %74, align 1, !tbaa !19
-  %75 = add nuw i64 %50, 4
-  %76 = add i64 %51, 4
-  %77 = icmp eq i64 %76, %26
-  br i1 %77, label %27, label %49, !llvm.loop !22
+75:                                               ; preds = %38, %73, %9
+  %76 = phi i64 [ %2, %9 ], [ %41, %73 ], [ %41, %38 ]
+  %77 = phi ptr [ %1, %9 ], [ %42, %73 ], [ %42, %38 ]
+  %78 = icmp ugt i64 %76, 15
+  br i1 %78, label %79, label %83
 
-78:                                               ; preds = %43
-  %79 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14
-  call fastcc void @poly1305_update(ptr noundef nonnull %7, ptr noundef nonnull %79, i64 noundef 16)
-  store i64 0, ptr %15, align 8, !tbaa !18
-  br label %80
+79:                                               ; preds = %75
+  %80 = and i64 %76, -16
+  call fastcc void @poly1305_update(ptr noundef nonnull %7, ptr noundef %77, i64 noundef %80)
+  %81 = getelementptr inbounds i8, ptr %77, i64 %80
+  %82 = and i64 %76, 15
+  br label %83
 
-80:                                               ; preds = %43, %78, %14
-  %81 = phi i64 [ %2, %14 ], [ %46, %78 ], [ %46, %43 ]
-  %82 = phi ptr [ %1, %14 ], [ %47, %78 ], [ %47, %43 ]
-  %83 = icmp ugt i64 %81, 15
-  br i1 %83, label %84, label %88
+83:                                               ; preds = %79, %75
+  %84 = phi i64 [ %82, %79 ], [ %76, %75 ]
+  %85 = phi ptr [ %81, %79 ], [ %77, %75 ]
+  %86 = icmp eq i64 %84, 0
+  br i1 %86, label %126, label %87
 
-84:                                               ; preds = %80
-  %85 = and i64 %81, -16
-  call fastcc void @poly1305_update(ptr noundef nonnull %7, ptr noundef %82, i64 noundef %85)
-  %86 = getelementptr inbounds i8, ptr %82, i64 %85
-  %87 = and i64 %81, 15
-  br label %88
+87:                                               ; preds = %83
+  %88 = and i64 %84, 3
+  %89 = icmp ult i64 %84, 4
+  br i1 %89, label %92, label %90
 
-88:                                               ; preds = %84, %80
-  %89 = phi i64 [ %87, %84 ], [ %81, %80 ]
-  %90 = phi ptr [ %86, %84 ], [ %82, %80 ]
-  %91 = icmp eq i64 %89, 0
-  br i1 %91, label %131, label %92
+90:                                               ; preds = %87
+  %91 = and i64 %84, 12
+  br label %105
 
-92:                                               ; preds = %88
-  %93 = and i64 %89, 3
-  %94 = icmp ult i64 %89, 4
-  br i1 %94, label %97, label %95
+92:                                               ; preds = %105, %87
+  %93 = phi i64 [ 0, %87 ], [ %123, %105 ]
+  %94 = icmp eq i64 %88, 0
+  br i1 %94, label %104, label %95
 
-95:                                               ; preds = %92
-  %96 = and i64 %89, 12
-  br label %110
+95:                                               ; preds = %92, %95
+  %96 = phi i64 [ %101, %95 ], [ %93, %92 ]
+  %97 = phi i64 [ %102, %95 ], [ 0, %92 ]
+  %98 = getelementptr inbounds i8, ptr %85, i64 %96
+  %99 = load i8, ptr %98, align 1, !tbaa !19
+  %100 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %96
+  store i8 %99, ptr %100, align 1, !tbaa !19
+  %101 = add nuw nsw i64 %96, 1
+  %102 = add i64 %97, 1
+  %103 = icmp eq i64 %102, %88
+  br i1 %103, label %104, label %95, !llvm.loop !24
 
-97:                                               ; preds = %110, %92
-  %98 = phi i64 [ 0, %92 ], [ %128, %110 ]
-  %99 = icmp eq i64 %93, 0
-  br i1 %99, label %109, label %100
+104:                                              ; preds = %95, %92
+  store i64 %84, ptr %10, align 8, !tbaa !18
+  br label %126
 
-100:                                              ; preds = %97, %100
-  %101 = phi i64 [ %106, %100 ], [ %98, %97 ]
-  %102 = phi i64 [ %107, %100 ], [ 0, %97 ]
-  %103 = getelementptr inbounds i8, ptr %90, i64 %101
-  %104 = load i8, ptr %103, align 1, !tbaa !19
-  %105 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %101
-  store i8 %104, ptr %105, align 1, !tbaa !19
-  %106 = add nuw nsw i64 %101, 1
-  %107 = add i64 %102, 1
-  %108 = icmp eq i64 %107, %93
-  br i1 %108, label %109, label %100, !llvm.loop !24
+105:                                              ; preds = %105, %90
+  %106 = phi i64 [ 0, %90 ], [ %123, %105 ]
+  %107 = phi i64 [ 0, %90 ], [ %124, %105 ]
+  %108 = getelementptr inbounds i8, ptr %85, i64 %106
+  %109 = load i8, ptr %108, align 1, !tbaa !19
+  %110 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %106
+  store i8 %109, ptr %110, align 1, !tbaa !19
+  %111 = or i64 %106, 1
+  %112 = getelementptr inbounds i8, ptr %85, i64 %111
+  %113 = load i8, ptr %112, align 1, !tbaa !19
+  %114 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %111
+  store i8 %113, ptr %114, align 1, !tbaa !19
+  %115 = or i64 %106, 2
+  %116 = getelementptr inbounds i8, ptr %85, i64 %115
+  %117 = load i8, ptr %116, align 1, !tbaa !19
+  %118 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %115
+  store i8 %117, ptr %118, align 1, !tbaa !19
+  %119 = or i64 %106, 3
+  %120 = getelementptr inbounds i8, ptr %85, i64 %119
+  %121 = load i8, ptr %120, align 1, !tbaa !19
+  %122 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %119
+  store i8 %121, ptr %122, align 1, !tbaa !19
+  %123 = add nuw nsw i64 %106, 4
+  %124 = add i64 %107, 4
+  %125 = icmp eq i64 %124, %91
+  br i1 %125, label %92, label %105, !llvm.loop !25
 
-109:                                              ; preds = %100, %97
-  store i64 %89, ptr %15, align 8, !tbaa !18
-  br label %131
-
-110:                                              ; preds = %110, %95
-  %111 = phi i64 [ 0, %95 ], [ %128, %110 ]
-  %112 = phi i64 [ 0, %95 ], [ %129, %110 ]
-  %113 = getelementptr inbounds i8, ptr %90, i64 %111
-  %114 = load i8, ptr %113, align 1, !tbaa !19
-  %115 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %111
-  store i8 %114, ptr %115, align 1, !tbaa !19
-  %116 = or i64 %111, 1
-  %117 = getelementptr inbounds i8, ptr %90, i64 %116
-  %118 = load i8, ptr %117, align 1, !tbaa !19
-  %119 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %116
-  store i8 %118, ptr %119, align 1, !tbaa !19
-  %120 = or i64 %111, 2
-  %121 = getelementptr inbounds i8, ptr %90, i64 %120
-  %122 = load i8, ptr %121, align 1, !tbaa !19
-  %123 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %120
-  store i8 %122, ptr %123, align 1, !tbaa !19
-  %124 = or i64 %111, 3
-  %125 = getelementptr inbounds i8, ptr %90, i64 %124
-  %126 = load i8, ptr %125, align 1, !tbaa !19
-  %127 = getelementptr inbounds %struct.poly1305_state_st, ptr %7, i64 0, i32 14, i64 %124
-  store i8 %126, ptr %127, align 1, !tbaa !19
-  %128 = add nuw nsw i64 %111, 4
-  %129 = add i64 %112, 4
-  %130 = icmp eq i64 %129, %96
-  br i1 %130, label %97, label %110, !llvm.loop !25
-
-131:                                              ; preds = %88, %109, %12
+126:                                              ; preds = %83, %104, %3
   ret void
 }
 
 ; Function Attrs: nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
-define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #2 {
+define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #3 {
   %4 = alloca [16 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %4) #8
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %4) #7
   %5 = icmp ult i64 %2, 16
   br i1 %5, label %181, label %6
 
@@ -488,7 +465,7 @@ define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocap
   br label %191
 
 190:                                              ; preds = %181
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %4) #8
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %4) #7
   ret void
 
 191:                                              ; preds = %191, %188
@@ -595,223 +572,227 @@ define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocap
   br label %66
 }
 
-; Function Attrs: nounwind
-define dso_local void @CRYPTO_poly1305_finish(ptr noundef %0, ptr nocapture noundef writeonly %1) local_unnamed_addr #0 {
+; Function Attrs: nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
+define dso_local void @CRYPTO_poly1305_finish(ptr noundef %0, ptr nocapture noundef writeonly %1) local_unnamed_addr #3 {
   %3 = ptrtoint ptr %0 to i64
   %4 = sub i64 0, %3
   %5 = and i64 %4, 63
   %6 = getelementptr inbounds i8, ptr %0, i64 %5
-  %7 = ptrtoint ptr %6 to i64
-  %8 = and i64 %7, 63
+  %7 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 15
+  %8 = load i64, ptr %7, align 8, !tbaa !18
   %9 = icmp eq i64 %8, 0
-  br i1 %9, label %11, label %10
+  br i1 %9, label %12, label %10
 
 10:                                               ; preds = %2
-  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.1, i32 noundef 299, ptr noundef nonnull @__PRETTY_FUNCTION__.align_pointer) #7
-  unreachable
+  %11 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 14
+  call fastcc void @poly1305_update(ptr noundef nonnull %6, ptr noundef nonnull %11, i64 noundef %8)
+  br label %12
 
-11:                                               ; preds = %2
-  %12 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 15
-  %13 = load i64, ptr %12, align 8, !tbaa !18
-  %14 = icmp eq i64 %13, 0
-  br i1 %14, label %17, label %15
-
-15:                                               ; preds = %11
-  %16 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 14
-  call fastcc void @poly1305_update(ptr noundef nonnull %6, ptr noundef nonnull %16, i64 noundef %13)
-  br label %17
-
-17:                                               ; preds = %15, %11
-  %18 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 9
-  %19 = load i32, ptr %18, align 4, !tbaa !26
+12:                                               ; preds = %10, %2
+  %13 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 9
+  %14 = load i32, ptr %13, align 4, !tbaa !26
+  %15 = lshr i32 %14, 26
+  %16 = and i32 %14, 67108863
+  %17 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 10
+  %18 = load i32, ptr %17, align 8, !tbaa !27
+  %19 = add i32 %18, %15
   %20 = lshr i32 %19, 26
   %21 = and i32 %19, 67108863
-  %22 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 10
-  %23 = load i32, ptr %22, align 8, !tbaa !27
+  %22 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 11
+  %23 = load i32, ptr %22, align 4, !tbaa !28
   %24 = add i32 %23, %20
   %25 = lshr i32 %24, 26
   %26 = and i32 %24, 67108863
-  %27 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 11
-  %28 = load i32, ptr %27, align 4, !tbaa !28
+  %27 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 12
+  %28 = load i32, ptr %27, align 8, !tbaa !29
   %29 = add i32 %28, %25
   %30 = lshr i32 %29, 26
   %31 = and i32 %29, 67108863
-  %32 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 12
-  %33 = load i32, ptr %32, align 8, !tbaa !29
+  %32 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 13
+  %33 = load i32, ptr %32, align 4, !tbaa !30
   %34 = add i32 %33, %30
   %35 = lshr i32 %34, 26
   %36 = and i32 %34, 67108863
-  %37 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 13
-  %38 = load i32, ptr %37, align 4, !tbaa !30
-  %39 = add i32 %38, %35
+  %37 = mul nuw nsw i32 %35, 5
+  %38 = add nuw nsw i32 %37, %16
+  %39 = add nuw nsw i32 %38, 5
   %40 = lshr i32 %39, 26
-  %41 = and i32 %39, 67108863
-  %42 = mul nuw nsw i32 %40, 5
-  %43 = add nuw nsw i32 %42, %21
-  %44 = add nuw nsw i32 %43, 5
-  %45 = lshr i32 %44, 26
-  %46 = add nuw nsw i32 %45, %26
-  %47 = lshr i32 %46, 26
-  %48 = add nuw nsw i32 %47, %31
-  %49 = lshr i32 %48, 26
-  %50 = add nuw nsw i32 %49, %36
-  %51 = lshr i32 %50, 26
-  %52 = or i32 %39, -67108864
-  %53 = add nsw i32 %52, %51
-  %54 = ashr i32 %53, 31
-  %55 = lshr i32 %53, 31
-  %56 = add nsw i32 %55, -1
-  %57 = and i32 %54, %43
-  %58 = and i32 %56, 67108863
-  %59 = and i32 %58, %44
-  %60 = or i32 %57, %59
-  store i32 %60, ptr %18, align 4, !tbaa !26
-  %61 = and i32 %54, %26
-  %62 = and i32 %58, %46
-  %63 = or i32 %61, %62
-  store i32 %63, ptr %22, align 8, !tbaa !27
-  %64 = and i32 %54, %31
-  %65 = and i32 %58, %48
-  %66 = or i32 %64, %65
-  store i32 %66, ptr %27, align 4, !tbaa !28
-  %67 = and i32 %54, %36
-  %68 = and i32 %58, %50
-  %69 = or i32 %67, %68
-  store i32 %69, ptr %32, align 8, !tbaa !29
-  %70 = and i32 %54, %41
-  %71 = and i32 %56, %53
-  %72 = or i32 %71, %70
-  store i32 %72, ptr %37, align 4, !tbaa !30
-  %73 = shl i32 %63, 26
-  %74 = or i32 %73, %60
-  %75 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16
-  %76 = load i32, ptr %75, align 1
-  %77 = add i32 %74, %76
-  %78 = icmp ult i32 %77, %74
-  %79 = lshr i32 %63, 6
-  %80 = shl i32 %66, 20
-  %81 = or i32 %79, %80
-  %82 = zext i32 %81 to i64
-  %83 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16, i64 4
-  %84 = load i32, ptr %83, align 1
+  %41 = add nuw nsw i32 %40, %21
+  %42 = lshr i32 %41, 26
+  %43 = add nuw nsw i32 %42, %26
+  %44 = lshr i32 %43, 26
+  %45 = add nuw nsw i32 %44, %31
+  %46 = lshr i32 %45, 26
+  %47 = or i32 %34, -67108864
+  %48 = add nsw i32 %47, %46
+  %49 = ashr i32 %48, 31
+  %50 = lshr i32 %48, 31
+  %51 = add nsw i32 %50, -1
+  %52 = and i32 %49, %38
+  %53 = and i32 %51, 67108863
+  %54 = and i32 %53, %39
+  %55 = or i32 %52, %54
+  store i32 %55, ptr %13, align 4, !tbaa !26
+  %56 = and i32 %49, %21
+  %57 = and i32 %53, %41
+  %58 = or i32 %56, %57
+  store i32 %58, ptr %17, align 8, !tbaa !27
+  %59 = and i32 %49, %26
+  %60 = and i32 %53, %43
+  %61 = or i32 %59, %60
+  store i32 %61, ptr %22, align 4, !tbaa !28
+  %62 = and i32 %49, %31
+  %63 = and i32 %53, %45
+  %64 = or i32 %62, %63
+  store i32 %64, ptr %27, align 8, !tbaa !29
+  %65 = and i32 %49, %36
+  %66 = and i32 %51, %48
+  %67 = or i32 %66, %65
+  store i32 %67, ptr %32, align 4, !tbaa !30
+  %68 = shl i32 %58, 26
+  %69 = or i32 %68, %55
+  %70 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16
+  %71 = load i32, ptr %70, align 1
+  %72 = add i32 %69, %71
+  %73 = icmp ult i32 %72, %69
+  %74 = lshr i32 %58, 6
+  %75 = shl i32 %61, 20
+  %76 = or i32 %74, %75
+  %77 = zext i32 %76 to i64
+  %78 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16, i64 4
+  %79 = load i32, ptr %78, align 1
+  %80 = zext i32 %79 to i64
+  %81 = add nuw nsw i64 %77, %80
+  %82 = lshr i32 %61, 12
+  %83 = shl i32 %64, 14
+  %84 = or i32 %82, %83
   %85 = zext i32 %84 to i64
-  %86 = add nuw nsw i64 %82, %85
-  %87 = lshr i32 %66, 12
-  %88 = shl i32 %69, 14
-  %89 = or i32 %87, %88
-  %90 = zext i32 %89 to i64
-  %91 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16, i64 8
-  %92 = load i32, ptr %91, align 1
+  %86 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16, i64 8
+  %87 = load i32, ptr %86, align 1
+  %88 = zext i32 %87 to i64
+  %89 = add nuw nsw i64 %85, %88
+  %90 = lshr i32 %64, 18
+  %91 = shl i32 %67, 8
+  %92 = or i32 %91, %90
   %93 = zext i32 %92 to i64
-  %94 = add nuw nsw i64 %90, %93
-  %95 = lshr i32 %69, 18
-  %96 = shl i32 %72, 8
-  %97 = or i32 %96, %95
-  %98 = zext i32 %97 to i64
-  %99 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16, i64 12
-  %100 = load i32, ptr %99, align 1
-  %101 = zext i32 %100 to i64
-  %102 = add nuw nsw i64 %98, %101
-  store i32 %77, ptr %1, align 1
-  %103 = zext i1 %78 to i64
-  %104 = add nuw nsw i64 %86, %103
-  %105 = getelementptr inbounds i8, ptr %1, i64 4
-  %106 = trunc i64 %104 to i32
-  store i32 %106, ptr %105, align 1
-  %107 = lshr i64 %104, 32
-  %108 = add nuw nsw i64 %94, %107
-  %109 = getelementptr inbounds i8, ptr %1, i64 8
-  %110 = trunc i64 %108 to i32
-  store i32 %110, ptr %109, align 1
-  %111 = lshr i64 %108, 32
-  %112 = add nuw nsw i64 %102, %111
-  %113 = getelementptr inbounds i8, ptr %1, i64 12
-  %114 = trunc i64 %112 to i32
-  store i32 %114, ptr %113, align 1
+  %94 = getelementptr inbounds %struct.poly1305_state_st, ptr %6, i64 0, i32 16, i64 12
+  %95 = load i32, ptr %94, align 1
+  %96 = zext i32 %95 to i64
+  %97 = add nuw nsw i64 %93, %96
+  store i32 %72, ptr %1, align 1
+  %98 = zext i1 %73 to i64
+  %99 = add nuw nsw i64 %81, %98
+  %100 = getelementptr inbounds i8, ptr %1, i64 4
+  %101 = trunc i64 %99 to i32
+  store i32 %101, ptr %100, align 1
+  %102 = lshr i64 %99, 32
+  %103 = add nuw nsw i64 %89, %102
+  %104 = getelementptr inbounds i8, ptr %1, i64 8
+  %105 = trunc i64 %103 to i32
+  store i32 %105, ptr %104, align 1
+  %106 = lshr i64 %103, 32
+  %107 = add nuw nsw i64 %97, %106
+  %108 = getelementptr inbounds i8, ptr %1, i64 12
+  %109 = trunc i64 %107 to i32
+  store i32 %109, ptr %108, align 1
   ret void
 }
 
-; Function Attrs: nounwind
-define dso_local i32 @main() local_unnamed_addr #0 {
+; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
+define dso_local i32 @main() local_unnamed_addr #2 {
   %1 = alloca [512 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 512, ptr nonnull %1) #8
+  call void @llvm.lifetime.start.p0(i64 512, ptr nonnull %1) #7
   %2 = ptrtoint ptr %1 to i64
   %3 = sub i64 0, %2
   %4 = and i64 %3, 48
   %5 = getelementptr inbounds i8, ptr %1, i64 %4
-  %6 = ptrtoint ptr %5 to i64
-  %7 = and i64 %6, 48
-  %8 = icmp eq i64 %7, 0
-  br i1 %8, label %10, label %9
+  %6 = load i32, ptr @key, align 16
+  %7 = load i32, ptr getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 4), align 4
+  %8 = load i32, ptr getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 8), align 8
+  %9 = load i32, ptr getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 12), align 4
+  %10 = and i32 %6, 67108863
+  store i32 %10, ptr %5, align 16, !tbaa !4
+  %11 = call i32 @llvm.fshl.i32(i32 %7, i32 %6, i32 6)
+  %12 = and i32 %11, 67108611
+  %13 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 1
+  store i32 %12, ptr %13, align 4, !tbaa !10
+  %14 = call i32 @llvm.fshl.i32(i32 %8, i32 %7, i32 12)
+  %15 = and i32 %14, 67092735
+  %16 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 2
+  store i32 %15, ptr %16, align 8, !tbaa !11
+  %17 = call i32 @llvm.fshl.i32(i32 %9, i32 %8, i32 18)
+  %18 = and i32 %17, 66076671
+  %19 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 3
+  store i32 %18, ptr %19, align 4, !tbaa !12
+  %20 = lshr i32 %9, 8
+  %21 = and i32 %20, 1048575
+  %22 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 4
+  store i32 %21, ptr %22, align 16, !tbaa !13
+  %23 = mul nuw nsw i32 %12, 5
+  %24 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 5
+  store i32 %23, ptr %24, align 4, !tbaa !14
+  %25 = mul nuw nsw i32 %15, 5
+  %26 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 6
+  store i32 %25, ptr %26, align 8, !tbaa !15
+  %27 = mul nuw nsw i32 %18, 5
+  %28 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 7
+  store i32 %27, ptr %28, align 4, !tbaa !16
+  %29 = mul nuw nsw i32 %21, 5
+  %30 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 8
+  store i32 %29, ptr %30, align 16, !tbaa !17
+  %31 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 9
+  %32 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 15
+  store i64 0, ptr %32, align 8, !tbaa !18
+  %33 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 16
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %31, i8 0, i64 20, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %33, ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 16), i64 16, i1 false)
+  %34 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 14
+  %35 = add nuw nsw i64 %4, 56
+  %36 = getelementptr i8, ptr %1, i64 %35
+  br label %38
 
-9:                                                ; preds = %0
-  call void @__assert_fail(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.1, i32 noundef 299, ptr noundef nonnull @__PRETTY_FUNCTION__.align_pointer) #7
-  unreachable
-
-10:                                               ; preds = %0
-  %11 = load i32, ptr @key, align 16
-  %12 = load i32, ptr getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 4), align 4
-  %13 = load i32, ptr getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 8), align 8
-  %14 = load i32, ptr getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 12), align 4
-  %15 = and i32 %11, 67108863
-  store i32 %15, ptr %5, align 16, !tbaa !4
-  %16 = call i32 @llvm.fshl.i32(i32 %12, i32 %11, i32 6)
-  %17 = and i32 %16, 67108611
-  %18 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 1
-  store i32 %17, ptr %18, align 4, !tbaa !10
-  %19 = call i32 @llvm.fshl.i32(i32 %13, i32 %12, i32 12)
-  %20 = and i32 %19, 67092735
-  %21 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 2
-  store i32 %20, ptr %21, align 8, !tbaa !11
-  %22 = call i32 @llvm.fshl.i32(i32 %14, i32 %13, i32 18)
-  %23 = and i32 %22, 66076671
-  %24 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 3
-  store i32 %23, ptr %24, align 4, !tbaa !12
-  %25 = lshr i32 %14, 8
-  %26 = and i32 %25, 1048575
-  %27 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 4
-  store i32 %26, ptr %27, align 16, !tbaa !13
-  %28 = mul nuw nsw i32 %17, 5
-  %29 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 5
-  store i32 %28, ptr %29, align 4, !tbaa !14
-  %30 = mul nuw nsw i32 %20, 5
-  %31 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 6
-  store i32 %30, ptr %31, align 8, !tbaa !15
-  %32 = mul nuw nsw i32 %23, 5
-  %33 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 7
-  store i32 %32, ptr %33, align 4, !tbaa !16
-  %34 = mul nuw nsw i32 %26, 5
-  %35 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 8
-  store i32 %34, ptr %35, align 16, !tbaa !17
-  %36 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 9
-  %37 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 15
-  store i64 0, ptr %37, align 8, !tbaa !18
-  %38 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(20) %36, i8 0, i64 20, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %38, ptr noundef nonnull align 16 dereferenceable(16) getelementptr inbounds ([32 x i8], ptr @key, i64 0, i64 16), i64 16, i1 false)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull @message, i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 1), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 2), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 3), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 4), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 5), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 6), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 7), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 8), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 9), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 10), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 11), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 12), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 13), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 14), i64 noundef 1)
-  call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 15), i64 noundef 1)
+37:                                               ; preds = %54
   call void @CRYPTO_poly1305_finish(ptr noundef nonnull %1, ptr noundef nonnull @mac)
-  call void @llvm.lifetime.end.p0(i64 512, ptr nonnull %1) #8
+  call void @llvm.lifetime.end.p0(i64 512, ptr nonnull %1) #7
   ret i32 0
-}
 
-; Function Attrs: noreturn nounwind
-declare void @__assert_fail(ptr noundef, ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #3
+38:                                               ; preds = %0, %54
+  %39 = phi i64 [ 0, %0 ], [ %55, %54 ]
+  %40 = phi i64 [ 0, %0 ], [ %56, %54 ]
+  %41 = getelementptr inbounds [2048 x i8], ptr @message, i64 0, i64 %40
+  %42 = icmp eq i64 %39, 0
+  %43 = load i8, ptr %41, align 1, !tbaa !19
+  br i1 %42, label %51, label %44
+
+44:                                               ; preds = %38
+  %45 = load i64, ptr %32, align 8, !tbaa !18
+  %46 = getelementptr inbounds %struct.poly1305_state_st, ptr %5, i64 0, i32 14, i64 %45
+  store i8 %43, ptr %46, align 1, !tbaa !19
+  %47 = load i64, ptr %32, align 8, !tbaa !18
+  %48 = add i64 %47, 1
+  store i64 %48, ptr %32, align 8, !tbaa !18
+  %49 = icmp eq i64 %48, 16
+  br i1 %49, label %50, label %54
+
+50:                                               ; preds = %44
+  call fastcc void @poly1305_update(ptr noundef nonnull %5, ptr noundef nonnull %34, i64 noundef 16)
+  br label %52
+
+51:                                               ; preds = %38
+  store i8 %43, ptr %36, align 8, !tbaa !19
+  br label %52
+
+52:                                               ; preds = %51, %50
+  %53 = phi i64 [ 0, %50 ], [ 1, %51 ]
+  store i64 %53, ptr %32, align 8, !tbaa !18
+  br label %54
+
+54:                                               ; preds = %52, %44
+  %55 = phi i64 [ %48, %44 ], [ %53, %52 ]
+  %56 = add nuw nsw i64 %40, 1
+  %57 = icmp eq i64 %56, 16
+  br i1 %57, label %37, label %38, !llvm.loop !33
+}
 
 ; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #4
@@ -825,15 +806,14 @@ declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #6
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #5
 
-attributes #0 = { nounwind "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #0 = { mustprogress nofree nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { noreturn nounwind "disable-tail-calls"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite) }
 attributes #5 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #6 = { nocallback nofree nounwind willreturn memory(argmem: write) }
-attributes #7 = { noreturn nounwind }
-attributes #8 = { nounwind }
+attributes #7 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -871,3 +851,4 @@ attributes #8 = { nounwind }
 !30 = !{!5, !6, i64 52}
 !31 = distinct !{!31, !23}
 !32 = distinct !{!32, !21}
+!33 = distinct !{!33, !23}

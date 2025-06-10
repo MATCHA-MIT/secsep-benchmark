@@ -1,12 +1,4 @@
 remark: <unknown>:0:0: 
-Function: CRYPTO_poly1305_update
-Offset: [SP-8], Type: Spill, Align: 16, Size: 8
-Offset: [SP-16], Type: Spill, Align: 8, Size: 8
-Offset: [SP-24], Type: Spill, Align: 16, Size: 8
-Offset: [SP-32], Type: Spill, Align: 8, Size: 8
-Offset: [SP-40], Type: Spill, Align: 16, Size: 8
-Offset: [SP-48], Type: Spill, Align: 8, Size: 8
-remark: <unknown>:0:0: 
 Function: poly1305_update
 Offset: [SP-8], Type: Spill, Align: 16, Size: 8
 Offset: [SP-16], Type: Spill, Align: 8, Size: 8
@@ -40,4 +32,8 @@ Offset: [SP-40], Type: Spill, Align: 16, Size: 8
 remark: <unknown>:0:0: 
 Function: main
 Offset: [SP-8], Type: Spill, Align: 16, Size: 8
-Offset: [SP-520], Type: Variable, Align: 16, Size: 512
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-552], Type: Variable, Align: 16, Size: 512

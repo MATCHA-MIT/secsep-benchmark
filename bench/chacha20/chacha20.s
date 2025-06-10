@@ -179,21 +179,9 @@ CRYPTO_hchacha20:                       # @CRYPTO_hchacha20
 	.type	CRYPTO_chacha_20,@function
 CRYPTO_chacha_20:                       # @CRYPTO_chacha_20
 # %bb.0:
-	subq	$72, %rsp
-	cmpq	%rdi, %rsi
-	je	.LBB1_3
-# %bb.1:
-	leaq	(%rdi,%rdx), %rax
-	cmpq	%rsi, %rax
-	jbe	.LBB1_3
-# %bb.2:
-	leaq	(%rsi,%rdx), %rax
-	cmpq	%rdi, %rax
-	ja	.LBB1_26
-.LBB1_3:
 	testq	%rdx, %rdx
-	je	.LBB1_25
-# %bb.4:
+	je	.LBB1_22
+# %bb.1:
 	movdqu	(%rcx), %xmm0
 	movdqu	16(%rcx), %xmm1
 	movsd	4(%r8), %xmm2                   # xmm2 = mem[0],zero
@@ -201,20 +189,20 @@ CRYPTO_chacha_20:                       # @CRYPTO_chacha_20
 	movd	(%r8), %xmm4                    # xmm4 = mem[0],zero,zero,zero
 	movdqa	.LCPI1_0(%rip), %xmm5           # xmm5 = [1797285236,1634760805,857760878,2036477234]
 	movdqa	.LCPI1_1(%rip), %xmm6           # xmm6 = [3684054920433006693,7719281312240119090]
-	jmp	.LBB1_5
+	jmp	.LBB1_2
 	.p2align	4, 0x90
-.LBB1_24:                               #   in Loop: Header=BB1_5 Depth=1
+.LBB1_21:                               #   in Loop: Header=BB1_2 Depth=1
 	addq	%rax, %rdi
 	addq	%rax, %rsi
 	incl	%r9d
 	subq	%rax, %rdx
-	je	.LBB1_25
-.LBB1_5:                                # =>This Loop Header: Depth=1
-                                        #     Child Loop BB1_6 Depth 2
-                                        #     Child Loop BB1_14 Depth 2
+	je	.LBB1_22
+.LBB1_2:                                # =>This Loop Header: Depth=1
+                                        #     Child Loop BB1_3 Depth 2
+                                        #     Child Loop BB1_11 Depth 2
+                                        #     Child Loop BB1_15 Depth 2
                                         #     Child Loop BB1_18 Depth 2
-                                        #     Child Loop BB1_21 Depth 2
-                                        #     Child Loop BB1_23 Depth 2
+                                        #     Child Loop BB1_20 Depth 2
 	movd	%r9d, %xmm8
 	movdqa	%xmm4, %xmm7
 	punpcklqdq	%xmm8, %xmm7            # xmm7 = xmm7[0],xmm8[0]
@@ -225,7 +213,7 @@ CRYPTO_chacha_20:                       # @CRYPTO_chacha_20
 	movdqa	%xmm5, %xmm8
 	movdqa	%xmm3, %xmm10
 	.p2align	4, 0x90
-.LBB1_6:                                #   Parent Loop BB1_5 Depth=1
+.LBB1_3:                                #   Parent Loop BB1_2 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
 	pshufd	$147, %xmm11, %xmm11            # xmm11 = xmm11[3,0,1,2]
 	paddd	%xmm11, %xmm8
@@ -285,8 +273,8 @@ CRYPTO_chacha_20:                       # @CRYPTO_chacha_20
 	por	%xmm12, %xmm11
 	addl	$-2, %eax
 	cmpl	$2, %eax
-	ja	.LBB1_6
-# %bb.7:                                #   in Loop: Header=BB1_5 Depth=1
+	ja	.LBB1_3
+# %bb.4:                                #   in Loop: Header=BB1_2 Depth=1
 	cmpq	$64, %rdx
 	movl	$64, %eax
 	cmovbq	%rdx, %rax
@@ -294,116 +282,109 @@ CRYPTO_chacha_20:                       # @CRYPTO_chacha_20
 	pshufd	$147, %xmm10, %xmm10            # xmm10 = xmm10[3,0,1,2]
 	pshufd	$57, %xmm8, %xmm8               # xmm8 = xmm8[1,2,3,0]
 	paddd	%xmm6, %xmm8
-	movdqa	%xmm8, (%rsp)
-	movdqa	%xmm11, 16(%rsp)
+	movdqa	%xmm8, -72(%rsp)
+	movdqa	%xmm11, -56(%rsp)
 	paddd	%xmm1, %xmm10
-	movdqa	%xmm10, 32(%rsp)
+	movdqa	%xmm10, -40(%rsp)
 	shufps	$66, %xmm2, %xmm7               # xmm7 = xmm7[2,0],xmm2[0,1]
 	pshufd	$78, %xmm9, %xmm8               # xmm8 = xmm9[2,3,0,1]
 	paddd	%xmm7, %xmm8
-	movdqa	%xmm8, 48(%rsp)
+	movdqa	%xmm8, -24(%rsp)
 	testq	%rax, %rax
-	je	.LBB1_24
-# %bb.8:                                #   in Loop: Header=BB1_5 Depth=1
+	je	.LBB1_21
+# %bb.5:                                #   in Loop: Header=BB1_2 Depth=1
 	cmpq	$8, %rax
-	jb	.LBB1_9
-# %bb.10:                               #   in Loop: Header=BB1_5 Depth=1
+	jb	.LBB1_6
+# %bb.7:                                #   in Loop: Header=BB1_2 Depth=1
 	movq	%rdi, %r8
 	subq	%rsi, %r8
 	movl	$0, %ecx
 	cmpq	$16, %r8
-	jb	.LBB1_20
-# %bb.11:                               #   in Loop: Header=BB1_5 Depth=1
+	jb	.LBB1_17
+# %bb.8:                                #   in Loop: Header=BB1_2 Depth=1
 	cmpq	$16, %rax
-	jae	.LBB1_13
-# %bb.12:                               #   in Loop: Header=BB1_5 Depth=1
+	jae	.LBB1_10
+# %bb.9:                                #   in Loop: Header=BB1_2 Depth=1
+	xorl	%ecx, %ecx
+	jmp	.LBB1_14
+.LBB1_6:                                #   in Loop: Header=BB1_2 Depth=1
 	xorl	%ecx, %ecx
 	jmp	.LBB1_17
-.LBB1_9:                                #   in Loop: Header=BB1_5 Depth=1
-	xorl	%ecx, %ecx
-	jmp	.LBB1_20
-.LBB1_13:                               #   in Loop: Header=BB1_5 Depth=1
+.LBB1_10:                               #   in Loop: Header=BB1_2 Depth=1
 	movl	%eax, %ecx
 	andl	$112, %ecx
 	xorl	%r8d, %r8d
 	.p2align	4, 0x90
-.LBB1_14:                               #   Parent Loop BB1_5 Depth=1
+.LBB1_11:                               #   Parent Loop BB1_2 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
 	movups	(%rsi,%r8), %xmm7
-	xorps	(%rsp,%r8), %xmm7
+	xorps	-72(%rsp,%r8), %xmm7
 	movups	%xmm7, (%rdi,%r8)
 	addq	$16, %r8
 	cmpq	%r8, %rcx
-	jne	.LBB1_14
-# %bb.15:                               #   in Loop: Header=BB1_5 Depth=1
+	jne	.LBB1_11
+# %bb.12:                               #   in Loop: Header=BB1_2 Depth=1
 	cmpq	%rcx, %rax
-	je	.LBB1_24
-# %bb.16:                               #   in Loop: Header=BB1_5 Depth=1
+	je	.LBB1_21
+# %bb.13:                               #   in Loop: Header=BB1_2 Depth=1
 	testb	$8, %al
-	je	.LBB1_20
-.LBB1_17:                               #   in Loop: Header=BB1_5 Depth=1
+	je	.LBB1_17
+.LBB1_14:                               #   in Loop: Header=BB1_2 Depth=1
 	movq	%rcx, %r8
 	movl	%eax, %ecx
 	andl	$120, %ecx
 	.p2align	4, 0x90
-.LBB1_18:                               #   Parent Loop BB1_5 Depth=1
+.LBB1_15:                               #   Parent Loop BB1_2 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	movq	(%rsp,%r8), %r10
+	movq	-72(%rsp,%r8), %r10
 	xorq	(%rsi,%r8), %r10
 	movq	%r10, (%rdi,%r8)
 	addq	$8, %r8
 	cmpq	%r8, %rcx
-	jne	.LBB1_18
-# %bb.19:                               #   in Loop: Header=BB1_5 Depth=1
+	jne	.LBB1_15
+# %bb.16:                               #   in Loop: Header=BB1_2 Depth=1
 	cmpq	%rcx, %rax
-	je	.LBB1_24
-.LBB1_20:                               #   in Loop: Header=BB1_5 Depth=1
+	je	.LBB1_21
+.LBB1_17:                               #   in Loop: Header=BB1_2 Depth=1
 	movq	%rcx, %r8
 	notq	%r8
 	addq	%rax, %r8
 	movq	%rax, %r10
 	andq	$3, %r10
-	je	.LBB1_22
+	je	.LBB1_19
 	.p2align	4, 0x90
-.LBB1_21:                               #   Parent Loop BB1_5 Depth=1
+.LBB1_18:                               #   Parent Loop BB1_2 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	movzbl	(%rsp,%rcx), %r11d
+	movzbl	-72(%rsp,%rcx), %r11d
 	xorb	(%rsi,%rcx), %r11b
 	movb	%r11b, (%rdi,%rcx)
 	incq	%rcx
 	decq	%r10
-	jne	.LBB1_21
-.LBB1_22:                               #   in Loop: Header=BB1_5 Depth=1
+	jne	.LBB1_18
+.LBB1_19:                               #   in Loop: Header=BB1_2 Depth=1
 	cmpq	$3, %r8
-	jb	.LBB1_24
+	jb	.LBB1_21
 	.p2align	4, 0x90
-.LBB1_23:                               #   Parent Loop BB1_5 Depth=1
+.LBB1_20:                               #   Parent Loop BB1_2 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	movzbl	(%rsp,%rcx), %r8d
+	movzbl	-72(%rsp,%rcx), %r8d
 	xorb	(%rsi,%rcx), %r8b
 	movb	%r8b, (%rdi,%rcx)
-	movzbl	1(%rsp,%rcx), %r8d
+	movzbl	-71(%rsp,%rcx), %r8d
 	xorb	1(%rsi,%rcx), %r8b
 	movb	%r8b, 1(%rdi,%rcx)
-	movzbl	2(%rsp,%rcx), %r8d
+	movzbl	-70(%rsp,%rcx), %r8d
 	xorb	2(%rsi,%rcx), %r8b
 	movb	%r8b, 2(%rdi,%rcx)
-	movzbl	3(%rsp,%rcx), %r8d
+	movzbl	-69(%rsp,%rcx), %r8d
 	xorb	3(%rsi,%rcx), %r8b
 	movb	%r8b, 3(%rdi,%rcx)
 	addq	$4, %rcx
 	cmpq	%rcx, %rax
-	jne	.LBB1_23
-	jmp	.LBB1_24
-.LBB1_25:
-	addq	$72, %rsp
+	jne	.LBB1_20
+	jmp	.LBB1_21
+.LBB1_22:
 	retq
-.LBB1_26:
-	leaq	.L.str(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.CRYPTO_chacha_20(%rip), %rcx
-	movl	$152, %edx
-	callq	__assert_fail@PLT
 .Lfunc_end1:
 	.size	CRYPTO_chacha_20, .Lfunc_end1-CRYPTO_chacha_20
                                         # -- End function
@@ -426,22 +407,6 @@ main:                                   # @main
 .Lfunc_end2:
 	.size	main, .Lfunc_end2-main
                                         # -- End function
-	.type	.L.str,@object                  # @.str
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str:
-	.asciz	"!buffers_alias(out, in_len, in, in_len) || in == out"
-	.size	.L.str, 53
-
-	.type	.L.str.1,@object                # @.str.1
-.L.str.1:
-	.asciz	"src/chacha20/chacha.c"
-	.size	.L.str.1, 22
-
-	.type	.L__PRETTY_FUNCTION__.CRYPTO_chacha_20,@object # @__PRETTY_FUNCTION__.CRYPTO_chacha_20
-.L__PRETTY_FUNCTION__.CRYPTO_chacha_20:
-	.asciz	"void CRYPTO_chacha_20(uint8_t *, const uint8_t *, size_t, const uint8_t *, const uint8_t *, uint32_t)"
-	.size	.L__PRETTY_FUNCTION__.CRYPTO_chacha_20, 102
-
 	.type	key,@object                     # @key
 	.section	secret,"aw",@progbits
 	.globl	key

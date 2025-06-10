@@ -62,17 +62,17 @@ get_error_values:                       # @get_error_values
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$24, %rsp
-	movq	%rdx, %rbp
-	movl	%esi, %r13d
+	pushq	%rax
+	movq	%rcx, %r13
+	movq	%rdx, %r15
+	movl	%esi, %r14d
 	movq	g_thread_locals(%rip), %rbx
 	testq	%rbx, %rbx
 	jne	.LBB1_4
 # %bb.1:
-	movq	%rcx, 16(%rsp)                  # 8-byte Spill
-	movq	%r8, %r15
+	movq	%r8, (%rsp)                     # 8-byte Spill
 	movq	%r9, %r12
-	movl	%edi, %r14d
+	movl	%edi, %ebp
 	movl	$1, %edi
 	movl	$400, %esi                      # imm = 0x190
 	callq	calloc@PLT
@@ -81,114 +81,96 @@ get_error_values:                       # @get_error_values
 # %bb.3:
 	movq	%rax, %rbx
 	movq	%rax, g_thread_locals(%rip)
-	movl	%r14d, %edi
+	movl	%ebp, %edi
 	movq	%r12, %r9
-	movq	%r15, %r8
-	movq	16(%rsp), %rcx                  # 8-byte Reload
+	movq	(%rsp), %r8                     # 8-byte Reload
 .LBB1_4:
-	movl	384(%rbx), %r14d
+	movl	384(%rbx), %r12d
 	movl	388(%rbx), %eax
-	xorl	%r12d, %r12d
-	cmpl	%r14d, %eax
-	je	.LBB1_28
+	xorl	%ebp, %ebp
+	cmpl	%r12d, %eax
+	je	.LBB1_24
 # %bb.5:
-	testl	%r13d, %r13d
-	movl	%r13d, 12(%rsp)                 # 4-byte Spill
-	je	.LBB1_8
-# %bb.6:
-	testl	%edi, %edi
-	je	.LBB1_9
-# %bb.7:
-	leaq	.L.str.17(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.get_error_values(%rip), %rcx
-	movl	$240, %edx
-	callq	__assert_fail@PLT
-.LBB1_8:
 	incl	%eax
 	andl	$15, %eax
-	movl	%eax, %r14d
-.LBB1_9:
-	movl	%r14d, %eax
-	leaq	(%rax,%rax,2), %r13
-	leaq	(%rbx,%r13,8), %r15
-	movl	16(%rbx,%r13,8), %r12d
-	testq	%rbp, %rbp
-	je	.LBB1_15
-# %bb.10:
+	testl	%r14d, %r14d
+	cmovel	%eax, %r12d
+	leaq	(%r12,%r12,2), %rax
+	leaq	(%rbx,%rax,8), %r14
+	movl	16(%rbx,%rax,8), %ebp
+	testq	%r15, %r15
+	je	.LBB1_11
+# %bb.6:
+	testq	%r13, %r13
+	je	.LBB1_11
+# %bb.7:
+	movq	(%r14), %rcx
 	testq	%rcx, %rcx
-	je	.LBB1_15
-# %bb.11:
-	movq	(%r15), %rax
-	testq	%rax, %rax
-	je	.LBB1_12
-# %bb.13:
-	movq	%rax, (%rbp)
-	movzwl	20(%rbx,%r13,8), %eax
-	jmp	.LBB1_14
+	je	.LBB1_8
+# %bb.9:
+	movq	%rcx, (%r15)
+	movzwl	20(%rbx,%rax,8), %ecx
+	jmp	.LBB1_10
 .LBB1_2:
-	xorl	%r12d, %r12d
-	jmp	.LBB1_28
-.LBB1_12:
-	leaq	.L.str.18(%rip), %rax
-	movq	%rax, (%rbp)
-	xorl	%eax, %eax
-.LBB1_14:
-	movl	%eax, (%rcx)
-.LBB1_15:
+	xorl	%ebp, %ebp
+	jmp	.LBB1_24
+.LBB1_8:
+	leaq	.L.str.9(%rip), %rcx
+	movq	%rcx, (%r15)
+	xorl	%ecx, %ecx
+.LBB1_10:
+	movl	%ecx, (%r13)
+.LBB1_11:
 	testq	%r8, %r8
-	je	.LBB1_19
-# %bb.16:
-	movq	8(%rbx,%r13,8), %rax
-	testq	%rax, %rax
-	je	.LBB1_17
-# %bb.20:
-	movq	%rax, (%r8)
+	je	.LBB1_15
+# %bb.12:
+	movq	8(%rbx,%rax,8), %rcx
+	testq	%rcx, %rcx
+	je	.LBB1_13
+# %bb.17:
+	movq	%rcx, (%r8)
 	testq	%r9, %r9
-	je	.LBB1_22
-# %bb.21:
+	je	.LBB1_19
+# %bb.18:
 	movl	$3, (%r9)
-.LBB1_22:
+.LBB1_19:
 	testl	%edi, %edi
-	je	.LBB1_28
-# %bb.23:
-	movq	%r15, %rbp
-	leaq	(%rbx,%r13,8), %r15
+	je	.LBB1_24
+# %bb.20:
+	leaq	(%rbx,%rax,8), %r15
 	addq	$8, %r15
 	cmpq	$0, (%r15)
-	je	.LBB1_25
-# %bb.24:
+	je	.LBB1_22
+# %bb.21:
 	movq	392(%rbx), %rdi
 	callq	free@PLT
 	movq	(%r15), %rax
 	movq	%rax, 392(%rbx)
-.LBB1_25:
+.LBB1_22:
 	movq	$0, (%r15)
-	movq	%rbp, %r15
-	jmp	.LBB1_26
-.LBB1_17:
-	leaq	.L.str.9(%rip), %rax
-	movq	%rax, (%r8)
+	xorl	%edi, %edi
+	jmp	.LBB1_23
+.LBB1_13:
+	leaq	.L.str.7(%rip), %rcx
+	movq	%rcx, (%r8)
 	testq	%r9, %r9
-	je	.LBB1_19
-# %bb.18:
+	je	.LBB1_15
+# %bb.14:
 	movl	$0, (%r9)
-.LBB1_19:
+.LBB1_15:
 	testl	%edi, %edi
-	je	.LBB1_28
-.LBB1_26:
-	cmpl	$0, 12(%rsp)                    # 4-byte Folded Reload
-	jne	.LBB1_29
-# %bb.27:
-	movq	8(%rbx,%r13,8), %rdi
+	je	.LBB1_24
+# %bb.16:
+	movq	8(%rbx,%rax,8), %rdi
+.LBB1_23:
 	callq	free@PLT
 	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%r15)
-	movq	$0, 16(%r15)
-	movl	%r14d, 388(%rbx)
-.LBB1_28:
-	movl	%r12d, %eax
-	addq	$24, %rsp
+	movups	%xmm0, (%r14)
+	movq	$0, 16(%r14)
+	movl	%r12d, 388(%rbx)
+.LBB1_24:
+	movl	%ebp, %eax
+	addq	$8, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -196,12 +178,6 @@ get_error_values:                       # @get_error_values
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB1_29:
-	leaq	.L.str.19(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.get_error_values(%rip), %rcx
-	movl	$290, %edx                      # imm = 0x122
-	callq	__assert_fail@PLT
 .Lfunc_end1:
 	.size	get_error_values, .Lfunc_end1-get_error_values
                                         # -- End function
@@ -259,7 +235,7 @@ ERR_get_error_line:                     # @ERR_get_error_line
 	jmp	.LBB2_12
 .LBB2_8:
 	xorl	%edx, %edx
-	leaq	.L.str.18(%rip), %rcx
+	leaq	.L.str.9(%rip), %rcx
 .LBB2_10:
 	movq	%rcx, (%r15)
 	movl	%edx, (%rbx)
@@ -387,7 +363,7 @@ ERR_peek_error_line:                    # @ERR_peek_error_line
 	jmp	.LBB5_11
 .LBB5_8:
 	xorl	%ecx, %ecx
-	leaq	.L.str.18(%rip), %rdx
+	leaq	.L.str.9(%rip), %rdx
 .LBB5_10:
 	movq	%rdx, (%r14)
 	movl	%ecx, (%rbx)
@@ -452,7 +428,7 @@ ERR_peek_error_line_data:               # @ERR_peek_error_line_data
 	jmp	.LBB6_17
 .LBB6_8:
 	xorl	%edi, %edi
-	leaq	.L.str.18(%rip), %rsi
+	leaq	.L.str.9(%rip), %rsi
 .LBB6_10:
 	movq	%rsi, (%r12)
 	movl	%edi, (%r15)
@@ -479,7 +455,7 @@ ERR_peek_error_line_data:               # @ERR_peek_error_line_data
 	retq
 .LBB6_13:
 	xorl	%ecx, %ecx
-	leaq	.L.str.9(%rip), %rdx
+	leaq	.L.str.7(%rip), %rdx
 	movq	%rdx, (%r14)
 	testq	%rbx, %rbx
 	jne	.LBB6_16
@@ -569,7 +545,7 @@ ERR_peek_last_error_line:               # @ERR_peek_last_error_line
 	jmp	.LBB8_11
 .LBB8_8:
 	xorl	%ecx, %ecx
-	leaq	.L.str.18(%rip), %rdx
+	leaq	.L.str.9(%rip), %rdx
 .LBB8_10:
 	movq	%rdx, (%r14)
 	movl	%ecx, (%rbx)
@@ -632,7 +608,7 @@ ERR_peek_last_error_line_data:          # @ERR_peek_last_error_line_data
 	jmp	.LBB9_17
 .LBB9_8:
 	xorl	%edi, %edi
-	leaq	.L.str.18(%rip), %rsi
+	leaq	.L.str.9(%rip), %rsi
 .LBB9_10:
 	movq	%rsi, (%r12)
 	movl	%edi, (%r15)
@@ -659,7 +635,7 @@ ERR_peek_last_error_line_data:          # @ERR_peek_last_error_line_data
 	retq
 .LBB9_13:
 	xorl	%ecx, %ecx
-	leaq	.L.str.9(%rip), %rdx
+	leaq	.L.str.7(%rip), %rdx
 	movq	%rdx, (%r14)
 	testq	%rbx, %rbx
 	jne	.LBB9_16
@@ -786,19 +762,15 @@ ERR_clear_error:                        # @ERR_clear_error
 	.type	ERR_remove_thread_state,@function
 ERR_remove_thread_state:                # @ERR_remove_thread_state
 # %bb.0:
-	pushq	%rax
 	testq	%rdi, %rdi
-	jne	.LBB11_2
-# %bb.1:
-	callq	ERR_clear_error
-	popq	%rax
+	je	.LBB11_1
+# %bb.2:
 	retq
-.LBB11_2:
-	leaq	.L.str(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.ERR_remove_thread_state(%rip), %rcx
-	movl	$357, %edx                      # imm = 0x165
-	callq	__assert_fail@PLT
+.LBB11_1:
+	pushq	%rax
+	callq	ERR_clear_error
+	addq	$8, %rsp
+	retq
 .Lfunc_end11:
 	.size	ERR_remove_thread_state, .Lfunc_end11-ERR_remove_thread_state
                                         # -- End function
@@ -875,7 +847,7 @@ ERR_lib_error_string:                   # @ERR_lib_error_string
 	movq	(%rax,%rdi,8), %rcx
 .LBB17_3:
 	testq	%rcx, %rcx
-	leaq	.L.str.2(%rip), %rax
+	leaq	.L.str(%rip), %rax
 	cmovneq	%rcx, %rax
 	retq
 .Lfunc_end17:
@@ -886,7 +858,7 @@ ERR_lib_error_string:                   # @ERR_lib_error_string
 	.type	ERR_func_error_string,@function
 ERR_func_error_string:                  # @ERR_func_error_string
 # %bb.0:
-	leaq	.L.str.3(%rip), %rax
+	leaq	.L.str.1(%rip), %rax
 	retq
 .Lfunc_end18:
 	.size	ERR_func_error_string, .Lfunc_end18-ERR_func_error_string
@@ -933,7 +905,7 @@ ERR_reason_error_string:                # @ERR_reason_error_string
 	xorl	%eax, %eax
 .LBB19_7:
 	testq	%rax, %rax
-	leaq	.L.str.4(%rip), %rcx
+	leaq	.L.str.2(%rip), %rcx
 	cmovneq	%rax, %rcx
 	movq	%rcx, %rax
 	popq	%rcx
@@ -993,15 +965,6 @@ ERR_error_string:                       # @ERR_error_string
 	testq	%rsi, %rsi
 	leaq	ERR_error_string.buf(%rip), %rax
 	cmoveq	%rax, %rsi
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 96(%rsi)
-	movups	%xmm0, 80(%rsi)
-	movups	%xmm0, 64(%rsi)
-	movups	%xmm0, 48(%rsi)
-	movups	%xmm0, 32(%rsi)
-	movups	%xmm0, 16(%rsi)
-	movups	%xmm0, (%rsi)
-	movq	$0, 112(%rsi)
 	movl	$120, %edx
 	callq	ERR_error_string_n
 	popq	%rcx
@@ -1085,7 +1048,7 @@ ERR_error_string_n:                     # @ERR_error_string_n
 	testq	%r15, %r15
 	je	.LBB21_25
 .LBB21_14:
-	leaq	.L.str.7(%rip), %rdx
+	leaq	.L.str.5(%rip), %rdx
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
 	movl	%ebp, %ecx
@@ -1151,7 +1114,7 @@ ERR_error_string_n:                     # @ERR_error_string_n
 	jbe	.LBB21_28
 	jmp	.LBB21_27
 .LBB21_24:
-	leaq	.L.str.5(%rip), %rdx
+	leaq	.L.str.3(%rip), %rdx
 	movq	%rsp, %rdi
 	movl	$64, %esi
 	movl	%r13d, %ecx
@@ -1161,7 +1124,7 @@ ERR_error_string_n:                     # @ERR_error_string_n
 	testq	%r15, %r15
 	jne	.LBB21_14
 .LBB21_25:
-	leaq	.L.str.6(%rip), %rdx
+	leaq	.L.str.4(%rip), %rdx
 	leaq	64(%rsp), %r15
 	movl	$64, %esi
 	movq	%r15, %rdi
@@ -1337,12 +1300,12 @@ ERR_print_errors_cb:                    # @ERR_print_errors_cb
 .LBB23_10:                              #   in Loop: Header=BB23_5 Depth=1
 	xorl	%eax, %eax
 	movq	%rax, 16(%rsp)                  # 8-byte Spill
-	leaq	.L.str.18(%rip), %rax
+	leaq	.L.str.9(%rip), %rax
 	movq	%rax, 8(%rsp)                   # 8-byte Spill
 .LBB23_12:                              #   in Loop: Header=BB23_5 Depth=1
 	movl	16(%r13,%rbp,8), %r14d
 	movq	8(%r13,%rbp,8), %r12
-	leaq	.L.str.9(%rip), %rbx
+	leaq	.L.str.7(%rip), %rbx
 	testq	%r12, %r12
 	je	.LBB23_14
 # %bb.13:                               #   in Loop: Header=BB23_5 Depth=1
@@ -1372,7 +1335,7 @@ ERR_print_errors_cb:                    # @ERR_print_errors_cb
 	movl	$1024, %esi                     # imm = 0x400
 	leaq	176(%rsp), %r12
 	movq	%r12, %rdi
-	leaq	.L.str.8(%rip), %rdx
+	leaq	.L.str.6(%rip), %rdx
 	movq	%r15, %rcx
 	movq	%r14, %r8
 	movq	8(%rsp), %r9                    # 8-byte Reload
@@ -1420,21 +1383,12 @@ ERR_print_errors_fp:                    # @ERR_print_errors_fp
 print_errors_to_file:                   # @print_errors_to_file
 # %bb.0:
 	pushq	%rax
-	cmpb	$0, (%rdi,%rsi)
-	jne	.LBB25_2
-# %bb.1:
 	movq	%rdx, %rsi
 	callq	fputs@PLT
 	notl	%eax
 	shrl	$31, %eax
 	popq	%rcx
 	retq
-.LBB25_2:
-	leaq	.L.str.58(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.print_errors_to_file(%rip), %rcx
-	movl	$622, %edx                      # imm = 0x26E
-	callq	__assert_fail@PLT
 .Lfunc_end25:
 	.size	print_errors_to_file, .Lfunc_end25-print_errors_to_file
                                         # -- End function
@@ -1532,8 +1486,8 @@ ERR_add_error_data:                     # @ERR_add_error_data
 	movq	%r8, 112(%rsp)
 	movq	%r9, 120(%rsp)
 	testb	%al, %al
-	je	.LBB27_40
-# %bb.39:
+	je	.LBB27_33
+# %bb.32:
 	movaps	%xmm0, 128(%rsp)
 	movaps	%xmm1, 144(%rsp)
 	movaps	%xmm2, 160(%rsp)
@@ -1542,7 +1496,7 @@ ERR_add_error_data:                     # @ERR_add_error_data
 	movaps	%xmm5, 208(%rsp)
 	movaps	%xmm6, 224(%rsp)
 	movaps	%xmm7, 240(%rsp)
-.LBB27_40:
+.LBB27_33:
 	leaq	80(%rsp), %rax
 	movq	%rax, 32(%rsp)
 	leaq	320(%rsp), %rcx
@@ -1555,8 +1509,8 @@ ERR_add_error_data:                     # @ERR_add_error_data
 	movq	24(%rsp), %rax
 	movq	%rax, 56(%rsp)
 	movl	%edi, %r15d
-	movl	%edi, 8(%rsp)                   # 4-byte Spill
 	testl	%edi, %edi
+	movl	%edi, 12(%rsp)                  # 4-byte Spill
 	je	.LBB27_1
 # %bb.2:
 	movl	48(%rsp), %ebx
@@ -1592,118 +1546,90 @@ ERR_add_error_data:                     # @ERR_add_error_data
 	callq	strlen@PLT
 	addq	%rax, %r12
 	jae	.LBB27_8
-	jmp	.LBB27_37
-.LBB27_9:
-	cmpq	$-1, %r12
-	jne	.LBB27_10
-	jmp	.LBB27_37
+	jmp	.LBB27_31
 .LBB27_1:
 	xorl	%r12d, %r12d
+	jmp	.LBB27_10
+.LBB27_9:
+	cmpq	$-1, %r12
+	je	.LBB27_31
 .LBB27_10:
-	leaq	1(%r12), %rdi
-	movq	%rdi, 72(%rsp)                  # 8-byte Spill
+	leaq	1(%r12), %r14
+	movq	%r14, %rdi
 	callq	malloc@PLT
 	testq	%rax, %rax
-	je	.LBB27_37
+	je	.LBB27_31
 # %bb.11:
 	movq	%rax, %rbx
 	movb	$0, (%rax)
-	cmpl	$0, 8(%rsp)                     # 4-byte Folded Reload
+	cmpl	$0, 12(%rsp)                    # 4-byte Folded Reload
 	je	.LBB27_15
 # %bb.12:
-	leaq	1(%r12), %r13
-	movq	%r12, %rax
-	negq	%rax
-	movq	%rax, 8(%rsp)                   # 8-byte Spill
-	xorl	%ebp, %ebp
-	jmp	.LBB27_13
-.LBB27_27:                              #   in Loop: Header=BB27_13 Depth=1
-	leaq	(%rbx,%r14), %rcx
 	xorl	%eax, %eax
-.LBB27_33:                              #   in Loop: Header=BB27_13 Depth=1
+	jmp	.LBB27_13
+	.p2align	4, 0x90
+.LBB27_28:                              #   in Loop: Header=BB27_13 Depth=1
 	movb	$0, (%rcx)
-.LBB27_34:                              #   in Loop: Header=BB27_13 Depth=1
-	addq	%rax, %r14
-	callq	strlen@PLT
-	addq	%r14, %rax
-	cmpq	%r12, %rax
-	ja	.LBB27_38
-.LBB27_35:                              #   in Loop: Header=BB27_13 Depth=1
-	incq	%rbp
-	cmpq	%r15, %rbp
+.LBB27_29:                              #   in Loop: Header=BB27_13 Depth=1
+	incq	%rax
+	cmpq	%r15, %rax
 	je	.LBB27_15
 .LBB27_13:                              # =>This Loop Header: Depth=1
                                         #     Child Loop BB27_23 Depth 2
-                                        #     Child Loop BB27_29 Depth 2
-	movl	16(%rsp), %ecx
-	cmpq	$40, %rcx
+                                        #     Child Loop BB27_26 Depth 2
+	movl	16(%rsp), %edx
+	cmpq	$40, %rdx
 	ja	.LBB27_20
 # %bb.14:                               #   in Loop: Header=BB27_13 Depth=1
-	movq	%rcx, %rax
-	addq	32(%rsp), %rax
-	addl	$8, %ecx
-	movl	%ecx, 16(%rsp)
+	movq	%rdx, %rcx
+	addq	32(%rsp), %rcx
+	addl	$8, %edx
+	movl	%edx, 16(%rsp)
 	jmp	.LBB27_21
 	.p2align	4, 0x90
 .LBB27_20:                              #   in Loop: Header=BB27_13 Depth=1
-	movq	24(%rsp), %rax
-	leaq	8(%rax), %rcx
-	movq	%rcx, 24(%rsp)
+	movq	24(%rsp), %rcx
+	leaq	8(%rcx), %rdx
+	movq	%rdx, 24(%rsp)
 .LBB27_21:                              #   in Loop: Header=BB27_13 Depth=1
-	movq	(%rax), %rdi
-	testq	%rdi, %rdi
-	je	.LBB27_35
+	movq	(%rcx), %rdx
+	testq	%rdx, %rdx
+	je	.LBB27_29
 # %bb.22:                               # %.preheader
                                         #   in Loop: Header=BB27_13 Depth=1
-	xorl	%r14d, %r14d
+	movq	%r12, %rsi
+	xorl	%ecx, %ecx
 	.p2align	4, 0x90
 .LBB27_23:                              #   Parent Loop BB27_13 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, (%rbx,%r14)
-	je	.LBB27_26
+	cmpb	$0, (%rbx,%rcx)
+	je	.LBB27_25
 # %bb.24:                               #   in Loop: Header=BB27_23 Depth=2
-	incq	%r14
-	cmpq	%r14, %r13
+	incq	%rcx
+	decq	%rsi
+	cmpq	%rcx, %r14
 	jne	.LBB27_23
-# %bb.25:                               #   in Loop: Header=BB27_13 Depth=1
-	movq	72(%rsp), %r14                  # 8-byte Reload
-	xorl	%eax, %eax
-	jmp	.LBB27_34
+	jmp	.LBB27_29
 	.p2align	4, 0x90
-.LBB27_26:                              #   in Loop: Header=BB27_13 Depth=1
-	movq	%r12, %rax
-	subq	%r14, %rax
-	leaq	1(%rax), %rcx
-	cmpq	$2, %rcx
-	jb	.LBB27_27
-# %bb.28:                               #   in Loop: Header=BB27_13 Depth=1
-	movq	8(%rsp), %rcx                   # 8-byte Reload
-	leaq	(%rcx,%r14), %rsi
-	leaq	(%rbx,%r14), %rcx
-	xorl	%edx, %edx
+.LBB27_25:                              #   in Loop: Header=BB27_13 Depth=1
+	movq	%r14, %rdi
+	subq	%rcx, %rdi
+	addq	%rbx, %rcx
+	cmpq	$2, %rdi
+	jb	.LBB27_28
 	.p2align	4, 0x90
-.LBB27_29:                              #   Parent Loop BB27_13 Depth=1
+.LBB27_26:                              #   Parent Loop BB27_13 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	movzbl	(%rdi,%rdx), %r8d
-	testb	%r8b, %r8b
-	je	.LBB27_32
-# %bb.30:                               #   in Loop: Header=BB27_29 Depth=2
-	movb	%r8b, (%rcx,%rdx)
+	movzbl	(%rdx), %edi
+	testb	%dil, %dil
+	je	.LBB27_28
+# %bb.27:                               #   in Loop: Header=BB27_26 Depth=2
 	incq	%rdx
-	movq	%rsi, %r8
-	addq	%rdx, %r8
-	jne	.LBB27_29
-# %bb.31:                               # %..loopexit_crit_edge
-                                        #   in Loop: Header=BB27_13 Depth=1
-	addq	%rdx, %rdi
-	addq	%rdx, %rcx
-	jmp	.LBB27_33
-.LBB27_32:                              # %.loopexitsplit
-                                        #   in Loop: Header=BB27_13 Depth=1
-	addq	%rdx, %rdi
-	addq	%rdx, %rcx
-	movq	%rdx, %rax
-	jmp	.LBB27_33
+	movb	%dil, (%rcx)
+	incq	%rcx
+	decq	%rsi
+	jne	.LBB27_26
+	jmp	.LBB27_28
 .LBB27_15:
 	movq	g_thread_locals(%rip), %r14
 	testq	%r14, %r14
@@ -1720,17 +1646,17 @@ ERR_add_error_data:                     # @ERR_add_error_data
 .LBB27_18:
 	movl	384(%r14), %eax
 	cmpl	388(%r14), %eax
-	jne	.LBB27_36
+	jne	.LBB27_30
 .LBB27_19:
 	movq	%rbx, %rdi
 	callq	free@PLT
-	jmp	.LBB27_37
-.LBB27_36:
+	jmp	.LBB27_31
+.LBB27_30:
 	leaq	(%rax,%rax,2), %r15
 	movq	8(%r14,%r15,8), %rdi
 	callq	free@PLT
 	movq	%rbx, 8(%r14,%r15,8)
-.LBB27_37:
+.LBB27_31:
 	addq	$264, %rsp                      # imm = 0x108
 	popq	%rbx
 	popq	%r12
@@ -1739,12 +1665,6 @@ ERR_add_error_data:                     # @ERR_add_error_data
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB27_38:
-	leaq	.L.str(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.err_add_error_vdata(%rip), %rcx
-	movl	$713, %edx                      # imm = 0x2C9
-	callq	__assert_fail@PLT
 .Lfunc_end27:
 	.size	ERR_add_error_data, .Lfunc_end27-ERR_add_error_data
                                         # -- End function
@@ -1974,7 +1894,7 @@ ERR_set_error_data:                     # @ERR_set_error_data
 	pushq	%rbx
 	movl	%esi, %ebp
 	testb	$1, %bpl
-	je	.LBB30_18
+	je	.LBB30_17
 # %bb.1:
 	movq	%rdi, %rbx
 	callq	strdup@PLT
@@ -2052,12 +1972,6 @@ ERR_set_error_data:                     # @ERR_set_error_data
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB30_18:
-	leaq	.L.str(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.ERR_set_error_data(%rip), %rcx
-	movl	$743, %edx                      # imm = 0x2E7
-	callq	__assert_fail@PLT
 .Lfunc_end30:
 	.size	ERR_set_error_data, .Lfunc_end30-ERR_set_error_data
                                         # -- End function
@@ -2342,7 +2256,7 @@ ERR_save_state:                         # @ERR_save_state
 	movl	$400, %esi                      # imm = 0x190
 	callq	calloc@PLT
 	testq	%rax, %rax
-	je	.LBB40_11
+	je	.LBB40_10
 # %bb.2:
 	movq	%rax, %r14
 	movq	%rax, g_thread_locals(%rip)
@@ -2350,22 +2264,19 @@ ERR_save_state:                         # @ERR_save_state
 	movl	384(%r14), %r15d
 	movl	388(%r14), %ebp
 	cmpl	%ebp, %r15d
-	je	.LBB40_11
+	je	.LBB40_10
 # %bb.5:
 	movl	$16, %edi
 	callq	malloc@PLT
 	testq	%rax, %rax
-	je	.LBB40_11
+	je	.LBB40_10
 # %bb.6:
-	movq	%rax, (%rsp)                    # 8-byte Spill
 	leal	16(%r15), %r12d
 	cmpl	%ebp, %r15d
 	cmovael	%r15d, %r12d
 	movl	%r12d, %r13d
 	subl	%ebp, %r13d
-	cmpl	$16, %r13d
-	jae	.LBB40_19
-# %bb.7:
+	movq	%rax, (%rsp)                    # 8-byte Spill
 	leaq	(,%r13,8), %rax
 	leaq	(%rax,%rax,2), %rbx
 	movq	%rbx, %rdi
@@ -2374,16 +2285,16 @@ ERR_save_state:                         # @ERR_save_state
 	movq	(%rsp), %rax                    # 8-byte Reload
 	movq	%r15, (%rax)
 	testq	%r15, %r15
-	je	.LBB40_12
-# %bb.8:
+	je	.LBB40_11
+# %bb.7:
 	cmpl	%ebp, %r12d
-	jne	.LBB40_13
-# %bb.9:
+	jne	.LBB40_12
+# %bb.8:
 	movq	%r13, 8(%rax)
-	jmp	.LBB40_18
-.LBB40_11:
+	jmp	.LBB40_17
+.LBB40_10:
 	xorl	%eax, %eax
-.LBB40_18:
+.LBB40_17:
 	addq	$8, %rsp
 	popq	%rbx
 	popq	%r12
@@ -2392,12 +2303,12 @@ ERR_save_state:                         # @ERR_save_state
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB40_12:
+.LBB40_11:
 	movq	%rax, %rdi
 	callq	free@PLT
 	xorl	%eax, %eax
-	jmp	.LBB40_18
-.LBB40_13:
+	jmp	.LBB40_17
+.LBB40_12:
 	movq	%r15, %rdi
 	xorl	%esi, %esi
 	movq	%rbx, %rdx
@@ -2409,9 +2320,9 @@ ERR_save_state:                         # @ERR_save_state
 	cmovbq	%r12, %r13
 	addq	$20, %r15
 	negq	%r13
-	jmp	.LBB40_15
+	jmp	.LBB40_14
 	.p2align	4, 0x90
-.LBB40_14:                              #   in Loop: Header=BB40_15 Depth=1
+.LBB40_13:                              #   in Loop: Header=BB40_14 Depth=1
 	movl	16(%r14,%rbp,8), %eax
 	movl	%eax, -4(%r15)
 	movzwl	20(%r14,%rbp,8), %eax
@@ -2421,8 +2332,8 @@ ERR_save_state:                         # @ERR_save_state
 	incq	%rax
 	incq	%r12
 	cmpq	$1, %rax
-	je	.LBB40_17
-.LBB40_15:                              # =>This Inner Loop Header: Depth=1
+	je	.LBB40_16
+.LBB40_14:                              # =>This Inner Loop Header: Depth=1
 	movl	388(%r14), %eax
 	addl	%r12d, %eax
 	andl	$15, %eax
@@ -2435,21 +2346,15 @@ ERR_save_state:                         # @ERR_save_state
 	movq	%rax, -20(%r15)
 	movq	8(%r14,%rbp,8), %rdi
 	testq	%rdi, %rdi
-	je	.LBB40_14
-# %bb.16:                               #   in Loop: Header=BB40_15 Depth=1
+	je	.LBB40_13
+# %bb.15:                               #   in Loop: Header=BB40_14 Depth=1
 	leaq	-12(%r15), %rbx
 	callq	strdup@PLT
 	movq	%rax, (%rbx)
-	jmp	.LBB40_14
-.LBB40_17:
+	jmp	.LBB40_13
+.LBB40_16:
 	movq	(%rsp), %rax                    # 8-byte Reload
-	jmp	.LBB40_18
-.LBB40_19:
-	leaq	.L.str.10(%rip), %rdi
-	leaq	.L.str.1(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.ERR_save_state(%rip), %rcx
-	movl	$840, %edx                      # imm = 0x348
-	callq	__assert_fail@PLT
+	jmp	.LBB40_17
 .Lfunc_end40:
 	.size	ERR_save_state, .Lfunc_end40-ERR_save_state
                                         # -- End function
@@ -2545,91 +2450,73 @@ OPENSSL_malloc:                         # @OPENSSL_malloc
 	pushq	%rax
 	movq	%rdi, %rbx
 	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
-	je	.LBB42_5
+	je	.LBB42_3
 # %bb.1:
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB42_17
-# %bb.2:
-	cmpq	$0, OPENSSL_memory_get_size@GOTPCREL(%rip)
-	je	.LBB42_18
-# %bb.3:
 	movq	%rbx, %rdi
 	callq	OPENSSL_memory_alloc@PLT
 	testq	%rbx, %rbx
-	je	.LBB42_16
-# %bb.4:
+	je	.LBB42_14
+# %bb.2:
 	testq	%rax, %rax
-	je	.LBB42_7
-	jmp	.LBB42_16
-.LBB42_5:
+	je	.LBB42_5
+	jmp	.LBB42_14
+.LBB42_3:
 	cmpq	$-8, %rbx
-	jb	.LBB42_14
-# %bb.6:
+	jb	.LBB42_12
+# %bb.4:
 	movzbl	kBoringSSLBinaryTag(%rip), %eax
-	jmp	.LBB42_7
-.LBB42_14:
+	jmp	.LBB42_5
+.LBB42_12:
 	leaq	8(%rbx), %rdi
 	callq	malloc@PLT
 	testq	%rax, %rax
-	je	.LBB42_7
-# %bb.15:
+	je	.LBB42_5
+# %bb.13:
 	movq	%rbx, (%rax)
 	addq	$8, %rax
-	jmp	.LBB42_16
-.LBB42_7:
+	jmp	.LBB42_14
+.LBB42_5:
 	movq	g_thread_locals(%rip), %rbx
 	testq	%rbx, %rbx
-	jne	.LBB42_10
-# %bb.8:
+	jne	.LBB42_8
+# %bb.6:
 	movl	$1, %edi
 	movl	$400, %esi                      # imm = 0x190
 	callq	calloc@PLT
 	testq	%rax, %rax
-	je	.LBB42_13
-# %bb.9:
+	je	.LBB42_11
+# %bb.7:
 	movq	%rax, %rbx
 	movq	%rax, g_thread_locals(%rip)
-.LBB42_10:
+.LBB42_8:
 	movl	384(%rbx), %ecx
 	leal	1(%rcx), %eax
 	andl	$15, %eax
 	movl	%eax, 384(%rbx)
 	cmpl	388(%rbx), %eax
-	jne	.LBB42_12
-# %bb.11:
+	jne	.LBB42_10
+# %bb.9:
 	addl	$2, %ecx
 	andl	$15, %ecx
 	movl	%ecx, 388(%rbx)
-.LBB42_12:
+.LBB42_10:
 	movl	%eax, %eax
 	leaq	(%rax,%rax,2), %r14
 	movq	8(%rbx,%r14,8), %rdi
 	callq	free@PLT
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 8(%rbx,%r14,8)
-	leaq	.L.str.12(%rip), %rax
+	leaq	.L.str.8(%rip), %rax
 	movq	%rax, (%rbx,%r14,8)
 	movw	$266, 20(%rbx,%r14,8)           # imm = 0x10A
 	movl	$234881089, 16(%rbx,%r14,8)     # imm = 0xE000041
-.LBB42_13:
+.LBB42_11:
 	xorl	%eax, %eax
-.LBB42_16:
+.LBB42_14:
 	addq	$8, %rsp
 	popq	%rbx
 	popq	%r14
 	retq
-.LBB42_17:
-	leaq	.L.str.11(%rip), %rdi
-	leaq	.L.str.12(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.OPENSSL_malloc(%rip), %rcx
-	movl	$233, %edx
-	callq	__assert_fail@PLT
-.LBB42_18:
-	leaq	.L.str.13(%rip), %rdi
-	leaq	.L.str.12(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.OPENSSL_malloc(%rip), %rcx
-	movl	$234, %edx
-	callq	__assert_fail@PLT
 .Lfunc_end42:
 	.size	OPENSSL_malloc, .Lfunc_end42-OPENSSL_malloc
                                         # -- End function
@@ -3689,7 +3576,7 @@ OPENSSL_strndup:                        # @OPENSSL_strndup
 	callq	free@PLT
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 8(%rbx,%r14,8)
-	leaq	.L.str.12(%rip), %rax
+	leaq	.L.str.8(%rip), %rax
 	movq	%rax, (%rbx,%r14,8)
 	movw	$558, 20(%rbx,%r14,8)           # imm = 0x22E
 	movl	$234881089, 16(%rbx,%r14,8)     # imm = 0xE000041
@@ -4074,122 +3961,104 @@ fe_tobytes:                             # @fe_tobytes
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$72, %rsp
-	movabsq	$2476979795053773, %rcx         # imm = 0x8CCCCCCCCCCCD
 	movq	(%rsi), %rax
-	cmpq	%rcx, %rax
-	jae	.LBB83_6
-# %bb.1:
-	movq	8(%rsi), %rbx
-	cmpq	%rcx, %rbx
-	jae	.LBB83_6
-# %bb.2:
-	movq	16(%rsi), %r9
-	cmpq	%rcx, %r9
-	jae	.LBB83_6
-# %bb.3:
-	movq	24(%rsi), %rdx
-	cmpq	%rcx, %rdx
-	jae	.LBB83_6
-# %bb.4:
-	movq	32(%rsi), %r15
-	cmpq	%rcx, %r15
-	jae	.LBB83_6
-# %bb.5:
-	movabsq	$-2251799813685247, %r11        # imm = 0xFFF8000000000001
-	leaq	(%rax,%r11), %rcx
+	movabsq	$-2251799813685247, %r15        # imm = 0xFFF8000000000001
+	leaq	(%rax,%r15), %rcx
 	addq	$18, %rcx
-	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
-	movq	%rcx, %r10
-	andq	%r8, %r10
+	movabsq	$2251799813685247, %r9          # imm = 0x7FFFFFFFFFFFF
+	movq	%rcx, %r11
+	andq	%r9, %r11
 	shrq	$51, %rcx
 	negl	%ecx
 	movzbl	%cl, %ecx
-	addq	%r11, %rbx
-	subq	%rcx, %rbx
-	movq	%rbx, %rcx
-	andq	%r8, %rcx
-	shrq	$51, %rbx
-	negl	%ebx
-	movzbl	%bl, %esi
-	addq	%r11, %r9
-	subq	%rsi, %r9
-	movq	%r9, %rsi
-	andq	%r8, %rsi
-	shrq	$51, %r9
-	negl	%r9d
-	movzbl	%r9b, %r9d
-	addq	%r11, %rdx
-	subq	%r9, %rdx
-	movq	%rdx, %r9
-	andq	%r8, %r9
+	movq	8(%rsi), %rdx
+	addq	%r15, %rdx
+	subq	%rcx, %rdx
+	movq	%rdx, %rcx
+	andq	%r9, %rcx
 	shrq	$51, %rdx
 	negl	%edx
 	movzbl	%dl, %edx
-	addq	%r11, %r15
+	movq	16(%rsi), %r10
+	addq	%r15, %r10
+	subq	%rdx, %r10
+	movq	%r10, %r8
+	andq	%r9, %r8
+	shrq	$51, %r10
+	negl	%r10d
+	movzbl	%r10b, %edx
+	movq	24(%rsi), %rbx
+	addq	%r15, %rbx
+	subq	%rdx, %rbx
+	movq	%rbx, %r10
+	andq	%r9, %r10
+	shrq	$51, %rbx
+	negl	%ebx
+	movzbl	%bl, %edx
+	addq	32(%rsi), %r15
 	subq	%rdx, %r15
-	movabsq	$574208952489738240, %r11       # imm = 0x7F8000000000000
-	andq	%r15, %r11
+	movabsq	$574208952489738240, %rsi       # imm = 0x7F8000000000000
+	andq	%r15, %rsi
 	xorl	%edx, %edx
-	negq	%r11
+	negq	%rsi
 	sbbq	%rdx, %rdx
 	#APP
 	#NO_APP
-	leaq	-18(%r8), %r14
+	leaq	-18(%r9), %r14
 	andq	%rdx, %r14
-	addq	%r10, %r14
-	movq	%r14, %r10
+	addq	%r11, %r14
+	movq	%r14, %rsi
 	movq	%r14, %rbx
 	shrq	$51, %rbx
-	andq	%rdx, %r8
-	addq	%r8, %rcx
+	andq	%rdx, %r9
+	addq	%r9, %rcx
 	addq	%rbx, %rcx
 	movq	%rcx, %r11
 	shrq	$51, %r11
-	addq	%r8, %rsi
-	addq	%r11, %rsi
-	movq	%rsi, %r11
-	shrq	$51, %r11
 	addq	%r9, %r8
 	addq	%r11, %r8
-	movq	%r8, %r9
-	shrq	$51, %r9
+	movq	%r8, %r11
+	shrq	$51, %r11
+	addq	%r10, %r9
+	addq	%r11, %r9
+	movq	%r9, %r10
+	shrq	$51, %r10
 	addq	%r15, %rdx
-	addq	%r9, %rdx
+	addq	%r10, %rdx
 	movl	%edx, %eax
 	shll	$4, %eax
-	movl	%esi, %r9d
-	shll	$6, %r9d
-	shrq	$48, %r10
-	andl	$7, %r10d
-	leal	(%r10,%rcx,8), %r10d
-	movl	%r10d, 4(%rsp)                  # 4-byte Spill
-	movq	%rcx, 64(%rsp)                  # 8-byte Spill
-	movq	%rcx, 56(%rsp)                  # 8-byte Spill
-	movq	%rcx, 48(%rsp)                  # 8-byte Spill
-	movq	%rcx, 40(%rsp)                  # 8-byte Spill
-	movq	%rcx, 32(%rsp)                  # 8-byte Spill
+	movl	%r8d, %r10d
+	shll	$6, %r10d
+	shrq	$48, %rsi
+	andl	$7, %esi
+	leal	(%rsi,%rcx,8), %esi
+	movl	%esi, -68(%rsp)                 # 4-byte Spill
+	movq	%rcx, -8(%rsp)                  # 8-byte Spill
+	movq	%rcx, -16(%rsp)                 # 8-byte Spill
+	movq	%rcx, -24(%rsp)                 # 8-byte Spill
+	movq	%rcx, -32(%rsp)                 # 8-byte Spill
+	movq	%rcx, -40(%rsp)                 # 8-byte Spill
 	shrq	$45, %rcx
 	andl	$63, %ecx
-	orl	%r9d, %ecx
-	movq	%rsi, 24(%rsp)                  # 8-byte Spill
-	movq	%rsi, 16(%rsp)                  # 8-byte Spill
-	movq	%rsi, 8(%rsp)                   # 8-byte Spill
-	movq	%rsi, %r13
-	movq	%rsi, %r12
-	movq	%rsi, %r15
-	shrq	$50, %rsi
-	andl	$1, %esi
-	leal	(%rsi,%r8,2), %esi
-	movl	%esi, (%rsp)                    # 4-byte Spill
-	movq	%r8, %r11
-	movq	%r8, %r10
-	movq	%r8, %r9
-	movq	%r8, %rbp
-	movq	%r8, %rsi
-	shrq	$47, %r8
-	andl	$15, %r8d
-	orl	%eax, %r8d
+	orl	%r10d, %ecx
+	movq	%r8, -48(%rsp)                  # 8-byte Spill
+	movq	%r8, -56(%rsp)                  # 8-byte Spill
+	movq	%r8, -64(%rsp)                  # 8-byte Spill
+	movq	%r8, %r13
+	movq	%r8, %r12
+	movq	%r8, %r15
+	shrq	$50, %r8
+	andl	$1, %r8d
+	leal	(%r8,%r9,2), %esi
+	movl	%esi, -72(%rsp)                 # 4-byte Spill
+	movq	%r9, %r11
+	movq	%r9, %r10
+	movq	%r9, %rbp
+	movq	%r9, %r8
+	movq	%r9, %rsi
+	shrq	$47, %r9
+	andl	$15, %r9d
+	orl	%eax, %r9d
 	movq	%r14, %rax
 	movb	%al, (%rdi)
 	movb	%ah, 1(%rdi)
@@ -4204,31 +4073,31 @@ fe_tobytes:                             # @fe_tobytes
 	movb	%bl, 4(%rdi)
 	shrq	$40, %rax
 	movb	%al, 5(%rdi)
-	movl	4(%rsp), %eax                   # 4-byte Reload
+	movl	-68(%rsp), %eax                 # 4-byte Reload
 	movb	%al, 6(%rdi)
-	movq	64(%rsp), %rax                  # 8-byte Reload
+	movq	-8(%rsp), %rax                  # 8-byte Reload
 	shrq	$5, %rax
 	movb	%al, 7(%rdi)
-	movq	56(%rsp), %rax                  # 8-byte Reload
+	movq	-16(%rsp), %rax                 # 8-byte Reload
 	shrq	$13, %rax
 	movb	%al, 8(%rdi)
-	movq	48(%rsp), %rax                  # 8-byte Reload
+	movq	-24(%rsp), %rax                 # 8-byte Reload
 	shrq	$21, %rax
 	movb	%al, 9(%rdi)
-	movq	40(%rsp), %rax                  # 8-byte Reload
+	movq	-32(%rsp), %rax                 # 8-byte Reload
 	shrq	$29, %rax
 	movb	%al, 10(%rdi)
-	movq	32(%rsp), %rax                  # 8-byte Reload
+	movq	-40(%rsp), %rax                 # 8-byte Reload
 	shrq	$37, %rax
 	movb	%al, 11(%rdi)
 	movb	%cl, 12(%rdi)
-	movq	24(%rsp), %rax                  # 8-byte Reload
+	movq	-48(%rsp), %rax                 # 8-byte Reload
 	shrq	$2, %rax
 	movb	%al, 13(%rdi)
-	movq	16(%rsp), %rax                  # 8-byte Reload
+	movq	-56(%rsp), %rax                 # 8-byte Reload
 	shrq	$10, %rax
 	movb	%al, 14(%rdi)
-	movq	8(%rsp), %rax                   # 8-byte Reload
+	movq	-64(%rsp), %rax                 # 8-byte Reload
 	shrq	$18, %rax
 	movb	%al, 15(%rdi)
 	shrq	$26, %r13
@@ -4237,19 +4106,19 @@ fe_tobytes:                             # @fe_tobytes
 	movb	%r12b, 17(%rdi)
 	shrq	$42, %r15
 	movb	%r15b, 18(%rdi)
-	movl	(%rsp), %eax                    # 4-byte Reload
+	movl	-72(%rsp), %eax                 # 4-byte Reload
 	movb	%al, 19(%rdi)
 	shrq	$7, %r11
 	movb	%r11b, 20(%rdi)
 	shrq	$15, %r10
 	movb	%r10b, 21(%rdi)
-	shrq	$23, %r9
-	movb	%r9b, 22(%rdi)
-	shrq	$31, %rbp
-	movb	%bpl, 23(%rdi)
+	shrq	$23, %rbp
+	movb	%bpl, 22(%rdi)
+	shrq	$31, %r8
+	movb	%r8b, 23(%rdi)
 	shrq	$39, %rsi
 	movb	%sil, 24(%rdi)
-	movb	%r8b, 25(%rdi)
+	movb	%r9b, 25(%rdi)
 	movq	%rdx, %rax
 	shrq	$4, %rax
 	movb	%al, 26(%rdi)
@@ -4268,7 +4137,6 @@ fe_tobytes:                             # @fe_tobytes
 	shrq	$44, %rdx
 	andb	$127, %dl
 	movb	%dl, 31(%rdi)
-	addq	$72, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -4276,16 +4144,16 @@ fe_tobytes:                             # @fe_tobytes
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB83_6:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_tobytes(%rip), %rcx
-	movl	$163, %edx
-	callq	__assert_fail@PLT
 .Lfunc_end83:
 	.size	fe_tobytes, .Lfunc_end83-fe_tobytes
                                         # -- End function
-	.globl	x25519_ge_frombytes_vartime     # -- Begin function x25519_ge_frombytes_vartime
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function x25519_ge_frombytes_vartime
+.LCPI84_0:
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.text
+	.globl	x25519_ge_frombytes_vartime
 	.p2align	4, 0x90
 	.type	x25519_ge_frombytes_vartime,@function
 x25519_ge_frombytes_vartime:            # @x25519_ge_frombytes_vartime
@@ -4296,862 +4164,3565 @@ x25519_ge_frombytes_vartime:            # @x25519_ge_frombytes_vartime
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$360, %rsp                      # imm = 0x168
-	movq	%rsi, %rbp
-	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %r13         # imm = 0x8CCCCCCCCCCCD
-	leaq	40(%rdi), %r15
-	movups	(%rsi), %xmm0
-	movups	16(%rsi), %xmm1
-	movaps	%xmm1, 32(%rsp)
-	movaps	%xmm0, 16(%rsp)
-	andb	$127, 47(%rsp)
-	leaq	16(%rsp), %rsi
-	movq	%r15, %rdi
-	callq	fe_frombytes_strict
+	subq	$536, %rsp                      # imm = 0x218
+	movq	%rdi, 240(%rsp)                 # 8-byte Spill
+	movl	(%rsi), %r8d
+	movl	16(%rsi), %eax
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movzbl	4(%rsi), %r10d
+	movzbl	5(%rsi), %r15d
+	movzbl	6(%rsi), %edx
+	movzbl	7(%rsi), %eax
+	movzbl	8(%rsi), %edi
+	movzbl	9(%rsi), %r13d
+	movzbl	10(%rsi), %ebx
+	movzbl	11(%rsi), %r14d
+	movzbl	27(%rsi), %ecx
+	movl	28(%rsi), %r11d
+	andl	$2147483647, %r11d              # imm = 0x7FFFFFFF
+	shlq	$20, %r11
+	shlq	$12, %rcx
+	orq	%r11, %rcx
+	movzbl	26(%rsi), %r12d
+	shlq	$4, %r12
+	orq	%rcx, %r12
+	shlq	$40, %r15
+	movl	%edx, %ecx
+	andl	$7, %ecx
+	shlq	$48, %rcx
+	orq	%r15, %rcx
+	movzbl	12(%rsi), %r15d
+	orq	%r8, %rcx
+	movzbl	13(%rsi), %r9d
+	shlq	$37, %r14
+	shlq	$32, %r10
+	orq	%r10, %rcx
+	movl	%r15d, %r8d
+	andl	$63, %r8d
+	shlq	$45, %r8
+	orq	%r14, %r8
+	movzbl	14(%rsi), %r14d
+	shlq	$29, %rbx
+	orq	%rbx, %r8
+	movzbl	15(%rsi), %ebx
+	shlq	$21, %r13
+	orq	%r13, %r8
+	movzbl	20(%rsi), %r13d
+	shlq	$13, %rdi
+	orq	%rdi, %r8
+	movzbl	21(%rsi), %ebp
+	shlq	$5, %rax
+	orq	%rax, %r8
+	movq	8(%rsp), %rax                   # 8-byte Reload
+	movq	%rax, %rdi
+	shlq	$26, %rdi
+	shrq	$3, %rdx
+	orq	%rdx, %r8
+	movabsq	$2251799813685247, %r11         # imm = 0x7FFFFFFFFFFFF
+	leaq	-67108863(%r11), %rdx
+	andq	%rdi, %rdx
+	movq	%rsi, 424(%rsp)                 # 8-byte Spill
+	movl	22(%rsi), %r10d
+	shlq	$18, %rbx
+	orq	%rbx, %rdx
+	movq	%r10, %rsi
+	shlq	$23, %rsi
+	shlq	$15, %rbp
+	shlq	$7, %r13
+	shlq	$10, %r14
+	shrq	$6, %r15
+	orq	%r14, %rdx
+	leaq	(%rdx,%r9,4), %r9
+	orq	%r15, %r9
+	shrq	$25, %rax
+	leaq	-8388607(%r11), %rdi
+	andq	%rsi, %rdi
+	orq	%rbp, %rdi
+	orq	%r13, %rdi
+	orq	%rax, %rdi
+	shrq	$28, %r10
+	orq	%r12, %r10
+	movq	240(%rsp), %rax                 # 8-byte Reload
+	movq	%rcx, 40(%rax)
+	movq	%r8, 48(%rax)
+	movq	%r9, 56(%rax)
+	movq	%rdi, 64(%rax)
+	movq	%r10, 72(%rax)
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %rax
+	imulq	$38, %r10, %rsi
+	leaq	(%rdi,%rdi,8), %r11
+	mulq	%r10
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rdi
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	leaq	(%rdi,%r11,2), %rax
+	mulq	%rdi
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r9
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	imulq	$38, %rdi, %rax
+	leaq	(%rdi,%rdi), %r13
+	mulq	%r9
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r8
+	movq	%rax, %rdi
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %rbp
+	movq	%r13, %rax
+	mulq	%r8
+	movq	%rdx, %r9
+	movq	%rax, %r11
+	movq	%rbp, %rax
+	mulq	%r8
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	addq	%r10, %r10
+	movq	%r10, %rax
+	mulq	%rcx
+	movq	%rdx, %rbx
+	movq	%rax, %rsi
+	movq	%r13, %rax
+	mulq	%rcx
+	movq	%rdx, %r15
+	movq	%rax, %r12
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rax, %r10
+	movq	%rdx, %r13
+	leaq	(%r8,%r8), %rax
+	mulq	%rcx
+	movq	%rdx, %rbp
+	movq	%rax, %r8
+	movq	%rcx, %rax
+	mulq	%rcx
+	addq	16(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	%rdi, %rax
+	adcq	%r14, %rdx
+	movq	%rdx, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %rdi         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdi, %rax
+	addq	32(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	40(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rsi, %r11
+	adcq	%rbx, %r9
+	addq	72(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	88(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	64(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	80(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	%rdx, %r8
+	adcq	%rcx, %rbp
+	movq	%rbp, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r8, %rbp
+	andq	%rdi, %r8
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r13                  # 8-byte Folded Reload
+	addq	112(%rsp), %r10                 # 8-byte Folded Reload
+	adcq	120(%rsp), %r13                 # 8-byte Folded Reload
+	addq	%rbp, %r10
+	adcq	%rcx, %r13
+	movq	%r13, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r10, %r13
+	andq	%rdi, %r10
+	addq	96(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r15                 # 8-byte Folded Reload
+	addq	128(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	addq	%r13, %r12
+	adcq	%rcx, %r15
+	movq	%r15, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r12, %r15
+	andq	%rdi, %r12
+	addq	%r11, %r15
+	adcq	%r9, %rcx
+	shldq	$13, %r15, %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rbx
+	movabsq	$4503599627370494, %r13         # imm = 0xFFFFFFFFFFFFE
+	addq	%rax, %rbx
+	movq	%rbx, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %rbp
+	shrq	$51, %rbp
+	addq	%r10, %rbp
+	movq	240(%rsp), %rcx                 # 8-byte Reload
+	leaq	40(%rcx), %rax
+	movq	%rax, 416(%rsp)                 # 8-byte Spill
 	xorps	%xmm0, %xmm0
-	movups	%xmm0, 104(%rbx)
-	movups	%xmm0, 88(%rbx)
-	movq	$1, 80(%rbx)
-	leaq	192(%rsp), %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
+	movups	%xmm0, 88(%rcx)
+	movups	%xmm0, 104(%rcx)
+	movq	$1, 80(%rcx)
+	andq	%rdi, %r15
+	andq	%rdi, %rbx
+	andq	%rdi, %r14
+	movq	%rbx, 336(%rsp)
+	movq	%r14, 344(%rsp)
+	movq	%rbp, 352(%rsp)
+	movq	%r12, 360(%rsp)
+	movq	%r15, 368(%rsp)
 	leaq	d(%rip), %rdx
-	leaq	64(%rsp), %rdi
-	movq	%r12, %rsi
+	leaq	296(%rsp), %rdi
+	leaq	336(%rsp), %rsi
 	callq	fe_mul_impl
-	movq	192(%rsp), %r8
-	cmpq	%r13, %r8
-	jae	.LBB84_41
-# %bb.1:
-	movq	200(%rsp), %r9
-	cmpq	%r13, %r9
-	jae	.LBB84_41
-# %bb.2:
-	movq	208(%rsp), %r10
-	cmpq	%r13, %r10
-	jae	.LBB84_41
-# %bb.3:
-	movq	216(%rsp), %r11
-	cmpq	%r13, %r11
-	jae	.LBB84_41
-# %bb.4:
-	movq	224(%rsp), %r14
-	cmpq	%r13, %r14
-	jae	.LBB84_41
-# %bb.5:
-	movq	80(%rbx), %rax
-	cmpq	%r13, %rax
-	jae	.LBB84_39
-# %bb.6:
-	leaq	88(%rbx), %rcx
-	movq	(%rcx), %rcx
-	cmpq	%r13, %rcx
-	jae	.LBB84_39
-# %bb.7:
-	movq	96(%rbx), %rdx
-	cmpq	%r13, %rdx
-	jae	.LBB84_39
-# %bb.8:
-	movq	104(%rbx), %rsi
-	cmpq	%r13, %rsi
-	jae	.LBB84_39
-# %bb.9:
-	movq	112(%rbx), %rdi
-	cmpq	%r13, %rdi
-	jae	.LBB84_39
-# %bb.10:
-	movq	%rbp, 144(%rsp)                 # 8-byte Spill
-	movq	%r15, 152(%rsp)                 # 8-byte Spill
-	movq	%rbx, 8(%rsp)                   # 8-byte Spill
-	movabsq	$4503599627370494, %rbx         # imm = 0xFFFFFFFFFFFFE
-	movabsq	$2251799813685247, %r12         # imm = 0x7FFFFFFFFFFFF
-	addq	%rbx, %r8
-	subq	%rax, %r8
-	addq	$-36, %r8
-	addq	%rbx, %r9
-	subq	%rcx, %r9
-	addq	%rbx, %r10
-	subq	%rdx, %r10
-	addq	%rbx, %r11
-	subq	%rsi, %r11
-	addq	%rbx, %r14
-	subq	%rdi, %r14
+	leaq	(%rbx,%r13), %rcx
+	addq	$-37, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	addq	%r14, %rax
+	addq	%r13, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%r13, %rbp
+	addq	%rdx, %rbp
+	movq	%rbp, %rdx
+	shrq	$51, %rdx
+	addq	%r13, %r12
+	addq	%rdx, %r12
+	movq	%r12, %rdx
+	shrq	$51, %rdx
+	addq	%r13, %r15
+	addq	%rdx, %r15
+	movabsq	$2251799813685247, %rdi         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdi, %rcx
+	movq	%r15, %rdx
+	shrq	$51, %rdx
+	leaq	(%rdx,%rdx,8), %rsi
+	leaq	(%rdx,%rsi,2), %rdx
+	addq	%rcx, %rdx
+	movq	%rdx, %rcx
+	shrq	$51, %rcx
+	andq	%rdi, %rax
+	addq	%rcx, %rax
+	andq	%rdi, %rdx
+	movq	%rax, %rcx
+	andq	%rdi, %rcx
+	shrq	$51, %rax
+	andq	%rdi, %rbp
+	addq	%rax, %rbp
+	andq	%rdi, %r12
+	andq	%rdi, %r15
+	movq	%rdx, 280(%rsp)                 # 8-byte Spill
+	movq	%rdx, 456(%rsp)
+	movq	%rcx, 272(%rsp)                 # 8-byte Spill
+	movq	%rcx, 464(%rsp)
+	movq	%rbp, 288(%rsp)                 # 8-byte Spill
+	movq	%rbp, 472(%rsp)
+	movq	%r12, 440(%rsp)                 # 8-byte Spill
+	movq	%r12, 480(%rsp)
+	movq	%r15, 448(%rsp)                 # 8-byte Spill
+	movq	%r15, 488(%rsp)
+	movq	296(%rsp), %rax
+	incq	%rax
+	movq	%rax, 496(%rsp)
+	movups	304(%rsp), %xmm0
+	movups	%xmm0, 504(%rsp)
+	movups	320(%rsp), %xmm0
+	movups	%xmm0, 520(%rsp)
+	leaq	456(%rsp), %rsi
+	leaq	496(%rsp), %rdx
+	leaq	336(%rsp), %rdi
+	callq	fe_mul_impl
+	movq	368(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r8
+	movq	360(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r8
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	352(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r8
+	movq	%rdx, %r10
+	movq	%rax, %rdi
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	addq	%rcx, %rcx
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	movq	344(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r8
+	movq	%rax, %r8
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%rcx
+	movq	%rdx, %r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %r15
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rsi
+	leaq	(%rbx,%rbx), %rdx
+	movq	336(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 232(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%r13, %rcx
+	addq	%r13, %rcx
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, %r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	40(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	48(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r8
+	adcq	%rdx, %r14
+	shldq	$13, %r8, %r14
+	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
+	andq	%rax, %r8
+	movq	24(%rsp), %rcx                  # 8-byte Reload
+	addq	72(%rsp), %rcx                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rcx
+	adcq	232(%rsp), %r9                  # 8-byte Folded Reload
+	addq	88(%rsp), %r15                  # 8-byte Folded Reload
+	movq	8(%rsp), %r11                   # 8-byte Reload
+	adcq	96(%rsp), %r11                  # 8-byte Folded Reload
+	addq	136(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	16(%rsp), %r11                  # 8-byte Folded Reload
+	addq	104(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	32(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %r10                 # 8-byte Folded Reload
+	addq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	%r13, %r10
+	addq	%r14, %rdi
+	adcq	$0, %r10
+	shldq	$13, %rdi, %r10
+	andq	%rax, %rdi
+	addq	%r12, %r10
+	adcq	$0, %rsi
+	shldq	$13, %r10, %rsi
+	andq	%rax, %r10
+	addq	%r15, %rsi
+	adcq	$0, %r11
+	shldq	$13, %rsi, %r11
+	andq	%rax, %rsi
+	addq	%rcx, %r11
+	adcq	$0, %r9
+	shldq	$13, %r11, %r9
+	andq	%rax, %r11
+	movq	%rax, %r14
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	addq	%r8, %r9
+	movq	%r9, %r8
+	shrq	$51, %r8
+	addq	%rdi, %r8
 	movq	%r8, %rbx
 	shrq	$51, %rbx
-	addq	%r9, %rbx
-	movq	%rbx, %r9
-	shrq	$51, %r9
-	addq	%r10, %r9
-	movq	%r9, %r10
-	shrq	$51, %r10
+	addq	%r10, %rbx
+	leaq	(%r11,%r11,8), %rax
+	leaq	(%r11,%rax,2), %rdx
+	imulq	$38, %r11, %rcx
+	movq	%rsi, %rdi
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rsi
+	movq	%r11, %rax
+	movq	%r11, 8(%rsp)                   # 8-byte Spill
+	mulq	%rdx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rsi
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	imulq	$38, %rdi, %rsi
+	movq	%rdi, 128(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rcx
+	movq	%rdx, %r10
+	movq	%rax, %r13
+	movq	%rbx, %rax
+	mulq	%rsi
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rbx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	andq	%r14, %r8
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rax, 264(%rsp)                 # 8-byte Spill
+	movq	%rdx, 232(%rsp)                 # 8-byte Spill
+	leaq	(%rdi,%rdi), %rcx
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %rdi
+	movq	%rdi, %rax
+	mulq	%r8
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, %r12
+	movq	%rdx, %rbx
+	andq	%r14, %r9
+	movq	%r14, %rsi
+	leaq	(%r11,%r11), %rdx
+	movq	%r9, %rax
+	mulq	%rdx
+	movq	%rdx, %r14
+	movq	%rax, %rbp
+	movq	%r9, %rax
+	mulq	%rcx
+	movq	%rdx, %r15
+	movq	%rax, %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rax, %rdi
+	movq	%rdx, 248(%rsp)                 # 8-byte Spill
+	leaq	(%r8,%r8), %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, 256(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r9
+	addq	264(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	232(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	136(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	andq	%rsi, %rax
+	addq	24(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	32(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rdi, %r12
+	adcq	248(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r13                  # 8-byte Folded Reload
+	adcq	48(%rsp), %r10                  # 8-byte Folded Reload
+	addq	256(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	%rcx, %r10
+	addq	%rdx, %r13
+	adcq	$0, %r10
+	movq	%r10, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r13, %r10
+	andq	%rsi, %r13
+	addq	%r12, %r10
+	adcq	%rbx, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %r10, %rcx
+	andq	%rsi, %r10
+	addq	88(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r15                 # 8-byte Folded Reload
+	addq	56(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rcx, %r11
+	adcq	%rdx, %r15
+	movq	%r15, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r11, %r15
+	andq	%rsi, %r11
+	addq	72(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	96(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	112(%rsp), %r14                 # 8-byte Folded Reload
+	addq	%r15, %rbp
+	adcq	%rcx, %r14
+	shldq	$13, %rbp, %r14
+	andq	%rsi, %rbp
+	leaq	(%r14,%r14,8), %rcx
+	leaq	(%r14,%rcx,2), %r15
+	addq	%rax, %r15
+	movq	%r15, %rbx
+	shrq	$51, %rbx
+	addq	%r13, %rbx
+	andq	%rsi, %r15
+	movq	%rbx, %rdi
+	shrq	$51, %rdi
+	addq	%r10, %rdi
+	andq	%rsi, %rbx
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rdx
+	addq	%rbp, %rdx
+	imulq	$38, %rbp, %rcx
+	leaq	(%r11,%r11,8), %rax
+	leaq	(%r11,%rax,2), %rsi
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%rcx
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%rsi
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rsi
+	addq	%rbp, %rsi
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rax, %rbp
+	movq	%rdx, %r10
+	imulq	$38, %r11, %rdx
+	movq	%rdi, %rax
+	mulq	%rdx
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	leaq	(%r11,%r11), %r12
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rcx
+	movq	%rdx, 232(%rsp)                 # 8-byte Spill
+	movq	%rax, 264(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r12
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %rcx
+	movq	%rcx, %rax
+	mulq	%rbx
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rdx, %r11
+	movq	%rax, %rdi
+	movq	%r15, %rax
+	mulq	%rsi
+	movq	%rax, %r14
+	movq	%rdx, %r13
+	leaq	(%rbx,%rbx), %rsi
+	movq	%r15, %rax
+	mulq	%r12
+	movq	%rdx, %rbx
+	movq	%rax, %r12
+	movq	%rcx, %rax
+	mulq	%r15
+	movq	%rdx, 432(%rsp)                 # 8-byte Spill
+	movq	%rax, %rcx
+	movq	%rsi, %rax
+	mulq	%r15
+	movq	%rdx, 256(%rsp)                 # 8-byte Spill
+	movq	%rax, 248(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r15
+	addq	264(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	232(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	136(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %rsi         # imm = 0x7FFFFFFFFFFFF
+	andq	%rsi, %rax
+	addq	24(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r11                  # 8-byte Folded Reload
+	addq	%rcx, %rdi
+	adcq	432(%rsp), %r11                 # 8-byte Folded Reload
+	addq	40(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	48(%rsp), %r10                  # 8-byte Folded Reload
+	movq	%r9, 192(%rsp)
+	addq	248(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	256(%rsp), %r10                 # 8-byte Folded Reload
+	movq	%r8, 200(%rsp)
+	addq	%rdx, %rbp
+	adcq	$0, %r10
+	movq	%r10, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %rbp, %r10
+	andq	%rsi, %rbp
+	addq	%rdi, %r10
+	adcq	%r11, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %r10, %rcx
+	andq	%rsi, %r10
+	movq	%rsi, %rdi
+	addq	104(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rbx                 # 8-byte Folded Reload
+	movq	120(%rsp), %rsi                 # 8-byte Reload
+	movq	%rsi, 208(%rsp)
+	addq	56(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rbx                  # 8-byte Folded Reload
+	movq	128(%rsp), %rsi                 # 8-byte Reload
+	movq	%rsi, 216(%rsp)
+	addq	72(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r13                  # 8-byte Folded Reload
+	movq	8(%rsp), %rsi                   # 8-byte Reload
+	movq	%rsi, 224(%rsp)
+	addq	88(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r13                  # 8-byte Folded Reload
+	addq	%rcx, %r12
+	adcq	%rdx, %rbx
+	movq	%rbx, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r12, %rbx
+	addq	%r14, %rbx
+	adcq	%r13, %rcx
+	shldq	$13, %rbx, %rcx
+	movq	%rbx, %xmm0
+	movq	%r12, %xmm1
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rcx
+	addq	%rax, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	addq	%rbp, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%r10, %rdx
+	andq	%rdi, %rcx
+	movq	%rcx, 144(%rsp)
+	andq	%rdi, %rax
+	movq	%rax, 152(%rsp)
+	movq	%rdx, 160(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI84_0(%rip), %xmm1
+	movdqu	%xmm1, 168(%rsp)
+	leaq	144(%rsp), %rbx
+	movq	%rbx, %rdi
+	leaq	336(%rsp), %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	192(%rsp), %rdi
+	movq	%rdi, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	224(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	216(%rsp), %rdi
+	leaq	(%rdi,%rdi,8), %rcx
+	leaq	(%rdi,%rcx,2), %rcx
+	imulq	$38, %rdi, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	208(%rsp), %r8
+	movq	%rcx, %rax
+	mulq	%rdi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r15
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	200(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rax, %rdi
+	movq	%rdx, %r14
+	leaq	(%r8,%r8), %r10
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r8
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r10
+	movq	%rdx, %r9
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rax, %r12
+	movq	%rdx, %r11
+	leaq	(%rbx,%rbx), %rdx
+	movq	192(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rbp, %r15
+	addq	%rbp, %r15
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %rbp
+	movq	%r13, %rax
+	mulq	%r13
+	addq	48(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r14
+	shldq	$13, %rdi, %r14
+	movabsq	$2251799813685247, %r10         # imm = 0x7FFFFFFFFFFFF
+	andq	%r10, %rdi
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r8                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r8                  # 8-byte Folded Reload
+	movq	72(%rsp), %rdx                  # 8-byte Reload
+	addq	96(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r9                  # 8-byte Folded Reload
+	addq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r9                   # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %r11                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r11                  # 8-byte Folded Reload
+	addq	128(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	8(%rsp), %rcx                   # 8-byte Folded Reload
+	addq	%rbp, %rsi
+	adcq	%r15, %rcx
+	addq	%r14, %rsi
+	adcq	$0, %rcx
+	shldq	$13, %rsi, %rcx
+	andq	%r10, %rsi
+	addq	%r12, %rcx
+	adcq	$0, %r11
+	shldq	$13, %rcx, %r11
+	andq	%r10, %rcx
+	addq	%rdx, %r11
+	adcq	$0, %r9
+	shldq	$13, %r11, %r9
+	addq	%rax, %r9
+	adcq	$0, %r8
+	shldq	$13, %r9, %r8
+	movq	%r9, %xmm0
+	movq	%r11, %xmm1
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rax
+	addq	%rdi, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%rsi, %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	addq	%rcx, %rsi
+	andq	%r10, %rax
+	movq	%rax, 192(%rsp)
+	andq	%r10, %rdx
+	movq	%rdx, 200(%rsp)
+	movq	%rsi, 208(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI84_0(%rip), %xmm1
+	movdqu	%xmm1, 216(%rsp)
+	leaq	192(%rsp), %rdi
+	leaq	144(%rsp), %rsi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	224(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	216(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	208(%rsp), %r8
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %rsi
+	movq	%rax, %rdi
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	200(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rax, %r9
+	movq	%rdx, %r14
+	leaq	(%r8,%r8), %r11
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r10
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, %r8
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	192(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rbp, %r15
+	addq	%rbp, %r15
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %rbp
+	movq	%r13, %rax
+	mulq	%r13
+	addq	48(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r9
+	adcq	%rdx, %r14
+	shldq	$13, %r9, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r9
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r10                  # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r10                 # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r8                  # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r8                   # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	8(%rsp), %rsi                   # 8-byte Folded Reload
+	addq	%rbp, %rdi
+	adcq	%r15, %rsi
+	addq	%r14, %rdi
+	adcq	$0, %rsi
+	shldq	$13, %rdi, %rsi
+	andq	%rdx, %rdi
+	addq	%r12, %rsi
+	adcq	$0, %rcx
+	shldq	$13, %rsi, %rcx
+	andq	%rdx, %rsi
+	addq	%r11, %rcx
+	adcq	$0, %r8
+	shldq	$13, %rcx, %r8
+	andq	%rdx, %rcx
+	addq	%rax, %r8
+	adcq	$0, %r10
+	shldq	$13, %r8, %r10
+	andq	%rdx, %r8
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %r13
+	addq	%r9, %r13
+	movq	%r13, %rbp
+	shrq	$51, %rbp
+	addq	%rdi, %rbp
+	andq	%rdx, %r13
+	movq	%rbp, %rdi
+	shrq	$51, %rdi
+	addq	%rsi, %rdi
+	andq	%rdx, %rbp
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rdx
+	imulq	$38, %r8, %r9
+	leaq	(%r8,%r8), %rbx
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rsi
+	movq	%r8, %rax
+	mulq	%rdx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r9
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	imulq	$38, %rcx, %r10
+	movq	%rcx, %rax
+	mulq	%rsi
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rsi
+	movq	%rax, %r8
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	leaq	(%rdi,%rdi), %r11
+	movq	%r11, %rax
+	mulq	%rbp
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rdx, %r9
+	movq	%rax, %r10
+	movq	%r13, %rax
+	mulq	%rbx
+	movq	%rax, %rcx
+	movq	%rdx, %r14
+	movq	%rbp, %rbx
+	addq	%rbp, %rbx
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %rbp
+	movq	%rax, %rdi
+	movq	%r11, %rax
+	mulq	%r13
+	movq	%rdx, %r15
+	movq	%rax, %r11
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, %r12
+	movq	%rax, %rbx
+	movq	%r13, %rax
+	mulq	%r13
+	addq	16(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	32(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	40(%rsp), %rdx                  # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
+	andq	%r13, %rax
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r9                   # 8-byte Folded Reload
 	addq	%r11, %r10
+	adcq	%r15, %r9
+	addq	64(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	%rbx, %r8
+	adcq	%r12, %rsi
+	addq	%rdx, %r8
+	adcq	$0, %rsi
+	movq	%rsi, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %r8, %rsi
+	andq	%r13, %r8
+	addq	%r10, %rsi
+	adcq	%r9, %rdx
+	movq	%rdx, %r9
+	shrq	$51, %r9
+	shldq	$13, %rsi, %rdx
+	andq	%r13, %rsi
+	addq	112(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	80(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	88(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	%rdx, %rdi
+	adcq	%r9, %rbp
+	movq	%rbp, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rdi, %rbp
+	movq	%r13, %r9
+	andq	%r13, %rdi
+	addq	96(%rsp), %rcx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r14                 # 8-byte Folded Reload
+	addq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	adcq	8(%rsp), %r14                   # 8-byte Folded Reload
+	addq	%rbp, %rcx
+	adcq	%rdx, %r14
+	shldq	$13, %rcx, %r14
+	andq	%r13, %rcx
+	leaq	(%r14,%r14,8), %rdx
+	leaq	(%r14,%rdx,2), %r13
+	addq	%rax, %r13
+	movq	%r13, %rbp
+	shrq	$51, %rbp
+	addq	%r8, %rbp
+	movq	%r9, %rax
+	andq	%r9, %r13
+	movq	%rbp, %r9
+	shrq	$51, %r9
+	addq	%rsi, %r9
+	andq	%rax, %rbp
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdx
+	imulq	$38, %rcx, %r10
+	leaq	(%rcx,%rcx), %rsi
+	leaq	(%rdi,%rdi,8), %rax
+	leaq	(%rdi,%rax,2), %r8
+	movq	%rcx, %rax
+	mulq	%rdx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	imulq	$38, %rdi, %r11
+	movq	%rdi, %rax
+	mulq	%r8
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rcx
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r10
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	leaq	(%r9,%r9), %r11
+	movq	%r11, %rax
+	mulq	%rbp
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rdx, %r9
+	movq	%rax, %r10
+	movq	%r13, %rax
+	mulq	%rsi
+	movq	%rax, %rdi
+	movq	%rdx, %r14
+	movq	%rbp, %rbx
+	addq	%rbp, %rbx
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %rbp
+	movq	%rax, %rsi
+	movq	%r11, %rax
+	mulq	%r13
+	movq	%rdx, %r15
+	movq	%rax, %r11
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, %r12
+	movq	%rax, %rbx
+	movq	%r13, %rax
+	mulq	%r13
+	addq	16(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	32(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	40(%rsp), %rdx                  # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
+	andq	%r13, %rax
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%r11, %r10
+	adcq	%r15, %r9
+	addq	64(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	72(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	%rbx, %r8
+	adcq	%r12, %rcx
+	addq	%rdx, %r8
+	adcq	$0, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %r8, %rcx
+	andq	%r13, %r8
+	addq	%r10, %rcx
+	adcq	%r9, %rdx
+	movq	%rdx, %r9
+	shrq	$51, %r9
+	shldq	$13, %rcx, %rdx
+	andq	%r13, %rcx
+	addq	112(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	80(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	88(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	%rdx, %rsi
+	adcq	%r9, %rbp
+	movq	%rbp, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rsi, %rbp
+	movq	%r13, %r9
+	andq	%r13, %rsi
+	addq	96(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r14                 # 8-byte Folded Reload
+	addq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	8(%rsp), %r14                   # 8-byte Folded Reload
+	addq	%rbp, %rdi
+	adcq	%rdx, %r14
+	shldq	$13, %rdi, %r14
+	andq	%r13, %rdi
+	leaq	(%r14,%r14,8), %rdx
+	leaq	(%r14,%rdx,2), %r13
+	addq	%rax, %r13
+	movq	%r13, %rbp
+	shrq	$51, %rbp
+	addq	%r8, %rbp
+	andq	%r9, %r13
+	movq	%rbp, %r8
+	shrq	$51, %r8
+	addq	%rcx, %r8
+	andq	%r9, %rbp
+	leaq	(%rdi,%rdi,8), %rax
+	leaq	(%rdi,%rax,2), %rcx
+	imulq	$38, %rdi, %r9
+	leaq	(%rdi,%rdi), %rbx
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %r10
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r9
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	imulq	$38, %rsi, %r11
+	movq	%rsi, %rax
+	mulq	%r10
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rdi
+	movq	%r8, %rax
+	mulq	%r11
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	addq	%rsi, %rsi
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rsi
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	leaq	(%r8,%r8), %r11
+	movq	%r11, %rax
+	mulq	%rbp
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rdx, %r9
+	movq	%rax, %r10
+	movq	%r13, %rax
+	mulq	%rbx
+	movq	%rax, %r8
+	movq	%rdx, %r14
+	movq	%rbp, %rbx
+	addq	%rbp, %rbx
+	movq	%r13, %rax
+	mulq	%rsi
+	movq	%rdx, %rbp
+	movq	%rax, %rsi
+	movq	%r11, %rax
+	mulq	%r13
+	movq	%rdx, %r15
+	movq	%rax, %r11
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, %r12
+	movq	%rax, %rbx
+	movq	%r13, %rax
+	mulq	%r13
+	addq	16(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	32(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	40(%rsp), %rdx                  # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
+	andq	%r13, %rax
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%r11, %r10
+	adcq	%r15, %r9
+	addq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	72(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	%rbx, %rdi
+	adcq	%r12, %rcx
+	addq	%rdx, %rdi
+	adcq	$0, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rdi, %rcx
+	andq	%r13, %rdi
+	addq	%r10, %rcx
+	adcq	%r9, %rdx
+	movq	%rdx, %r9
+	shrq	$51, %r9
+	shldq	$13, %rcx, %rdx
+	andq	%r13, %rcx
+	addq	112(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	80(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	88(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	%rdx, %rsi
+	adcq	%r9, %rbp
+	movq	%rbp, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rsi, %rbp
+	movq	%r13, %r9
+	andq	%r13, %rsi
+	addq	96(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	104(%rsp), %r14                 # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %r14                   # 8-byte Folded Reload
+	addq	%rbp, %r8
+	adcq	%rdx, %r14
+	shldq	$13, %r8, %r14
+	andq	%r13, %r8
+	leaq	(%r14,%r14,8), %rdx
+	leaq	(%r14,%rdx,2), %r13
+	addq	%rax, %r13
+	movq	%r13, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r9, %rax
+	andq	%r9, %r13
+	movq	%r11, %r9
+	shrq	$51, %r9
+	addq	%rcx, %r9
+	andq	%rax, %r11
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rcx
+	imulq	$38, %r8, %rbx
+	leaq	(%r8,%r8), %r10
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rdi
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rbx
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	imulq	$38, %rsi, %r8
+	movq	%rsi, %rax
+	mulq	%rdi
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%rbx
+	movq	%rdx, %rcx
+	movq	%rax, %rdi
+	movq	%r9, %rax
+	mulq	%r8
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	leaq	(%rsi,%rsi), %r14
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%rbx
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r14
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	leaq	(%r9,%r9), %r8
+	movq	%r8, %rax
+	mulq	%r11
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, %r9
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r15
+	movq	%rdx, %rbx
+	leaq	(%r11,%r11), %r10
+	movq	%r13, %rax
+	mulq	%r14
+	movq	%rdx, %r14
+	movq	%rax, %r11
+	movq	%r8, %rax
+	mulq	%r13
+	movq	%rdx, %r12
+	movq	%rax, %r8
+	movq	%r10, %rax
+	mulq	%r13
+	movq	%rdx, %rbp
+	movq	%rax, %r10
+	movq	%r13, %rax
+	mulq	%r13
+	addq	16(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	32(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	40(%rsp), %rdx                  # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
+	andq	%r13, %rax
+	addq	48(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	56(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	%r8, %r9
+	adcq	%r12, %rsi
+	addq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	72(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	%r10, %rdi
+	adcq	%rbp, %rcx
+	addq	%rdx, %rdi
+	adcq	$0, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rdi, %rcx
+	andq	%r13, %rdi
+	addq	%r9, %rcx
+	adcq	%rsi, %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	shldq	$13, %rcx, %rdx
+	andq	%r13, %rcx
+	addq	128(%rsp), %r11                 # 8-byte Folded Reload
+	adcq	8(%rsp), %r14                   # 8-byte Folded Reload
+	addq	80(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r14                  # 8-byte Folded Reload
+	addq	96(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	112(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	%rdx, %r11
+	adcq	%rsi, %r14
+	movq	%r14, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %r11, %r14
+	addq	%r15, %r14
+	adcq	%rbx, %rdx
+	shldq	$13, %r14, %rdx
+	movq	%r14, %xmm0
+	movq	%r11, %xmm1
+	leaq	(%rdx,%rdx,8), %rsi
+	leaq	(%rdx,%rsi,2), %rdx
+	addq	%rax, %rdx
+	movq	%rdx, %rax
+	shrq	$51, %rax
+	addq	%rdi, %rax
+	movq	%rax, %rsi
+	shrq	$51, %rsi
+	addq	%rcx, %rsi
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI84_0(%rip), %xmm1
+	movdqu	%xmm1, 168(%rsp)
+	movq	%rsi, 160(%rsp)
+	andq	%r13, %rax
+	movq	%rax, 152(%rsp)
+	andq	%r13, %rdx
+	movq	%rdx, 144(%rsp)
+	leaq	192(%rsp), %rdi
+	leaq	144(%rsp), %rsi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	224(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	216(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	208(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	200(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	192(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r9                  # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %rdi                   # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r9
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %rbx
+	movl	$9, %eax
+	.p2align	4, 0x90
+.LBB84_1:                               # =>This Inner Loop Header: Depth=1
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	leaq	(%r11,%r11), %r13
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%rdx, %r14
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r15
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %rbx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %r12
+	shldq	$13, %r11, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	136(%rsp), %r14                 # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r12, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r14
+	shldq	$13, %r10, %r14
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %r9
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %rbx
+	decl	%eax
+	jne	.LBB84_1
+# %bb.2:
+	movq	%rsi, 176(%rsp)
+	movq	%rcx, 168(%rsp)
+	movq	%r11, 160(%rsp)
+	movq	%rbx, 152(%rsp)
+	movq	%r9, 144(%rsp)
+	leaq	144(%rsp), %rdi
+	leaq	192(%rsp), %rdx
+	movq	%rdi, %rsi
+	callq	fe_mul_impl
+	movq	176(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	168(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	160(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	152(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	144(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r9                  # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %rdi                   # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r9
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %rbx
+	movl	$19, %eax
+	.p2align	4, 0x90
+.LBB84_3:                               # =>This Inner Loop Header: Depth=1
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	leaq	(%r11,%r11), %r13
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%rdx, %r14
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r15
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %rbx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %r12
+	shldq	$13, %r11, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	136(%rsp), %r14                 # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r12, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r14
+	shldq	$13, %r10, %r14
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %r9
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %rbx
+	decl	%eax
+	jne	.LBB84_3
+# %bb.4:
+	movq	%rsi, 408(%rsp)
+	movq	%rcx, 400(%rsp)
+	movq	%r11, 392(%rsp)
+	movq	%rbx, 384(%rsp)
+	movq	%r9, 376(%rsp)
+	leaq	376(%rsp), %rsi
+	leaq	144(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	176(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	168(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	160(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	152(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	144(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r9                  # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %rdi                   # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r9
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %rbx
+	movl	$9, %eax
+	.p2align	4, 0x90
+.LBB84_5:                               # =>This Inner Loop Header: Depth=1
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	leaq	(%r11,%r11), %r13
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%rdx, %r14
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r15
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %rbx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %r12
+	shldq	$13, %r11, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	136(%rsp), %r14                 # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r12, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r14
+	shldq	$13, %r10, %r14
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %r9
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %rbx
+	decl	%eax
+	jne	.LBB84_5
+# %bb.6:
+	movq	%rsi, 176(%rsp)
+	movq	%rcx, 168(%rsp)
+	movq	%r11, 160(%rsp)
+	movq	%rbx, 152(%rsp)
+	movq	%r9, 144(%rsp)
+	leaq	144(%rsp), %rsi
+	leaq	192(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	224(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	216(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	208(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	200(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	192(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r9                  # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %rdi                   # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r9
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %rbx
+	movl	$49, %eax
+	.p2align	4, 0x90
+.LBB84_7:                               # =>This Inner Loop Header: Depth=1
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	leaq	(%r11,%r11), %r13
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%rdx, %r14
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r15
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %rbx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %r12
+	shldq	$13, %r11, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	136(%rsp), %r14                 # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r12, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r14
+	shldq	$13, %r10, %r14
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %r9
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %rbx
+	decl	%eax
+	jne	.LBB84_7
+# %bb.8:
+	movq	%rsi, 176(%rsp)
+	movq	%rcx, 168(%rsp)
+	movq	%r11, 160(%rsp)
+	movq	%rbx, 152(%rsp)
+	movq	%r9, 144(%rsp)
+	leaq	144(%rsp), %rdi
+	leaq	192(%rsp), %rdx
+	movq	%rdi, %rsi
+	callq	fe_mul_impl
+	movq	176(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	168(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	160(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	152(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	144(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r9                  # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %rdi                   # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r9
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %rbx
+	movl	$99, %eax
+	.p2align	4, 0x90
+.LBB84_9:                               # =>This Inner Loop Header: Depth=1
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	leaq	(%r11,%r11), %r13
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%rdx, %r14
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r15
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %rbx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %r12
+	shldq	$13, %r11, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	136(%rsp), %r14                 # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r12, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r14
+	shldq	$13, %r10, %r14
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %r9
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %rbx
+	decl	%eax
+	jne	.LBB84_9
+# %bb.10:
+	movq	%rsi, 408(%rsp)
+	movq	%rcx, 400(%rsp)
+	movq	%r11, 392(%rsp)
+	movq	%rbx, 384(%rsp)
+	movq	%r9, 376(%rsp)
+	leaq	376(%rsp), %rsi
+	leaq	144(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	176(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	168(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	160(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	152(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	144(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r9                  # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	8(%rsp), %rdi                   # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r9
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %rbx
+	movl	$49, %eax
+	.p2align	4, 0x90
+.LBB84_11:                              # =>This Inner Loop Header: Depth=1
+	movl	%eax, 8(%rsp)                   # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	leaq	(%r11,%r11), %r13
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%rdx, %r14
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r15
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %rbx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %r12
+	shldq	$13, %r11, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	136(%rsp), %r14                 # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r12, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r14
+	shldq	$13, %r10, %r14
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %r9
+	movl	8(%rsp), %eax                   # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %rbx
+	decl	%eax
+	jne	.LBB84_11
+# %bb.12:
+	movq	%rsi, 176(%rsp)
+	movq	%rcx, 168(%rsp)
+	movq	%r11, 160(%rsp)
+	movq	%rbx, 152(%rsp)
+	movq	%r9, 144(%rsp)
+	leaq	144(%rsp), %rsi
+	leaq	192(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	224(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	216(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	208(%rsp), %r8
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %rsi
+	movq	%rax, %rdi
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	200(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rax, %r9
+	movq	%rdx, %r14
+	leaq	(%r8,%r8), %r11
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r10
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, %rcx
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rax, %r12
+	movq	%rdx, %r8
+	leaq	(%rbx,%rbx), %rdx
+	movq	192(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rbp, %r15
+	addq	%rbp, %r15
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %rbp
+	movq	%r13, %rax
+	mulq	%r13
+	addq	48(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r9
+	adcq	%rdx, %r14
+	shldq	$13, %r9, %r14
+	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
+	andq	%rax, %r9
+	movq	32(%rsp), %r11                  # 8-byte Reload
+	addq	80(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r10                  # 8-byte Folded Reload
+	addq	%rbx, %r11
+	adcq	136(%rsp), %r10                 # 8-byte Folded Reload
+	movq	72(%rsp), %rbx                  # 8-byte Reload
+	addq	96(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	16(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %r8                  # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r8                   # 8-byte Folded Reload
+	addq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	8(%rsp), %rsi                   # 8-byte Folded Reload
+	addq	%rbp, %rdi
+	adcq	%r15, %rsi
+	addq	%r14, %rdi
+	adcq	$0, %rsi
+	shldq	$13, %rdi, %rsi
+	movq	%rax, %rdx
+	andq	%rax, %rdi
+	addq	%r12, %rsi
+	adcq	$0, %r8
+	shldq	$13, %rsi, %r8
+	andq	%rax, %rsi
+	addq	%rbx, %r8
+	adcq	$0, %rcx
+	shldq	$13, %r8, %rcx
+	andq	%rax, %r8
+	addq	%r11, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rax, %rcx
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %rbp
+	addq	%r9, %rbp
+	movq	%rbp, %r10
+	shrq	$51, %r10
+	addq	%rdi, %r10
+	andq	%rdx, %rbp
 	movq	%r10, %r11
 	shrq	$51, %r11
-	addq	%r14, %r11
-	andq	%r12, %r8
-	movq	%r11, %r14
-	shrq	$51, %r14
-	leaq	(%r14,%r14,8), %r15
-	leaq	(%r14,%r15,2), %r14
-	addq	%r8, %r14
-	movq	%r14, %r8
-	shrq	$51, %r8
-	andq	%r12, %rbx
-	addq	%r8, %rbx
-	andq	%r12, %r14
-	movq	%rbx, %r8
-	andq	%r12, %r8
-	shrq	$51, %rbx
-	andq	%r12, %r9
-	addq	%rbx, %r9
-	andq	%r12, %r10
-	andq	%r12, %r11
-	movq	%r14, 104(%rsp)
-	movq	%r8, 112(%rsp)
-	movq	%r9, 120(%rsp)
-	movq	%r10, 128(%rsp)
-	movq	%r11, 136(%rsp)
-	movq	64(%rsp), %r8
-	cmpq	%r13, %r8
-	jae	.LBB84_40
-# %bb.11:
-	movq	72(%rsp), %r9
-	cmpq	%r13, %r9
-	jae	.LBB84_40
-# %bb.12:
-	movq	80(%rsp), %r10
-	cmpq	%r13, %r10
-	jae	.LBB84_40
-# %bb.13:
-	movq	88(%rsp), %r11
-	cmpq	%r13, %r11
-	jae	.LBB84_40
-# %bb.14:
-	movq	96(%rsp), %rbx
-	cmpq	%r13, %rbx
-	jae	.LBB84_40
-# %bb.15:
-	addq	%rax, %r8
-	addq	%rcx, %r9
-	addq	%rdx, %r10
 	addq	%rsi, %r11
-	addq	%rdi, %rbx
-	movq	%r8, 232(%rsp)
-	movq	%r9, 240(%rsp)
-	movq	%r10, 248(%rsp)
-	movq	%r11, 256(%rsp)
-	movq	%rbx, 264(%rsp)
-	leaq	192(%rsp), %rbp
-	leaq	104(%rsp), %rsi
-	leaq	232(%rsp), %rdx
+	andq	%rdx, %r10
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdx
+	imulq	$38, %rcx, %r9
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rsi
+	movq	%rcx, %rax
+	mulq	%rdx
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	imulq	$38, %r8, %rbx
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%rsi
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r9
+	movq	%rax, %rdi
+	movq	%rdx, %rsi
+	leaq	(%r8,%r8), %r14
+	movq	%r11, %rax
+	mulq	%rbx
+	movq	%rdx, %r13
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r10, %rax
+	mulq	%r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%r11,%r11), %r9
+	movq	%r10, %rax
+	mulq	%r14
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%r10, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %r8
+	addq	%rcx, %rcx
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, %rcx
+	movq	%rax, %r15
+	movq	%rbp, %rax
+	mulq	%r14
+	movq	%rdx, %r14
+	movq	%rax, %rbx
+	movq	%r9, %rax
+	mulq	%rbp
+	movq	%rax, %r9
+	movq	%rdx, %r12
+	leaq	(%r10,%r10), %rax
+	mulq	%rbp
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, %r10
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	24(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	32(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	40(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	%r13, %rdx
+	movq	%rdx, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
+	andq	%r13, %rax
+	addq	48(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r8                   # 8-byte Folded Reload
+	addq	%r9, %r11
+	adcq	%r12, %r8
+	addq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	%r10, %rdi
+	adcq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	%rdx, %rdi
+	adcq	%rbp, %rsi
+	movq	%rsi, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rdi, %rsi
+	movabsq	$2251799813685247, %r9          # imm = 0x7FFFFFFFFFFFF
+	andq	%r9, %rdi
+	addq	%r11, %rsi
+	adcq	%r8, %rdx
+	movq	%rdx, %r8
+	shrq	$51, %r8
+	shldq	$13, %rsi, %rdx
+	andq	%r9, %rsi
+	addq	128(%rsp), %rbx                 # 8-byte Folded Reload
+	adcq	8(%rsp), %r14                   # 8-byte Folded Reload
+	addq	80(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r14                  # 8-byte Folded Reload
+	addq	96(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	112(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rdx, %rbx
+	adcq	%r8, %r14
+	movq	%r14, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rbx, %r14
+	addq	%r15, %r14
+	adcq	%rcx, %rdx
+	shldq	$13, %r14, %rdx
+	movq	%r14, %xmm0
+	movq	%rbx, %xmm1
+	leaq	(%rdx,%rdx,8), %rcx
+	leaq	(%rdx,%rcx,2), %rcx
+	addq	%rax, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	addq	%rdi, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%rsi, %rdx
+	andq	%r9, %rcx
+	movq	%rcx, 192(%rsp)
+	andq	%r9, %rax
+	movq	%rax, 200(%rsp)
+	movq	%rdx, 208(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	movdqa	.LCPI84_0(%rip), %xmm0          # xmm0 = [2251799813685247,2251799813685247]
+	pand	%xmm0, %xmm1
+	movdqu	%xmm1, 216(%rsp)
+	leaq	336(%rsp), %rdx
+	movq	240(%rsp), %rbp                 # 8-byte Reload
 	movq	%rbp, %rdi
+	leaq	192(%rsp), %rsi
 	callq	fe_mul_impl
-	leaq	16(%rsp), %r12
-	movq	%r12, %rdi
+	leaq	456(%rsp), %rdx
+	movq	%rbp, %rdi
 	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	leaq	272(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
 	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	movq	%r13, %rdx
+	movq	32(%rbp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	24(%rbp), %rdi
+	leaq	(%rdi,%rdi,8), %rcx
+	leaq	(%rdi,%rcx,2), %rcx
+	imulq	$38, %rdi, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	16(%rbp), %r8
+	movq	%rcx, %rax
+	mulq	%rdi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r15
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	8(%rbp), %r13
+	movq	%r13, %rax
+	mulq	%r9
+	movq	%rax, %rdi
+	movq	%rdx, %r14
+	leaq	(%r8,%r8), %r10
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r8
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rdx, %r9
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %r11
+	leaq	(%rbx,%rbx), %rdx
+	movq	(%rbp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r10
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r14
+	shldq	$13, %rdi, %r14
+	movabsq	$2251799813685247, %r10         # imm = 0x7FFFFFFFFFFFF
+	andq	%r10, %rdi
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r8                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	136(%rsp), %r8                  # 8-byte Folded Reload
+	movq	72(%rsp), %rdx                  # 8-byte Reload
+	addq	96(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r9                  # 8-byte Folded Reload
+	addq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r9                   # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	120(%rsp), %r11                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r11                  # 8-byte Folded Reload
+	addq	128(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	8(%rsp), %rcx                   # 8-byte Folded Reload
+	addq	%r13, %rsi
+	adcq	%r15, %rcx
+	addq	%r14, %rsi
+	adcq	$0, %rcx
+	shldq	$13, %rsi, %rcx
+	andq	%r10, %rsi
+	addq	%r12, %rcx
+	adcq	$0, %r11
+	shldq	$13, %rcx, %r11
+	andq	%r10, %rcx
+	addq	%rdx, %r11
+	adcq	$0, %r9
+	shldq	$13, %r11, %r9
+	addq	%rax, %r9
+	adcq	$0, %r8
+	shldq	$13, %r9, %r8
+	movq	%r9, %xmm0
+	movq	%r11, %xmm1
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rax
+	addq	%rdi, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%rsi, %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	addq	%rcx, %rsi
+	andq	%r10, %rax
+	movq	%rax, 296(%rsp)
+	andq	%r10, %rdx
+	movq	%rdx, 304(%rsp)
+	movq	%rsi, 312(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI84_0(%rip), %xmm1
+	movdqu	%xmm1, 320(%rsp)
+	leaq	296(%rsp), %rdi
+	leaq	496(%rsp), %rdx
+	movq	%rdi, %rsi
 	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	leaq	320(%rsp), %rbp
-	movq	%rbp, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movl	$99, %ebx
-	.p2align	4, 0x90
-.LBB84_16:                              # =>This Inner Loop Header: Depth=1
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
-	callq	fe_sq_tt
-	decl	%ebx
-	jne	.LBB84_16
-# %bb.17:
-	leaq	320(%rsp), %rsi
-	leaq	272(%rsp), %r12
-	movq	%r12, %rdi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	leaq	16(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	movq	%r13, %rdi
-	movq	%r13, %rsi
-	callq	fe_sq_tt
-	leaq	192(%rsp), %rdx
-	movq	8(%rsp), %rbx                   # 8-byte Reload
-	movq	%rbx, %rdi
-	movq	%r13, %rsi
-	callq	fe_mul_impl
-	leaq	104(%rsp), %rdx
-	movq	%rbx, %rdi
-	movq	%rbx, %rsi
-	callq	fe_mul_impl
-	leaq	64(%rsp), %r12
-	movq	%r12, %rdi
-	movq	%rbx, %rsi
-	callq	fe_sq_tt
-	leaq	232(%rsp), %rdx
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	movq	64(%rsp), %r15
-	movabsq	$2476979795053773, %rax         # imm = 0x8CCCCCCCCCCCD
-	cmpq	%rax, %r15
-	jae	.LBB84_41
-# %bb.18:
-	movq	72(%rsp), %rsi
-	cmpq	%rax, %rsi
-	jae	.LBB84_41
-# %bb.19:
-	movq	80(%rsp), %rdi
-	cmpq	%rax, %rdi
-	jae	.LBB84_41
-# %bb.20:
-	movq	88(%rsp), %r8
-	cmpq	%rax, %r8
-	jae	.LBB84_41
-# %bb.21:
-	movq	96(%rsp), %r9
-	cmpq	%rax, %r9
-	jae	.LBB84_41
-# %bb.22:
-	movq	104(%rsp), %rbx
-	cmpq	%rax, %rbx
-	jae	.LBB84_39
-# %bb.23:
-	movq	112(%rsp), %r12
-	cmpq	%rax, %r12
-	jae	.LBB84_39
-# %bb.24:
-	movq	120(%rsp), %r13
-	cmpq	%rax, %r13
-	jae	.LBB84_39
-# %bb.25:
-	movq	128(%rsp), %rbp
-	cmpq	%rax, %rbp
-	jae	.LBB84_39
-# %bb.26:
-	movq	136(%rsp), %r14
-	cmpq	%rax, %r14
-	jae	.LBB84_39
-# %bb.27:
-	movabsq	$4503599627370494, %rcx         # imm = 0xFFFFFFFFFFFFE
-	leaq	(%rcx,%r15), %rax
-	subq	%rbx, %rax
+	movq	296(%rsp), %rcx
+	movq	304(%rsp), %r14
+	movabsq	$4503599627370494, %rsi         # imm = 0xFFFFFFFFFFFFE
+	movq	%rsi, %rax
+	subq	280(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rcx, 8(%rsp)                   # 8-byte Spill
+	addq	%rcx, %rax
 	addq	$-36, %rax
-	movq	%rax, 16(%rsp)
-	leaq	(%rsi,%rcx), %rax
-	subq	%r12, %rax
-	movq	%rax, 24(%rsp)
-	leaq	(%rdi,%rcx), %rax
-	subq	%r13, %rax
-	movq	%rax, 32(%rsp)
-	leaq	(%r8,%rcx), %rax
+	movq	%rsi, %rcx
+	subq	272(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rcx
+	movq	312(%rsp), %r15
+	movq	%rsi, %rdx
+	subq	288(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	%r15, %rdx
+	movq	%rax, 192(%rsp)
+	movq	320(%rsp), %r12
+	movq	%rcx, 200(%rsp)
+	movq	%rsi, %rax
+	movq	440(%rsp), %rbx                 # 8-byte Reload
+	subq	%rbx, %rax
+	addq	%r12, %rax
+	movq	%rdx, 208(%rsp)
+	movq	328(%rsp), %r13
+	movq	%rax, 216(%rsp)
+	movq	%rsi, %rax
+	movq	448(%rsp), %rbp                 # 8-byte Reload
 	subq	%rbp, %rax
-	movq	%rax, 40(%rsp)
-	leaq	(%r9,%rcx), %rax
-	subq	%r14, %rax
-	movq	%rax, 48(%rsp)
-	movq	%rdi, 176(%rsp)                 # 8-byte Spill
-	leaq	16(%rsp), %rdi
-	movq	%rsi, 160(%rsp)                 # 8-byte Spill
-	movq	%r8, 168(%rsp)                  # 8-byte Spill
-	movq	%r9, 184(%rsp)                  # 8-byte Spill
+	addq	%r13, %rax
+	movq	%rax, 224(%rsp)
+	leaq	192(%rsp), %rdi
 	callq	fe_isnonzero
 	testl	%eax, %eax
-	je	.LBB84_30
-# %bb.28:
-	addq	%r15, %rbx
-	addq	160(%rsp), %r12                 # 8-byte Folded Reload
-	addq	176(%rsp), %r13                 # 8-byte Folded Reload
-	addq	168(%rsp), %rbp                 # 8-byte Folded Reload
-	addq	184(%rsp), %r14                 # 8-byte Folded Reload
-	movq	%rbx, 16(%rsp)
-	movq	%r12, 24(%rsp)
-	movq	%r13, 32(%rsp)
-	movq	%rbp, 40(%rsp)
-	movq	%r14, 48(%rsp)
-	leaq	16(%rsp), %rdi
+	je	.LBB84_15
+# %bb.13:
+	movq	8(%rsp), %rax                   # 8-byte Reload
+	addq	280(%rsp), %rax                 # 8-byte Folded Reload
+	addq	272(%rsp), %r14                 # 8-byte Folded Reload
+	addq	288(%rsp), %r15                 # 8-byte Folded Reload
+	addq	%rbx, %r12
+	addq	%rbp, %r13
+	movq	%rax, 192(%rsp)
+	movq	%r14, 200(%rsp)
+	movq	%r15, 208(%rsp)
+	movq	%r12, 216(%rsp)
+	movq	%r13, 224(%rsp)
+	leaq	192(%rsp), %rdi
 	callq	fe_isnonzero
 	movl	%eax, %ecx
 	xorl	%eax, %eax
 	testl	%ecx, %ecx
-	jne	.LBB84_38
-# %bb.29:
+	jne	.LBB84_18
+# %bb.14:
 	leaq	sqrtm1(%rip), %rdx
-	movq	8(%rsp), %rdi                   # 8-byte Reload
+	movq	240(%rsp), %rdi                 # 8-byte Reload
 	movq	%rdi, %rsi
 	callq	fe_mul_impl
-.LBB84_30:
-	leaq	272(%rsp), %rdi
-	movq	8(%rsp), %rbx                   # 8-byte Reload
+.LBB84_15:
+	leaq	144(%rsp), %rdi
+	movq	240(%rsp), %rbx                 # 8-byte Reload
 	movq	%rbx, %rsi
 	callq	fe_tobytes
-	movzbl	272(%rsp), %eax
+	movzbl	144(%rsp), %eax
 	andb	$1, %al
-	movq	144(%rsp), %rcx                 # 8-byte Reload
+	movq	424(%rsp), %rcx                 # 8-byte Reload
 	movzbl	31(%rcx), %ecx
 	shrb	$7, %cl
 	cmpb	%cl, %al
-	movq	152(%rsp), %rdx                 # 8-byte Reload
-	je	.LBB84_37
-# %bb.31:
-	movq	(%rbx), %rax
-	movabsq	$2476979795053773, %rdi         # imm = 0x8CCCCCCCCCCCD
-	cmpq	%rdi, %rax
-	jae	.LBB84_42
-# %bb.32:
-	movq	8(%rbx), %rcx
-	cmpq	%rdi, %rcx
-	jae	.LBB84_42
-# %bb.33:
-	movq	16(%rbx), %r10
-	cmpq	%rdi, %r10
-	jae	.LBB84_42
-# %bb.34:
-	movq	24(%rbx), %rsi
-	cmpq	%rdi, %rsi
-	jae	.LBB84_42
-# %bb.35:
-	movq	32(%rbx), %r8
-	cmpq	%rdi, %r8
-	jae	.LBB84_42
-# %bb.36:
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	movq	%r14, %rdi
-	subq	%rax, %rdi
+	je	.LBB84_17
+# %bb.16:
+	movabsq	$4503599627370494, %r9          # imm = 0xFFFFFFFFFFFFE
+	movq	%r9, %rdi
+	subq	(%rbx), %rdi
+	movq	%r9, %rax
+	subq	8(%rbx), %rax
+	movq	%r9, %rdx
+	subq	16(%rbx), %rdx
+	movq	%r9, %r8
+	subq	24(%rbx), %r8
+	subq	32(%rbx), %r9
 	addq	$-36, %rdi
-	movq	%r14, %rax
-	subq	%rcx, %rax
-	movq	%r14, %r9
-	subq	%r10, %r9
-	movq	%r14, %r10
-	subq	%rsi, %r10
-	subq	%r8, %r14
 	movq	%rdi, %rcx
 	shrq	$51, %rcx
 	addq	%rax, %rcx
 	movq	%rcx, %rax
 	shrq	$51, %rax
-	addq	%r9, %rax
-	movq	%rax, %r11
-	shrq	$51, %r11
-	addq	%r10, %r11
-	movq	%r11, %rsi
-	shrq	$51, %rsi
-	addq	%r14, %rsi
-	movabsq	$2251799813685247, %r10         # imm = 0x7FFFFFFFFFFFF
-	andq	%r10, %rdi
-	movq	%rsi, %r8
+	addq	%rdx, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%r8, %rdx
+	movq	%rdx, %r10
+	shrq	$51, %r10
+	addq	%r9, %r10
+	movabsq	$2251799813685247, %r11         # imm = 0x7FFFFFFFFFFFF
+	andq	%r11, %rdi
+	movq	%r10, %r8
 	shrq	$51, %r8
 	leaq	(%r8,%r8,8), %r9
 	leaq	(%r8,%r9,2), %r8
 	addq	%rdi, %r8
 	movq	%r8, %rdi
 	shrq	$51, %rdi
-	andq	%r10, %rcx
+	andq	%r11, %rcx
 	addq	%rdi, %rcx
-	andq	%r10, %r8
+	andq	%r11, %r8
 	movq	%rcx, %rdi
-	andq	%r10, %rdi
+	andq	%r11, %rdi
 	shrq	$51, %rcx
-	andq	%r10, %rax
+	andq	%r11, %rax
 	addq	%rcx, %rax
-	andq	%r10, %r11
-	andq	%r10, %rsi
+	andq	%r11, %rdx
+	andq	%r11, %r10
 	movq	%r8, (%rbx)
 	movq	%rdi, 8(%rbx)
 	movq	%rax, 16(%rbx)
-	movq	%r11, 24(%rbx)
-	movq	%rsi, 32(%rbx)
-.LBB84_37:
+	movq	%rdx, 24(%rbx)
+	movq	%r10, 32(%rbx)
+.LBB84_17:
 	leaq	120(%rbx), %rdi
 	movq	%rbx, %rsi
+	movq	416(%rsp), %rdx                 # 8-byte Reload
 	callq	fe_mul_impl
 	movl	$1, %eax
-.LBB84_38:
-	addq	$360, %rsp                      # imm = 0x168
+.LBB84_18:
+	addq	$536, %rsp                      # imm = 0x218
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -5159,423 +7730,27 @@ x25519_ge_frombytes_vartime:            # @x25519_ge_frombytes_vartime
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB84_41:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.LBB84_39:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.LBB84_40:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB84_42:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_neg(%rip), %rcx
-	movl	$292, %edx                      # imm = 0x124
-	callq	__assert_fail@PLT
 .Lfunc_end84:
 	.size	x25519_ge_frombytes_vartime, .Lfunc_end84-x25519_ge_frombytes_vartime
-                                        # -- End function
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function fe_sq_tt
-.LCPI85_0:
-	.quad	2251799813685247                # 0x7ffffffffffff
-	.quad	2251799813685247                # 0x7ffffffffffff
-	.text
-	.p2align	4, 0x90
-	.type	fe_sq_tt,@function
-fe_sq_tt:                               # @fe_sq_tt
-# %bb.0:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$152, %rsp
-	movq	%rdi, 144(%rsp)                 # 8-byte Spill
-	movabsq	$7430939385161317, %rax         # imm = 0x1A666666666665
-	movq	(%rsi), %r14
-	cmpq	%rax, %r14
-	jae	.LBB85_6
-# %bb.1:
-	movq	8(%rsi), %rbp
-	cmpq	%rax, %rbp
-	jae	.LBB85_6
-# %bb.2:
-	movq	16(%rsi), %r9
-	cmpq	%rax, %r9
-	jae	.LBB85_6
-# %bb.3:
-	movq	24(%rsi), %rdi
-	cmpq	%rax, %rdi
-	jae	.LBB85_6
-# %bb.4:
-	movq	32(%rsi), %r10
-	cmpq	%rax, %r10
-	jae	.LBB85_6
-# %bb.5:
-	leaq	(%r10,%r10,8), %rax
-	leaq	(%r10,%rax,2), %rax
-	imulq	$38, %r10, %r8
-	leaq	(%rdi,%rdi,8), %rcx
-	mulq	%r10
-	movq	%rdx, 112(%rsp)                 # 8-byte Spill
-	movq	%rax, 96(%rsp)                  # 8-byte Spill
-	movq	%rdi, %rax
-	mulq	%r8
-	movq	%rax, 104(%rsp)                 # 8-byte Spill
-	movq	%rdx, 120(%rsp)                 # 8-byte Spill
-	leaq	(%rdi,%rcx,2), %rax
-	mulq	%rdi
-	movq	%rdx, 136(%rsp)                 # 8-byte Spill
-	movq	%rax, 128(%rsp)                 # 8-byte Spill
-	movq	%r9, %rax
-	mulq	%r8
-	movq	%rax, %rsi
-	movq	%rdx, %rcx
-	imulq	$38, %rdi, %rdx
-	leaq	(%rdi,%rdi), %r11
-	movq	%r9, %rax
-	mulq	%rdx
-	movq	%rdx, 32(%rsp)                  # 8-byte Spill
-	movq	%rax, 16(%rsp)                  # 8-byte Spill
-	movq	%r9, %rax
-	mulq	%r9
-	movq	%rdx, 88(%rsp)                  # 8-byte Spill
-	movq	%rax, 80(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rax
-	mulq	%r8
-	movq	%rax, %r8
-	movq	%rdx, %r13
-	leaq	(%r9,%r9), %rdi
-	movq	%rbp, %rax
-	mulq	%r11
-	movq	%rdx, 56(%rsp)                  # 8-byte Spill
-	movq	%rax, 40(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rax
-	mulq	%rdi
-	movq	%rdx, %r9
-	movq	%rax, %rbx
-	movq	%rbp, %rax
-	mulq	%rbp
-	movq	%rax, %r12
-	movq	%rdx, %r15
-	addq	%r10, %r10
-	movq	%r14, %rax
-	mulq	%r10
-	movq	%rdx, (%rsp)                    # 8-byte Spill
-	movq	%rax, %r10
-	movq	%r14, %rax
-	mulq	%r11
-	movq	%rdx, 24(%rsp)                  # 8-byte Spill
-	movq	%rax, 8(%rsp)                   # 8-byte Spill
-	movq	%r14, %rax
-	mulq	%rdi
-	movq	%rax, 48(%rsp)                  # 8-byte Spill
-	movq	%rdx, 64(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rdx
-	addq	%rbp, %rdx
-	movq	%r14, %rax
-	mulq	%rdx
-	movq	%rdx, 72(%rsp)                  # 8-byte Spill
-	movq	%rax, %rbp
-	movq	%r14, %rax
-	mulq	%r14
-	addq	16(%rsp), %r8                   # 8-byte Folded Reload
-	adcq	32(%rsp), %r13                  # 8-byte Folded Reload
-	addq	%rax, %r8
-	adcq	%rdx, %r13
-	movq	%r13, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %r8, %r13
-	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
-	andq	%rax, %r8
-	movq	40(%rsp), %r11                  # 8-byte Reload
-	addq	80(%rsp), %r11                  # 8-byte Folded Reload
-	movq	56(%rsp), %rdi                  # 8-byte Reload
-	adcq	88(%rsp), %rdi                  # 8-byte Folded Reload
-	addq	%r10, %r11
-	adcq	(%rsp), %rdi                    # 8-byte Folded Reload
-	movq	%rdi, %r10
-	addq	96(%rsp), %rbx                  # 8-byte Folded Reload
-	adcq	112(%rsp), %r9                  # 8-byte Folded Reload
-	addq	8(%rsp), %rbx                   # 8-byte Folded Reload
-	adcq	24(%rsp), %r9                   # 8-byte Folded Reload
-	addq	104(%rsp), %r12                 # 8-byte Folded Reload
-	adcq	120(%rsp), %r15                 # 8-byte Folded Reload
-	addq	48(%rsp), %r12                  # 8-byte Folded Reload
-	adcq	64(%rsp), %r15                  # 8-byte Folded Reload
-	addq	128(%rsp), %rsi                 # 8-byte Folded Reload
-	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
-	addq	%rbp, %rsi
-	adcq	72(%rsp), %rcx                  # 8-byte Folded Reload
-	addq	%r13, %rsi
-	adcq	%rdx, %rcx
-	movq	%rcx, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %rsi, %rcx
-	andq	%rax, %rsi
-	addq	%r12, %rcx
-	adcq	%r15, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	shldq	$13, %rcx, %rdx
-	andq	%rax, %rcx
-	addq	%rbx, %rdx
-	adcq	%r9, %rdi
-	movq	%rdi, %r9
-	shrq	$51, %r9
-	shldq	$13, %rdx, %rdi
-	addq	%r11, %rdi
-	adcq	%r10, %r9
-	shldq	$13, %rdi, %r9
-	movq	%rdi, %xmm0
-	movq	%rdx, %xmm1
-	leaq	(%r9,%r9,8), %rdx
-	leaq	(%r9,%rdx,2), %rdx
-	addq	%r8, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	addq	%rsi, %rdi
-	movq	%rdi, %rsi
-	shrq	$51, %rsi
-	addq	%rcx, %rsi
-	andq	%rax, %rdx
-	andq	%rax, %rdi
-	movq	144(%rsp), %rax                 # 8-byte Reload
-	movq	%rdx, (%rax)
-	movq	%rdi, 8(%rax)
-	movq	%rsi, 16(%rax)
-	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
-	pand	.LCPI85_0(%rip), %xmm1
-	movdqu	%xmm1, 24(%rax)
-	addq	$152, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.LBB85_6:
-	leaq	.L.str.64(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sq_tt(%rip), %rcx
-	movl	$265, %edx                      # imm = 0x109
-	callq	__assert_fail@PLT
-.Lfunc_end85:
-	.size	fe_sq_tt, .Lfunc_end85-fe_sq_tt
-                                        # -- End function
-	.p2align	4, 0x90                         # -- Begin function fe_sub
-	.type	fe_sub,@function
-fe_sub:                                 # @fe_sub
-# %bb.0:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	movabsq	$2476979795053773, %r10         # imm = 0x8CCCCCCCCCCCD
-	movq	(%rsi), %rax
-	cmpq	%r10, %rax
-	jae	.LBB86_11
-# %bb.1:
-	movq	8(%rsi), %rcx
-	cmpq	%r10, %rcx
-	jae	.LBB86_11
-# %bb.2:
-	movq	16(%rsi), %r8
-	cmpq	%r10, %r8
-	jae	.LBB86_11
-# %bb.3:
-	movq	24(%rsi), %r9
-	cmpq	%r10, %r9
-	jae	.LBB86_11
-# %bb.4:
-	movq	32(%rsi), %rsi
-	cmpq	%r10, %rsi
-	jae	.LBB86_11
-# %bb.5:
-	movq	(%rdx), %rbx
-	cmpq	%r10, %rbx
-	jae	.LBB86_10
-# %bb.6:
-	movq	8(%rdx), %r11
-	cmpq	%r10, %r11
-	jae	.LBB86_10
-# %bb.7:
-	movq	16(%rdx), %r14
-	cmpq	%r10, %r14
-	jae	.LBB86_10
-# %bb.8:
-	movq	24(%rdx), %r15
-	cmpq	%r10, %r15
-	jae	.LBB86_10
-# %bb.9:
-	movq	32(%rdx), %rdx
-	cmpq	%r10, %rdx
-	jae	.LBB86_10
-# %bb.12:
-	movabsq	$4503599627370494, %r10         # imm = 0xFFFFFFFFFFFFE
-	addq	%r10, %rax
-	subq	%rbx, %rax
-	addq	$-36, %rax
-	addq	%r10, %rcx
-	subq	%r11, %rcx
-	addq	%r10, %r8
-	subq	%r14, %r8
-	addq	%r10, %r9
-	subq	%r15, %r9
-	addq	%r10, %rsi
-	subq	%rdx, %rsi
-	movq	%rax, (%rdi)
-	movq	%rcx, 8(%rdi)
-	movq	%r8, 16(%rdi)
-	movq	%r9, 24(%rdi)
-	movq	%rsi, 32(%rdi)
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	retq
-.LBB86_11:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.LBB86_10:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end86:
-	.size	fe_sub, .Lfunc_end86-fe_sub
-                                        # -- End function
-	.p2align	4, 0x90                         # -- Begin function fe_add
-	.type	fe_add,@function
-fe_add:                                 # @fe_add
-# %bb.0:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	movabsq	$2476979795053773, %r8          # imm = 0x8CCCCCCCCCCCD
-	movq	(%rsi), %rax
-	cmpq	%r8, %rax
-	jae	.LBB87_11
-# %bb.1:
-	movq	8(%rsi), %rcx
-	cmpq	%r8, %rcx
-	jae	.LBB87_11
-# %bb.2:
-	movq	16(%rsi), %r9
-	cmpq	%r8, %r9
-	jae	.LBB87_11
-# %bb.3:
-	movq	24(%rsi), %r10
-	cmpq	%r8, %r10
-	jae	.LBB87_11
-# %bb.4:
-	movq	32(%rsi), %rsi
-	cmpq	%r8, %rsi
-	jae	.LBB87_11
-# %bb.5:
-	movq	(%rdx), %r11
-	cmpq	%r8, %r11
-	jae	.LBB87_10
-# %bb.6:
-	movq	8(%rdx), %rbx
-	cmpq	%r8, %rbx
-	jae	.LBB87_10
-# %bb.7:
-	movq	16(%rdx), %r14
-	cmpq	%r8, %r14
-	jae	.LBB87_10
-# %bb.8:
-	movq	24(%rdx), %r15
-	cmpq	%r8, %r15
-	jae	.LBB87_10
-# %bb.9:
-	movq	32(%rdx), %rdx
-	cmpq	%r8, %rdx
-	jae	.LBB87_10
-# %bb.12:
-	addq	%rax, %r11
-	addq	%rcx, %rbx
-	addq	%r9, %r14
-	addq	%r10, %r15
-	addq	%rsi, %rdx
-	movq	%r11, (%rdi)
-	movq	%rbx, 8(%rdi)
-	movq	%r14, 16(%rdi)
-	movq	%r15, 24(%rdi)
-	movq	%rdx, 32(%rdi)
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	retq
-.LBB87_11:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB87_10:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end87:
-	.size	fe_add, .Lfunc_end87-fe_add
                                         # -- End function
 	.p2align	4, 0x90                         # -- Begin function fe_isnonzero
 	.type	fe_isnonzero,@function
 fe_isnonzero:                           # @fe_isnonzero
 # %bb.0:
 	subq	$88, %rsp
-	movabsq	$7430939385161317, %r9          # imm = 0x1A666666666665
 	movq	(%rdi), %r8
-	cmpq	%r9, %r8
-	jae	.LBB88_6
-# %bb.1:
-	movq	8(%rdi), %rcx
-	cmpq	%r9, %rcx
-	jae	.LBB88_6
-# %bb.2:
-	movq	16(%rdi), %rax
-	cmpq	%r9, %rax
-	jae	.LBB88_6
-# %bb.3:
-	movq	24(%rdi), %rdx
-	cmpq	%r9, %rdx
-	jae	.LBB88_6
-# %bb.4:
-	movq	32(%rdi), %rsi
-	cmpq	%r9, %rsi
-	jae	.LBB88_6
-# %bb.5:
-	movq	%r8, %rdi
-	shrq	$51, %rdi
-	addq	%rdi, %rcx
-	movq	%rcx, %rdi
-	shrq	$51, %rdi
-	addq	%rdi, %rax
-	movq	%rax, %rdi
-	shrq	$51, %rdi
-	addq	%rdi, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	addq	%rdi, %rsi
+	movq	%r8, %rcx
+	shrq	$51, %rcx
+	addq	8(%rdi), %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	addq	16(%rdi), %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	24(%rdi), %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	addq	32(%rdi), %rsi
 	movabsq	$2251799813685247, %rdi         # imm = 0x7FFFFFFFFFFFF
 	andq	%rdi, %r8
 	movq	%rsi, %r9
@@ -5613,51 +7788,64 @@ fe_isnonzero:                           # @fe_isnonzero
 	setne	%al
 	addq	$88, %rsp
 	retq
-.LBB88_6:
-	leaq	.L.str.64(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_carry(%rip), %rcx
-	movl	$210, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end88:
-	.size	fe_isnonzero, .Lfunc_end88-fe_isnonzero
+.Lfunc_end85:
+	.size	fe_isnonzero, .Lfunc_end85-fe_isnonzero
                                         # -- End function
-	.globl	x25519_ge_p3_to_cached          # -- Begin function x25519_ge_p3_to_cached
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function x25519_ge_p3_to_cached
+.LCPI86_0:
+	.quad	4503599627370458                # 0xfffffffffffda
+	.quad	4503599627370494                # 0xffffffffffffe
+.LCPI86_1:
+	.quad	4503599627370494                # 0xffffffffffffe
+	.quad	4503599627370494                # 0xffffffffffffe
+	.text
+	.globl	x25519_ge_p3_to_cached
 	.p2align	4, 0x90
 	.type	x25519_ge_p3_to_cached,@function
 x25519_ge_p3_to_cached:                 # @x25519_ge_p3_to_cached
 # %bb.0:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	movq	%rsi, %rbx
-	movq	%rdi, %r14
-	leaq	40(%rsi), %r15
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	fe_add
-	leaq	40(%r14), %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	fe_sub
-	movups	80(%rbx), %xmm0
-	movups	96(%rbx), %xmm1
-	movq	112(%rbx), %rax
-	movq	%rax, 112(%r14)
-	movups	%xmm1, 96(%r14)
-	movups	%xmm0, 80(%r14)
-	addq	$120, %r14
-	addq	$120, %rbx
+	pushq	%rax
+	movq	32(%rsi), %rax
+	addq	72(%rsi), %rax
+	movdqu	40(%rsi), %xmm0
+	movdqu	(%rsi), %xmm1
+	paddq	%xmm0, %xmm1
+	movdqu	16(%rsi), %xmm0
+	movdqu	56(%rsi), %xmm2
+	paddq	%xmm0, %xmm2
+	movdqu	%xmm1, (%rdi)
+	movdqu	%xmm2, 16(%rdi)
+	movq	%rax, 32(%rdi)
+	movq	72(%rsi), %rax
+	subq	32(%rsi), %rax
+	movabsq	$4503599627370494, %rcx         # imm = 0xFFFFFFFFFFFFE
+	movdqu	(%rsi), %xmm0
+	movdqu	16(%rsi), %xmm1
+	movdqu	40(%rsi), %xmm2
+	psubq	%xmm0, %xmm2
+	movdqu	56(%rsi), %xmm0
+	psubq	%xmm1, %xmm0
+	paddq	.LCPI86_0(%rip), %xmm2
+	paddq	.LCPI86_1(%rip), %xmm0
+	addq	%rax, %rcx
+	movdqu	%xmm2, 40(%rdi)
+	movdqu	%xmm0, 56(%rdi)
+	movq	%rcx, 72(%rdi)
+	movups	80(%rsi), %xmm0
+	movups	96(%rsi), %xmm1
+	movq	112(%rsi), %rax
+	movq	%rax, 112(%rdi)
+	movups	%xmm1, 96(%rdi)
+	movups	%xmm0, 80(%rdi)
+	addq	$120, %rdi
+	addq	$120, %rsi
 	leaq	d2(%rip), %rdx
-	movq	%r14, %rdi
-	movq	%rbx, %rsi
 	callq	fe_mul_impl
-	popq	%rbx
-	popq	%r14
-	popq	%r15
+	popq	%rax
 	retq
-.Lfunc_end89:
-	.size	x25519_ge_p3_to_cached, .Lfunc_end89-x25519_ge_p3_to_cached
+.Lfunc_end86:
+	.size	x25519_ge_p3_to_cached, .Lfunc_end86-x25519_ge_p3_to_cached
                                         # -- End function
 	.globl	x25519_ge_p1p1_to_p2            # -- Begin function x25519_ge_p1p1_to_p2
 	.p2align	4, 0x90
@@ -5686,8 +7874,8 @@ x25519_ge_p1p1_to_p2:                   # @x25519_ge_p1p1_to_p2
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end90:
-	.size	x25519_ge_p1p1_to_p2, .Lfunc_end90-x25519_ge_p1p1_to_p2
+.Lfunc_end87:
+	.size	x25519_ge_p1p1_to_p2, .Lfunc_end87-x25519_ge_p1p1_to_p2
                                         # -- End function
 	.globl	x25519_ge_p1p1_to_p3            # -- Begin function x25519_ge_p1p1_to_p3
 	.p2align	4, 0x90
@@ -5725,10 +7913,19 @@ x25519_ge_p1p1_to_p3:                   # @x25519_ge_p1p1_to_p3
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end91:
-	.size	x25519_ge_p1p1_to_p3, .Lfunc_end91-x25519_ge_p1p1_to_p3
+.Lfunc_end88:
+	.size	x25519_ge_p1p1_to_p3, .Lfunc_end88-x25519_ge_p1p1_to_p3
                                         # -- End function
-	.globl	x25519_ge_add                   # -- Begin function x25519_ge_add
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function x25519_ge_add
+.LCPI89_0:
+	.quad	4503599627370458                # 0xfffffffffffda
+	.quad	4503599627370494                # 0xffffffffffffe
+.LCPI89_1:
+	.quad	4503599627370494                # 0xffffffffffffe
+	.quad	4503599627370494                # 0xffffffffffffe
+	.text
+	.globl	x25519_ge_add
 	.p2align	4, 0x90
 	.type	x25519_ge_add,@function
 x25519_ge_add:                          # @x25519_ge_add
@@ -5739,230 +7936,166 @@ x25519_ge_add:                          # @x25519_ge_add
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$232, %rsp
+	subq	$184, %rsp
 	movq	%rdx, %r14
 	movq	%rsi, %r15
 	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %rbp         # imm = 0x8CCCCCCCCCCCD
-	leaq	40(%rsi), %r12
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_add
-	leaq	40(%rbx), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_sub
-	leaq	112(%rsp), %rdi
+	movq	32(%rsi), %rax
+	addq	72(%rsi), %rax
+	movdqu	40(%rsi), %xmm0
+	movdqu	(%rsi), %xmm1
+	paddq	%xmm0, %xmm1
+	movdqu	16(%rsi), %xmm0
+	movdqu	56(%rsi), %xmm2
+	paddq	%xmm0, %xmm2
+	movdqu	%xmm1, (%rdi)
+	movdqu	%xmm2, 16(%rdi)
+	movq	%rax, 32(%rdi)
+	movabsq	$4503599627370494, %r13         # imm = 0xFFFFFFFFFFFFE
+	movq	72(%rsi), %rax
+	addq	%r13, %rax
+	subq	32(%rsi), %rax
+	movdqu	(%rsi), %xmm0
+	movdqu	16(%rsi), %xmm1
+	movdqu	40(%rsi), %xmm2
+	psubq	%xmm0, %xmm2
+	movdqu	56(%rsi), %xmm0
+	psubq	%xmm1, %xmm0
+	paddq	.LCPI89_0(%rip), %xmm2
+	paddq	.LCPI89_1(%rip), %xmm0
+	leaq	40(%rdi), %r12
+	movdqu	%xmm2, 40(%rdi)
+	movdqu	%xmm0, 56(%rdi)
+	movq	%rax, 72(%rdi)
+	leaq	64(%rsp), %rdi
 	movq	%rbx, %rsi
-	movq	%r14, %rdx
 	callq	fe_mul_impl
 	leaq	40(%r14), %rdx
-	leaq	152(%rsp), %rdi
-	movq	%r13, %rsi
+	leaq	104(%rsp), %rdi
+	movq	%r12, %rsi
 	callq	fe_mul_impl
 	leaq	120(%r14), %rsi
 	leaq	120(%r15), %rdx
-	leaq	72(%rsp), %rdi
+	leaq	24(%rsp), %rdi
 	callq	fe_mul_impl
 	addq	$80, %r15
 	addq	$80, %r14
-	leaq	192(%rsp), %rdi
+	leaq	144(%rsp), %rdi
 	movq	%r15, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	movq	192(%rsp), %r8
-	cmpq	%rbp, %r8
-	jae	.LBB92_21
-# %bb.1:
-	movq	200(%rsp), %rax
-	cmpq	%rbp, %rax
-	jae	.LBB92_21
-# %bb.2:
-	movq	208(%rsp), %rcx
-	cmpq	%rbp, %rcx
-	jae	.LBB92_21
-# %bb.3:
-	movq	216(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB92_21
-# %bb.4:
-	movq	224(%rsp), %rdi
-	cmpq	%rbp, %rdi
-	jae	.LBB92_21
-# %bb.5:
-	leaq	(%r8,%r8), %rsi
-	addq	%rax, %rax
-	addq	%rcx, %rcx
-	addq	%r11, %r11
-	addq	%rdi, %rdi
-	movq	%rsi, 120(%rbx)
-	movq	%rax, 128(%rbx)
-	movq	%rcx, 136(%rbx)
-	movq	%r11, 144(%rbx)
-	movq	%rdi, 152(%rbx)
-	movq	112(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB92_22
-# %bb.6:
-	movq	120(%rsp), %r9
-	cmpq	%rbp, %r9
-	jae	.LBB92_22
-# %bb.7:
-	movq	128(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB92_22
-# %bb.8:
-	movq	136(%rsp), %rdx
-	cmpq	%rbp, %rdx
-	jae	.LBB92_22
-# %bb.9:
-	movq	144(%rsp), %r15
-	cmpq	%rbp, %r15
-	jae	.LBB92_22
-# %bb.10:
-	movq	%rdi, 16(%rsp)                  # 8-byte Spill
-	movq	%r15, 40(%rsp)                  # 8-byte Spill
-	movq	%r11, 24(%rsp)                  # 8-byte Spill
-	movq	%rdx, 48(%rsp)                  # 8-byte Spill
-	movq	%r10, 56(%rsp)                  # 8-byte Spill
-	movq	%r9, 64(%rsp)                   # 8-byte Spill
-	movq	%r8, 32(%rsp)                   # 8-byte Spill
-	movq	152(%rsp), %r13
-	cmpq	%rbp, %r13
-	jae	.LBB92_23
-# %bb.11:
-	movq	160(%rsp), %r8
-	cmpq	%rbp, %r8
-	jae	.LBB92_23
-# %bb.12:
-	movq	168(%rsp), %r9
-	cmpq	%rbp, %r9
-	jae	.LBB92_23
-# %bb.13:
-	movq	176(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB92_23
-# %bb.14:
-	movq	184(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB92_23
-# %bb.15:
-	movabsq	$4503599627370494, %r15         # imm = 0xFFFFFFFFFFFFE
-	movq	%r14, 8(%rsp)                   # 8-byte Spill
-	addq	%r15, %r14
-	subq	%r13, %r14
+	movq	144(%rsp), %rsi
+	movq	152(%rsp), %rax
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	160(%rsp), %rdi
+	movq	168(%rsp), %rax
+	movq	%rax, (%rsp)                    # 8-byte Spill
+	movq	176(%rsp), %rax
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	64(%rsp), %r11
+	movq	72(%rsp), %r10
+	leaq	(%r11,%r13), %r14
 	addq	$-36, %r14
-	movq	%r14, (%rbx)
-	movq	64(%rsp), %rbp                  # 8-byte Reload
-	leaq	(%r15,%rbp), %r14
+	movq	104(%rsp), %r8
+	movq	112(%rsp), %r9
 	subq	%r8, %r14
-	movq	%r14, 8(%rbx)
-	movq	56(%rsp), %rdx                  # 8-byte Reload
-	leaq	(%rdx,%r15), %r14
+	movq	80(%rsp), %r15
+	movq	120(%rsp), %r12
+	movq	88(%rsp), %rbp
+	movq	128(%rsp), %rcx
+	movq	96(%rsp), %rdx
+	movq	136(%rsp), %rax
+	movq	%r14, (%rbx)
+	leaq	(%r10,%r13), %r14
 	subq	%r9, %r14
+	movq	%r14, 8(%rbx)
+	leaq	(%r15,%r13), %r14
+	subq	%r12, %r14
 	movq	%r14, 16(%rbx)
-	movq	48(%rsp), %r12                  # 8-byte Reload
-	leaq	(%r12,%r15), %r14
-	subq	%r10, %r14
+	movq	%rbp, %r14
+	addq	%r13, %r14
+	subq	%rcx, %r14
 	movq	%r14, 24(%rbx)
-	movq	40(%rsp), %rdi                  # 8-byte Reload
-	leaq	(%rdi,%r15), %r14
-	subq	%r11, %r14
+	leaq	(%rdx,%r13), %r14
+	subq	%rax, %r14
 	movq	%r14, 32(%rbx)
-	addq	8(%rsp), %r13                   # 8-byte Folded Reload
-	addq	%rbp, %r8
-	movabsq	$2476979795053773, %rbp         # imm = 0x8CCCCCCCCCCCD
-	addq	%rdx, %r9
-	addq	%r12, %r10
-	addq	%rdi, %r11
-	movq	%r13, 40(%rbx)
-	movq	%r8, 48(%rbx)
-	movq	%r9, 56(%rbx)
-	movq	%r10, 64(%rbx)
-	movq	%r11, 72(%rbx)
-	movq	72(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB92_24
-# %bb.16:
-	movq	80(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB92_24
-# %bb.17:
-	movq	88(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB92_24
-# %bb.18:
-	movq	96(%rsp), %r15
-	cmpq	%rbp, %r15
-	jae	.LBB92_24
-# %bb.19:
-	movq	104(%rsp), %rdx
-	cmpq	%rbp, %rdx
-	jae	.LBB92_24
-# %bb.20:
-	movq	32(%rsp), %r8                   # 8-byte Reload
-	shrq	$50, %r8
-	addq	%r8, %rax
-	movq	%rax, %r8
-	shrq	$51, %r8
-	addq	%r8, %rcx
-	movq	%rcx, %r8
-	shrq	$51, %r8
-	movq	24(%rsp), %r12                  # 8-byte Reload
-	addq	%r8, %r12
-	movq	%r12, %r8
-	shrq	$51, %r8
-	movq	16(%rsp), %rdi                  # 8-byte Reload
-	addq	%r8, %rdi
-	movabsq	$2251799813685247, %r9          # imm = 0x7FFFFFFFFFFFF
-	movq	%rdi, %r8
-	shrq	$51, %rdi
-	leaq	(%rdi,%rdi,8), %r13
-	leaq	(%rdi,%r13,2), %rdi
-	leaq	-1(%r9), %r13
-	andq	%r13, %rsi
-	addq	%rdi, %rsi
-	movq	%rsi, %rdi
-	shrq	$51, %rdi
-	andq	%r9, %rax
-	addq	%rdi, %rax
-	movq	%rax, %rdi
-	shrq	$51, %rdi
-	andq	%r9, %rcx
-	addq	%rdi, %rcx
-	andq	%r9, %r8
-	andq	%r9, %r12
-	andq	%r9, %rax
-	andq	%r9, %rsi
-	leaq	(%r11,%rsi), %rdi
-	movq	%rdi, 80(%rbx)
-	leaq	(%r10,%rax), %rdi
-	movq	%rdi, 88(%rbx)
-	leaq	(%r14,%rcx), %rdi
-	movq	%rdi, 96(%rbx)
-	leaq	(%r15,%r12), %rdi
-	movq	%rdi, 104(%rbx)
-	leaq	(%rdx,%r8), %rdi
-	movq	%rdi, 112(%rbx)
-	movabsq	$4503599627370494, %rdi         # imm = 0xFFFFFFFFFFFFE
-	addq	%rdi, %rsi
-	subq	%r11, %rsi
-	addq	%rdi, %rax
-	subq	%r10, %rax
-	addq	%rdi, %rcx
+	addq	%r11, %r8
+	addq	%r10, %r9
+	addq	%r15, %r12
+	addq	%rbp, %rcx
+	addq	%rsi, %rsi
+	addq	%rdx, %rax
+	movq	%r8, 40(%rbx)
+	movq	%r9, 48(%rbx)
+	movq	%r12, 56(%rbx)
+	movq	%rcx, 64(%rbx)
+	movq	%rax, 72(%rbx)
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	leaq	-1(%r8), %r9
+	andq	%rsi, %r9
+	shrq	$51, %rsi
+	movq	16(%rsp), %rax                  # 8-byte Reload
+	leaq	(%rsi,%rax,2), %r10
+	movq	%r10, %rax
+	shrq	$51, %rax
+	leaq	(%rax,%rdi,2), %rax
+	movq	%rax, %rcx
+	shrq	$51, %rcx
+	movq	(%rsp), %rdx                    # 8-byte Reload
+	leaq	(%rcx,%rdx,2), %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	movq	8(%rsp), %rsi                   # 8-byte Reload
+	leaq	(%rdx,%rsi,2), %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	leaq	(%rsi,%rsi,8), %rdi
+	leaq	(%rsi,%rdi,2), %rdi
+	addq	%r9, %rdi
+	movq	%rdi, %rsi
+	shrq	$51, %rsi
+	andq	%r8, %r10
+	addq	%rsi, %r10
+	andq	%r8, %rdi
+	movq	%r10, %rsi
+	andq	%r8, %rsi
+	shrq	$51, %r10
+	andq	%r8, %rax
+	addq	%r10, %rax
+	andq	%r8, %rcx
+	andq	%r8, %rdx
+	movq	24(%rsp), %r8
+	movq	32(%rsp), %r9
+	leaq	(%r8,%rdi), %r10
+	movq	40(%rsp), %r11
+	movq	48(%rsp), %r14
+	movq	56(%rsp), %r15
+	movq	%r10, 80(%rbx)
+	leaq	(%r9,%rsi), %r10
+	movq	%r10, 88(%rbx)
+	leaq	(%r11,%rax), %r10
+	movq	%r10, 96(%rbx)
+	leaq	(%r14,%rcx), %r10
+	movq	%r10, 104(%rbx)
+	leaq	(%r15,%rdx), %r10
+	movq	%r10, 112(%rbx)
+	addq	%r13, %rdi
+	addq	$-36, %rdi
+	subq	%r8, %rdi
+	addq	%r13, %rsi
+	subq	%r9, %rsi
+	addq	%r13, %rax
+	subq	%r11, %rax
+	addq	%r13, %rcx
 	subq	%r14, %rcx
-	addq	%rdi, %r12
-	subq	%r15, %r12
-	addq	%rdi, %r8
-	subq	%rdx, %r8
-	addq	$-36, %rsi
-	movq	%rsi, 120(%rbx)
-	movq	%rax, 128(%rbx)
-	movq	%rcx, 136(%rbx)
-	movq	%r12, 144(%rbx)
-	movq	%r8, 152(%rbx)
-	addq	$232, %rsp
+	addq	%r13, %rdx
+	subq	%r15, %rdx
+	movq	%rdi, 120(%rbx)
+	movq	%rsi, 128(%rbx)
+	movq	%rax, 136(%rbx)
+	movq	%rcx, 144(%rbx)
+	movq	%rdx, 152(%rbx)
+	addq	$184, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -5970,34 +8103,19 @@ x25519_ge_add:                          # @x25519_ge_add
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB92_21:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB92_22:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.LBB92_23:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.LBB92_24:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end92:
-	.size	x25519_ge_add, .Lfunc_end92-x25519_ge_add
+.Lfunc_end89:
+	.size	x25519_ge_add, .Lfunc_end89-x25519_ge_add
                                         # -- End function
-	.globl	x25519_ge_sub                   # -- Begin function x25519_ge_sub
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function x25519_ge_sub
+.LCPI90_0:
+	.quad	4503599627370458                # 0xfffffffffffda
+	.quad	4503599627370494                # 0xffffffffffffe
+.LCPI90_1:
+	.quad	4503599627370494                # 0xffffffffffffe
+	.quad	4503599627370494                # 0xffffffffffffe
+	.text
+	.globl	x25519_ge_sub
 	.p2align	4, 0x90
 	.type	x25519_ge_sub,@function
 x25519_ge_sub:                          # @x25519_ge_sub
@@ -6008,229 +8126,167 @@ x25519_ge_sub:                          # @x25519_ge_sub
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$232, %rsp
+	subq	$184, %rsp
 	movq	%rdx, %r14
 	movq	%rsi, %r15
 	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %rbp         # imm = 0x8CCCCCCCCCCCD
-	leaq	40(%rsi), %r12
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_add
-	leaq	40(%rbx), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_sub
-	leaq	40(%r14), %rdx
-	leaq	112(%rsp), %rdi
+	movq	32(%rsi), %rax
+	addq	72(%rsi), %rax
+	movdqu	40(%rsi), %xmm0
+	movdqu	(%rsi), %xmm1
+	paddq	%xmm0, %xmm1
+	movdqu	16(%rsi), %xmm0
+	movdqu	56(%rsi), %xmm2
+	paddq	%xmm0, %xmm2
+	movdqu	%xmm1, (%rdi)
+	movdqu	%xmm2, 16(%rdi)
+	movq	%rax, 32(%rdi)
+	leaq	40(%rdi), %r12
+	movabsq	$4503599627370494, %r13         # imm = 0xFFFFFFFFFFFFE
+	movq	72(%rsi), %rax
+	addq	%r13, %rax
+	subq	32(%rsi), %rax
+	movdqu	(%rsi), %xmm0
+	movdqu	16(%rsi), %xmm1
+	movdqu	40(%rsi), %xmm2
+	psubq	%xmm0, %xmm2
+	movdqu	56(%rsi), %xmm0
+	psubq	%xmm1, %xmm0
+	paddq	.LCPI90_0(%rip), %xmm2
+	paddq	.LCPI90_1(%rip), %xmm0
+	movdqu	%xmm2, 40(%rdi)
+	movdqu	%xmm0, 56(%rdi)
+	movq	%rax, 72(%rdi)
+	addq	$40, %rdx
+	leaq	64(%rsp), %rdi
 	movq	%rbx, %rsi
 	callq	fe_mul_impl
-	leaq	152(%rsp), %rdi
-	movq	%r13, %rsi
+	leaq	104(%rsp), %rdi
+	movq	%r12, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
 	leaq	120(%r14), %rsi
 	leaq	120(%r15), %rdx
-	leaq	72(%rsp), %rdi
+	leaq	24(%rsp), %rdi
 	callq	fe_mul_impl
 	addq	$80, %r15
 	addq	$80, %r14
-	leaq	192(%rsp), %rdi
+	leaq	144(%rsp), %rdi
 	movq	%r15, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	movq	192(%rsp), %r8
-	cmpq	%rbp, %r8
-	jae	.LBB93_21
-# %bb.1:
-	movq	200(%rsp), %rax
-	cmpq	%rbp, %rax
-	jae	.LBB93_21
-# %bb.2:
-	movq	208(%rsp), %r12
-	cmpq	%rbp, %r12
-	jae	.LBB93_21
-# %bb.3:
-	movq	216(%rsp), %rdx
-	cmpq	%rbp, %rdx
-	jae	.LBB93_21
-# %bb.4:
-	movq	224(%rsp), %rdi
-	cmpq	%rbp, %rdi
-	jae	.LBB93_21
-# %bb.5:
-	leaq	(%r8,%r8), %rsi
-	addq	%rax, %rax
-	addq	%r12, %r12
-	addq	%rdx, %rdx
-	addq	%rdi, %rdi
-	movq	%rsi, 120(%rbx)
-	movq	%rax, 128(%rbx)
-	movq	%r12, 136(%rbx)
-	movq	%rdx, 144(%rbx)
-	movq	%rdi, 152(%rbx)
-	movq	112(%rsp), %r15
-	cmpq	%rbp, %r15
-	jae	.LBB93_22
-# %bb.6:
-	movq	120(%rsp), %r9
-	cmpq	%rbp, %r9
-	jae	.LBB93_22
-# %bb.7:
-	movq	128(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB93_22
-# %bb.8:
-	movq	136(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB93_22
-# %bb.9:
-	movq	144(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB93_22
-# %bb.10:
-	movq	%r14, 40(%rsp)                  # 8-byte Spill
-	movq	%rdx, 16(%rsp)                  # 8-byte Spill
-	movq	%r11, 48(%rsp)                  # 8-byte Spill
-	movq	%rsi, 24(%rsp)                  # 8-byte Spill
-	movq	%r10, 56(%rsp)                  # 8-byte Spill
-	movq	%r9, 64(%rsp)                   # 8-byte Spill
-	movq	%r8, 32(%rsp)                   # 8-byte Spill
-	movq	152(%rsp), %r13
-	cmpq	%rbp, %r13
-	jae	.LBB93_23
-# %bb.11:
-	movq	160(%rsp), %r8
-	cmpq	%rbp, %r8
-	jae	.LBB93_23
-# %bb.12:
-	movq	168(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB93_23
-# %bb.13:
-	movq	176(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB93_23
-# %bb.14:
-	movq	184(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB93_23
-# %bb.15:
-	movabsq	$4503599627370494, %r9          # imm = 0xFFFFFFFFFFFFE
-	movq	%r15, 8(%rsp)                   # 8-byte Spill
-	addq	%r9, %r15
-	subq	%r13, %r15
-	addq	$-36, %r15
-	movq	%r15, (%rbx)
-	movq	64(%rsp), %rbp                  # 8-byte Reload
-	leaq	(%r9,%rbp), %r15
-	subq	%r8, %r15
-	movq	%r15, 8(%rbx)
-	movq	56(%rsp), %rsi                  # 8-byte Reload
-	leaq	(%rsi,%r9), %r15
-	subq	%r10, %r15
-	movq	%r15, 16(%rbx)
-	movq	48(%rsp), %rdx                  # 8-byte Reload
-	leaq	(%rdx,%r9), %r15
-	subq	%r11, %r15
-	movq	%r15, 24(%rbx)
-	movq	40(%rsp), %rcx                  # 8-byte Reload
-	leaq	(%rcx,%r9), %r15
-	subq	%r14, %r15
-	movq	%r15, 32(%rbx)
-	addq	8(%rsp), %r13                   # 8-byte Folded Reload
-	addq	%rbp, %r8
-	movabsq	$2476979795053773, %rbp         # imm = 0x8CCCCCCCCCCCD
-	addq	%rsi, %r10
-	addq	%rdx, %r11
-	addq	%rcx, %r14
-	movq	%r13, 40(%rbx)
-	movq	%r8, 48(%rbx)
-	movq	%r10, 56(%rbx)
-	movq	%r11, 64(%rbx)
-	movq	%r14, 72(%rbx)
+	movq	144(%rsp), %rsi
+	movq	152(%rsp), %rax
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	160(%rsp), %rdi
+	movq	168(%rsp), %rax
+	movq	%rax, (%rsp)                    # 8-byte Spill
+	movq	176(%rsp), %rax
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	64(%rsp), %r11
 	movq	72(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB93_23
-# %bb.16:
-	movq	80(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB93_23
-# %bb.17:
-	movq	88(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB93_23
-# %bb.18:
-	movq	96(%rsp), %r15
-	cmpq	%rbp, %r15
-	jae	.LBB93_23
-# %bb.19:
-	movq	104(%rsp), %rcx
-	cmpq	%rbp, %rcx
-	jae	.LBB93_23
-# %bb.20:
-	movq	32(%rsp), %r8                   # 8-byte Reload
-	shrq	$50, %r8
-	addq	%r8, %rax
-	movq	%rax, %r8
-	shrq	$51, %r8
-	addq	%r8, %r12
-	movq	%r12, %r8
-	shrq	$51, %r8
-	movq	16(%rsp), %rdx                  # 8-byte Reload
-	addq	%r8, %rdx
-	movq	%rdx, %r8
-	shrq	$51, %r8
-	addq	%r8, %rdi
-	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
-	movq	%rdi, %r8
-	shrq	$51, %rdi
-	leaq	(%rdi,%rdi,8), %rbp
-	leaq	(%rdi,%rbp,2), %rdi
-	leaq	-1(%r13), %rbp
-	movq	24(%rsp), %rsi                  # 8-byte Reload
-	andq	%rbp, %rsi
-	addq	%rdi, %rsi
+	leaq	(%r11,%r13), %r14
+	addq	$-36, %r14
+	movq	104(%rsp), %r8
+	movq	112(%rsp), %r9
+	subq	%r8, %r14
+	movq	80(%rsp), %r15
+	movq	120(%rsp), %r12
+	movq	88(%rsp), %rbp
+	movq	128(%rsp), %rcx
+	movq	96(%rsp), %rdx
+	movq	136(%rsp), %rax
+	movq	%r14, (%rbx)
+	leaq	(%r10,%r13), %r14
+	subq	%r9, %r14
+	movq	%r14, 8(%rbx)
+	leaq	(%r15,%r13), %r14
+	subq	%r12, %r14
+	movq	%r14, 16(%rbx)
+	movq	%rbp, %r14
+	addq	%r13, %r14
+	subq	%rcx, %r14
+	movq	%r14, 24(%rbx)
+	leaq	(%rdx,%r13), %r14
+	subq	%rax, %r14
+	movq	%r14, 32(%rbx)
+	addq	%r11, %r8
+	addq	%r10, %r9
+	addq	%r15, %r12
+	addq	%rbp, %rcx
+	addq	%rsi, %rsi
+	addq	%rdx, %rax
+	movq	%r8, 40(%rbx)
+	movq	%r9, 48(%rbx)
+	movq	%r12, 56(%rbx)
+	movq	%rcx, 64(%rbx)
+	movq	%rax, 72(%rbx)
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	leaq	-1(%r8), %r9
+	andq	%rsi, %r9
+	shrq	$51, %rsi
+	movq	16(%rsp), %rax                  # 8-byte Reload
+	leaq	(%rsi,%rax,2), %r10
+	movq	%r10, %rax
+	shrq	$51, %rax
+	leaq	(%rax,%rdi,2), %rax
+	movq	%rax, %rcx
+	shrq	$51, %rcx
+	movq	(%rsp), %rdx                    # 8-byte Reload
+	leaq	(%rcx,%rdx,2), %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	movq	8(%rsp), %rsi                   # 8-byte Reload
+	leaq	(%rdx,%rsi,2), %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	leaq	(%rsi,%rsi,8), %rdi
+	leaq	(%rsi,%rdi,2), %rsi
+	addq	%r9, %rsi
 	movq	%rsi, %rdi
 	shrq	$51, %rdi
-	andq	%r13, %rax
-	addq	%rdi, %rax
-	movq	%rax, %rdi
-	shrq	$51, %rdi
-	andq	%r13, %r12
-	addq	%rdi, %r12
-	andq	%r13, %r8
-	andq	%r13, %rdx
-	andq	%r13, %rax
-	andq	%r13, %rsi
-	leaq	(%r9,%rsi), %rdi
-	subq	%r10, %rdi
-	addq	$-36, %rdi
-	movq	%rdi, 80(%rbx)
-	leaq	(%rax,%r9), %rdi
-	subq	%r11, %rdi
-	movq	%rdi, 88(%rbx)
-	leaq	(%r12,%r9), %rdi
-	subq	%r14, %rdi
-	movq	%rdi, 96(%rbx)
-	leaq	(%rdx,%r9), %rdi
-	subq	%r15, %rdi
-	movq	%rdi, 104(%rbx)
-	addq	%r8, %r9
-	subq	%rcx, %r9
-	movq	%r9, 112(%rbx)
-	addq	%r10, %rsi
+	andq	%r8, %r10
+	addq	%rdi, %r10
+	andq	%r8, %rsi
+	movq	%r10, %rdi
+	andq	%r8, %rdi
+	shrq	$51, %r10
+	andq	%r8, %rax
+	addq	%r10, %rax
+	andq	%r8, %rcx
+	andq	%r8, %rdx
+	leaq	(%rsi,%r13), %r8
+	addq	$-36, %r8
+	movq	24(%rsp), %r9
+	movq	32(%rsp), %r10
+	subq	%r9, %r8
+	movq	40(%rsp), %r11
+	movq	48(%rsp), %r14
+	movq	56(%rsp), %r15
+	movq	%r8, 80(%rbx)
+	leaq	(%rdi,%r13), %r8
+	subq	%r10, %r8
+	movq	%r8, 88(%rbx)
+	leaq	(%rax,%r13), %r8
+	subq	%r11, %r8
+	movq	%r8, 96(%rbx)
+	leaq	(%rcx,%r13), %r8
+	subq	%r14, %r8
+	movq	%r8, 104(%rbx)
+	addq	%rdx, %r13
+	subq	%r15, %r13
+	movq	%r13, 112(%rbx)
+	addq	%r9, %rsi
+	addq	%r10, %rdi
 	addq	%r11, %rax
-	addq	%r14, %r12
+	addq	%r14, %rcx
 	addq	%r15, %rdx
-	addq	%rcx, %r8
 	movq	%rsi, 120(%rbx)
-	movq	%rax, 128(%rbx)
-	movq	%r12, 136(%rbx)
-	movq	%rdx, 144(%rbx)
-	movq	%r8, 152(%rbx)
-	addq	$232, %rsp
+	movq	%rdi, 128(%rbx)
+	movq	%rax, 136(%rbx)
+	movq	%rcx, 144(%rbx)
+	movq	%rdx, 152(%rbx)
+	addq	$184, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -6238,30 +8294,12 @@ x25519_ge_sub:                          # @x25519_ge_sub
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB93_23:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.LBB93_21:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB93_22:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end93:
-	.size	x25519_ge_sub, .Lfunc_end93-x25519_ge_sub
+.Lfunc_end90:
+	.size	x25519_ge_sub, .Lfunc_end90-x25519_ge_sub
                                         # -- End function
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_scalarmult_small_precomp
-.LCPI94_0:
+.LCPI91_0:
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
@@ -6278,7 +8316,7 @@ x25519_ge_sub:                          # @x25519_ge_sub
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
-.LCPI94_1:
+.LCPI91_1:
 	.quad	1                               # 0x1
 	.quad	0                               # 0x0
 	.text
@@ -6293,139 +8331,254 @@ x25519_ge_scalarmult_small_precomp:     # @x25519_ge_scalarmult_small_precomp
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$2312, %rsp                     # imm = 0x908
+	subq	$2296, %rsp                     # imm = 0x8F8
 	movq	%rdx, %r15
-	movq	%rsi, 56(%rsp)                  # 8-byte Spill
-	movq	%rdi, 16(%rsp)                  # 8-byte Spill
-	movabsq	$2476979795053773, %rbx         # imm = 0x8CCCCCCCCCCCD
-	xorl	%r13d, %r13d
-	leaq	224(%rsp), %r12
-	leaq	64(%rsp), %r14
+	movq	%rsi, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, 32(%rsp)                  # 8-byte Spill
+	movabsq	$2251799746576384, %rax         # imm = 0x7FFFFFC000000
+	movl	$60, %r13d
+	leaq	576(%rsp), %r12
+	addq	$58720256, %rax                 # imm = 0x3800000
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
 	.p2align	4, 0x90
-.LBB94_1:                               # =>This Inner Loop Header: Depth=1
+.LBB91_1:                               # =>This Inner Loop Header: Depth=1
+	movl	-32(%r15,%r13), %eax
+	shlq	$20, %rax
+	movzbl	-33(%r15,%r13), %ecx
+	shlq	$12, %rcx
+	orq	%rax, %rcx
+	movzbl	-34(%r15,%r13), %r8d
+	shlq	$4, %r8
+	orq	%rcx, %r8
+	movl	-38(%r15,%r13), %ecx
+	movq	%rcx, (%rsp)                    # 8-byte Spill
+	shlq	$23, %rcx
+	movzbl	-39(%r15,%r13), %eax
+	shlq	$15, %rax
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movzbl	-40(%r15,%r13), %r10d
+	shlq	$7, %r10
+	movl	-60(%r15,%r13), %r14d
+	movl	-44(%r15,%r13), %r11d
+	movq	%r11, %rdi
+	shlq	$26, %rdi
+	movzbl	-45(%r15,%r13), %ebp
+	shlq	$18, %rbp
+	movzbl	-48(%r15,%r13), %ebx
+	movzbl	-54(%r15,%r13), %eax
+	movq	%rax, %rdx
+	shlq	$48, %rdx
+	movzbl	-55(%r15,%r13), %esi
+	shlq	$40, %rsi
+	movabsq	$1970324836974592, %r9          # imm = 0x7000000000000
+	andq	%r9, %rdx
+	orq	%rsi, %rdx
+	movq	%rbx, %rsi
+	shlq	$45, %rsi
+	orq	%r14, %rdx
+	movzbl	-56(%r15,%r13), %r14d
+	shlq	$32, %r14
+	orq	%r14, %rdx
+	movzbl	-49(%r15,%r13), %r14d
+	shlq	$37, %r14
+	movabsq	$2216615441596416, %r9          # imm = 0x7E00000000000
+	andq	%r9, %rsi
+	orq	%r14, %rsi
+	movzbl	-50(%r15,%r13), %r14d
+	shlq	$29, %r14
+	orq	%r14, %rsi
+	movzbl	-51(%r15,%r13), %r14d
+	shlq	$21, %r14
+	orq	%r14, %rsi
+	movzbl	-52(%r15,%r13), %r14d
+	shlq	$13, %r14
+	orq	%r14, %rsi
+	movzbl	-53(%r15,%r13), %r14d
+	shlq	$5, %r14
+	orq	%r14, %rsi
+	movzbl	-46(%r15,%r13), %r14d
+	shlq	$10, %r14
+	shrq	$3, %rax
+	orq	%rax, %rsi
+	movzbl	-47(%r15,%r13), %eax
+	shrq	$6, %rbx
+	movabsq	$2251799746576384, %r9          # imm = 0x7FFFFFC000000
+	andq	%r9, %rdi
+	orq	%rbp, %rdi
+	orq	%r14, %rdi
+	leaq	(%rdi,%rax,4), %rax
+	orq	%rbx, %rax
+	movq	%rax, %rdi
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	shrq	$25, %r11
+	andq	8(%rsp), %rcx                   # 8-byte Folded Reload
+	addq	16(%rsp), %rcx                  # 8-byte Folded Reload
+	orq	%r10, %rcx
+	orq	%r11, %rcx
+	movq	(%rsp), %rax                    # 8-byte Reload
+	shrq	$28, %rax
+	orq	%r8, %rax
+	movq	%rax, (%rsp)                    # 8-byte Spill
+	movq	%rdx, 48(%rsp)
+	movq	%rsi, 56(%rsp)
+	movq	%rdi, 64(%rsp)
+	movq	%rcx, 72(%rsp)
+	movq	%rax, 80(%rsp)
+	movl	(%r15,%r13), %eax
+	shlq	$20, %rax
+	movzbl	-1(%r15,%r13), %r8d
+	shlq	$12, %r8
+	orq	%rax, %r8
+	movzbl	-2(%r15,%r13), %r9d
+	shlq	$4, %r9
+	orq	%r8, %r9
+	movl	-6(%r15,%r13), %r8d
+	movl	-28(%r15,%r13), %r14d
+	movl	-12(%r15,%r13), %r10d
+	movzbl	-16(%r15,%r13), %ebp
+	movzbl	-22(%r15,%r13), %eax
+	movq	%rax, %r11
+	shlq	$48, %r11
+	movzbl	-23(%r15,%r13), %ebx
+	shlq	$40, %rbx
+	movabsq	$1970324836974592, %rdi         # imm = 0x7000000000000
+	andq	%rdi, %r11
+	orq	%rbx, %r11
+	movq	%rbp, %rbx
+	shlq	$45, %rbx
+	orq	%r14, %r11
+	movzbl	-24(%r15,%r13), %r14d
+	shlq	$32, %r14
+	orq	%r14, %r11
+	movzbl	-17(%r15,%r13), %r14d
+	shlq	$37, %r14
+	movabsq	$2216615441596416, %rdi         # imm = 0x7E00000000000
+	andq	%rdi, %rbx
+	orq	%r14, %rbx
+	movzbl	-18(%r15,%r13), %r14d
+	shlq	$29, %r14
+	orq	%r14, %rbx
+	movzbl	-19(%r15,%r13), %r14d
+	shlq	$21, %r14
+	orq	%r14, %rbx
+	movzbl	-20(%r15,%r13), %r14d
+	shlq	$13, %r14
+	orq	%r14, %rbx
+	movzbl	-21(%r15,%r13), %r14d
+	shlq	$5, %r14
+	orq	%r14, %rbx
+	movq	%r10, %r14
+	shlq	$26, %r14
+	shrq	$3, %rax
+	orq	%rax, %rbx
+	movzbl	-13(%r15,%r13), %eax
+	shlq	$18, %rax
+	movabsq	$2251799746576384, %rdi         # imm = 0x7FFFFFC000000
+	andq	%rdi, %r14
+	orq	%rax, %r14
+	movzbl	-14(%r15,%r13), %eax
+	shlq	$10, %rax
+	orq	%rax, %r14
+	movzbl	-15(%r15,%r13), %eax
+	leaq	(%r14,%rax,4), %rax
+	movq	%r8, %r14
+	shlq	$23, %r14
+	shrq	$6, %rbp
+	orq	%rbp, %rax
+	movzbl	-7(%r15,%r13), %ebp
+	shlq	$15, %rbp
+	andq	8(%rsp), %r14                   # 8-byte Folded Reload
+	orq	%rbp, %r14
+	movzbl	-8(%r15,%r13), %ebp
+	shlq	$7, %rbp
+	orq	%rbp, %r14
+	shrq	$25, %r10
+	orq	%r10, %r14
+	shrq	$28, %r8
+	orq	%r9, %r8
+	leaq	(%r11,%rdx), %r9
+	movq	%r9, -80(%r12)
+	leaq	(%rbx,%rsi), %r9
+	movq	%r9, -72(%r12)
+	movq	24(%rsp), %rdi                  # 8-byte Reload
+	leaq	(%rax,%rdi), %r9
+	movq	%r9, -64(%r12)
+	leaq	(%r14,%rcx), %r9
+	movq	%r9, -56(%r12)
+	movq	(%rsp), %rbp                    # 8-byte Reload
+	leaq	(%r8,%rbp), %r9
+	movq	%r9, -48(%r12)
+	movabsq	$4503599627370494, %r9          # imm = 0xFFFFFFFFFFFFE
+	subq	%rdx, %r9
+	movq	%r11, 208(%rsp)
+	leaq	(%r9,%r11), %rdx
+	addq	$-36, %rdx
+	movabsq	$4503599627370494, %r9          # imm = 0xFFFFFFFFFFFFE
+	subq	%rsi, %r9
+	movq	%rbx, 216(%rsp)
+	addq	%rbx, %r9
+	movabsq	$4503599627370494, %r10         # imm = 0xFFFFFFFFFFFFE
+	movq	%r10, %rsi
+	subq	%rdi, %rsi
+	movq	%rax, 224(%rsp)
+	addq	%rax, %rsi
+	movq	%r10, %rax
+	subq	%rcx, %rax
+	movq	%r14, 232(%rsp)
+	addq	%r14, %rax
+	movq	%r10, %rcx
+	subq	%rbp, %rcx
+	movq	%r8, 240(%rsp)
+	addq	%r8, %rcx
+	movq	%rdx, -40(%r12)
+	movq	%r9, -32(%r12)
+	movq	%rsi, -24(%r12)
+	movq	%rax, -16(%r12)
+	movq	%rcx, -8(%r12)
 	movq	%r12, %rdi
-	movq	%r15, %rsi
-	callq	fe_frombytes_strict
-	leaq	32(%r15), %rsi
-	movq	%r14, %rdi
-	callq	fe_frombytes_strict
-	movq	64(%rsp), %rax
-	cmpq	%rbx, %rax
-	jae	.LBB94_28
-# %bb.2:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	72(%rsp), %rcx
-	cmpq	%rbx, %rcx
-	jae	.LBB94_28
-# %bb.3:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	80(%rsp), %rdx
-	cmpq	%rbx, %rdx
-	jae	.LBB94_28
-# %bb.4:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	88(%rsp), %rsi
-	cmpq	%rbx, %rsi
-	jae	.LBB94_28
-# %bb.5:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	96(%rsp), %rdi
-	cmpq	%rbx, %rdi
-	jae	.LBB94_28
-# %bb.6:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	224(%rsp), %r9
-	cmpq	%rbx, %r9
-	jae	.LBB94_27
-# %bb.7:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	232(%rsp), %r8
-	cmpq	%rbx, %r8
-	jae	.LBB94_27
-# %bb.8:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	240(%rsp), %r10
-	cmpq	%rbx, %r10
-	jae	.LBB94_27
-# %bb.9:                                #   in Loop: Header=BB94_1 Depth=1
-	movq	248(%rsp), %r11
-	cmpq	%rbx, %r11
-	jae	.LBB94_27
-# %bb.10:                               #   in Loop: Header=BB94_1 Depth=1
-	movq	256(%rsp), %rbp
-	cmpq	%rbx, %rbp
-	jae	.LBB94_27
-# %bb.11:                               #   in Loop: Header=BB94_1 Depth=1
-	movq	%r12, %r14
-	leaq	(%r9,%rax), %r12
-	movq	%r12, 512(%rsp,%r13)
-	leaq	(%r8,%rcx), %r12
-	movq	%r12, 520(%rsp,%r13)
-	leaq	(%r10,%rdx), %r12
-	movq	%r12, 528(%rsp,%r13)
-	leaq	(%r11,%rsi), %r12
-	movq	%r12, 536(%rsp,%r13)
-	leaq	(%rdi,%rbp), %r12
-	movq	%r12, 544(%rsp,%r13)
-	movabsq	$4503599627370494, %r12         # imm = 0xFFFFFFFFFFFFE
-	addq	%r12, %rax
-	subq	%r9, %rax
-	addq	%r12, %rcx
-	subq	%r8, %rcx
-	addq	%r12, %rdx
-	subq	%r10, %rdx
-	addq	%r12, %rsi
-	subq	%r11, %rsi
-	addq	%r12, %rdi
-	movq	%r14, %r12
-	leaq	64(%rsp), %r14
-	subq	%rbp, %rdi
-	addq	$-36, %rax
-	movq	%rax, 552(%rsp,%r13)
-	movq	%rcx, 560(%rsp,%r13)
-	movq	%rdx, 568(%rsp,%r13)
-	movq	%rsi, 576(%rsp,%r13)
-	movq	%rdi, 584(%rsp,%r13)
-	leaq	592(%rsp), %rax
-	leaq	(%rax,%r13), %rbp
-	movq	%rbp, %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
+	leaq	48(%rsp), %rsi
+	leaq	208(%rsp), %rdx
 	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%rbp, %rsi
+	movq	%r12, %rdi
+	movq	%r12, %rsi
 	leaq	d2(%rip), %rdx
 	callq	fe_mul_impl
-	addq	$120, %r13
-	addq	$64, %r15
-	cmpq	$1800, %r13                     # imm = 0x708
-	jne	.LBB94_1
-# %bb.12:
+	addq	$64, %r13
+	addq	$120, %r12
+	cmpq	$1020, %r13                     # imm = 0x3FC
+	jne	.LBB91_1
+# %bb.2:
 	pxor	%xmm0, %xmm0
-	movq	16(%rsp), %rcx                  # 8-byte Reload
-	movdqu	%xmm0, 16(%rcx)
-	movdqu	%xmm0, (%rcx)
-	movq	$0, 32(%rcx)
-	leaq	40(%rcx), %rax
-	movq	%rax, 24(%rsp)                  # 8-byte Spill
-	leaq	48(%rcx), %rax
-	movq	%rax, 48(%rsp)                  # 8-byte Spill
-	movdqu	%xmm0, 48(%rcx)
-	movdqu	%xmm0, 64(%rcx)
-	movq	$1, 40(%rcx)
-	leaq	80(%rcx), %rax
-	movq	%rax, 32(%rsp)                  # 8-byte Spill
-	movdqu	%xmm0, 88(%rcx)
-	movdqu	%xmm0, 104(%rcx)
-	movq	$1, 80(%rcx)
-	leaq	120(%rcx), %rax
-	movq	%rax, 40(%rsp)                  # 8-byte Spill
-	movdqu	%xmm0, 120(%rcx)
-	movdqu	%xmm0, 136(%rcx)
-	movq	$0, 152(%rcx)
-	movl	$63, %r15d
-	movq	24(%rsp), %r12                  # 8-byte Reload
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	movdqu	%xmm0, 16(%rax)
+	movdqu	%xmm0, (%rax)
+	movq	$0, 32(%rax)
+	leaq	40(%rax), %rcx
+	movq	%rcx, 8(%rsp)                   # 8-byte Spill
+	movdqu	%xmm0, 48(%rax)
+	movdqu	%xmm0, 64(%rax)
+	movq	$1, 40(%rax)
+	leaq	80(%rax), %rcx
+	movq	%rcx, 16(%rsp)                  # 8-byte Spill
+	movdqu	%xmm0, 88(%rax)
+	movdqu	%xmm0, 104(%rax)
+	movq	$1, 80(%rax)
+	leaq	120(%rax), %rcx
+	movq	%rcx, 24(%rsp)                  # 8-byte Spill
+	movdqu	%xmm0, 120(%rax)
+	movdqu	%xmm0, 136(%rax)
+	movq	$0, 152(%rax)
+	movl	$63, %ecx
+	movq	16(%rsp), %r15                  # 8-byte Reload
 	.p2align	4, 0x90
-.LBB94_13:                              # =>This Loop Header: Depth=1
-                                        #     Child Loop BB94_14 Depth 2
-	movl	%r15d, %eax
+.LBB91_3:                               # =>This Loop Header: Depth=1
+                                        #     Child Loop BB91_4 Depth 2
+	movl	%ecx, %eax
 	shrq	$3, %rax
-	movq	56(%rsp), %r8                   # 8-byte Reload
+	movq	40(%rsp), %r8                   # 8-byte Reload
 	movzbl	(%r8,%rax), %edx
-	movl	%r15d, %ecx
+	movl	%ecx, (%rsp)                    # 4-byte Spill
+                                        # kill: def $cl killed $cl killed $ecx
 	andb	$7, %cl
 	movzbl	%cl, %ecx
 	xorl	%esi, %esi
@@ -6445,17 +8598,17 @@ x25519_ge_scalarmult_small_precomp:     # @x25519_ge_scalarmult_small_precomp
 	andl	$1, %eax
 	leaq	(%rdx,%rax,8), %rax
 	movl	$1, %ecx
-	leaq	624(%rsp), %rdx
+	leaq	608(%rsp), %rdx
 	xorl	%r8d, %r8d
-	movdqa	.LCPI94_1(%rip), %xmm0          # xmm0 = [1,0]
+	movdqa	.LCPI91_1(%rip), %xmm0          # xmm0 = [1,0]
 	pxor	%xmm6, %xmm6
-	movdqa	.LCPI94_0(%rip), %xmm5          # xmm5 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+	movdqa	.LCPI91_0(%rip), %xmm5          # xmm5 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
 	pxor	%xmm4, %xmm4
 	pxor	%xmm2, %xmm2
 	pxor	%xmm3, %xmm3
 	pxor	%xmm1, %xmm1
 	.p2align	4, 0x90
-.LBB94_14:                              #   Parent Loop BB94_13 Depth=1
+.LBB91_4:                               #   Parent Loop BB91_3 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
 	movq	%r8, %rsi
 	movq	%rcx, %rdi
@@ -6508,142 +8661,119 @@ x25519_ge_scalarmult_small_precomp:     # @x25519_ge_scalarmult_small_precomp
 	incq	%rcx
 	addq	$120, %rdx
 	cmpq	$16, %rcx
-	jne	.LBB94_14
-# %bb.15:                               #   in Loop: Header=BB94_13 Depth=1
-	movdqa	%xmm0, 384(%rsp)
-	movdqa	%xmm6, 400(%rsp)
-	movdqa	%xmm5, 416(%rsp)
-	movdqa	%xmm4, 432(%rsp)
-	movdqa	%xmm2, 448(%rsp)
-	movdqa	%xmm3, 464(%rsp)
-	movdqa	%xmm1, 480(%rsp)
-	movq	%r8, 496(%rsp)
-	movq	24(%rsp), %rax                  # 8-byte Reload
-	movq	(%rax), %rax
-	cmpq	%rbx, %rax
-	movq	16(%rsp), %r14                  # 8-byte Reload
-	jae	.LBB94_28
-# %bb.16:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	48(%rsp), %rcx                  # 8-byte Reload
-	movq	(%rcx), %rcx
-	cmpq	%rbx, %rcx
-	jae	.LBB94_28
-# %bb.17:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	56(%r14), %rdx
-	cmpq	%rbx, %rdx
-	jae	.LBB94_28
-# %bb.18:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	64(%r14), %rsi
-	cmpq	%rbx, %rsi
-	jae	.LBB94_28
-# %bb.19:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	72(%r14), %rdi
-	cmpq	%rbx, %rdi
-	jae	.LBB94_28
-# %bb.20:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	(%r14), %r8
-	cmpq	%rbx, %r8
-	jae	.LBB94_27
-# %bb.21:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	8(%r14), %r9
-	cmpq	%rbx, %r9
-	jae	.LBB94_27
-# %bb.22:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	16(%r14), %r10
-	cmpq	%rbx, %r10
-	jae	.LBB94_27
-# %bb.23:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	24(%r14), %r11
-	cmpq	%rbx, %r11
-	jae	.LBB94_27
-# %bb.24:                               #   in Loop: Header=BB94_13 Depth=1
-	movq	32(%r14), %rbp
-	cmpq	%rbx, %rbp
-	jae	.LBB94_27
-# %bb.25:                               #   in Loop: Header=BB94_13 Depth=1
-	addq	%rax, %r8
-	addq	%rcx, %r9
-	addq	%rdx, %r10
-	addq	%rsi, %r11
-	addq	%rdi, %rbp
-	movq	%r8, 224(%rsp)
-	movq	%r9, 232(%rsp)
-	movq	%r10, 240(%rsp)
-	movq	%r11, 248(%rsp)
-	movq	%rbp, 256(%rsp)
-	leaq	264(%rsp), %rbp
-	movq	%rbp, %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_sub
-	movq	32(%rsp), %rbx                  # 8-byte Reload
-	movq	32(%rbx), %rax
-	movq	%rax, 72(%rbp)
-	movdqu	(%rbx), %xmm0
-	movdqu	16(%rbx), %xmm1
-	movdqu	%xmm1, 56(%rbp)
-	movdqu	%xmm0, 40(%rbp)
-	leaq	344(%rsp), %rdi
-	movq	40(%rsp), %rbp                  # 8-byte Reload
-	movq	%rbp, %rsi
+	jne	.LBB91_4
+# %bb.5:                                #   in Loop: Header=BB91_3 Depth=1
+	movdqa	%xmm0, 368(%rsp)
+	movdqa	%xmm6, 384(%rsp)
+	movdqa	%xmm5, 400(%rsp)
+	movdqa	%xmm4, 416(%rsp)
+	movdqa	%xmm2, 432(%rsp)
+	movdqa	%xmm3, 448(%rsp)
+	movdqa	%xmm1, 464(%rsp)
+	movq	%r8, 480(%rsp)
+	movq	32(%rsp), %r13                  # 8-byte Reload
+	movq	40(%r13), %rax
+	movq	(%r13), %r8
+	movq	8(%r13), %r9
+	leaq	(%r8,%rax), %r10
+	movq	48(%r13), %rcx
+	movq	56(%r13), %rdx
+	movq	16(%r13), %r11
+	movq	64(%r13), %rsi
+	movq	24(%r13), %rbx
+	movq	72(%r13), %rdi
+	movq	32(%r13), %r14
+	movq	%r10, 48(%rsp)
+	leaq	(%r9,%rcx), %r10
+	movq	%r10, 56(%rsp)
+	leaq	(%r11,%rdx), %r10
+	movq	%r10, 64(%rsp)
+	leaq	(%rbx,%rsi), %r10
+	movq	%r10, 72(%rsp)
+	leaq	(%r14,%rdi), %r10
+	movq	%r10, 80(%rsp)
+	movabsq	$4503599627370494, %r10         # imm = 0xFFFFFFFFFFFFE
+	addq	%r10, %rax
+	subq	%r8, %rax
+	addq	%r10, %rcx
+	subq	%r9, %rcx
+	addq	%r10, %rdx
+	subq	%r11, %rdx
+	addq	%r10, %rsi
+	subq	%rbx, %rsi
+	addq	%r10, %rdi
+	subq	%r14, %rdi
+	addq	$-36, %rax
+	movq	%rax, 88(%rsp)
+	movq	%rcx, 96(%rsp)
+	movq	%rdx, 104(%rsp)
+	movq	%rsi, 112(%rsp)
+	movq	%rdi, 120(%rsp)
+	movq	32(%r15), %rax
+	leaq	128(%rsp), %rcx
+	movq	%rax, 32(%rcx)
+	movdqu	(%r15), %xmm0
+	movdqu	16(%r15), %xmm1
+	movdqu	%xmm1, 16(%rcx)
+	movdqu	%xmm0, (%rcx)
+	leaq	168(%rsp), %rdi
+	movq	24(%rsp), %r14                  # 8-byte Reload
+	movq	%r14, %rsi
 	leaq	d2(%rip), %rdx
 	callq	fe_mul_impl
-	leaq	64(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r14, %rsi
-	leaq	224(%rsp), %rdx
-	callq	x25519_ge_add
-	movq	%r14, %rdi
-	movq	%r13, %rsi
-	movl	%r15d, 12(%rsp)                 # 4-byte Spill
-	leaq	184(%rsp), %r15
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	leaq	104(%rsp), %rsi
-	movq	%r14, %r13
-	leaq	144(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
+	leaq	208(%rsp), %rbx
 	movq	%rbx, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
+	movq	%r13, %rsi
+	leaq	48(%rsp), %rdx
+	callq	x25519_ge_add
+	movq	%r13, %rdi
+	movq	%rbx, %rsi
+	leaq	328(%rsp), %rbp
+	movq	%rbp, %rdx
 	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	leaq	64(%rsp), %r15
-	movq	%r15, %rsi
-	leaq	104(%rsp), %r14
-	movq	%r14, %rdx
+	movq	8(%rsp), %rbx                   # 8-byte Reload
+	movq	%rbx, %rdi
+	leaq	248(%rsp), %rsi
+	leaq	288(%rsp), %r12
+	movq	%r12, %rdx
 	callq	fe_mul_impl
 	movq	%r15, %rdi
-	movq	%r13, %rsi
-	leaq	384(%rsp), %rdx
-	callq	ge_madd
-	movq	%r13, %rdi
-	movq	%r15, %rsi
-	movq	%r15, %r13
-	leaq	184(%rsp), %rdx
+	movq	%r12, %rsi
+	movq	%rbp, %rdx
 	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r14, %rsi
-	leaq	144(%rsp), %r15
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%rbx, %rdi
-	movabsq	$2476979795053773, %rbx         # imm = 0x8CCCCCCCCCCCD
-	movq	%r15, %rsi
-	leaq	184(%rsp), %rdx
-	movl	12(%rsp), %r15d                 # 4-byte Reload
+	movq	%r14, %rdi
+	leaq	208(%rsp), %rbp
+	movq	%rbp, %rsi
+	leaq	248(%rsp), %rdx
 	callq	fe_mul_impl
 	movq	%rbp, %rdi
 	movq	%r13, %rsi
-	movq	%r14, %rdx
+	leaq	368(%rsp), %rdx
+	callq	ge_madd
+	movq	%r13, %rdi
+	movq	%rbp, %rsi
+	leaq	328(%rsp), %r13
+	movq	%r13, %rdx
 	callq	fe_mul_impl
-	decl	%r15d
-	cmpl	$64, %r15d
-	jb	.LBB94_13
-# %bb.26:
-	addq	$2312, %rsp                     # imm = 0x908
+	movq	%rbx, %rdi
+	leaq	248(%rsp), %rbx
+	movq	%rbx, %rsi
+	movq	%r12, %rdx
+	callq	fe_mul_impl
+	movq	%r15, %rdi
+	movq	%r12, %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	movq	%r14, %rdi
+	movq	%rbp, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movl	(%rsp), %ecx                    # 4-byte Reload
+	decl	%ecx
+	cmpl	$64, %ecx
+	jb	.LBB91_3
+# %bb.6:
+	addq	$2296, %rsp                     # imm = 0x8F8
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -6651,126 +8781,19 @@ x25519_ge_scalarmult_small_precomp:     # @x25519_ge_scalarmult_small_precomp
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB94_28:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB94_27:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end94:
-	.size	x25519_ge_scalarmult_small_precomp, .Lfunc_end94-x25519_ge_scalarmult_small_precomp
+.Lfunc_end91:
+	.size	x25519_ge_scalarmult_small_precomp, .Lfunc_end91-x25519_ge_scalarmult_small_precomp
                                         # -- End function
-	.p2align	4, 0x90                         # -- Begin function fe_frombytes_strict
-	.type	fe_frombytes_strict,@function
-fe_frombytes_strict:                    # @fe_frombytes_strict
-# %bb.0:
-	pushq	%rbx
-	movzbl	31(%rsi), %eax
-	testb	%al, %al
-	js	.LBB95_2
-# %bb.1:
-	shlq	$44, %rax
-	movzbl	30(%rsi), %ecx
-	shlq	$36, %rcx
-	orq	%rax, %rcx
-	movzbl	29(%rsi), %eax
-	shlq	$28, %rax
-	orq	%rcx, %rax
-	movzbl	28(%rsi), %ecx
-	shlq	$20, %rcx
-	orq	%rax, %rcx
-	movzbl	27(%rsi), %edx
-	shlq	$12, %rdx
-	orq	%rcx, %rdx
-	movzbl	26(%rsi), %eax
-	shlq	$4, %rax
-	orq	%rdx, %rax
-	movl	22(%rsi), %ecx
-	movl	(%rsi), %r10d
-	movl	16(%rsi), %edx
-	movzbl	12(%rsi), %r8d
-	movzbl	6(%rsi), %r11d
-	movzbl	5(%rsi), %ebx
-	shlq	$40, %rbx
-	movl	%r11d, %r9d
-	andl	$7, %r9d
-	shlq	$48, %r9
-	orq	%rbx, %r9
-	movzbl	11(%rsi), %ebx
-	shlq	$37, %rbx
-	orq	%r10, %r9
-	movzbl	4(%rsi), %r10d
-	shlq	$32, %r10
-	orq	%r10, %r9
-	movl	%r8d, %r10d
-	andl	$63, %r10d
-	shlq	$45, %r10
-	orq	%rbx, %r10
-	movzbl	10(%rsi), %ebx
-	shlq	$29, %rbx
-	orq	%rbx, %r10
-	movzbl	9(%rsi), %ebx
-	shlq	$21, %rbx
-	orq	%rbx, %r10
-	movzbl	8(%rsi), %ebx
-	shlq	$13, %rbx
-	orq	%rbx, %r10
-	movzbl	7(%rsi), %ebx
-	shlq	$5, %rbx
-	orq	%rbx, %r10
-	movzbl	15(%rsi), %ebx
-	shlq	$18, %rbx
-	shrq	$3, %r11
-	orq	%r11, %r10
-	movl	%edx, %r11d
-	andl	$33554431, %r11d                # imm = 0x1FFFFFF
-	shlq	$26, %r11
-	orq	%rbx, %r11
-	movzbl	14(%rsi), %ebx
-	shlq	$10, %rbx
-	orq	%rbx, %r11
-	movzbl	13(%rsi), %ebx
-	leaq	(%r11,%rbx,4), %r11
-	movq	%rcx, %rbx
-	shlq	$23, %rbx
-	shrq	$6, %r8
-	orq	%r8, %r11
-	movabsq	$2251799746576384, %r8          # imm = 0x7FFFFFC000000
-	orq	$58720256, %r8                  # imm = 0x3800000
-	andq	%rbx, %r8
-	movzbl	21(%rsi), %ebx
-	shlq	$15, %rbx
-	orq	%rbx, %r8
-	movzbl	20(%rsi), %esi
-	shlq	$7, %rsi
-	orq	%rsi, %r8
-	shrq	$25, %rdx
-	orq	%rdx, %r8
-	shrq	$28, %rcx
-	orq	%rax, %rcx
-	movq	%r9, (%rdi)
-	movq	%r10, 8(%rdi)
-	movq	%r11, 16(%rdi)
-	movq	%r8, 24(%rdi)
-	movq	%rcx, 32(%rdi)
-	popq	%rbx
-	retq
-.LBB95_2:
-	leaq	.L.str.68(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_frombytes_strict(%rip), %rcx
-	movl	$147, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end95:
-	.size	fe_frombytes_strict, .Lfunc_end95-fe_frombytes_strict
-                                        # -- End function
-	.p2align	4, 0x90                         # -- Begin function ge_madd
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function ge_madd
+.LCPI92_0:
+	.quad	4503599627370458                # 0xfffffffffffda
+	.quad	4503599627370494                # 0xffffffffffffe
+.LCPI92_1:
+	.quad	4503599627370494                # 0xffffffffffffe
+	.quad	4503599627370494                # 0xffffffffffffe
+	.text
+	.p2align	4, 0x90
 	.type	ge_madd,@function
 ge_madd:                                # @ge_madd
 # %bb.0:
@@ -6780,204 +8803,161 @@ ge_madd:                                # @ge_madd
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$120, %rsp
+	subq	$152, %rsp
 	movq	%rdx, %r15
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %rbp         # imm = 0x8CCCCCCCCCCCD
-	leaq	40(%rsi), %r12
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_add
-	leaq	40(%rbx), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_sub
-	leaq	40(%rsp), %rdi
+	movq	32(%rsi), %rax
+	addq	72(%rsi), %rax
+	movdqu	40(%rsi), %xmm0
+	movdqu	(%rsi), %xmm1
+	paddq	%xmm0, %xmm1
+	movdqu	16(%rsi), %xmm0
+	movdqu	56(%rsi), %xmm2
+	paddq	%xmm0, %xmm2
+	movdqu	%xmm1, (%rdi)
+	movdqu	%xmm2, 16(%rdi)
+	movq	%rax, 32(%rdi)
+	movabsq	$4503599627370494, %r13         # imm = 0xFFFFFFFFFFFFE
+	movq	72(%rsi), %rax
+	addq	%r13, %rax
+	subq	32(%rsi), %rax
+	movdqu	(%rsi), %xmm0
+	movdqu	16(%rsi), %xmm1
+	movdqu	40(%rsi), %xmm2
+	psubq	%xmm0, %xmm2
+	movdqu	56(%rsi), %xmm0
+	psubq	%xmm1, %xmm0
+	paddq	.LCPI92_0(%rip), %xmm2
+	paddq	.LCPI92_1(%rip), %xmm0
+	leaq	40(%rdi), %r12
+	movdqu	%xmm2, 40(%rdi)
+	movdqu	%xmm0, 56(%rdi)
+	movq	%rax, 72(%rdi)
+	leaq	72(%rsp), %rdi
 	movq	%rbx, %rsi
-	movq	%r15, %rdx
 	callq	fe_mul_impl
 	leaq	40(%r15), %rdx
-	leaq	80(%rsp), %rdi
-	movq	%r13, %rsi
+	leaq	112(%rsp), %rdi
+	movq	%r12, %rsi
 	callq	fe_mul_impl
 	addq	$80, %r15
 	leaq	120(%r14), %rdx
-	movq	%rsp, %rdi
+	leaq	32(%rsp), %rdi
 	movq	%r15, %rsi
 	callq	fe_mul_impl
-	leaq	120(%rbx), %rdi
-	addq	$80, %r14
-	movq	%r14, %rsi
-	movq	%r14, %rdx
-	callq	fe_add
-	movq	40(%rsp), %rcx
-	cmpq	%rbp, %rcx
-	jae	.LBB96_21
-# %bb.1:
-	movq	48(%rsp), %rdx
-	cmpq	%rbp, %rdx
-	jae	.LBB96_21
-# %bb.2:
-	movq	56(%rsp), %rsi
-	cmpq	%rbp, %rsi
-	jae	.LBB96_21
-# %bb.3:
-	movq	64(%rsp), %rdi
-	cmpq	%rbp, %rdi
-	jae	.LBB96_21
-# %bb.4:
-	movq	72(%rsp), %r8
-	cmpq	%rbp, %r8
-	jae	.LBB96_21
-# %bb.5:
-	movq	80(%rsp), %r9
-	cmpq	%rbp, %r9
-	jae	.LBB96_22
-# %bb.6:
-	movq	88(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB96_22
-# %bb.7:
-	movq	96(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB96_22
-# %bb.8:
-	movq	104(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB96_22
-# %bb.9:
-	movq	112(%rsp), %r15
-	cmpq	%rbp, %r15
-	jae	.LBB96_22
-# %bb.10:
-	movabsq	$4503599627370494, %rax         # imm = 0xFFFFFFFFFFFFE
-	leaq	(%rcx,%rax), %r12
-	subq	%r9, %r12
-	addq	$-36, %r12
-	movq	%r12, (%rbx)
-	leaq	(%rdx,%rax), %r12
-	subq	%r10, %r12
-	movq	%r12, 8(%rbx)
-	leaq	(%rsi,%rax), %r12
-	subq	%r11, %r12
-	movq	%r12, 16(%rbx)
-	leaq	(%rdi,%rax), %r12
-	subq	%r14, %r12
-	movq	%r12, 24(%rbx)
-	leaq	(%r8,%rax), %r12
-	subq	%r15, %r12
-	movq	%r12, 32(%rbx)
-	addq	%rcx, %r9
-	addq	%rdx, %r10
-	addq	%rsi, %r11
-	addq	%rdi, %r14
-	addq	%r8, %r15
-	movq	%r9, 40(%rbx)
-	movq	%r10, 48(%rbx)
-	movq	%r11, 56(%rbx)
-	movq	%r14, 64(%rbx)
-	movabsq	$7430939385161317, %r8          # imm = 0x1A666666666665
-	movq	%r15, 72(%rbx)
-	movq	120(%rbx), %rcx
-	cmpq	%r8, %rcx
-	jae	.LBB96_23
-# %bb.11:
-	movq	128(%rbx), %rdx
-	cmpq	%r8, %rdx
-	jae	.LBB96_23
-# %bb.12:
-	movq	136(%rbx), %rsi
-	cmpq	%r8, %rsi
-	jae	.LBB96_23
-# %bb.13:
-	movq	144(%rbx), %rdi
-	cmpq	%r8, %rdi
-	jae	.LBB96_23
-# %bb.14:
-	movq	152(%rbx), %r12
-	cmpq	%r8, %r12
-	jae	.LBB96_23
-# %bb.15:
-	movq	(%rsp), %r9
-	cmpq	%rbp, %r9
-	jae	.LBB96_24
-# %bb.16:
-	movq	8(%rsp), %r8
-	cmpq	%rbp, %r8
-	jae	.LBB96_24
-# %bb.17:
-	movq	16(%rsp), %r10
-	cmpq	%rbp, %r10
-	jae	.LBB96_24
-# %bb.18:
-	movq	24(%rsp), %r11
-	cmpq	%rbp, %r11
-	jae	.LBB96_24
-# %bb.19:
-	movq	32(%rsp), %r14
-	cmpq	%rbp, %r14
-	jae	.LBB96_24
-# %bb.20:
-	movq	%rcx, %r15
-	shrq	$51, %r15
-	addq	%r15, %rdx
-	movq	%rdx, %r15
-	shrq	$51, %r15
-	addq	%r15, %rsi
-	movq	%rsi, %r15
-	shrq	$51, %r15
-	addq	%r15, %rdi
-	movq	%rdi, %r15
-	shrq	$51, %r15
+	movq	80(%r14), %rsi
+	movq	88(%r14), %rax
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	96(%r14), %rdi
+	movq	104(%r14), %rax
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	112(%r14), %rax
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	72(%rsp), %r11
+	movq	80(%rsp), %r10
+	leaq	(%r11,%r13), %r14
+	addq	$-36, %r14
+	movq	112(%rsp), %r8
+	movq	120(%rsp), %r9
+	subq	%r8, %r14
+	movq	88(%rsp), %r15
+	movq	128(%rsp), %r12
+	movq	96(%rsp), %rbp
+	movq	136(%rsp), %rcx
+	movq	104(%rsp), %rdx
+	movq	144(%rsp), %rax
+	movq	%r14, (%rbx)
+	leaq	(%r10,%r13), %r14
+	subq	%r9, %r14
+	movq	%r14, 8(%rbx)
+	leaq	(%r15,%r13), %r14
+	subq	%r12, %r14
+	movq	%r14, 16(%rbx)
+	movq	%rbp, %r14
+	addq	%r13, %r14
+	subq	%rcx, %r14
+	movq	%r14, 24(%rbx)
+	leaq	(%rdx,%r13), %r14
+	subq	%rax, %r14
+	movq	%r14, 32(%rbx)
+	addq	%r11, %r8
+	addq	%r10, %r9
 	addq	%r15, %r12
-	movq	%r12, %r15
-	shrq	$51, %r12
-	leaq	(%r12,%r12,8), %r13
-	leaq	(%r12,%r13,2), %r12
-	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
-	andq	%r13, %rcx
-	addq	%r12, %rcx
-	movq	%rcx, %r12
-	shrq	$51, %r12
-	andq	%r13, %rdx
-	addq	%r12, %rdx
-	movq	%rdx, %r12
-	shrq	$51, %r12
-	andq	%r13, %rsi
-	addq	%r12, %rsi
-	andq	%r13, %r15
-	andq	%r13, %rdi
-	andq	%r13, %rdx
-	andq	%r13, %rcx
-	leaq	(%r9,%rcx), %r12
-	movq	%r12, 80(%rbx)
-	leaq	(%r8,%rdx), %r12
-	movq	%r12, 88(%rbx)
-	leaq	(%r10,%rsi), %r12
-	movq	%r12, 96(%rbx)
-	leaq	(%r11,%rdi), %r12
-	movq	%r12, 104(%rbx)
-	leaq	(%r14,%r15), %r12
-	movq	%r12, 112(%rbx)
-	addq	%rax, %rcx
-	subq	%r9, %rcx
-	addq	%rax, %rdx
-	subq	%r8, %rdx
-	addq	%rax, %rsi
-	subq	%r10, %rsi
-	addq	%rax, %rdi
-	subq	%r11, %rdi
-	addq	%rax, %r15
-	subq	%r14, %r15
-	addq	$-36, %rcx
-	movq	%rcx, 120(%rbx)
-	movq	%rdx, 128(%rbx)
-	movq	%rsi, 136(%rbx)
-	movq	%rdi, 144(%rbx)
-	movq	%r15, 152(%rbx)
-	addq	$120, %rsp
+	addq	%rbp, %rcx
+	addq	%rsi, %rsi
+	addq	%rdx, %rax
+	movq	%r8, 40(%rbx)
+	movq	%r9, 48(%rbx)
+	movq	%r12, 56(%rbx)
+	movq	%rcx, 64(%rbx)
+	movq	%rax, 72(%rbx)
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	leaq	-1(%r8), %r9
+	andq	%rsi, %r9
+	shrq	$51, %rsi
+	movq	24(%rsp), %rax                  # 8-byte Reload
+	leaq	(%rsi,%rax,2), %r10
+	movq	%r10, %rax
+	shrq	$51, %rax
+	leaq	(%rax,%rdi,2), %rax
+	movq	%rax, %rcx
+	shrq	$51, %rcx
+	movq	8(%rsp), %rdx                   # 8-byte Reload
+	leaq	(%rcx,%rdx,2), %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	movq	16(%rsp), %rsi                  # 8-byte Reload
+	leaq	(%rdx,%rsi,2), %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	leaq	(%rsi,%rsi,8), %rdi
+	leaq	(%rsi,%rdi,2), %rdi
+	addq	%r9, %rdi
+	movq	%rdi, %rsi
+	shrq	$51, %rsi
+	andq	%r8, %r10
+	addq	%rsi, %r10
+	andq	%r8, %rdi
+	movq	%r10, %rsi
+	andq	%r8, %rsi
+	shrq	$51, %r10
+	andq	%r8, %rax
+	addq	%r10, %rax
+	andq	%r8, %rcx
+	andq	%r8, %rdx
+	movq	32(%rsp), %r8
+	movq	40(%rsp), %r9
+	leaq	(%r8,%rdi), %r10
+	movq	48(%rsp), %r11
+	movq	56(%rsp), %r14
+	movq	64(%rsp), %r15
+	movq	%r10, 80(%rbx)
+	leaq	(%r9,%rsi), %r10
+	movq	%r10, 88(%rbx)
+	leaq	(%r11,%rax), %r10
+	movq	%r10, 96(%rbx)
+	leaq	(%r14,%rcx), %r10
+	movq	%r10, 104(%rbx)
+	leaq	(%r15,%rdx), %r10
+	movq	%r10, 112(%rbx)
+	addq	%r13, %rdi
+	addq	$-36, %rdi
+	subq	%r8, %rdi
+	addq	%r13, %rsi
+	subq	%r9, %rsi
+	addq	%r13, %rax
+	subq	%r11, %rax
+	addq	%r13, %rcx
+	subq	%r14, %rcx
+	addq	%r13, %rdx
+	subq	%r15, %rdx
+	movq	%rdi, 120(%rbx)
+	movq	%rsi, 128(%rbx)
+	movq	%rax, 136(%rbx)
+	movq	%rcx, 144(%rbx)
+	movq	%rdx, 152(%rbx)
+	addq	$152, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -6985,36 +8965,12 @@ ge_madd:                                # @ge_madd
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB96_21:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.LBB96_22:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.LBB96_23:
-	leaq	.L.str.64(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_carry(%rip), %rcx
-	movl	$210, %edx
-	callq	__assert_fail@PLT
-.LBB96_24:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end96:
-	.size	ge_madd, .Lfunc_end96-ge_madd
+.Lfunc_end92:
+	.size	ge_madd, .Lfunc_end92-ge_madd
                                         # -- End function
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_scalarmult_base
-.LCPI97_0:
+.LCPI93_0:
 	.byte	15                              # 0xf
 	.byte	15                              # 0xf
 	.byte	15                              # 0xf
@@ -7031,7 +8987,7 @@ ge_madd:                                # @ge_madd
 	.zero	1
 	.zero	1
 	.zero	1
-.LCPI97_1:
+.LCPI93_1:
 	.zero	16,15
 	.text
 	.globl	x25519_ge_scalarmult_base
@@ -7048,11 +9004,11 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	subq	$504, %rsp                      # imm = 0x1F8
 	movq	%rdi, %rbx
 	movq	(%rsi), %xmm1                   # xmm1 = mem[0],zero
-	movdqa	.LCPI97_0(%rip), %xmm0          # xmm0 = <15,15,15,15,15,15,15,15,u,u,u,u,u,u,u,u>
+	movdqa	.LCPI93_0(%rip), %xmm0          # xmm0 = <15,15,15,15,15,15,15,15,u,u,u,u,u,u,u,u>
 	movdqa	%xmm1, %xmm2
 	pand	%xmm0, %xmm2
 	psrlw	$4, %xmm1
-	movdqa	.LCPI97_1(%rip), %xmm3          # xmm3 = [15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15]
+	movdqa	.LCPI93_1(%rip), %xmm3          # xmm3 = [15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15]
 	pand	%xmm3, %xmm1
 	punpcklbw	%xmm1, %xmm2            # xmm2 = xmm2[0],xmm1[0],xmm2[1],xmm1[1],xmm2[2],xmm1[2],xmm2[3],xmm1[3],xmm2[4],xmm1[4],xmm2[5],xmm1[5],xmm2[6],xmm1[6],xmm2[7],xmm1[7]
 	movdqa	%xmm2, 32(%rsp)
@@ -7079,7 +9035,7 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	movl	$1, %eax
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB97_1:                               # =>This Inner Loop Header: Depth=1
+.LBB93_1:                               # =>This Inner Loop Header: Depth=1
 	addb	31(%rsp,%rax), %cl
 	leal	8(%rcx), %esi
 	movl	%esi, %edx
@@ -7088,8 +9044,8 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	subb	%sil, %cl
 	movb	%cl, 31(%rsp,%rax)
 	cmpq	$63, %rax
-	je	.LBB97_3
-# %bb.2:                                #   in Loop: Header=BB97_1 Depth=1
+	je	.LBB93_3
+# %bb.2:                                #   in Loop: Header=BB93_1 Depth=1
 	addb	32(%rsp,%rax), %dl
 	leal	8(%rdx), %esi
 	movl	%esi, %ecx
@@ -7098,8 +9054,8 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	subb	%sil, %dl
 	movb	%dl, 32(%rsp,%rax)
 	addq	$2, %rax
-	jmp	.LBB97_1
-.LBB97_3:
+	jmp	.LBB93_1
+.LBB93_3:
 	addb	%dl, 95(%rsp)
 	pxor	%xmm0, %xmm0
 	movdqu	%xmm0, 16(%rbx)
@@ -7125,7 +9081,7 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	leaq	224(%rsp), %rbp
 	movq	%rbx, 24(%rsp)                  # 8-byte Spill
 	.p2align	4, 0x90
-.LBB97_4:                               # =>This Inner Loop Header: Depth=1
+.LBB93_4:                               # =>This Inner Loop Header: Depth=1
 	movsbl	34(%rsp,%r13), %edx
 	leaq	384(%rsp), %r15
 	movq	%r15, %rdi
@@ -7158,7 +9114,7 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	addq	$2, %r13
 	incl	%r14d
 	cmpq	$62, %r13
-	jb	.LBB97_4
+	jb	.LBB93_4
 # %bb.5:
 	movq	32(%rbx), %rax
 	movq	%rax, 128(%rsp)
@@ -7252,7 +9208,7 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	movq	$-2, %r13
 	xorl	%r15d, %r15d
 	.p2align	4, 0x90
-.LBB97_6:                               # =>This Inner Loop Header: Depth=1
+.LBB93_6:                               # =>This Inner Loop Header: Depth=1
 	movsbl	34(%rsp,%r13), %edx
 	leaq	384(%rsp), %r14
 	movq	%r14, %rdi
@@ -7286,7 +9242,7 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	addq	$2, %r13
 	incl	%r15d
 	cmpq	$62, %r13
-	jb	.LBB97_6
+	jb	.LBB93_6
 # %bb.7:
 	addq	$504, %rsp                      # imm = 0x1F8
 	popq	%rbx
@@ -7296,529 +9252,624 @@ x25519_ge_scalarmult_base:              # @x25519_ge_scalarmult_base
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end97:
-	.size	x25519_ge_scalarmult_base, .Lfunc_end97-x25519_ge_scalarmult_base
+.Lfunc_end93:
+	.size	x25519_ge_scalarmult_base, .Lfunc_end93-x25519_ge_scalarmult_base
                                         # -- End function
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function table_select
-.LCPI98_0:
-	.quad	4503599627370458                # 0xfffffffffffda
-	.quad	4503599627370494                # 0xffffffffffffe
-.LCPI98_1:
-	.quad	4503599627370494                # 0xffffffffffffe
-	.quad	4503599627370494                # 0xffffffffffffe
-	.text
-	.p2align	4, 0x90
+	.p2align	4, 0x90                         # -- Begin function table_select
 	.type	table_select,@function
 table_select:                           # @table_select
 # %bb.0:
+	pushq	%rbp
 	pushq	%r15
 	pushq	%r14
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$240, %rsp
-	movq	%rdi, %rbx
-	movslq	%edx, %r12
-	pxor	%xmm0, %xmm0
-	movdqa	%xmm0, (%rsp)
-	movdqa	%xmm0, 32(%rsp)
-	movdqa	%xmm0, 80(%rsp)
-	movdqa	%xmm0, 64(%rsp)
-	movdqa	%xmm0, 48(%rsp)
-	movdqa	%xmm0, 16(%rsp)
-	movq	%r12, %rax
-	notq	%rax
-	leaq	-1(%r12), %rcx
-	andq	%rax, %rcx
-	shrq	$63, %rcx
-	movb	%cl, (%rsp)
-	movb	%cl, 32(%rsp)
+	subq	$40, %rsp
+	movslq	%edx, %rax
+	movq	%rax, %rcx
+	sarq	$63, %rcx
+	movq	%rcx, 32(%rsp)                  # 8-byte Spill
+                                        # kill: def $cl killed $cl killed $rcx
+	andb	%dl, %cl
+	addb	%cl, %cl
+	subb	%cl, %dl
+	xorps	%xmm0, %xmm0
+	movaps	%xmm0, -128(%rsp)
+	movaps	%xmm0, -96(%rsp)
+	movaps	%xmm0, -48(%rsp)
+	movaps	%xmm0, -64(%rsp)
+	movaps	%xmm0, -80(%rsp)
+	movaps	%xmm0, -112(%rsp)
+	movq	%rax, %rcx
+	notq	%rcx
+	decq	%rax
+	andq	%rcx, %rax
+	shrq	$63, %rax
+	movb	%al, -128(%rsp)
+	movb	%al, -96(%rsp)
 	#APP
 	#NO_APP
 	movslq	%esi, %rax
-	leaq	96(%rsp), %rcx
-	leaq	(%rax,%rax,2), %rax
-	shlq	$8, %rax
+	movzbl	%dl, %esi
+	movl	%esi, %ecx
+	xorl	$1, %ecx
+	decq	%rcx
+	sarq	$63, %rcx
+	#APP
+	#NO_APP
+	movd	%ecx, %xmm0
+	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
+	leaq	(%rax,%rax,2), %rcx
+	shlq	$8, %rcx
 	leaq	k25519Precomp(%rip), %rdx
-	leaq	(%rdx,%rax), %r9
-	leaq	(%rax,%rdx), %r8
-	addq	$96, %r8
-	movq	%rsp, %rsi
-	cmpq	%r9, %rcx
-	jbe	.LBB98_2
-# %bb.1:
-	cmpq	%rsi, %r8
-	ja	.LBB98_4
-.LBB98_2:
-	movl	%r12d, %edi
-	sarq	$63, %r12
-	movl	%r12d, %r10d
-	andb	%dil, %r10b
-	addb	%r10b, %r10b
-	subb	%r10b, %dil
-	movzbl	%dil, %edi
+	movdqa	(%rcx,%rdx), %xmm2
+	pand	%xmm0, %xmm2
+	pxor	-128(%rsp), %xmm2
+	movdqa	%xmm2, -128(%rsp)
+	movdqa	16(%rcx,%rdx), %xmm3
+	pand	%xmm0, %xmm3
+	pxor	-112(%rsp), %xmm3
+	movdqa	%xmm3, -112(%rsp)
+	movdqa	32(%rcx,%rdx), %xmm4
+	pand	%xmm0, %xmm4
+	pxor	-96(%rsp), %xmm4
+	movdqa	%xmm4, -96(%rsp)
+	movdqa	48(%rcx,%rdx), %xmm5
+	pand	%xmm0, %xmm5
+	pxor	-80(%rsp), %xmm5
+	movdqa	%xmm5, -80(%rsp)
+	movdqa	64(%rcx,%rdx), %xmm6
+	pand	%xmm0, %xmm6
+	pxor	-64(%rsp), %xmm6
+	movq	%rdi, 24(%rsp)                  # 8-byte Spill
+	movdqa	%xmm6, -64(%rsp)
+	pand	80(%rcx,%rdx), %xmm0
+	pxor	-48(%rsp), %xmm0
+	movdqa	%xmm0, -48(%rsp)
+	movl	%esi, %eax
+	xorl	$2, %eax
+	decq	%rax
+	sarq	$63, %rax
+	#APP
+	#NO_APP
+	movd	%eax, %xmm1
+	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
+	movdqa	96(%rcx,%rdx), %xmm7
+	pand	%xmm1, %xmm7
+	pxor	%xmm2, %xmm7
+	movdqa	%xmm7, -128(%rsp)
+	movdqa	112(%rcx,%rdx), %xmm2
+	pand	%xmm1, %xmm2
+	pxor	%xmm3, %xmm2
+	movdqa	%xmm2, -112(%rsp)
+	movdqa	128(%rcx,%rdx), %xmm3
+	pand	%xmm1, %xmm3
+	pxor	%xmm4, %xmm3
+	movdqa	%xmm3, -96(%rsp)
+	movdqa	144(%rcx,%rdx), %xmm4
+	pand	%xmm1, %xmm4
+	pxor	%xmm5, %xmm4
+	movdqa	%xmm4, -80(%rsp)
+	movdqa	160(%rcx,%rdx), %xmm5
+	pand	%xmm1, %xmm5
+	pxor	%xmm6, %xmm5
+	movdqa	%xmm5, -64(%rsp)
+	pand	176(%rcx,%rdx), %xmm1
+	pxor	%xmm0, %xmm1
+	movdqa	%xmm1, -48(%rsp)
+	movl	%esi, %eax
+	xorl	$3, %eax
+	decq	%rax
+	sarq	$63, %rax
+	#APP
+	#NO_APP
+	movd	%eax, %xmm0
+	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
+	movdqa	192(%rcx,%rdx), %xmm6
+	pand	%xmm0, %xmm6
+	pxor	%xmm7, %xmm6
+	movdqa	%xmm6, -128(%rsp)
+	movdqa	208(%rcx,%rdx), %xmm7
+	pand	%xmm0, %xmm7
+	pxor	%xmm2, %xmm7
+	movdqa	%xmm7, -112(%rsp)
+	movdqa	224(%rcx,%rdx), %xmm2
+	pand	%xmm0, %xmm2
+	pxor	%xmm3, %xmm2
+	movdqa	%xmm2, -96(%rsp)
+	movdqa	240(%rcx,%rdx), %xmm3
+	pand	%xmm0, %xmm3
+	pxor	%xmm4, %xmm3
+	movdqa	%xmm3, -80(%rsp)
+	movdqa	256(%rcx,%rdx), %xmm4
+	pand	%xmm0, %xmm4
+	pxor	%xmm5, %xmm4
+	movdqa	%xmm4, -64(%rsp)
+	pand	272(%rcx,%rdx), %xmm0
+	pxor	%xmm1, %xmm0
+	movdqa	%xmm0, -48(%rsp)
+	movl	%esi, %eax
+	xorl	$4, %eax
+	decq	%rax
+	sarq	$63, %rax
+	#APP
+	#NO_APP
+	movd	%eax, %xmm1
+	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
+	movdqa	288(%rcx,%rdx), %xmm5
+	pand	%xmm1, %xmm5
+	pxor	%xmm6, %xmm5
+	movdqa	%xmm5, -128(%rsp)
+	movdqa	304(%rcx,%rdx), %xmm6
+	pand	%xmm1, %xmm6
+	pxor	%xmm7, %xmm6
+	movdqa	%xmm6, -112(%rsp)
+	movdqa	320(%rcx,%rdx), %xmm7
+	pand	%xmm1, %xmm7
+	pxor	%xmm2, %xmm7
+	movdqa	%xmm7, -96(%rsp)
+	movdqa	336(%rcx,%rdx), %xmm2
+	pand	%xmm1, %xmm2
+	pxor	%xmm3, %xmm2
+	movdqa	%xmm2, -80(%rsp)
+	movdqa	352(%rcx,%rdx), %xmm3
+	pand	%xmm1, %xmm3
+	pxor	%xmm4, %xmm3
+	movdqa	%xmm3, -64(%rsp)
+	pand	368(%rcx,%rdx), %xmm1
+	pxor	%xmm0, %xmm1
+	movdqa	%xmm1, -48(%rsp)
+	movl	%esi, %eax
+	xorl	$5, %eax
+	decq	%rax
+	sarq	$63, %rax
+	#APP
+	#NO_APP
+	movd	%eax, %xmm0
+	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
+	movdqa	384(%rcx,%rdx), %xmm4
+	pand	%xmm0, %xmm4
+	pxor	%xmm5, %xmm4
+	movdqa	%xmm4, -128(%rsp)
+	movdqa	400(%rcx,%rdx), %xmm5
+	pand	%xmm0, %xmm5
+	pxor	%xmm6, %xmm5
+	movdqa	%xmm5, -112(%rsp)
+	movdqa	416(%rcx,%rdx), %xmm6
+	pand	%xmm0, %xmm6
+	pxor	%xmm7, %xmm6
+	movdqa	%xmm6, -96(%rsp)
+	movdqa	432(%rcx,%rdx), %xmm7
+	pand	%xmm0, %xmm7
+	pxor	%xmm2, %xmm7
+	movdqa	%xmm7, -80(%rsp)
+	movdqa	448(%rcx,%rdx), %xmm2
+	pand	%xmm0, %xmm2
+	pxor	%xmm3, %xmm2
+	pand	464(%rcx,%rdx), %xmm0
+	movdqa	%xmm2, -64(%rsp)
+	pxor	%xmm1, %xmm0
+	movdqa	%xmm0, -48(%rsp)
+	movl	%esi, %eax
+	xorl	$6, %eax
+	decq	%rax
+	sarq	$63, %rax
+	#APP
+	#NO_APP
+	movd	%eax, %xmm1
+	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
+	movdqa	480(%rcx,%rdx), %xmm3
+	pand	%xmm1, %xmm3
+	pxor	%xmm4, %xmm3
+	movdqa	%xmm3, -128(%rsp)
+	movdqa	496(%rcx,%rdx), %xmm4
+	pand	%xmm1, %xmm4
+	pxor	%xmm5, %xmm4
+	movdqa	%xmm4, -112(%rsp)
+	movdqa	512(%rcx,%rdx), %xmm5
+	pand	%xmm1, %xmm5
+	pxor	%xmm6, %xmm5
+	movdqa	%xmm5, -96(%rsp)
+	movdqa	528(%rcx,%rdx), %xmm6
+	pand	%xmm1, %xmm6
+	pxor	%xmm7, %xmm6
+	movdqa	%xmm6, -80(%rsp)
+	movdqa	544(%rcx,%rdx), %xmm7
+	pand	%xmm1, %xmm7
+	pxor	%xmm2, %xmm7
+	movdqa	%xmm7, -64(%rsp)
+	pand	560(%rcx,%rdx), %xmm1
+	pxor	%xmm0, %xmm1
+	movdqa	%xmm1, -48(%rsp)
+	movl	%esi, %eax
+	xorl	$7, %eax
+	decq	%rax
+	sarq	$63, %rax
+	#APP
+	#NO_APP
+	movd	%eax, %xmm0
+	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
+	movdqa	576(%rcx,%rdx), %xmm2
+	pand	%xmm0, %xmm2
+	pxor	%xmm3, %xmm2
+	movdqa	%xmm2, -128(%rsp)
+	movdqa	592(%rcx,%rdx), %xmm3
+	pand	%xmm0, %xmm3
+	pxor	%xmm4, %xmm3
+	movdqa	%xmm3, -112(%rsp)
+	movdqa	608(%rcx,%rdx), %xmm4
+	pand	%xmm0, %xmm4
+	pxor	%xmm5, %xmm4
+	movdqa	%xmm4, -96(%rsp)
+	movdqa	624(%rcx,%rdx), %xmm5
+	pand	%xmm0, %xmm5
+	pxor	%xmm6, %xmm5
+	movdqa	%xmm5, -80(%rsp)
+	movdqa	640(%rcx,%rdx), %xmm6
+	pand	%xmm0, %xmm6
+	pxor	%xmm7, %xmm6
+	movdqa	%xmm6, -64(%rsp)
+	pand	656(%rcx,%rdx), %xmm0
+	pxor	%xmm1, %xmm0
+	movdqa	%xmm0, -48(%rsp)
+	xorl	$8, %esi
+	decq	%rsi
+	sarq	$63, %rsi
+	#APP
+	#NO_APP
+	movd	%esi, %xmm1
+	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
+	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
+	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
+	movdqa	672(%rcx,%rdx), %xmm7
+	pand	%xmm1, %xmm7
+	pxor	%xmm2, %xmm7
+	movdqa	%xmm7, -128(%rsp)
+	movdqa	688(%rcx,%rdx), %xmm2
+	pand	%xmm1, %xmm2
+	pxor	%xmm3, %xmm2
+	movdqa	%xmm2, -112(%rsp)
+	movdqa	704(%rcx,%rdx), %xmm2
+	pand	%xmm1, %xmm2
+	pxor	%xmm4, %xmm2
+	movdqa	%xmm2, -96(%rsp)
+	movdqa	720(%rcx,%rdx), %xmm2
+	pand	%xmm1, %xmm2
+	pxor	%xmm5, %xmm2
+	movdqa	%xmm2, -80(%rsp)
+	movdqa	736(%rcx,%rdx), %xmm2
+	pand	%xmm1, %xmm2
+	pxor	%xmm6, %xmm2
+	movdqa	%xmm2, -64(%rsp)
+	pand	752(%rcx,%rdx), %xmm1
+	pxor	%xmm0, %xmm1
+	movdqa	%xmm1, -48(%rsp)
+	movl	-100(%rsp), %eax
+	shlq	$20, %rax
+	movzbl	-101(%rsp), %ecx
+	shlq	$12, %rcx
+	orq	%rax, %rcx
+	movzbl	-102(%rsp), %r11d
+	shlq	$4, %r11
+	orq	%rcx, %r11
+	movl	-112(%rsp), %eax
+	movl	-106(%rsp), %edi
+	movq	%rdi, %r10
+	shlq	$23, %r10
+	movzbl	-107(%rsp), %ecx
+	shlq	$15, %rcx
+	movzbl	-108(%rsp), %ebx
+	shlq	$7, %rbx
+	movzbl	-113(%rsp), %edx
+	shlq	$18, %rdx
+	movzbl	-114(%rsp), %esi
+	shlq	$10, %rsi
+	movzbl	-116(%rsp), %r14d
+	movzbl	-117(%rsp), %r15d
+	shlq	$37, %r15
+	movzbl	-122(%rsp), %r12d
+	movzbl	-123(%rsp), %r8d
+	shlq	$40, %r8
+	movl	%r12d, %r9d
+	andl	$7, %r9d
+	shlq	$48, %r9
+	orq	%r8, %r9
+	movl	-128(%rsp), %r8d
+	orq	%r8, %r9
+	movzbl	-124(%rsp), %r8d
+	shlq	$32, %r8
+	orq	%r8, %r9
+	movl	%r14d, %r8d
+	andl	$63, %r8d
+	shlq	$45, %r8
+	orq	%r15, %r8
+	movzbl	-118(%rsp), %r15d
+	shlq	$29, %r15
+	orq	%r15, %r8
+	movzbl	-119(%rsp), %r15d
+	shlq	$21, %r15
+	orq	%r15, %r8
+	movzbl	-120(%rsp), %r15d
+	shlq	$13, %r15
+	orq	%r15, %r8
+	movzbl	-121(%rsp), %r15d
+	shlq	$5, %r15
+	orq	%r15, %r8
+	movzbl	-115(%rsp), %r15d
+	shrq	$3, %r12
+	orq	%r12, %r8
+	shrq	$6, %r14
+	movl	%eax, %r12d
+	andl	$33554431, %r12d                # imm = 0x1FFFFFF
+	shlq	$26, %r12
+	orq	%rdx, %r12
+	orq	%rsi, %r12
+	leaq	(%r12,%r15,4), %rdx
+	orq	%r14, %rdx
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	shrq	$25, %rax
+	movabsq	$2251799746576384, %rdx         # imm = 0x7FFFFFC000000
+	orq	$58720256, %rdx                 # imm = 0x3800000
+	andq	%rdx, %r10
+	movq	%rdx, %r14
+	orq	%rcx, %r10
+	orq	%rbx, %r10
+	orq	%rax, %r10
+	movq	%r10, (%rsp)                    # 8-byte Spill
+	shrq	$28, %rdi
+	orq	%r11, %rdi
+	movq	%rdi, 8(%rsp)                   # 8-byte Spill
+	movl	-68(%rsp), %eax
+	shlq	$20, %rax
+	movzbl	-69(%rsp), %ecx
+	shlq	$12, %rcx
+	orq	%rax, %rcx
+	movzbl	-70(%rsp), %r13d
+	shlq	$4, %r13
+	orq	%rcx, %r13
+	movl	-80(%rsp), %eax
+	movzbl	-84(%rsp), %ecx
+	movzbl	-85(%rsp), %edx
+	shlq	$37, %rdx
+	movzbl	-90(%rsp), %esi
+	movzbl	-91(%rsp), %ebx
+	shlq	$40, %rbx
+	movl	%esi, %r11d
+	andl	$7, %r11d
+	shlq	$48, %r11
+	orq	%rbx, %r11
+	movl	-96(%rsp), %ebx
+	orq	%rbx, %r11
+	movzbl	-92(%rsp), %ebx
+	shlq	$32, %rbx
+	orq	%rbx, %r11
+	movq	%r11, -24(%rsp)                 # 8-byte Spill
+	movl	%ecx, %ebx
+	andl	$63, %ebx
+	shlq	$45, %rbx
+	orq	%rdx, %rbx
+	movzbl	-86(%rsp), %edx
+	shlq	$29, %rdx
+	orq	%rdx, %rbx
+	movzbl	-87(%rsp), %edx
+	shlq	$21, %rdx
+	orq	%rdx, %rbx
+	movzbl	-88(%rsp), %edx
+	shlq	$13, %rdx
+	orq	%rdx, %rbx
+	movzbl	-89(%rsp), %edx
+	shlq	$5, %rdx
+	orq	%rdx, %rbx
+	movzbl	-81(%rsp), %edx
+	shlq	$18, %rdx
+	shrq	$3, %rsi
+	orq	%rsi, %rbx
+	movl	%eax, %esi
+	andl	$33554431, %esi                 # imm = 0x1FFFFFF
+	shlq	$26, %rsi
+	orq	%rdx, %rsi
+	movzbl	-82(%rsp), %edx
+	shlq	$10, %rdx
+	orq	%rdx, %rsi
+	movzbl	-83(%rsp), %edx
+	leaq	(%rsi,%rdx,4), %rsi
+	movl	-74(%rsp), %edx
+	shrq	$6, %rcx
+	orq	%rcx, %rsi
+	movq	%rsi, -32(%rsp)                 # 8-byte Spill
+	movq	%rdx, %r12
+	shlq	$23, %r12
+	movzbl	-75(%rsp), %ecx
+	shlq	$15, %rcx
+	andq	%r14, %r12
+	orq	%rcx, %r12
+	movzbl	-76(%rsp), %ecx
+	shlq	$7, %rcx
+	orq	%rcx, %r12
+	shrq	$25, %rax
+	orq	%rax, %r12
+	shrq	$28, %rdx
+	orq	%r13, %rdx
+	movq	%rdx, -8(%rsp)                  # 8-byte Spill
+	movl	-36(%rsp), %eax
+	shlq	$20, %rax
+	movzbl	-37(%rsp), %ecx
+	shlq	$12, %rcx
+	orq	%rax, %rcx
+	movzbl	-38(%rsp), %ebp
+	shlq	$4, %rbp
+	orq	%rcx, %rbp
+	movzbl	-59(%rsp), %eax
+	shlq	$40, %rax
+	movzbl	-58(%rsp), %ecx
+	movl	%ecx, %r13d
+	andl	$7, %r13d
+	shlq	$48, %r13
+	orq	%rax, %r13
+	movl	-64(%rsp), %eax
+	orq	%rax, %r13
+	movzbl	-60(%rsp), %eax
+	shlq	$32, %rax
+	orq	%rax, %r13
+	movzbl	-53(%rsp), %esi
+	shlq	$37, %rsi
+	movzbl	-52(%rsp), %edi
 	movl	%edi, %r10d
-	xorl	$1, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r9), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	(%rax,%rdx), %r9
-	addq	$192, %r9
-	cmpq	%r8, %rcx
-	jbe	.LBB98_10
-# %bb.3:
-	cmpq	%rsi, %r9
-	ja	.LBB98_4
-.LBB98_10:
-	movl	%edi, %r10d
-	xorl	$2, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r8), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	(%rax,%rdx), %r8
-	addq	$288, %r8                       # imm = 0x120
-	cmpq	%r9, %rcx
-	jbe	.LBB98_12
-# %bb.11:
-	cmpq	%rsi, %r8
-	ja	.LBB98_4
-.LBB98_12:
-	movl	%edi, %r10d
-	xorl	$3, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r9), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	(%rax,%rdx), %r9
-	addq	$384, %r9                       # imm = 0x180
-	cmpq	%r8, %rcx
-	jbe	.LBB98_14
-# %bb.13:
-	cmpq	%rsi, %r9
-	ja	.LBB98_4
-.LBB98_14:
-	movl	%edi, %r10d
-	xorl	$4, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r8), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	(%rax,%rdx), %r8
-	addq	$480, %r8                       # imm = 0x1E0
-	cmpq	%r9, %rcx
-	jbe	.LBB98_16
-# %bb.15:
-	cmpq	%rsi, %r8
-	ja	.LBB98_4
-.LBB98_16:
-	movl	%edi, %r10d
-	xorl	$5, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r9), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	(%rax,%rdx), %r9
-	addq	$576, %r9                       # imm = 0x240
-	cmpq	%r8, %rcx
-	jbe	.LBB98_18
-# %bb.17:
-	cmpq	%rsi, %r9
-	ja	.LBB98_4
-.LBB98_18:
-	movl	%edi, %r10d
-	xorl	$6, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r8), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	(%rax,%rdx), %r8
-	addq	$672, %r8                       # imm = 0x2A0
-	cmpq	%r9, %rcx
-	jbe	.LBB98_20
-# %bb.19:
-	cmpq	%rsi, %r8
-	ja	.LBB98_4
-.LBB98_20:
-	movl	%edi, %r10d
-	xorl	$7, %r10d
-	decq	%r10
-	sarq	$63, %r10
-	#APP
-	#NO_APP
-	movd	%r10d, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	movdqa	64(%r9), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	movdqa	%xmm1, 64(%rsp)
-	pand	80(%r9), %xmm0
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	cmpq	%r8, %rcx
-	jbe	.LBB98_22
-# %bb.21:
-	addq	%rdx, %rax
-	addq	$768, %rax                      # imm = 0x300
-	cmpq	%rsi, %rax
-	ja	.LBB98_4
-.LBB98_22:
-	leaq	32(%rsp), %r14
-	xorl	$8, %edi
-	decq	%rdi
-	sarq	$63, %rdi
-	#APP
-	#NO_APP
-	movd	%edi, %xmm0
-	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
-	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
-	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	(%rsp), %xmm1
-	movabsq	$2476979795053773, %r13         # imm = 0x8CCCCCCCCCCCD
-	movdqa	%xmm1, (%rsp)
-	movdqa	16(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	16(%rsp), %xmm1
-	movdqa	%xmm1, 16(%rsp)
-	movdqa	32(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	32(%rsp), %xmm1
-	movdqa	%xmm1, 32(%rsp)
-	movdqa	48(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	48(%rsp), %xmm1
-	movdqa	%xmm1, 48(%rsp)
-	leaq	64(%rsp), %r15
-	movdqa	64(%r8), %xmm1
-	pand	%xmm0, %xmm1
-	pxor	64(%rsp), %xmm1
-	pand	80(%r8), %xmm0
-	movdqa	%xmm1, 64(%rsp)
-	pxor	80(%rsp), %xmm0
-	movdqa	%xmm0, 80(%rsp)
-	leaq	192(%rsp), %rdi
-	callq	fe_frombytes_strict
-	leaq	144(%rsp), %rdi
-	movq	%r14, %rsi
-	callq	fe_frombytes_strict
-	leaq	104(%rsp), %rdi
-	movq	%r15, %rsi
-	callq	fe_frombytes_strict
-	movq	224(%rsp), %rax
-	movq	%rax, 32(%rbx)
-	movaps	192(%rsp), %xmm0
-	movaps	208(%rsp), %xmm1
-	movups	%xmm1, 16(%rbx)
-	movups	%xmm0, (%rbx)
-	movq	176(%rsp), %rax
-	movq	%rax, 72(%rbx)
-	movaps	144(%rsp), %xmm0
-	movaps	160(%rsp), %xmm1
-	movups	%xmm1, 56(%rbx)
-	movups	%xmm0, 40(%rbx)
-	movq	136(%rsp), %rax
-	movq	%rax, 112(%rbx)
-	movups	104(%rsp), %xmm0
-	movups	120(%rsp), %xmm1
-	movups	%xmm1, 96(%rbx)
-	movups	%xmm0, 80(%rbx)
-	movq	104(%rsp), %rax
-	cmpq	%r13, %rax
-	jae	.LBB98_23
-# %bb.5:
-	movq	112(%rsp), %r8
-	cmpq	%r13, %r8
-	jae	.LBB98_23
-# %bb.6:
-	movq	120(%rsp), %rsi
-	cmpq	%r13, %rsi
-	jae	.LBB98_23
-# %bb.7:
-	movq	128(%rsp), %r9
-	cmpq	%r13, %r9
-	jae	.LBB98_23
-# %bb.8:
-	movq	136(%rsp), %rdi
-	cmpq	%r13, %rdi
-	jae	.LBB98_23
-# %bb.9:
-	movdqa	160(%rsp), %xmm5
-	movq	176(%rsp), %rdx
-	movdqa	192(%rsp), %xmm4
-	movdqa	208(%rsp), %xmm3
-	movq	224(%rsp), %rcx
-	movq	%r8, %xmm0
-	movq	%rax, %xmm1
-	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
-	movdqa	.LCPI98_0(%rip), %xmm0          # xmm0 = [4503599627370458,4503599627370494]
-	psubq	%xmm1, %xmm0
-	movq	%r9, %xmm1
-	movq	%rsi, %xmm2
-	punpcklqdq	%xmm1, %xmm2            # xmm2 = xmm2[0],xmm1[0]
-	movdqa	.LCPI98_1(%rip), %xmm1          # xmm1 = [4503599627370494,4503599627370494]
-	psubq	%xmm2, %xmm1
-	movabsq	$4503599627370494, %rax         # imm = 0xFFFFFFFFFFFFE
-	subq	%rdi, %rax
-	movq	%r12, %xmm2
-	pshufd	$68, %xmm2, %xmm2               # xmm2 = xmm2[0,1,0,1]
-	movdqu	(%rbx), %xmm6
-	movdqu	16(%rbx), %xmm7
-	movdqa	%xmm2, %xmm8
-	pandn	%xmm6, %xmm8
-	movdqa	144(%rsp), %xmm6
-	pand	%xmm2, %xmm6
-	por	%xmm8, %xmm6
-	movdqu	%xmm6, (%rbx)
-	movdqa	%xmm2, %xmm6
-	pandn	%xmm7, %xmm6
-	pand	%xmm2, %xmm5
-	por	%xmm6, %xmm5
-	movdqu	%xmm5, 16(%rbx)
-	movq	32(%rbx), %rsi
-	xorq	%rsi, %rdx
-	andq	%r12, %rdx
-	xorq	%rsi, %rdx
-	movq	%rdx, 32(%rbx)
-	movdqu	40(%rbx), %xmm5
-	movdqa	%xmm2, %xmm6
-	pandn	%xmm5, %xmm6
-	pand	%xmm2, %xmm4
-	por	%xmm6, %xmm4
-	movdqu	%xmm4, 40(%rbx)
-	movdqu	56(%rbx), %xmm4
-	movdqa	%xmm2, %xmm5
-	pandn	%xmm4, %xmm5
-	pand	%xmm2, %xmm3
-	por	%xmm5, %xmm3
-	movdqu	%xmm3, 56(%rbx)
-	movq	72(%rbx), %rdx
-	xorq	%rdx, %rcx
-	andq	%r12, %rcx
-	xorq	%rdx, %rcx
-	movq	%rcx, 72(%rbx)
-	movdqu	80(%rbx), %xmm3
-	movdqa	%xmm2, %xmm4
-	pandn	%xmm3, %xmm4
-	pand	%xmm2, %xmm0
-	por	%xmm4, %xmm0
-	movdqu	%xmm0, 80(%rbx)
-	movdqu	96(%rbx), %xmm0
-	pand	%xmm2, %xmm1
-	pandn	%xmm0, %xmm2
-	por	%xmm1, %xmm2
-	movdqu	%xmm2, 96(%rbx)
-	movq	112(%rbx), %rcx
+	andl	$63, %r10d
+	shlq	$45, %r10
+	orq	%rsi, %r10
+	movzbl	-54(%rsp), %esi
+	shlq	$29, %rsi
+	orq	%rsi, %r10
+	movzbl	-55(%rsp), %esi
+	shlq	$21, %rsi
+	orq	%rsi, %r10
+	movzbl	-56(%rsp), %esi
+	shlq	$13, %rsi
+	orq	%rsi, %r10
+	movzbl	-57(%rsp), %esi
+	shlq	$5, %rsi
+	orq	%rsi, %r10
+	shrq	$3, %rcx
+	orq	%rcx, %r10
+	movzbl	-49(%rsp), %ecx
+	shlq	$18, %rcx
+	movl	-48(%rsp), %edx
+	movl	%edx, %esi
+	andl	$33554431, %esi                 # imm = 0x1FFFFFF
+	shlq	$26, %rsi
+	orq	%rcx, %rsi
+	movzbl	-50(%rsp), %ecx
+	shlq	$10, %rcx
+	orq	%rcx, %rsi
+	movzbl	-51(%rsp), %ecx
+	leaq	(%rsi,%rcx,4), %rax
+	shrq	$6, %rdi
+	orq	%rdi, %rax
+	movq	%rax, -16(%rsp)                 # 8-byte Spill
+	movl	-42(%rsp), %r15d
+	movq	%r15, %rcx
+	shlq	$23, %rcx
+	andq	%r14, %rcx
+	movzbl	-43(%rsp), %edi
+	shlq	$15, %rdi
+	orq	%rdi, %rcx
+	movzbl	-44(%rsp), %edi
+	shlq	$7, %rdi
+	orq	%rdi, %rcx
+	shrq	$25, %rdx
+	orq	%rdx, %rcx
+	shrq	$28, %r15
+	orq	%rbp, %r15
+	movq	%r11, %rbp
+	xorq	%r9, %rbp
+	movq	32(%rsp), %rsi                  # 8-byte Reload
+	andq	%rsi, %rbp
+	xorq	%rbp, %r9
+	movq	24(%rsp), %r11                  # 8-byte Reload
+	movq	%r9, (%r11)
+	movq	%r8, %rdi
+	xorq	%rbx, %rdi
+	andq	%rsi, %rdi
+	xorq	%rdi, %r8
+	movq	%r8, 8(%r11)
+	movq	16(%rsp), %r8                   # 8-byte Reload
+	movq	%r8, %rdx
+	xorq	-32(%rsp), %rdx                 # 8-byte Folded Reload
+	andq	%rsi, %rdx
+	xorq	%rdx, %r8
+	movq	%r8, 16(%r11)
+	movq	(%rsp), %rax                    # 8-byte Reload
+	movq	%rax, %r8
+	xorq	%r12, %r8
+	andq	%rsi, %r8
+	xorq	%r8, %rax
+	movq	%rax, 24(%r11)
+	movq	8(%rsp), %rax                   # 8-byte Reload
+	movq	%rax, %r9
+	movq	-8(%rsp), %r14                  # 8-byte Reload
+	xorq	%r14, %r9
+	andq	%rsi, %r9
+	xorq	%r9, %rax
+	movq	%rax, 32(%r11)
+	xorq	-24(%rsp), %rbp                 # 8-byte Folded Reload
+	movq	%rbp, 40(%r11)
+	xorq	%rbx, %rdi
+	movq	%rdi, 48(%r11)
+	xorq	-32(%rsp), %rdx                 # 8-byte Folded Reload
+	movq	%rdx, 56(%r11)
+	xorq	%r12, %r8
+	movq	%r8, 64(%r11)
+	xorq	%r14, %r9
+	movabsq	$4503599627370494, %rdi         # imm = 0xFFFFFFFFFFFFE
+	movq	%r9, 72(%r11)
+	movq	%rdi, %rdx
+	subq	%r13, %rdx
+	addq	$-36, %rdx
+	xorq	%r13, %rdx
+	andq	%rsi, %rdx
+	xorq	%r13, %rdx
+	movq	%rdx, 80(%r11)
+	movq	%rdi, %rdx
+	subq	%r10, %rdx
+	xorq	%r10, %rdx
+	andq	%rsi, %rdx
+	xorq	%r10, %rdx
+	movq	%rdx, 88(%r11)
+	movq	%rdi, %rax
+	movq	-16(%rsp), %rdx                 # 8-byte Reload
+	subq	%rdx, %rax
+	xorq	%rdx, %rax
+	andq	%rsi, %rax
+	xorq	%rdx, %rax
+	movq	%rax, 96(%r11)
+	movq	%rdi, %rax
+	subq	%rcx, %rax
 	xorq	%rcx, %rax
-	andq	%r12, %rax
+	andq	%rsi, %rax
 	xorq	%rcx, %rax
-	movq	%rax, 112(%rbx)
-	addq	$240, %rsp
+	movq	%rax, 104(%r11)
+	subq	%r15, %rdi
+	xorq	%r15, %rdi
+	andq	%rsi, %rdi
+	xorq	%r15, %rdi
+	movq	%rdi, 112(%r11)
+	addq	$40, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
 	popq	%r14
 	popq	%r15
+	popq	%rbp
 	retq
-.LBB98_4:
-	leaq	.L.str.69(%rip), %rdi
-	leaq	.L.str.70(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.constant_time_conditional_memxor(%rip), %rcx
-	movl	$534, %edx                      # imm = 0x216
-	callq	__assert_fail@PLT
-.LBB98_23:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_neg(%rip), %rcx
-	movl	$292, %edx                      # imm = 0x124
-	callq	__assert_fail@PLT
-.Lfunc_end98:
-	.size	table_select, .Lfunc_end98-table_select
+.Lfunc_end94:
+	.size	table_select, .Lfunc_end94-table_select
                                         # -- End function
-	.p2align	4, 0x90                         # -- Begin function ge_p2_dbl
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function ge_p2_dbl
+.LCPI95_0:
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.quad	2251799813685247                # 0x7ffffffffffff
+.LCPI95_1:
+	.quad	4503599627370494                # 0xffffffffffffe
+	.quad	4503599627370494                # 0xffffffffffffe
+	.text
+	.p2align	4, 0x90
 	.type	ge_p2_dbl,@function
 ge_p2_dbl:                              # @ge_p2_dbl
 # %bb.0:
@@ -7828,297 +9879,737 @@ ge_p2_dbl:                              # @ge_p2_dbl
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$280, %rsp                      # imm = 0x118
-	movq	%rsi, %r14
-	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %r12         # imm = 0x8CCCCCCCCCCCD
-	leaq	240(%rsp), %rdi
-	callq	fe_sq_tt
-	leaq	40(%r14), %r15
-	leaq	200(%rsp), %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	leaq	80(%r14), %rsi
-	leaq	160(%rsp), %rdi
-	callq	fe_sq_tt
-	movq	160(%rsp), %rax
-	movq	%rax, 112(%rsp)                 # 8-byte Spill
-	cmpq	%r12, %rax
-	jae	.LBB99_21
-# %bb.1:
-	movq	%r12, %rdx
-	movq	168(%rsp), %rbp
-	cmpq	%r12, %rbp
-	jae	.LBB99_21
-# %bb.2:
-	movq	176(%rsp), %rcx
+	subq	$168, %rsp
+	movq	%rsi, %r15
+	movq	32(%rsi), %rcx
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rax
+	imulq	$38, %rcx, %r8
+	movq	%rcx, %r9
+	movq	24(%rsi), %r11
+	leaq	(%r11,%r11,8), %rcx
+	leaq	(%r11,%rcx,2), %rcx
+	imulq	$38, %r11, %r10
+	mulq	%r9
+	movq	%r9, %rsi
+	movq	%r9, 152(%rsp)                  # 8-byte Spill
+	movq	%rdx, -56(%rsp)                 # 8-byte Spill
+	movq	%rax, -64(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r8
+	movq	%rdx, -80(%rsp)                 # 8-byte Spill
+	movq	%rax, -120(%rsp)                # 8-byte Spill
 	movq	%rcx, %rax
-	movq	%rcx, 104(%rsp)                 # 8-byte Spill
-	cmpq	%rdx, %rcx
-	jae	.LBB99_21
-# %bb.3:
-	movq	184(%rsp), %rcx
-	movq	%rcx, %rax
-	movq	%rcx, 96(%rsp)                  # 8-byte Spill
-	cmpq	%rdx, %rcx
-	jae	.LBB99_21
-# %bb.4:
-	movq	192(%rsp), %rcx
-	movq	%rcx, %rax
-	movq	%rcx, 88(%rsp)                  # 8-byte Spill
-	cmpq	%rdx, %rcx
-	jae	.LBB99_21
-# %bb.5:
-	leaq	40(%rbx), %r12
-	movq	%r12, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_add
-	leaq	120(%rsp), %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tl
-	movabsq	$2476979795053773, %rdi         # imm = 0x8CCCCCCCCCCCD
-	movq	200(%rsp), %r9
-	cmpq	%rdi, %r9
-	jae	.LBB99_21
-# %bb.6:
-	movq	208(%rsp), %rsi
-	cmpq	%rdi, %rsi
-	jae	.LBB99_21
-# %bb.7:
-	movq	216(%rsp), %rax
-	cmpq	%rdi, %rax
-	jae	.LBB99_21
-# %bb.8:
-	movq	224(%rsp), %r14
-	cmpq	%rdi, %r14
-	jae	.LBB99_21
-# %bb.9:
-	movq	232(%rsp), %r13
-	cmpq	%rdi, %r13
-	jae	.LBB99_21
-# %bb.10:
-	movq	%rbp, 80(%rsp)                  # 8-byte Spill
-	movq	240(%rsp), %rdx
-	cmpq	%rdi, %rdx
-	jae	.LBB99_22
-# %bb.11:
-	movq	248(%rsp), %rcx
-	cmpq	%rdi, %rcx
-	jae	.LBB99_22
-# %bb.12:
-	movq	256(%rsp), %r8
-	cmpq	%rdi, %r8
-	jae	.LBB99_22
-# %bb.13:
-	movq	264(%rsp), %r12
-	cmpq	%rdi, %r12
-	jae	.LBB99_22
-# %bb.14:
-	movq	272(%rsp), %r15
-	cmpq	%rdi, %r15
-	jae	.LBB99_22
-# %bb.15:
-	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
-	movq	%r9, %rdi
-	addq	%rdx, %r9
-	addq	%rbp, %rdi
-	subq	%rdx, %rdi
-	leaq	(%rcx,%rsi), %r10
-	addq	%rbp, %rsi
-	subq	%rcx, %rsi
-	leaq	(%r8,%rax), %r11
-	addq	%rbp, %rax
-	subq	%r8, %rax
-	leaq	(%r12,%r14), %r8
-	addq	%rbp, %r14
-	subq	%r12, %r14
-	leaq	(%r15,%r13), %rcx
-	movq	%r9, 40(%rbx)
-	movq	%r10, 48(%rbx)
-	movq	%r11, 56(%rbx)
-	movq	%r8, %rdx
-	movq	%r8, 64(%rbx)
-	movq	%rcx, 72(%rbx)
-	addq	$-36, %rdi
-	addq	%rbp, %r13
-	subq	%r15, %r13
-	movq	%rdi, 56(%rsp)                  # 8-byte Spill
-	movq	%rdi, 80(%rbx)
-	movabsq	$2476979795053773, %rdi         # imm = 0x8CCCCCCCCCCCD
-	movq	%rsi, 88(%rbx)
-	movq	%rax, 40(%rsp)                  # 8-byte Spill
-	movq	%rax, 96(%rbx)
-	movq	%r14, 72(%rsp)                  # 8-byte Spill
-	movq	%r14, 104(%rbx)
-	movq	%r13, 64(%rsp)                  # 8-byte Spill
-	movq	%r13, 112(%rbx)
-	movq	120(%rsp), %r8
-	movq	%r8, 48(%rsp)                   # 8-byte Spill
-	cmpq	%rdi, %r8
-	jae	.LBB99_23
-# %bb.16:
-	movq	128(%rsp), %r8
-	movq	%r8, 32(%rsp)                   # 8-byte Spill
-	cmpq	%rdi, %r8
-	jae	.LBB99_23
-# %bb.17:
-	movq	136(%rsp), %r8
-	movq	%r8, 24(%rsp)                   # 8-byte Spill
-	cmpq	%rdi, %r8
-	jae	.LBB99_23
-# %bb.18:
-	movq	144(%rsp), %r8
-	movq	%r8, 16(%rsp)                   # 8-byte Spill
-	cmpq	%rdi, %r8
-	jae	.LBB99_23
-# %bb.19:
-	movq	152(%rsp), %r8
-	movq	%r8, 8(%rsp)                    # 8-byte Spill
-	cmpq	%rdi, %r8
-	jae	.LBB99_23
-# %bb.20:
-	movq	%r9, %r8
-	shrq	$51, %r8
-	addq	%r8, %r10
-	movq	%r10, %r8
-	shrq	$51, %r8
-	addq	%r8, %r11
-	movq	%r11, %r8
-	shrq	$51, %r8
-	addq	%r8, %rdx
-	movq	%rdx, %r8
-	shrq	$51, %r8
-	addq	%r8, %rcx
-	movq	%rcx, %rax
-	shrq	$51, %rcx
-	leaq	(%rcx,%rcx,8), %r8
-	leaq	(%rcx,%r8,2), %rcx
-	movabsq	$2251799813685247, %r15         # imm = 0x7FFFFFFFFFFFF
-	andq	%r15, %r9
-	addq	%rcx, %r9
-	movq	%r9, %rcx
-	shrq	$51, %rcx
-	andq	%r15, %r10
-	addq	%rcx, %r10
-	movq	%r10, %rcx
-	shrq	$51, %rcx
-	andq	%r15, %r11
-	addq	%rcx, %r11
-	movq	112(%rsp), %rdi                 # 8-byte Reload
-	movq	%rdi, %rcx
-	shrq	$50, %rcx
-	movq	80(%rsp), %r8                   # 8-byte Reload
-	leaq	(%rcx,%r8,2), %r12
-	movq	%r12, %rcx
-	shrq	$51, %rcx
-	movq	104(%rsp), %r8                  # 8-byte Reload
-	leaq	(%rcx,%r8,2), %rbp
-	movq	%rbp, %rcx
-	shrq	$51, %rcx
-	movq	96(%rsp), %r8                   # 8-byte Reload
-	leaq	(%rcx,%r8,2), %r8
-	movq	%r8, %rcx
-	shrq	$51, %rcx
-	movq	88(%rsp), %r14                  # 8-byte Reload
-	leaq	(%rcx,%r14,2), %rcx
-	movq	%rcx, %r13
-	shrq	$51, %rcx
-	leaq	(%rcx,%rcx,8), %r14
-	leaq	(%rcx,%r14,2), %r14
-	addq	%rdi, %rdi
-	leaq	-1(%r15), %rcx
-	andq	%rdi, %rcx
-	addq	%r14, %rcx
-	movq	%rcx, %r14
-	shrq	$51, %r14
-	andq	%r15, %r12
-	addq	%r14, %r12
-	andq	%r15, %r9
-	negq	%r9
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
+	mulq	%r11
+	movq	%r11, 80(%rsp)                  # 8-byte Spill
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	16(%r15), %rbx
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rdx, %rcx
+	movq	%rax, %r9
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, -96(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rbx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, -128(%rsp)                # 8-byte Spill
+	movq	%rdx, -72(%rsp)                 # 8-byte Spill
+	movq	8(%r15), %r12
+	movq	%r12, %rax
+	mulq	%r8
+	movq	%rax, %r8
+	movq	%rdx, %r14
+	leaq	(%r11,%r11), %r13
+	movq	%r12, %rax
+	mulq	%r13
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	leaq	(%rbx,%rbx), %rbp
+	movq	%r12, %rax
+	mulq	%rbp
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r12, %rax
+	mulq	%r12
+	movq	%r12, 144(%rsp)                 # 8-byte Spill
+	movq	%rax, %r11
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	leaq	(%rsi,%rsi), %rdx
+	movq	(%r15), %rsi
+	movq	%rsi, 136(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rdx
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	movq	%rax, -104(%rsp)                # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r13
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	movq	%rax, %r13
+	movq	%rsi, %rax
+	mulq	%rbp
+	movq	%rax, -88(%rsp)                 # 8-byte Spill
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	leaq	(%r12,%r12), %rdx
+	movq	%rsi, %rax
+	mulq	%rdx
+	movq	%rdx, %rbp
+	movq	%rax, 160(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rsi
+	addq	-96(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r8
+	adcq	%rdx, %r14
+	shldq	$13, %r8, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r8
+	movq	48(%rsp), %rsi                  # 8-byte Reload
+	addq	-128(%rsp), %rsi                # 8-byte Folded Reload
+	adcq	-72(%rsp), %r10                 # 8-byte Folded Reload
+	addq	-104(%rsp), %rsi                # 8-byte Folded Reload
+	adcq	32(%rsp), %r10                  # 8-byte Folded Reload
+	addq	-64(%rsp), %rbx                 # 8-byte Folded Reload
+	movq	104(%rsp), %r12                 # 8-byte Reload
+	adcq	-56(%rsp), %r12                 # 8-byte Folded Reload
+	addq	%r13, %rbx
+	adcq	40(%rsp), %r12                  # 8-byte Folded Reload
+	addq	-120(%rsp), %r11                # 8-byte Folded Reload
+	movq	112(%rsp), %rax                 # 8-byte Reload
+	adcq	-80(%rsp), %rax                 # 8-byte Folded Reload
+	addq	-88(%rsp), %r11                 # 8-byte Folded Reload
+	adcq	64(%rsp), %rax                  # 8-byte Folded Reload
+	addq	88(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	96(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	160(%rsp), %r9                  # 8-byte Folded Reload
+	adcq	%rbp, %rcx
 	addq	%r14, %r9
-	addq	$-36, %r9
-	addq	48(%rsp), %r9                   # 8-byte Folded Reload
-	andq	%r15, %r10
-	movq	32(%rsp), %rdi                  # 8-byte Reload
-	addq	%r14, %rdi
-	subq	%r10, %rdi
-	movq	24(%rsp), %r10                  # 8-byte Reload
-	addq	%r14, %r10
-	subq	%r11, %r10
-	andq	%r15, %rdx
-	movq	16(%rsp), %r11                  # 8-byte Reload
-	addq	%r14, %r11
-	subq	%rdx, %r11
-	andq	%r15, %rax
-	movq	8(%rsp), %rdx                   # 8-byte Reload
-	addq	%r14, %rdx
-	subq	%rax, %rdx
-	movq	%r9, (%rbx)
-	movq	%rdi, 8(%rbx)
-	movq	%r10, 16(%rbx)
-	movq	%r11, 24(%rbx)
-	movq	%rdx, 32(%rbx)
-	movq	56(%rsp), %rdi                  # 8-byte Reload
-	movq	%rdi, %rdx
-	shrq	$51, %rdx
-	addq	%rdx, %rsi
-	movq	%rsi, %rdx
-	shrq	$51, %rdx
-	movq	40(%rsp), %rax                  # 8-byte Reload
-	addq	%rdx, %rax
+	adcq	$0, %rcx
+	shldq	$13, %r9, %rcx
+	andq	%rdx, %r9
+	addq	%r11, %rcx
+	adcq	$0, %rax
+	shldq	$13, %rcx, %rax
+	andq	%rdx, %rcx
+	addq	%rbx, %rax
+	movq	%r12, %rbx
+	adcq	$0, %rbx
+	shldq	$13, %rax, %rbx
+	andq	%rdx, %rax
+	movq	%rdx, %r11
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	addq	%rsi, %rbx
+	adcq	$0, %r10
+	shldq	$13, %rbx, %r10
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %rax
+	addq	%r8, %rax
+	movq	%rax, -56(%rsp)                 # 8-byte Spill
+	shrq	$51, %rax
+	addq	%r9, %rax
+	movq	%rax, -64(%rsp)                 # 8-byte Spill
 	movq	%rax, %rdx
 	shrq	$51, %rdx
-	movq	72(%rsp), %r10                  # 8-byte Reload
-	addq	%rdx, %r10
-	movq	%r10, %rdx
+	addq	%rcx, %rdx
+	movq	%rdx, 160(%rsp)                 # 8-byte Spill
+	movq	72(%r15), %rcx
+	movq	%rcx, -120(%rsp)                # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rax
+	mulq	%rcx
+	movq	%rax, -96(%rsp)                 # 8-byte Spill
+	movq	%rdx, -88(%rsp)                 # 8-byte Spill
+	imulq	$38, %rcx, %r8
+	movq	64(%r15), %rcx
+	movq	%rcx, %rax
+	mulq	%r8
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rax
+	mulq	%rcx
+	movq	%rcx, %r9
+	movq	%rax, -128(%rsp)                # 8-byte Spill
+	movq	%rdx, -72(%rsp)                 # 8-byte Spill
+	movq	56(%r15), %rsi
+	movq	%rsi, %rax
+	mulq	%r8
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	andq	%r11, %rbx
+	movq	%rbx, 104(%rsp)                 # 8-byte Spill
+	imulq	$38, %r9, %rdx
+	movq	%r9, 48(%rsp)                   # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, -8(%rsp)                  # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rsi
+	movq	%rsi, 40(%rsp)                  # 8-byte Spill
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, -104(%rsp)                # 8-byte Spill
+	movq	48(%r15), %r11
+	movq	%r15, %rbx
+	movq	%r11, %rax
+	mulq	%r8
+	movq	%rax, %r8
+	movq	%rdx, %r13
+	addq	%r9, %r9
+	movq	%r11, %rax
+	mulq	%r9
+	movq	%rax, -16(%rsp)                 # 8-byte Spill
+	movq	%rdx, %r10
+	leaq	(%rsi,%rsi), %r12
+	movq	%r11, %rax
+	mulq	%r12
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%r11, 32(%rsp)                  # 8-byte Spill
+	movq	%rax, %r15
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	-120(%rsp), %rax                # 8-byte Reload
+	leaq	(%rax,%rax), %rdx
+	movq	40(%rbx), %r14
+	movq	%r14, -80(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%rdx
+	movq	%rdx, -40(%rsp)                 # 8-byte Spill
+	movq	%rax, -48(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rdx, -32(%rsp)                 # 8-byte Spill
+	movq	%rax, -112(%rsp)                # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rax, -24(%rsp)                 # 8-byte Spill
+	movq	%rdx, (%rsp)                    # 8-byte Spill
+	movabsq	$2251799813685247, %r9          # imm = 0x7FFFFFFFFFFFF
+	andq	%r9, -56(%rsp)                  # 8-byte Folded Spill
+	leaq	(%r11,%r11), %rdx
+	movq	%r14, %rax
+	mulq	%rdx
+	movq	%rdx, %r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r14
+	andq	%r9, -64(%rsp)                  # 8-byte Folded Spill
+	addq	-8(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	8(%rsp), %r13                   # 8-byte Folded Reload
+	addq	%rax, %r8
+	adcq	%rdx, %r13
+	shldq	$13, %r8, %r13
+	andq	%r9, %r8
+	movq	-16(%rsp), %rdx                 # 8-byte Reload
+	addq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	-104(%rsp), %r10                # 8-byte Folded Reload
+	addq	-48(%rsp), %rdx                 # 8-byte Folded Reload
+	adcq	-40(%rsp), %r10                 # 8-byte Folded Reload
+	addq	-96(%rsp), %rsi                 # 8-byte Folded Reload
+	movq	88(%rsp), %r11                  # 8-byte Reload
+	adcq	-88(%rsp), %r11                 # 8-byte Folded Reload
+	addq	-112(%rsp), %rsi                # 8-byte Folded Reload
+	adcq	-32(%rsp), %r11                 # 8-byte Folded Reload
+	addq	56(%rsp), %r15                  # 8-byte Folded Reload
+	movq	96(%rsp), %rax                  # 8-byte Reload
+	adcq	64(%rsp), %rax                  # 8-byte Folded Reload
+	addq	-24(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	(%rsp), %rax                    # 8-byte Folded Reload
+	addq	-128(%rsp), %rbp                # 8-byte Folded Reload
+	adcq	-72(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	16(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	%r12, %rcx
+	addq	%r13, %rbp
+	adcq	$0, %rcx
+	shldq	$13, %rbp, %rcx
+	andq	%r9, %rbp
+	addq	%r15, %rcx
+	adcq	$0, %rax
+	shldq	$13, %rcx, %rax
+	andq	%r9, %rcx
+	addq	%rsi, %rax
+	movq	%r11, %rsi
+	adcq	$0, %rsi
+	shldq	$13, %rax, %rsi
+	andq	%r9, %rax
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	addq	%rdx, %rsi
+	adcq	$0, %r10
+	shldq	$13, %rsi, %r10
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %rdx
+	addq	%r8, %rdx
+	movq	%rdx, %rax
+	movq	%rdx, %r8
+	shrq	$51, %rax
+	addq	%rbp, %rax
+	movq	%rax, -72(%rsp)                 # 8-byte Spill
+	movq	%rax, %rdx
 	shrq	$51, %rdx
-	movq	64(%rsp), %r11                  # 8-byte Reload
-	addq	%rdx, %r11
-	movq	%r11, %rdx
+	addq	%rcx, %rdx
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	andq	%r9, %rsi
+	movq	%rsi, 88(%rsp)                  # 8-byte Spill
+	andq	%r9, %r8
+	movq	%r8, 56(%rsp)                   # 8-byte Spill
+	movq	%rbx, %rsi
+	movq	112(%rbx), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	mulq	%rbx
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	104(%rsi), %r10
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %rcx
+	imulq	$38, %rbx, %r14
+	movq	%r10, %rax
+	mulq	%r14
+	movq	%rdx, -96(%rsp)                 # 8-byte Spill
+	movq	%rax, -104(%rsp)                # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, -88(%rsp)                 # 8-byte Spill
+	movq	%rdx, -128(%rsp)                # 8-byte Spill
+	movq	96(%rsi), %r11
+	movq	%r11, %rax
+	mulq	%r14
+	movq	%rax, %r8
+	movq	%rdx, %rcx
+	imulq	$38, %r10, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, -24(%rsp)                 # 8-byte Spill
+	movq	%rdx, -16(%rsp)                 # 8-byte Spill
+	addq	%r10, %r10
+	movq	%r10, -112(%rsp)                # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, (%rsp)                    # 8-byte Spill
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	88(%rsi), %r9
+	movq	%r9, %rax
+	mulq	%r14
+	movq	%rax, %r14
+	movq	%rdx, %r15
+	leaq	(%r11,%r11), %r13
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %r11
+	movq	%rax, -32(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rdx, %rbp
+	movq	%rax, -8(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, %r12
+	movq	%rdx, %r10
+	addq	%rbx, %rbx
+	movq	80(%rsi), %rsi
+	movq	%rsi, %rax
+	mulq	%rbx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	-112(%rsp)                      # 8-byte Folded Reload
+	movq	%rax, -48(%rsp)                 # 8-byte Spill
+	movq	%rdx, -40(%rsp)                 # 8-byte Spill
+	addq	%r9, %r9
+	movq	%rsi, %rax
+	mulq	%r13
+	movq	%rdx, %r13
+	movq	%rax, -112(%rsp)                # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r9
+	movq	%rdx, %r9
+	movq	%rax, %rbx
+	movq	%rsi, %rax
+	mulq	%rsi
+	movabsq	$2251799813685247, %rsi         # imm = 0x7FFFFFFFFFFFF
+	andq	%rsi, -72(%rsp)                 # 8-byte Folded Spill
+	addq	-24(%rsp), %r14                 # 8-byte Folded Reload
+	adcq	-16(%rsp), %r15                 # 8-byte Folded Reload
+	addq	%rax, %r14
+	adcq	%rdx, %r15
+	shldq	$13, %r14, %r15
+	andq	%rsi, %r14
+	movq	%rsi, %rax
+	movq	-32(%rsp), %rdx                 # 8-byte Reload
+	addq	(%rsp), %rdx                    # 8-byte Folded Reload
+	adcq	8(%rsp), %r11                   # 8-byte Folded Reload
+	addq	120(%rsp), %rdx                 # 8-byte Folded Reload
+	adcq	128(%rsp), %r11                 # 8-byte Folded Reload
+	movq	-8(%rsp), %rsi                  # 8-byte Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	-48(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	-40(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	-104(%rsp), %r12                # 8-byte Folded Reload
+	adcq	-96(%rsp), %r10                 # 8-byte Folded Reload
+	addq	-112(%rsp), %r12                # 8-byte Folded Reload
+	adcq	%r13, %r10
+	addq	-88(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	-128(%rsp), %rcx                # 8-byte Folded Reload
+	addq	%rbx, %r8
+	adcq	%r9, %rcx
+	addq	%r15, %r8
+	adcq	$0, %rcx
+	shldq	$13, %r8, %rcx
+	movq	%rax, %r15
+	andq	%rax, %r8
+	addq	%r12, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rax, %rcx
+	addq	%rsi, %r10
+	adcq	$0, %rbp
+	shldq	$13, %r10, %rbp
+	addq	%rdx, %rbp
+	adcq	$0, %r11
+	shldq	$13, %rbp, %r11
+	leaq	(%r11,%r11,8), %rax
+	leaq	(%r11,%rax,2), %rax
+	addq	%r14, %rax
+	movq	%rax, %rsi
+	shrq	$51, %rsi
+	addq	%r8, %rsi
+	movq	%rsi, %rdx
+	movq	%rsi, -88(%rsp)                 # 8-byte Spill
+	shrq	$51, %rdx
+	addq	%rcx, %rdx
+	andq	%r15, %r10
+	leaq	(%rdx,%rdx), %r8
+	shrq	$50, %rdx
+	leaq	(%rdx,%r10,2), %rdx
+	andq	%r15, %rbp
+	movq	%rdx, %rcx
+	movq	%rdx, %r9
+	shrq	$51, %rcx
+	leaq	(%rcx,%rbp,2), %rcx
+	movq	%rcx, -128(%rsp)                # 8-byte Spill
+	shrq	$51, %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %r10
+	leaq	(%rax,%rax), %rcx
+	leaq	-1(%r15), %rdx
+	andq	%rdx, %rcx
+	addq	%rcx, %r10
+	shrq	$50, %rax
+	andl	$1, %eax
+	leaq	(%rsi,%rsi), %rcx
+	andq	%rdx, %rcx
+	orq	%rax, %rcx
+	movq	%r10, %rax
+	shrq	$51, %rax
+	addq	%rax, %rcx
+	andq	%rdx, %r8
+	movq	%r8, -96(%rsp)                  # 8-byte Spill
+	movq	-80(%rsp), %rax                 # 8-byte Reload
+	addq	136(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, -80(%rsp)                 # 8-byte Spill
+	movq	32(%rsp), %r14                  # 8-byte Reload
+	addq	144(%rsp), %r14                 # 8-byte Folded Reload
+	movq	40(%rsp), %rbx                  # 8-byte Reload
+	addq	72(%rsp), %rbx                  # 8-byte Folded Reload
+	movq	48(%rsp), %rsi                  # 8-byte Reload
+	addq	80(%rsp), %rsi                  # 8-byte Folded Reload
+	movq	-120(%rsp), %r11                # 8-byte Reload
+	addq	152(%rsp), %r11                 # 8-byte Folded Reload
+	movq	%r15, %rax
+	andq	%r15, %r10
+	movq	%r10, 48(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rdx
+	andq	%rax, %rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	shrq	$51, %rcx
+	movq	%rcx, 144(%rsp)                 # 8-byte Spill
+	andq	%rax, %r9
+	movq	%r9, 152(%rsp)                  # 8-byte Spill
+	leaq	(%r11,%r11,8), %rax
+	leaq	(%r11,%rax,2), %rax
+	leaq	(%rsi,%rsi,8), %rcx
+	leaq	(%rsi,%rcx,2), %rcx
+	mulq	%r11
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	imulq	$38, %r11, %r10
+	movq	%rsi, %rax
+	mulq	%r10
+	movq	%rdx, -104(%rsp)                # 8-byte Spill
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%rsi
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	imulq	$38, %rsi, %rcx
+	leaq	(%rsi,%rsi), %r8
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rdx, %rsi
+	movq	%rax, %rbp
+	movq	%rbx, %rax
+	mulq	%rcx
+	movq	%rdx, -24(%rsp)                 # 8-byte Spill
+	movq	%rax, -112(%rsp)                # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rax, -8(%rsp)                  # 8-byte Spill
+	movq	%rdx, (%rsp)                    # 8-byte Spill
+	leaq	(%rbx,%rbx), %r9
+	movq	%r14, %rcx
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rdx, %r15
+	movq	%rax, -120(%rsp)                # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rdx, %r13
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%r11, %r11
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rdx, %r14
+	movq	%rax, %r12
+	movq	-80(%rsp), %rbx                 # 8-byte Reload
+	movq	%rbx, %rax
+	mulq	%r11
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, %r11
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%rdx, -48(%rsp)                 # 8-byte Spill
+	leaq	(%rcx,%rcx), %r8
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rdx, -32(%rsp)                 # 8-byte Spill
+	movq	%rax, -40(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rdx, %r9
+	movq	%rax, -16(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	movabsq	$2251799813685247, %rcx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rcx, -128(%rsp)                # 8-byte Folded Spill
+	movq	-120(%rsp), %r8                 # 8-byte Reload
+	addq	-112(%rsp), %r8                 # 8-byte Folded Reload
+	adcq	-24(%rsp), %r15                 # 8-byte Folded Reload
+	addq	%rax, %r8
+	adcq	%rdx, %r15
+	shldq	$13, %r8, %r15
+	andq	%rcx, %r8
+	movq	%r8, -120(%rsp)                 # 8-byte Spill
+	movq	80(%rsp), %rax                  # 8-byte Reload
+	addq	-8(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	(%rsp), %r13                    # 8-byte Folded Reload
+	addq	%r11, %rax
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	adcq	120(%rsp), %r13                 # 8-byte Folded Reload
+	movq	72(%rsp), %rax                  # 8-byte Reload
+	addq	8(%rsp), %rax                   # 8-byte Folded Reload
+	adcq	16(%rsp), %r10                  # 8-byte Folded Reload
+	addq	128(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	adcq	-48(%rsp), %r10                 # 8-byte Folded Reload
+	addq	24(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	-104(%rsp), %r14                # 8-byte Folded Reload
+	addq	-40(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	-32(%rsp), %r14                 # 8-byte Folded Reload
+	addq	32(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	40(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	-16(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	%r9, %rsi
+	addq	%r15, %rbp
+	adcq	$0, %rsi
+	shldq	$13, %rbp, %rsi
+	andq	%rcx, %rbp
+	addq	%r12, %rsi
+	adcq	$0, %r14
+	movabsq	$4503599627370494, %rax         # imm = 0xFFFFFFFFFFFFE
+	leaq	-36(%rax), %r8
+	movq	-56(%rsp), %rcx                 # 8-byte Reload
+	subq	%rcx, %r8
+	movq	56(%rsp), %rdx                  # 8-byte Reload
+	leaq	(%rdx,%rcx), %r15
+	addq	%rdx, %r8
+	movq	%rax, %r9
+	movq	-64(%rsp), %rcx                 # 8-byte Reload
+	subq	%rcx, %r9
+	movq	-72(%rsp), %rdx                 # 8-byte Reload
+	addq	%rdx, %rcx
+	addq	%rdx, %r9
+	movq	%r9, -80(%rsp)                  # 8-byte Spill
+	movq	%rax, %r11
+	movq	160(%rsp), %rdx                 # 8-byte Reload
+	subq	%rdx, %r11
+	movq	64(%rsp), %r9                   # 8-byte Reload
+	leaq	(%r9,%rdx), %rbx
+	addq	%r9, %r11
+	movq	%r11, -56(%rsp)                 # 8-byte Spill
+	movq	%rax, %r9
+	movq	112(%rsp), %rdx                 # 8-byte Reload
+	subq	%rdx, %r9
+	movq	96(%rsp), %r11                  # 8-byte Reload
+	addq	%r11, %rdx
+	movq	%rdx, -64(%rsp)                 # 8-byte Spill
+	addq	%r11, %r9
+	movq	%r9, 112(%rsp)                  # 8-byte Spill
+	movq	%rax, %r12
+	movq	104(%rsp), %rdx                 # 8-byte Reload
+	subq	%rdx, %r12
+	movq	88(%rsp), %r11                  # 8-byte Reload
+	addq	%r11, %rdx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	addq	%r11, %r12
+	movq	%r15, 40(%rdi)
+	movq	%rcx, 48(%rdi)
+	movq	%r15, %r11
+	shrq	$51, %r11
+	addq	%rcx, %r11
+	shldq	$13, %rsi, %r14
+	movabsq	$2251799813685247, %r9          # imm = 0x7FFFFFFFFFFFF
+	andq	%r9, %rsi
+	movq	%r11, %rcx
+	shrq	$51, %rcx
+	addq	%rbx, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	andq	%r9, %r15
+	andq	%r9, %r11
+	andq	%r9, %rcx
+	addq	72(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	$0, %r10
+	movq	%rbx, 56(%rdi)
+	shldq	$13, %r14, %r10
+	addq	80(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	$0, %r13
+	shldq	$13, %r10, %r13
+	leaq	(,%r13,8), %rbx
+	addq	%r13, %rbx
+	leaq	(%r13,%rbx,2), %r13
+	addq	-120(%rsp), %r13                # 8-byte Folded Reload
+	movq	%r13, %rbx
+	shrq	$51, %rbx
+	addq	%rbp, %rbx
+	movq	%r10, %xmm1
+	movq	%r14, %xmm0
+	movq	-64(%rsp), %r9                  # 8-byte Reload
+	movq	%r9, 64(%rdi)
+	addq	%r9, %rdx
+	movq	104(%rsp), %r9                  # 8-byte Reload
+	movq	%r9, 72(%rdi)
+	movq	%rdx, %xmm2
+	shrq	$51, %rdx
+	addq	%r9, %rdx
+	movq	%rdx, %xmm3
 	shrq	$51, %rdx
 	leaq	(%rdx,%rdx,8), %r9
 	leaq	(%rdx,%r9,2), %rdx
-	andq	%r15, %r13
-	andq	%r15, %r8
-	andq	%r15, %rdi
-	addq	%rdi, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	andq	%r15, %rsi
-	addq	%rdi, %rsi
-	movq	%rsi, %rdi
-	shrq	$51, %rsi
-	andq	%r15, %rax
-	addq	%rsi, %rax
-	movq	%r12, %rsi
-	andq	%r15, %rbp
-	andq	%r15, %r12
-	andq	%r15, %rcx
-	andq	%r15, %rdx
-	andq	%r15, %rdi
-	andq	%r15, %r10
-	andq	%r15, %r11
-	addq	%r14, %rcx
+	addq	%r15, %rdx
+	movq	%rdx, %r9
+	shrq	$51, %r9
+	addq	%r11, %r9
+	movq	%r9, %r10
+	shrq	$51, %r9
+	addq	%rcx, %r9
+	movabsq	$2251799813685247, %r14         # imm = 0x7FFFFFFFFFFFF
+	andq	%r14, %r13
+	andq	%r14, %rdx
+	leaq	(%rax,%r13), %rcx
 	addq	$-36, %rcx
 	subq	%rdx, %rcx
-	addq	%r14, %r12
-	subq	%rdi, %r12
+	movq	%rbx, %rdx
+	andq	%r14, %rbx
+	andq	%r14, %r10
+	addq	%rax, %rbx
+	subq	%r10, %rbx
+	shrq	$51, %rdx
+	addq	%rax, %rsi
+	addq	%rdx, %rsi
+	subq	%r9, %rsi
+	movq	%r8, 80(%rdi)
+	movq	-80(%rsp), %rdx                 # 8-byte Reload
+	movq	%rdx, 88(%rdi)
+	movq	-56(%rsp), %r10                 # 8-byte Reload
+	movq	%r10, 96(%rdi)
+	movq	112(%rsp), %r11                 # 8-byte Reload
+	movq	%r11, 104(%rdi)
+	movq	%r12, 112(%rdi)
+	movq	%rcx, (%rdi)
+	movq	%rbx, 8(%rdi)
+	movq	%rsi, 16(%rdi)
+	movq	%r8, %rcx
+	shrq	$51, %rcx
+	addq	%rdx, %rcx
+	movq	%rcx, %r9
+	shrq	$51, %r9
+	addq	%r10, %r9
+	movq	%r9, %rdx
+	shrq	$51, %rdx
+	addq	%r11, %rdx
+	movq	%rdx, %rsi
 	shrq	$51, %rsi
-	addq	%r14, %rbp
-	addq	%rsi, %rbp
-	subq	%rax, %rbp
-	addq	%r14, %r8
-	subq	%r10, %r8
-	addq	%r14, %r13
-	subq	%r11, %r13
-	movq	%rcx, 120(%rbx)
-	movq	%r12, 128(%rbx)
-	movq	%rbp, 136(%rbx)
-	movq	%r8, 144(%rbx)
-	movq	%r13, 152(%rbx)
-	addq	$280, %rsp                      # imm = 0x118
+	addq	%r12, %rsi
+	movq	%rsi, %r10
+	shrq	$51, %r10
+	leaq	(%r10,%r10,8), %r11
+	leaq	(%r10,%r11,2), %r10
+	andq	%r14, %r8
+	addq	%r8, %r10
+	movq	%r10, %r8
+	shrq	$51, %r8
+	andq	%r14, %rcx
+	addq	%r8, %rcx
+	andq	%r14, %r10
+	movq	%rcx, %r8
+	andq	%r14, %r8
+	andq	%r14, %r9
+	andq	%r14, %rdx
+	andq	%r14, %rsi
+	negq	%r10
+	addq	%rax, %r10
+	addq	$-36, %r10
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	movq	%rax, %r11
+	subq	%r8, %r11
+	addq	136(%rsp), %r11                 # 8-byte Folded Reload
+	movq	%rax, %r8
+	subq	%r9, %r8
+	shrq	$51, %rcx
+	btq	$50, -88(%rsp)                  # 8-byte Folded Reload
+	adcq	-96(%rsp), %r8                  # 8-byte Folded Reload
+	subq	%rcx, %r8
+	addq	144(%rsp), %r8                  # 8-byte Folded Reload
+	movq	%rax, %rcx
+	subq	%rdx, %rcx
+	addq	152(%rsp), %rcx                 # 8-byte Folded Reload
+	subq	%rsi, %rax
+	addq	-128(%rsp), %rax                # 8-byte Folded Reload
+	punpcklqdq	%xmm1, %xmm0            # xmm0 = xmm0[0],xmm1[0]
+	movdqa	.LCPI95_0(%rip), %xmm1          # xmm1 = [2251799813685247,2251799813685247]
+	pand	%xmm1, %xmm0
+	punpcklqdq	%xmm3, %xmm2            # xmm2 = xmm2[0],xmm3[0]
+	pand	%xmm1, %xmm2
+	psubq	%xmm2, %xmm0
+	paddq	.LCPI95_1(%rip), %xmm0
+	movdqu	%xmm0, 24(%rdi)
+	movq	%r10, 120(%rdi)
+	movq	%r11, 128(%rdi)
+	movq	%r8, 136(%rdi)
+	movq	%rcx, 144(%rdi)
+	movq	%rax, 152(%rdi)
+	addq	$168, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -8126,30 +10617,12 @@ ge_p2_dbl:                              # @ge_p2_dbl
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB99_21:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB99_22:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.LBB99_23:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end99:
-	.size	ge_p2_dbl, .Lfunc_end99-ge_p2_dbl
+.Lfunc_end95:
+	.size	ge_p2_dbl, .Lfunc_end95-ge_p2_dbl
                                         # -- End function
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_scalarmult
-.LCPI100_0:
+.LCPI96_0:
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
@@ -8166,7 +10639,7 @@ ge_p2_dbl:                              # @ge_p2_dbl
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
-.LCPI100_1:
+.LCPI96_1:
 	.quad	1                               # 0x1
 	.quad	0                               # 0x0
 	.text
@@ -8182,8 +10655,9 @@ x25519_ge_scalarmult:                   # @x25519_ge_scalarmult
 	pushq	%r12
 	pushq	%rbx
 	subq	$4056, %rsp                     # imm = 0xFD8
+	movq	%rdx, %r14
 	movq	%rsi, 40(%rsp)                  # 8-byte Spill
-	movabsq	$2476979795053773, %rax         # imm = 0x8CCCCCCCCCCCD
+	movq	%rdi, 24(%rsp)                  # 8-byte Spill
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 1496(%rsp)
 	movups	%xmm0, 1512(%rsp)
@@ -8197,354 +10671,374 @@ x25519_ge_scalarmult:                   # @x25519_ge_scalarmult
 	movups	%xmm0, 1608(%rsp)
 	movups	%xmm0, 1624(%rsp)
 	movq	$0, 1640(%rsp)
-	movq	40(%rdx), %rcx
-	cmpq	%rax, %rcx
-	jae	.LBB100_15
-# %bb.1:
-	movq	%rdx, %rbx
-	movq	48(%rdx), %rdx
-	cmpq	%rax, %rdx
-	jae	.LBB100_15
-# %bb.2:
-	movq	56(%rbx), %rsi
-	cmpq	%rax, %rsi
-	jae	.LBB100_15
-# %bb.3:
-	movq	64(%rbx), %r14
-	cmpq	%rax, %r14
-	jae	.LBB100_15
-# %bb.4:
-	movq	72(%rbx), %r8
-	cmpq	%rax, %r8
-	jae	.LBB100_15
-# %bb.5:
-	movq	%rdi, 8(%rsp)                   # 8-byte Spill
-	movq	(%rbx), %r9
-	cmpq	%rax, %r9
-	jae	.LBB100_16
-# %bb.6:
-	movq	8(%rbx), %r10
-	cmpq	%rax, %r10
-	jae	.LBB100_16
-# %bb.7:
-	movq	16(%rbx), %r11
-	cmpq	%rax, %r11
-	jae	.LBB100_16
-# %bb.8:
-	movq	24(%rbx), %r12
-	cmpq	%rax, %r12
-	jae	.LBB100_16
-# %bb.9:
-	movq	32(%rbx), %r13
-	cmpq	%rax, %r13
-	jae	.LBB100_16
-# %bb.10:
-	leaq	40(%rbx), %r15
-	addq	%rcx, %r9
-	addq	%rdx, %r10
-	addq	%rsi, %r11
-	addq	%r14, %r12
-	addq	%r8, %r13
-	movq	%r9, 1648(%rsp)
+	movq	40(%rdx), %rax
+	movq	(%rdx), %r8
+	movq	8(%rdx), %r9
+	leaq	(%r8,%rax), %r10
+	movq	48(%rdx), %rcx
+	movq	56(%rdx), %rdx
+	movq	16(%r14), %r11
+	movq	64(%r14), %rsi
+	movq	24(%r14), %rbx
+	movq	72(%r14), %rdi
+	movq	32(%r14), %r15
+	movq	%r10, 1648(%rsp)
+	leaq	(%r9,%rcx), %r10
 	movq	%r10, 1656(%rsp)
-	movq	%r11, 1664(%rsp)
-	movq	%r12, 1672(%rsp)
-	movq	%r13, 1680(%rsp)
-	leaq	1688(%rsp), %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	fe_sub
-	movq	112(%rbx), %rax
-	movq	%rax, 1760(%rsp)
-	movups	80(%rbx), %xmm0
-	movups	96(%rbx), %xmm1
-	movaps	%xmm1, 1744(%rsp)
+	leaq	(%r11,%rdx), %r10
+	movq	%r10, 1664(%rsp)
+	leaq	(%rbx,%rsi), %r10
+	movq	%r10, 1672(%rsp)
+	leaq	(%r15,%rdi), %r10
+	movq	%r10, 1680(%rsp)
+	movabsq	$4503599627370494, %r10         # imm = 0xFFFFFFFFFFFFE
+	addq	%r10, %rax
+	subq	%r8, %rax
+	addq	%r10, %rcx
+	subq	%r9, %rcx
+	addq	%r10, %rdx
+	subq	%r11, %rdx
+	addq	%r10, %rsi
+	subq	%rbx, %rsi
+	addq	%r10, %rdi
+	subq	%r15, %rdi
+	addq	$-36, %rax
+	movq	%rax, 1688(%rsp)
+	movq	%rcx, 1696(%rsp)
+	movq	%rdx, 1704(%rsp)
+	movq	%rsi, 1712(%rsp)
+	movq	%rdi, 1720(%rsp)
+	movups	80(%r14), %xmm0
+	movups	96(%r14), %xmm1
 	movaps	%xmm0, 1728(%rsp)
+	movaps	%xmm1, 1744(%rsp)
+	movq	112(%r14), %rax
+	movq	%rax, 1760(%rsp)
 	leaq	1768(%rsp), %rdi
-	leaq	120(%rbx), %rsi
+	leaq	120(%r14), %rsi
 	leaq	d2(%rip), %rdx
 	callq	fe_mul_impl
-	leaq	488(%rsp), %rsi
-	movq	32(%rbx), %rax
-	movq	%rax, 520(%rsp)
-	movups	(%rbx), %xmm0
-	movups	16(%rbx), %xmm1
-	movups	%xmm1, 504(%rsp)
-	movups	%xmm0, 488(%rsp)
-	movups	(%r15), %xmm0
-	movups	16(%r15), %xmm1
-	movaps	%xmm0, 528(%rsp)
-	movaps	%xmm1, 544(%rsp)
-	movq	32(%r15), %rax
-	movq	%rax, 560(%rsp)
-	movdqu	80(%rbx), %xmm0
-	movdqu	96(%rbx), %xmm1
-	movdqu	%xmm0, 568(%rsp)
-	movdqu	%xmm1, 584(%rsp)
-	movq	112(%rbx), %rax
-	movq	%rax, 600(%rsp)
-	leaq	328(%rsp), %r13
+	movq	32(%r14), %rax
+	movq	%rax, 680(%rsp)
+	movups	(%r14), %xmm0
+	movups	16(%r14), %xmm1
+	movups	%xmm1, 664(%rsp)
+	movups	%xmm0, 648(%rsp)
+	movups	40(%r14), %xmm0
+	movups	56(%r14), %xmm1
+	movaps	%xmm0, 688(%rsp)
+	movaps	%xmm1, 704(%rsp)
+	movq	72(%r14), %rax
+	movq	%rax, 720(%rsp)
+	movdqu	80(%r14), %xmm0
+	movdqu	96(%r14), %xmm1
+	movdqu	%xmm0, 728(%rsp)
+	movdqu	%xmm1, 744(%rsp)
+	movq	%r14, 32(%rsp)                  # 8-byte Spill
+	movq	112(%r14), %rax
+	movq	%rax, 760(%rsp)
+	leaq	328(%rsp), %r14
 	leaq	248(%rsp), %r12
-	leaq	288(%rsp), %r14
+	movl	$120, %eax
+	leaq	1808(%rsp), %rbx
+	xorl	%ecx, %ecx
+	movq	%rcx, (%rsp)                    # 8-byte Spill
 	leaq	208(%rsp), %rbp
-	movq	%rbp, %rdi
-	callq	ge_p2_dbl
-	leaq	1808(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	leaq	608(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	648(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	688(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	1968(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	leaq	728(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	768(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	808(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	leaq	608(%rsp), %rsi
-	callq	ge_p2_dbl
-	leaq	2128(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	leaq	848(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	888(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	928(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	2288(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	leaq	968(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	1008(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	1048(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	leaq	728(%rsp), %rsi
-	callq	ge_p2_dbl
-	leaq	2448(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	leaq	1088(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	1128(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	1168(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	2608(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	leaq	1208(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	1248(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%rbp, %r12
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	1288(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	leaq	848(%rsp), %rsi
-	callq	ge_p2_dbl
-	leaq	2768(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	2928(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	leaq	968(%rsp), %rsi
-	callq	ge_p2_dbl
-	leaq	3088(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	3248(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	leaq	1088(%rsp), %rsi
-	callq	ge_p2_dbl
-	leaq	3408(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	3568(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	leaq	1208(%rsp), %rsi
-	callq	ge_p2_dbl
-	leaq	3728(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	movq	%rbp, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	x25519_ge_add
-	leaq	3888(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	ge_p1p1_to_cached
-	pxor	%xmm0, %xmm0
-	movq	8(%rsp), %rbx                   # 8-byte Reload
-	movdqu	%xmm0, 16(%rbx)
-	movdqu	%xmm0, (%rbx)
-	movq	$0, 32(%rbx)
-	leaq	40(%rbx), %r15
-	movdqu	%xmm0, 48(%rbx)
-	movdqu	%xmm0, 64(%rbx)
-	movq	$1, 40(%rbx)
-	leaq	80(%rbx), %rbp
-	movdqu	%xmm0, 88(%rbx)
-	movdqu	%xmm0, 104(%rbx)
-	movq	$1, 80(%rbx)
-	xorl	%eax, %eax
-	movq	%r15, 32(%rsp)                  # 8-byte Spill
-	movq	%rbp, 24(%rsp)                  # 8-byte Spill
+	leaq	48(%rsp), %r13
+	xorl	%r15d, %r15d
+	jmp	.LBB96_1
 	.p2align	4, 0x90
-.LBB100_11:                             # =>This Loop Header: Depth=1
-                                        #     Child Loop BB100_12 Depth 2
-	movq	%rax, 16(%rsp)                  # 8-byte Spill
-	movq	%r12, %rdi
-	movq	%rbx, %rsi
+.LBB96_5:                               #   in Loop: Header=BB96_1 Depth=1
+	addq	$240, (%rsp)                    # 8-byte Folded Spill
+	addq	$320, %rbx                      # imm = 0x140
+	movq	8(%rsp), %rax                   # 8-byte Reload
+	addq	$120, %rax
+	cmpq	$14, %r15
+	leaq	208(%rsp), %rbp
+	leaq	48(%rsp), %r13
+	jae	.LBB96_6
+.LBB96_1:                               # =>This Inner Loop Header: Depth=1
+	addq	$2, %r15
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	leaq	(%rsp,%rax), %rsi
+	addq	$528, %rsi                      # imm = 0x210
+	movq	%rbp, %rdi
 	callq	ge_p2_dbl
-	movq	%rbx, %rdi
-	movq	%r12, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%r15, %rdi
-	leaq	248(%rsp), %rsi
+	movq	%r13, %rdi
+	movq	%rbp, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
+	leaq	88(%rsp), %rdi
+	movq	%r12, %rsi
+	leaq	288(%rsp), %r13
 	movq	%r13, %rdx
 	callq	fe_mul_impl
+	leaq	128(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	168(%rsp), %rdi
+	movq	%rbp, %rsi
+	movq	%r12, %rdx
+	callq	fe_mul_impl
+	movq	88(%rsp), %rax
+	movq	48(%rsp), %rdi
+	movq	56(%rsp), %r8
+	leaq	(%rdi,%rax), %r9
+	movq	96(%rsp), %rcx
+	leaq	(%r8,%rcx), %r10
+	movq	104(%rsp), %rdx
+	movq	64(%rsp), %r11
+	leaq	(%r11,%rdx), %r12
+	movq	112(%rsp), %rsi
+	movq	72(%rsp), %r14
+	movq	%r9, (%rbx)
+	leaq	(%r14,%rsi), %r9
+	movq	%r10, 8(%rbx)
+	movq	120(%rsp), %r10
+	movq	%r12, 16(%rbx)
+	movq	80(%rsp), %r12
+	movq	%r9, 24(%rbx)
+	leaq	(%r12,%r10), %r9
+	movq	%r9, 32(%rbx)
+	movabsq	$4503599627370494, %r9          # imm = 0xFFFFFFFFFFFFE
+	leaq	128(%rsp), %r13
+	addq	%r9, %rax
+	subq	%rdi, %rax
+	addq	%r9, %rcx
+	subq	%r8, %rcx
+	addq	%r9, %rdx
+	subq	%r11, %rdx
+	addq	%r9, %rsi
+	subq	%r14, %rsi
+	leaq	328(%rsp), %r14
+	addq	%r9, %r10
+	subq	%r12, %r10
+	leaq	248(%rsp), %r12
+	addq	$-36, %rax
+	movq	%rax, 40(%rbx)
+	movq	%rcx, 48(%rbx)
+	movq	%rdx, 56(%rbx)
+	movq	%rsi, 64(%rbx)
+	movq	%r10, 72(%rbx)
+	movups	(%r13), %xmm0
+	movups	16(%r13), %xmm1
+	movups	%xmm0, 80(%rbx)
+	movups	%xmm1, 96(%rbx)
+	movq	32(%r13), %rax
+	movq	%rax, 112(%rbx)
+	leaq	120(%rbx), %rdi
+	leaq	168(%rsp), %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	%r15, 16(%rsp)                  # 8-byte Spill
+	cmpq	$7, %r15
+	leaq	288(%rsp), %r15
+	ja	.LBB96_3
+# %bb.2:                                #   in Loop: Header=BB96_1 Depth=1
+	movq	(%rsp), %r13                    # 8-byte Reload
+	leaq	(%rsp,%r13), %rdi
+	addq	$768, %rdi                      # imm = 0x300
+	movq	%rbp, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	(%rsp,%r13), %rdi
+	addq	$808, %rdi                      # imm = 0x328
+	movq	%r12, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	leaq	(%rsp,%r13), %rdi
+	addq	$848, %rdi                      # imm = 0x350
+	leaq	128(%rsp), %r13
+	movq	%r15, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+.LBB96_3:                               #   in Loop: Header=BB96_1 Depth=1
+	movq	%rbp, %rdi
+	movq	32(%rsp), %rsi                  # 8-byte Reload
+	movq	%rbx, %rdx
+	callq	x25519_ge_add
+	leaq	48(%rsp), %rdi
+	movq	%rbp, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	88(%rsp), %rdi
+	movq	%r12, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	%r13, %rdi
+	movq	%r15, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	168(%rsp), %r15
+	movq	%r15, %rdi
+	movq	%rbp, %rsi
+	movq	%r12, %rdx
+	callq	fe_mul_impl
+	movq	88(%rsp), %rax
+	movq	48(%rsp), %rdi
+	movq	56(%rsp), %r8
+	leaq	(%rdi,%rax), %r9
+	movq	96(%rsp), %rcx
+	leaq	(%r8,%rcx), %r10
+	movq	104(%rsp), %rdx
+	movq	64(%rsp), %r11
+	leaq	(%r11,%rdx), %r14
+	movq	112(%rsp), %rsi
+	movq	72(%rsp), %r12
+	movq	%r9, 160(%rbx)
+	leaq	(%r12,%rsi), %r9
+	movq	%r10, 168(%rbx)
+	movq	120(%rsp), %r10
+	movq	%r14, 176(%rbx)
+	movq	80(%rsp), %r14
+	movq	%r9, 184(%rbx)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 192(%rbx)
+	movabsq	$4503599627370494, %r9          # imm = 0xFFFFFFFFFFFFE
+	addq	%r9, %rax
+	subq	%rdi, %rax
+	addq	%r9, %rcx
+	subq	%r8, %rcx
+	addq	%r9, %rdx
+	subq	%r11, %rdx
+	addq	%r9, %rsi
+	subq	%r12, %rsi
+	leaq	248(%rsp), %r12
+	addq	%r9, %r10
+	subq	%r14, %r10
+	leaq	328(%rsp), %r14
+	addq	$-36, %rax
+	movq	%rax, 200(%rbx)
+	movq	%rcx, 208(%rbx)
+	movq	%rdx, 216(%rbx)
+	movq	%rsi, 224(%rbx)
+	movq	%r10, 232(%rbx)
+	movdqu	(%r13), %xmm0
+	movdqu	16(%r13), %xmm1
+	movdqu	%xmm0, 240(%rbx)
+	movdqu	%xmm1, 256(%rbx)
+	movq	32(%r13), %rax
+	movq	%rax, 272(%rbx)
+	leaq	280(%rbx), %rdi
+	movq	%r15, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	16(%rsp), %r15                  # 8-byte Reload
+	cmpq	$6, %r15
+	ja	.LBB96_5
+# %bb.4:                                #   in Loop: Header=BB96_1 Depth=1
+	movq	(%rsp), %rbp                    # 8-byte Reload
+	leaq	(%rsp,%rbp), %rdi
+	addq	$888, %rdi                      # imm = 0x378
+	leaq	208(%rsp), %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	(%rsp,%rbp), %rdi
+	addq	$928, %rdi                      # imm = 0x3A0
+	movq	%r12, %rsi
+	leaq	288(%rsp), %r13
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	(%rsp,%rbp), %rdi
+	addq	$968, %rdi                      # imm = 0x3C8
+	movq	%r13, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	jmp	.LBB96_5
+.LBB96_6:
+	pxor	%xmm0, %xmm0
+	movq	24(%rsp), %rax                  # 8-byte Reload
+	movdqu	%xmm0, 16(%rax)
+	movdqu	%xmm0, (%rax)
+	movq	$0, 32(%rax)
+	leaq	40(%rax), %rcx
+	movq	%rcx, 8(%rsp)                   # 8-byte Spill
+	movdqu	%xmm0, 48(%rax)
+	movdqu	%xmm0, 64(%rax)
+	movq	$1, 40(%rax)
+	leaq	80(%rax), %rbp
+	movdqu	%xmm0, 88(%rax)
+	movdqu	%xmm0, 104(%rax)
+	movq	%rax, %r13
+	movq	$1, 80(%rax)
+	xorl	%eax, %eax
 	leaq	208(%rsp), %r12
+	leaq	288(%rsp), %rbx
+	movq	%rbp, 16(%rsp)                  # 8-byte Spill
+	.p2align	4, 0x90
+.LBB96_7:                               # =>This Loop Header: Depth=1
+                                        #     Child Loop BB96_8 Depth 2
+	movq	%rax, (%rsp)                    # 8-byte Spill
 	movq	%r12, %rdi
-	movq	%rbx, %rsi
+	movq	%r13, %rsi
 	callq	ge_p2_dbl
-	movq	%rbx, %rdi
+	movq	%r13, %rdi
 	movq	%r12, %rsi
-	movq	%r13, %rdx
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	8(%rsp), %r15                   # 8-byte Reload
+	movq	%r15, %rdi
+	leaq	248(%rsp), %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	%rbp, %rdi
+	movq	%rbx, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	%r12, %rdi
+	movq	24(%rsp), %r13                  # 8-byte Reload
+	movq	%r13, %rsi
+	callq	ge_p2_dbl
+	movq	%r13, %rdi
+	movq	%r12, %rsi
+	movq	%r14, %rdx
 	callq	fe_mul_impl
 	movq	%r15, %rdi
 	leaq	248(%rsp), %rsi
-	movq	%r14, %rdx
+	movq	%rbx, %rdx
 	callq	fe_mul_impl
 	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
+	movq	%rbx, %rsi
+	movq	%r14, %rdx
 	callq	fe_mul_impl
 	movq	%r12, %rdi
-	movq	%rbx, %rsi
+	movq	%r13, %rsi
 	callq	ge_p2_dbl
-	movq	%rbx, %rdi
+	movq	%r13, %rdi
 	movq	%r12, %rsi
-	movq	%r13, %rdx
+	movq	%r14, %rdx
 	callq	fe_mul_impl
 	movq	%r15, %rdi
 	leaq	248(%rsp), %r15
 	movq	%r15, %rsi
-	movq	%r14, %rdx
+	movq	%rbx, %rdx
 	callq	fe_mul_impl
 	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
 	movq	%rbx, %rsi
-	callq	ge_p2_dbl
-	leaq	1328(%rsp), %rbx
-	movq	%rbx, %rdi
-	movq	%r12, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	1368(%rsp), %rdi
-	movq	%r15, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	leaq	1408(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
+	movq	%r12, %rdi
+	movq	%r13, %rsi
+	callq	ge_p2_dbl
+	leaq	48(%rsp), %rbp
+	movq	%rbp, %rdi
+	movq	%r12, %rsi
+	movq	%r14, %rdx
 	callq	fe_mul_impl
-	leaq	1448(%rsp), %rdi
+	leaq	88(%rsp), %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	128(%rsp), %rdi
+	movq	%rbx, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	168(%rsp), %rdi
 	movq	%r12, %rsi
 	movq	%r15, %rdx
 	callq	fe_mul_impl
-	movq	16(%rsp), %rdx                  # 8-byte Reload
+	movq	(%rsp), %rdx                    # 8-byte Reload
 	movl	%edx, %eax
 	shrl	$3, %eax
 	movq	40(%rsp), %rcx                  # 8-byte Reload
@@ -8557,18 +11051,19 @@ x25519_ge_scalarmult:                   # @x25519_ge_scalarmult
 	andl	$15, %eax
 	leaq	1632(%rsp), %rcx
 	xorl	%edx, %edx
-	movdqa	.LCPI100_1(%rip), %xmm5         # xmm5 = [1,0]
+	movdqa	.LCPI96_1(%rip), %xmm5          # xmm5 = [1,0]
 	movdqa	%xmm5, %xmm0
 	pxor	%xmm1, %xmm1
-	movdqa	.LCPI100_0(%rip), %xmm2         # xmm2 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+	movdqa	.LCPI96_0(%rip), %xmm2          # xmm2 = [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
 	pxor	%xmm3, %xmm3
 	pxor	%xmm4, %xmm4
 	pxor	%xmm6, %xmm6
 	pxor	%xmm7, %xmm7
 	pxor	%xmm8, %xmm8
 	pxor	%xmm9, %xmm9
+	movq	%r12, %rbx
 	.p2align	4, 0x90
-.LBB100_12:                             #   Parent Loop BB100_11 Depth=1
+.LBB96_8:                               #   Parent Loop BB96_7 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
 	movl	%eax, %edi
 	xorl	%edx, %edi
@@ -8630,45 +11125,44 @@ x25519_ge_scalarmult:                   # @x25519_ge_scalarmult
 	incq	%rdx
 	addq	$160, %rcx
 	cmpq	$16, %rdx
-	jne	.LBB100_12
-# %bb.13:                               #   in Loop: Header=BB100_11 Depth=1
-	movdqa	%xmm0, 48(%rsp)
-	movdqa	%xmm1, 64(%rsp)
-	movdqa	%xmm2, 80(%rsp)
-	movdqa	%xmm3, 96(%rsp)
-	movdqa	%xmm4, 112(%rsp)
-	movdqa	%xmm5, 128(%rsp)
-	movdqa	%xmm6, 144(%rsp)
-	movdqa	%xmm7, 160(%rsp)
-	movdqa	%xmm8, 176(%rsp)
-	movdqa	%xmm9, 192(%rsp)
-	movq	%r12, %rdi
-	movq	%rbx, %rsi
-	leaq	48(%rsp), %rdx
-	callq	x25519_ge_add
-	movq	8(%rsp), %rbx                   # 8-byte Reload
+	jne	.LBB96_8
+# %bb.9:                                #   in Loop: Header=BB96_7 Depth=1
+	movdqa	%xmm0, 368(%rsp)
+	movdqa	%xmm1, 384(%rsp)
+	movdqa	%xmm2, 400(%rsp)
+	movdqa	%xmm3, 416(%rsp)
+	movdqa	%xmm4, 432(%rsp)
+	movdqa	%xmm5, 448(%rsp)
+	movdqa	%xmm6, 464(%rsp)
+	movdqa	%xmm7, 480(%rsp)
+	movdqa	%xmm8, 496(%rsp)
+	movdqa	%xmm9, 512(%rsp)
 	movq	%rbx, %rdi
-	movq	%r12, %rsi
-	leaq	328(%rsp), %r13
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	32(%rsp), %r15                  # 8-byte Reload
-	movq	%r15, %rdi
-	leaq	248(%rsp), %rsi
-	leaq	288(%rsp), %r14
+	movq	%rbp, %rsi
+	leaq	368(%rsp), %rdx
+	callq	x25519_ge_add
+	movq	%r13, %rdi
+	movq	%rbx, %rsi
+	leaq	328(%rsp), %r14
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	movq	24(%rsp), %rbp                  # 8-byte Reload
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r13, %rdx
+	movq	8(%rsp), %rdi                   # 8-byte Reload
+	leaq	248(%rsp), %rsi
+	movq	%rbx, %r12
+	leaq	288(%rsp), %rbx
+	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	movq	16(%rsp), %rcx                  # 8-byte Reload
+	movq	16(%rsp), %rbp                  # 8-byte Reload
+	movq	%rbp, %rdi
+	movq	%rbx, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	(%rsp), %rcx                    # 8-byte Reload
 	leal	4(%rcx), %eax
 	cmpl	$252, %ecx
                                         # kill: def $eax killed $eax def $rax
-	jb	.LBB100_11
-# %bb.14:
+	jb	.LBB96_7
+# %bb.10:
 	addq	$4056, %rsp                     # imm = 0xFD8
 	popq	%rbx
 	popq	%r12
@@ -8677,155 +11171,8 @@ x25519_ge_scalarmult:                   # @x25519_ge_scalarmult
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB100_15:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB100_16:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end100:
-	.size	x25519_ge_scalarmult, .Lfunc_end100-x25519_ge_scalarmult
-                                        # -- End function
-	.p2align	4, 0x90                         # -- Begin function ge_p1p1_to_cached
-	.type	ge_p1p1_to_cached,@function
-ge_p1p1_to_cached:                      # @ge_p1p1_to_cached
-# %bb.0:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$168, %rsp
-	movq	%rsi, %r12
-	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	leaq	120(%rsi), %r15
-	leaq	8(%rsp), %rdi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	48(%rsp), %rdi
-	leaq	40(%r12), %r13
-	leaq	80(%r12), %rbp
-	movq	%r13, %rsi
-	movq	%rbp, %rdx
-	callq	fe_mul_impl
-	leaq	88(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	128(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%r12, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	movq	48(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB101_11
-# %bb.1:
-	movq	56(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB101_11
-# %bb.2:
-	movq	64(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB101_11
-# %bb.3:
-	movq	72(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB101_11
-# %bb.4:
-	movq	80(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB101_11
-# %bb.5:
-	movq	8(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB101_12
-# %bb.6:
-	movq	16(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB101_12
-# %bb.7:
-	movq	24(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB101_12
-# %bb.8:
-	movq	32(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB101_12
-# %bb.9:
-	movq	40(%rsp), %r12
-	cmpq	%r14, %r12
-	jae	.LBB101_12
-# %bb.10:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, (%rbx)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 8(%rbx)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 16(%rbx)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 24(%rbx)
-	leaq	(%r12,%rdi), %r14
-	movq	%r14, 32(%rbx)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%r12, %rdi
-	addq	$-36, %rax
-	movq	%rax, 40(%rbx)
-	movq	%rcx, 48(%rbx)
-	movq	%rdx, 56(%rbx)
-	movq	%rsi, 64(%rbx)
-	movq	%rdi, 72(%rbx)
-	leaq	88(%rsp), %rax
-	movups	(%rax), %xmm0
-	movups	16(%rax), %xmm1
-	movups	%xmm0, 80(%rbx)
-	movups	%xmm1, 96(%rbx)
-	movq	32(%rax), %rax
-	movq	%rax, 112(%rbx)
-	addq	$120, %rbx
-	leaq	d2(%rip), %rdx
-	movq	%rbx, %rdi
-	movq	%r15, %rsi
-	callq	fe_mul_impl
-	addq	$168, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.LBB101_11:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB101_12:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end101:
-	.size	ge_p1p1_to_cached, .Lfunc_end101-ge_p1p1_to_cached
+.Lfunc_end96:
+	.size	x25519_ge_scalarmult, .Lfunc_end96-x25519_ge_scalarmult
                                         # -- End function
 	.globl	x25519_sc_reduce                # -- Begin function x25519_sc_reduce
 	.p2align	4, 0x90
@@ -9509,8 +11856,8 @@ x25519_sc_reduce:                       # @x25519_sc_reduce
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end102:
-	.size	x25519_sc_reduce, .Lfunc_end102-x25519_sc_reduce
+.Lfunc_end97:
+	.size	x25519_sc_reduce, .Lfunc_end97-x25519_sc_reduce
                                         # -- End function
 	.globl	ED25519_sign                    # -- Begin function ED25519_sign
 	.p2align	4, 0x90
@@ -9523,1612 +11870,1843 @@ ED25519_sign:                           # @ED25519_sign
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$1080, %rsp                     # imm = 0x438
-	movq	%rdx, %r14
-	movq	%rsi, 8(%rsp)                   # 8-byte Spill
-	movq	%rdi, 392(%rsp)                 # 8-byte Spill
-	movabsq	$-4942790177534073029, %r15     # imm = 0xBB67AE8584CAA73B
-	movabsq	$-6534734903238641935, %rsi     # imm = 0xA54FF53A5F1D36F1
+	subq	$1048, %rsp                     # imm = 0x418
+	movq	%rcx, %rbx
+	movq	%rdx, %r15
+	movq	%rsi, %r12
+	movq	%rdi, 568(%rsp)                 # 8-byte Spill
+	movabsq	$-4942790177534073029, %rsi     # imm = 0xBB67AE8584CAA73B
+	movabsq	$-6534734903238641935, %rdx     # imm = 0xA54FF53A5F1D36F1
 	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
 	movabsq	$7640891576956012808, %r13      # imm = 0x6A09E667F3BCC908
-	movabsq	$6620516959819538809, %rdx      # imm = 0x5BE0CD19137E2179
+	movabsq	$6620516959819538809, %rcx      # imm = 0x5BE0CD19137E2179
 	movabsq	$5840696475078001361, %rdi      # imm = 0x510E527FADE682D1
-	movabsq	$4354685564936845355, %rbp      # imm = 0x3C6EF372FE94F82B
-	movabsq	$2270897969802886507, %rbx      # imm = 0x1F83D9ABFB41BD6B
-	movq	%r13, 400(%rsp)
-	movq	%r15, 408(%rsp)
-	movq	%rbp, 416(%rsp)
-	movq	%rsi, 424(%rsp)
-	movq	%rdi, 432(%rsp)
-	movq	%rax, 440(%rsp)
-	movq	%rbx, 448(%rsp)
-	movq	%rdx, 456(%rsp)
-	movl	$64, 612(%rsp)
-	movq	$0, 472(%rsp)
-	movq	$256, 464(%rsp)                 # imm = 0x100
-	movups	(%rcx), %xmm0
-	movq	%rcx, 16(%rsp)                  # 8-byte Spill
-	movups	16(%rcx), %xmm1
-	movaps	%xmm0, 480(%rsp)
-	movaps	%xmm1, 496(%rsp)
-	movl	$32, 608(%rsp)
-	leaq	320(%rsp), %rdi
-	leaq	400(%rsp), %r12
-	movl	$64, %esi
-	movq	%r12, %rdx
-	callq	sha512_final_impl
+	movabsq	$4354685564936845355, %r14      # imm = 0x3C6EF372FE94F82B
+	movabsq	$2270897969802886507, %r8       # imm = 0x1F83D9ABFB41BD6B
+	movq	%r13, 240(%rsp)
+	movq	%rsi, 248(%rsp)
+	movq	%r14, 256(%rsp)
+	movq	%rdx, 264(%rsp)
+	movq	%rdi, 272(%rsp)
+	movq	%rax, 280(%rsp)
+	movq	%r8, 288(%rsp)
+	movq	%rcx, 296(%rsp)
+	movl	$64, 452(%rsp)
+	leaq	320(%rsp), %rsi
+	movq	$0, 312(%rsp)
+	movq	$256, 304(%rsp)                 # imm = 0x100
+	movups	(%rbx), %xmm0
+	movups	16(%rbx), %xmm1
+	movaps	%xmm0, 320(%rsp)
+	movaps	%xmm1, 336(%rsp)
+	movl	$32, 448(%rsp)
+	movb	$-128, 352(%rsp)
 	xorps	%xmm0, %xmm0
+	movups	%xmm0, 353(%rsp)
+	movups	%xmm0, 369(%rsp)
+	movups	%xmm0, 385(%rsp)
+	movups	%xmm0, 401(%rsp)
+	movups	%xmm0, 417(%rsp)
+	movq	$0, 432(%rsp)
+	movabsq	$281474976710656, %rax          # imm = 0x1000000000000
+	movq	%rax, 440(%rsp)
+	leaq	240(%rsp), %rbp
+	movl	$1, %edx
+	movq	%rbp, %rdi
+	callq	sha512_block_data_order
+	movq	240(%rsp), %r8
+	bswapq	%r8
+	movq	248(%rsp), %rax
+	movq	%r8, 192(%rsp)
+	bswapq	%rax
+	movq	%rax, 200(%rsp)
+	movq	256(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 208(%rsp)
+	movq	264(%rsp), %rdi
+	bswapq	%rdi
+	movq	%rdi, 216(%rsp)
+	movq	272(%rsp), %rax
+	movq	280(%rsp), %rcx
+	movq	288(%rsp), %rdx
+	movq	296(%rsp), %rsi
+	xorps	%xmm0, %xmm0
+	movaps	%xmm0, 304(%rsp)
+	movaps	%xmm0, 320(%rsp)
+	movaps	%xmm0, 336(%rsp)
+	movaps	%xmm0, 352(%rsp)
+	movaps	%xmm0, 368(%rsp)
+	movaps	%xmm0, 384(%rsp)
 	movaps	%xmm0, 400(%rsp)
 	movaps	%xmm0, 416(%rsp)
 	movaps	%xmm0, 432(%rsp)
-	movaps	%xmm0, 448(%rsp)
-	movaps	%xmm0, 464(%rsp)
-	movaps	%xmm0, 480(%rsp)
-	movaps	%xmm0, 496(%rsp)
-	movaps	%xmm0, 512(%rsp)
-	movaps	%xmm0, 528(%rsp)
-	movaps	%xmm0, 544(%rsp)
-	movaps	%xmm0, 560(%rsp)
-	movaps	%xmm0, 576(%rsp)
-	movaps	%xmm0, 592(%rsp)
-	movq	$0, 608(%rsp)
+	movaps	%xmm0, 240(%rsp)
+	movaps	%xmm0, 256(%rsp)
+	movaps	%xmm0, 272(%rsp)
+	movaps	%xmm0, 288(%rsp)
+	movq	$0, 448(%rsp)
 	#APP
 	#NO_APP
-	andb	$-8, 320(%rsp)
-	movzbl	351(%rsp), %eax
-	andb	$63, %al
-	orb	$64, %al
-	movb	%al, 351(%rsp)
-	movq	%r13, 400(%rsp)
-	movq	%r15, 408(%rsp)
-	movabsq	$5840696475078001361, %r15      # imm = 0x510E527FADE682D1
-	movq	%rbp, 416(%rsp)
-	movabsq	$-6534734903238641935, %rax     # imm = 0xA54FF53A5F1D36F1
-	movq	%rax, 424(%rsp)
-	movq	%r15, 432(%rsp)
-	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
-	movq	%rax, 440(%rsp)
-	movq	%rbx, 448(%rsp)
-	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
-	movq	%rax, 456(%rsp)
-	movq	$0, 472(%rsp)
-	leaq	480(%rsp), %rbx
-	movq	$256, 464(%rsp)                 # imm = 0x100
-	movaps	352(%rsp), %xmm0
-	movups	%xmm0, 480(%rsp)
-	movaps	368(%rsp), %xmm0
-	movups	%xmm0, 496(%rsp)
+	bswapq	%rax
+	movq	%r8, 32(%rsp)                   # 8-byte Spill
+                                        # kill: def $r8b killed $r8b killed $r8
+	andb	$-8, %r8b
+	movb	%r8b, 192(%rsp)
+	shrq	$56, %rdi
+	andb	$63, %dil
+	orb	$64, %dil
+	movb	%dil, 223(%rsp)
+	movq	%r13, 240(%rsp)
+	movabsq	$-4942790177534073029, %rdi     # imm = 0xBB67AE8584CAA73B
+	movq	%rdi, 248(%rsp)
+	movq	%r14, 256(%rsp)
+	movabsq	$-6534734903238641935, %rdi     # imm = 0xA54FF53A5F1D36F1
+	movq	%rdi, 264(%rsp)
+	movabsq	$5840696475078001361, %rdi      # imm = 0x510E527FADE682D1
+	movq	%rdi, 272(%rsp)
+	movabsq	$-7276294671716946913, %rdi     # imm = 0x9B05688C2B3E6C1F
+	movq	%rdi, 280(%rsp)
+	movabsq	$2270897969802886507, %rdi      # imm = 0x1F83D9ABFB41BD6B
+	movq	%rdi, 288(%rsp)
+	movabsq	$6620516959819538809, %rdi      # imm = 0x5BE0CD19137E2179
+	movq	%rdi, 296(%rsp)
+	movq	$0, 312(%rsp)
+	movq	$256, 304(%rsp)                 # imm = 0x100
+	movq	%rax, 320(%rsp)
+	bswapq	%rcx
+	bswapq	%rdx
+	movq	%rcx, 328(%rsp)
+	movq	%rdx, 336(%rsp)
+	bswapq	%rsi
+	movq	%rsi, 344(%rsp)
 	movabsq	$274877906976, %rax             # imm = 0x4000000020
-	movq	%rax, 608(%rsp)
-	testq	%r14, %r14
-	je	.LBB103_8
-# %bb.1:
-	leaq	(,%r14,8), %rax
-	leaq	256(,%r14,8), %rcx
-	movq	%r14, %rdx
+	movq	%rax, 448(%rsp)
+	testq	%r15, %r15
+	je	.LBB98_1
+# %bb.2:
+	leaq	(,%r15,8), %rax
+	leaq	256(,%r15,8), %rcx
+	movq	%r15, %rdx
 	shrq	$61, %rdx
 	cmpq	$-256, %rax
 	sbbq	$-1, %rdx
-	movq	%rdx, 472(%rsp)
-	movq	%rcx, 464(%rsp)
-	leaq	512(%rsp), %rdi
-	cmpq	$95, %r14
-	ja	.LBB103_3
-# %bb.2:
-	movq	8(%rsp), %rsi                   # 8-byte Reload
-	movq	%r14, %rdx
+	movq	%rdx, 312(%rsp)
+	movq	%rcx, 304(%rsp)
+	leaq	352(%rsp), %rdi
+	cmpq	$95, %r15
+	ja	.LBB98_4
+# %bb.3:
+	movq	%r12, %rsi
+	movq	%r15, %rdx
 	callq	memcpy@PLT
-	movl	608(%rsp), %ebp
-	addl	%r14d, %ebp
-	jmp	.LBB103_7
-.LBB103_3:
-	movq	%r15, %r13
-	movq	8(%rsp), %r15                   # 8-byte Reload
-	movups	80(%r15), %xmm0
+	movl	448(%rsp), %ebp
+	addl	%r15d, %ebp
+	movl	%ebp, 448(%rsp)
+	leaq	320(%rsp), %r13
+	jmp	.LBB98_9
+.LBB98_1:
+	movb	$-128, 352(%rsp)
+	movl	$33, %edi
+	movl	$64, %r14d
+	leaq	320(%rsp), %r13
+	jmp	.LBB98_14
+.LBB98_4:
+	movups	80(%r12), %xmm0
 	movups	%xmm0, 80(%rdi)
-	movups	64(%r15), %xmm0
+	movups	64(%r12), %xmm0
 	movups	%xmm0, 64(%rdi)
-	movups	(%r15), %xmm0
-	movups	16(%r15), %xmm1
-	movups	32(%r15), %xmm2
-	movups	48(%r15), %xmm3
+	movups	(%r12), %xmm0
+	movups	16(%r12), %xmm1
+	movups	32(%r12), %xmm2
+	movups	48(%r12), %xmm3
 	movups	%xmm3, 48(%rdi)
 	movups	%xmm2, 32(%rdi)
 	movups	%xmm1, 16(%rdi)
 	movups	%xmm0, (%rdi)
-	movl	$0, 608(%rsp)
-	leaq	-96(%r14), %rbp
-	leaq	96(%r15), %r12
-	leaq	400(%rsp), %rdi
+	movl	$0, 448(%rsp)
+	leaq	-96(%r15), %rbp
+	leaq	96(%r12), %r14
+	leaq	240(%rsp), %rdi
 	movl	$1, %edx
-	movq	%rbx, %rsi
+	leaq	320(%rsp), %r13
+	movq	%r13, %rsi
 	callq	sha512_block_data_order
 	cmpq	$128, %rbp
-	jb	.LBB103_5
-# %bb.4:
+	jb	.LBB98_6
+# %bb.5:
 	movq	%rbp, %rdx
 	shrq	$7, %rdx
-	leaq	400(%rsp), %rdi
-	movq	%r12, %rsi
+	leaq	240(%rsp), %rdi
+	movq	%r14, %rsi
 	callq	sha512_block_data_order
-	leaq	(%r15,%r14), %r12
+	leaq	(%r12,%r15), %r14
 	andl	$127, %ebp
-	subq	%rbp, %r12
-.LBB103_5:
-	movq	%r13, %r15
+	subq	%rbp, %r14
+.LBB98_6:
 	testq	%rbp, %rbp
-	je	.LBB103_8
-# %bb.6:
-	movq	%rbx, %rdi
-	movq	%r12, %rsi
+	je	.LBB98_8
+# %bb.7:
+	movq	%r13, %rdi
+	movq	%r14, %rsi
 	movq	%rbp, %rdx
 	callq	memcpy@PLT
-.LBB103_7:
-	movl	%ebp, 608(%rsp)
-.LBB103_8:
-	movl	612(%rsp), %esi
-	leaq	624(%rsp), %r12
-	leaq	400(%rsp), %rdx
-	movq	%r12, %rdi
-	callq	sha512_final_impl
-	movq	%r12, %rdi
-	callq	x25519_sc_reduce
-	leaq	840(%rsp), %rbp
-	movq	%rbp, %rdi
-	movq	%r12, %rsi
-	callq	x25519_ge_scalarmult_base
-	movq	952(%rsp), %rax
-	movq	%rax, 288(%rsp)
-	movups	920(%rsp), %xmm0
-	movups	936(%rsp), %xmm1
-	movaps	%xmm1, 272(%rsp)
-	movaps	%xmm0, 256(%rsp)
-	leaq	1040(%rsp), %r12
-	leaq	256(%rsp), %rsi
-	movq	%r12, %rdi
-	callq	fe_loose_invert
-	movq	%rbx, %r13
-	leaq	256(%rsp), %rbx
-	movq	%rbx, %rdi
-	movq	%rbp, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	leaq	880(%rsp), %rsi
-	leaq	1000(%rsp), %rbp
-	movq	%rbp, %rdi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	392(%rsp), %r12                 # 8-byte Reload
-	movq	%r12, %rdi
-	movq	%rbp, %rsi
-	callq	fe_tobytes
-	leaq	800(%rsp), %rdi
-	movq	%rbx, %rsi
-	movq	%r13, %rbx
-	callq	fe_tobytes
-	movzbl	800(%rsp), %eax
-	shlb	$7, %al
-	xorb	%al, 31(%r12)
-	movabsq	$7640891576956012808, %rax      # imm = 0x6A09E667F3BCC908
-	movq	%rax, 400(%rsp)
-	movabsq	$-4942790177534073029, %rax     # imm = 0xBB67AE8584CAA73B
-	movq	%rax, 408(%rsp)
-	movabsq	$4354685564936845355, %rax      # imm = 0x3C6EF372FE94F82B
-	movq	%rax, 416(%rsp)
-	movabsq	$-6534734903238641935, %rax     # imm = 0xA54FF53A5F1D36F1
-	movq	%rax, 424(%rsp)
-	movq	%r15, 432(%rsp)
-	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
+	movl	%ebp, 448(%rsp)
+	jmp	.LBB98_9
+.LBB98_8:
+	movl	448(%rsp), %ebp
+.LBB98_9:
+	movl	452(%rsp), %r14d
+	movl	%ebp, %eax
+	movb	$-128, 320(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %ebp
+	jb	.LBB98_13
+# %bb.10:
+	cmpl	$127, %eax
+	je	.LBB98_12
+# %bb.11:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r13, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB98_12:
+	leaq	240(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r13, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB98_14
+.LBB98_13:
+	cmpq	$112, %rdi
+	je	.LBB98_15
+.LBB98_14:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r13, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB98_15:
+	movq	304(%rsp), %rax
+	movq	312(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 432(%rsp)
+	bswapq	%rax
 	movq	%rax, 440(%rsp)
-	movabsq	$2270897969802886507, %rax      # imm = 0x1F83D9ABFB41BD6B
-	movq	%rax, 448(%rsp)
-	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
-	movq	%rax, 456(%rsp)
-	movq	$0, 472(%rsp)
-	movl	$64, 612(%rsp)
-	movups	(%r12), %xmm0
-	movups	16(%r12), %xmm1
-	movups	%xmm1, 16(%r13)
-	movups	%xmm0, (%r13)
-	movq	$512, 464(%rsp)                 # imm = 0x200
-	movq	16(%rsp), %rax                  # 8-byte Reload
-	movups	32(%rax), %xmm0
-	movups	48(%rax), %xmm1
-	movups	%xmm0, 512(%rsp)
-	movups	%xmm1, 528(%rsp)
-	movl	$64, 608(%rsp)
-	testq	%r14, %r14
-	je	.LBB103_16
-# %bb.9:
-	leaq	(,%r14,8), %rax
-	leaq	512(,%r14,8), %rcx
+	leaq	240(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r13, %rsi
+	callq	sha512_block_data_order
+	cmpl	$8, %r14d
+	jb	.LBB98_23
+# %bb.16:
+	shrl	$3, %r14d
+	leaq	-1(%r14), %rcx
+	movl	%r14d, %eax
+	andl	$3, %eax
+	cmpq	$3, %rcx
+	jae	.LBB98_18
+# %bb.17:
+	leaq	576(%rsp), %rcx
+	xorl	%edx, %edx
+	jmp	.LBB98_20
+.LBB98_18:
+	andl	$-4, %r14d
+	leaq	576(%rsp), %rcx
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB98_19:                              # =>This Inner Loop Header: Depth=1
+	movq	240(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rcx)
+	movq	248(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 8(%rcx)
+	movq	256(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 16(%rcx)
+	movq	264(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 24(%rcx)
+	addq	$32, %rcx
+	addq	$4, %rdx
+	cmpq	%rdx, %r14
+	jne	.LBB98_19
+.LBB98_20:
+	testq	%rax, %rax
+	je	.LBB98_23
+# %bb.21:                               # %.preheader2
+	leaq	(%rsp,%rdx,8), %rdx
+	addq	$240, %rdx
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB98_22:                              # =>This Inner Loop Header: Depth=1
+	movq	(%rdx,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rcx,%rsi,8)
+	incq	%rsi
+	cmpq	%rsi, %rax
+	jne	.LBB98_22
+.LBB98_23:
+	leaq	576(%rsp), %r14
+	movq	%r14, %rdi
+	callq	x25519_sc_reduce
+	leaq	808(%rsp), %r13
+	movq	%r13, %rdi
+	movq	%r14, %rsi
+	callq	x25519_ge_scalarmult_base
+	movq	920(%rsp), %rax
+	movq	%rax, 528(%rsp)
+	movups	888(%rsp), %xmm0
+	movups	904(%rsp), %xmm1
+	movaps	%xmm1, 512(%rsp)
+	movaps	%xmm0, 496(%rsp)
+	leaq	1008(%rsp), %r14
+	leaq	496(%rsp), %rsi
+	movq	%r14, %rdi
+	callq	fe_loose_invert
+	leaq	496(%rsp), %rbp
+	movq	%rbp, %rdi
+	movq	%r13, %rsi
 	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	848(%rsp), %rsi
+	leaq	968(%rsp), %r13
+	movq	%r13, %rdi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	568(%rsp), %r14                 # 8-byte Reload
+	movq	%r14, %rdi
+	movq	%r13, %rsi
+	callq	fe_tobytes
+	leaq	768(%rsp), %rdi
+	movq	%rbp, %rsi
+	callq	fe_tobytes
+	movzbl	768(%rsp), %eax
+	shlb	$7, %al
+	xorb	%al, 31(%r14)
+	movabsq	$7640891576956012808, %rax      # imm = 0x6A09E667F3BCC908
+	movq	%rax, 240(%rsp)
+	movabsq	$-4942790177534073029, %rax     # imm = 0xBB67AE8584CAA73B
+	movq	%rax, 248(%rsp)
+	movabsq	$4354685564936845355, %rax      # imm = 0x3C6EF372FE94F82B
+	movq	%rax, 256(%rsp)
+	movabsq	$-6534734903238641935, %rax     # imm = 0xA54FF53A5F1D36F1
+	movq	%rax, 264(%rsp)
+	movabsq	$5840696475078001361, %rax      # imm = 0x510E527FADE682D1
+	movq	%rax, 272(%rsp)
+	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
+	movq	%rax, 280(%rsp)
+	movabsq	$2270897969802886507, %rax      # imm = 0x1F83D9ABFB41BD6B
+	movq	%rax, 288(%rsp)
+	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
+	movq	%rax, 296(%rsp)
+	movq	$0, 312(%rsp)
+	movl	$64, 452(%rsp)
+	movups	(%r14), %xmm0
+	movups	16(%r14), %xmm1
+	leaq	320(%rsp), %r14
+	movups	%xmm1, 16(%r14)
+	movups	%xmm0, (%r14)
+	movq	$512, 304(%rsp)                 # imm = 0x200
+	movups	32(%rbx), %xmm0
+	movups	48(%rbx), %xmm1
+	movups	%xmm0, 352(%rsp)
+	movups	%xmm1, 368(%rsp)
+	movl	$64, 448(%rsp)
+	testq	%r15, %r15
+	je	.LBB98_24
+# %bb.25:
+	leaq	(,%r15,8), %rax
+	leaq	512(,%r15,8), %rcx
+	movq	%r15, %rdx
 	shrq	$61, %rdx
 	cmpq	$-512, %rax                     # imm = 0xFE00
 	sbbq	$-1, %rdx
-	movq	%rdx, 472(%rsp)
-	movq	%rcx, 464(%rsp)
-	leaq	544(%rsp), %rdi
-	cmpq	$63, %r14
-	ja	.LBB103_11
-# %bb.10:
-	movq	8(%rsp), %rsi                   # 8-byte Reload
-	movq	%r14, %rdx
+	movq	%rdx, 312(%rsp)
+	movq	%rcx, 304(%rsp)
+	leaq	384(%rsp), %rdi
+	cmpq	$63, %r15
+	ja	.LBB98_27
+# %bb.26:
+	movq	%r12, %rsi
+	movq	%r15, %rdx
 	callq	memcpy@PLT
-	addl	608(%rsp), %r14d
-	jmp	.LBB103_15
-.LBB103_11:
-	movq	8(%rsp), %r15                   # 8-byte Reload
-	movups	(%r15), %xmm0
-	movups	16(%r15), %xmm1
-	movups	32(%r15), %xmm2
-	movups	48(%r15), %xmm3
+	addl	448(%rsp), %r15d
+	jmp	.LBB98_32
+.LBB98_24:
+	movl	452(%rsp), %ebx
+	movb	$-128, 384(%rsp)
+	movl	$65, %edi
+	jmp	.LBB98_38
+.LBB98_27:
+	movups	(%r12), %xmm0
+	movups	16(%r12), %xmm1
+	movups	32(%r12), %xmm2
+	movups	48(%r12), %xmm3
 	movups	%xmm3, 48(%rdi)
 	movups	%xmm2, 32(%rdi)
 	movups	%xmm1, 16(%rdi)
 	movups	%xmm0, (%rdi)
-	movl	$0, 608(%rsp)
-	leaq	-64(%r14), %r13
-	leaq	64(%r15), %r12
-	leaq	400(%rsp), %rdi
+	movl	$0, 448(%rsp)
+	movq	%r14, %rsi
+	leaq	-64(%r15), %r13
+	leaq	64(%r12), %r14
+	leaq	240(%rsp), %rdi
 	movl	$1, %edx
-	movq	%rbx, %rsi
 	callq	sha512_block_data_order
 	cmpq	$128, %r13
-	jb	.LBB103_13
-# %bb.12:
+	jb	.LBB98_29
+# %bb.28:
 	movq	%r13, %rdx
 	shrq	$7, %rdx
-	leaq	400(%rsp), %rdi
-	movq	%r12, %rsi
+	leaq	240(%rsp), %rdi
+	movq	%r14, %rsi
 	callq	sha512_block_data_order
-	addq	%r14, %r15
+	addq	%r15, %r12
 	andl	$127, %r13d
-	subq	%r13, %r15
-	movq	%r15, %r12
-.LBB103_13:
+	subq	%r13, %r12
+	movq	%r12, %r14
+.LBB98_29:
 	testq	%r13, %r13
-	je	.LBB103_16
-# %bb.14:
+	je	.LBB98_30
+# %bb.31:
+	leaq	320(%rsp), %rbx
 	movq	%rbx, %rdi
-	movq	%r12, %rsi
+	movq	%r14, %rsi
 	movq	%r13, %rdx
 	callq	memcpy@PLT
-	movl	%r13d, %r14d
-.LBB103_15:
-	movl	%r14d, 608(%rsp)
-.LBB103_16:
-	movl	612(%rsp), %esi
-	leaq	256(%rsp), %rbx
-	leaq	400(%rsp), %rdx
-	movq	%rbx, %rdi
-	callq	sha512_final_impl
-	movq	%rbx, %rdi
+	movl	%r13d, %r15d
+	movq	%rbx, %r14
+.LBB98_32:
+	movl	%r15d, 448(%rsp)
+	jmp	.LBB98_33
+.LBB98_30:
+	movl	448(%rsp), %r15d
+	leaq	320(%rsp), %r14
+.LBB98_33:
+	movl	452(%rsp), %ebx
+	movl	%r15d, %eax
+	movb	$-128, 320(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r15d
+	jb	.LBB98_37
+# %bb.34:
+	cmpl	$127, %eax
+	je	.LBB98_36
+# %bb.35:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB98_36:
+	leaq	240(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB98_38
+.LBB98_37:
+	cmpq	$112, %rdi
+	je	.LBB98_39
+.LBB98_38:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB98_39:
+	movq	304(%rsp), %rax
+	movq	312(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 432(%rsp)
+	bswapq	%rax
+	movq	%rax, 440(%rsp)
+	leaq	240(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	cmpl	$8, %ebx
+	jb	.LBB98_47
+# %bb.40:
+	shrl	$3, %ebx
+	leaq	-1(%rbx), %rcx
+	movl	%ebx, %eax
+	andl	$3, %eax
+	cmpq	$3, %rcx
+	jae	.LBB98_42
+# %bb.41:
+	xorl	%ecx, %ecx
+	jmp	.LBB98_44
+.LBB98_42:
+	andl	$-4, %ebx
+	leaq	496(%rsp), %rbp
+	xorl	%ecx, %ecx
+	.p2align	4, 0x90
+.LBB98_43:                              # =>This Inner Loop Header: Depth=1
+	movq	240(%rsp,%rcx,8), %rdx
+	bswapq	%rdx
+	movq	%rdx, (%rbp)
+	movq	248(%rsp,%rcx,8), %rdx
+	bswapq	%rdx
+	movq	%rdx, 8(%rbp)
+	movq	256(%rsp,%rcx,8), %rdx
+	bswapq	%rdx
+	movq	%rdx, 16(%rbp)
+	movq	264(%rsp,%rcx,8), %rdx
+	bswapq	%rdx
+	movq	%rdx, 24(%rbp)
+	addq	$32, %rbp
+	addq	$4, %rcx
+	cmpq	%rcx, %rbx
+	jne	.LBB98_43
+.LBB98_44:
+	testq	%rax, %rax
+	je	.LBB98_47
+# %bb.45:                               # %.preheader
+	leaq	(%rsp,%rcx,8), %rcx
+	addq	$240, %rcx
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB98_46:                              # =>This Inner Loop Header: Depth=1
+	movq	(%rcx,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rbp,%rdx,8)
+	incq	%rdx
+	cmpq	%rdx, %rax
+	jne	.LBB98_46
+.LBB98_47:
+	movq	32(%rsp), %r14                  # 8-byte Reload
+	movq	%r14, %r15
+	shrq	$42, %r15
+	leaq	496(%rsp), %rdi
 	callq	x25519_sc_reduce
-	movzwl	256(%rsp), %ecx
-	movzbl	258(%rsp), %eax
+	movzwl	496(%rsp), %ecx
+	movzbl	498(%rsp), %eax
 	andl	$31, %eax
 	shlq	$16, %rax
+	orq	%rcx, %rax
+	movq	%rax, %r9
+	movzwl	501(%rsp), %ecx
+	movzbl	503(%rsp), %edi
+	shll	$16, %edi
+	orl	%ecx, %edi
+	movzwl	509(%rsp), %ecx
+	movzbl	511(%rsp), %eax
+	shll	$16, %eax
+	orl	%ecx, %eax
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movzwl	514(%rsp), %ecx
+	movzbl	516(%rsp), %eax
+	shlq	$16, %rax
+	orq	%rcx, %rax
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movzwl	517(%rsp), %ecx
+	movzbl	519(%rsp), %eax
+	andl	$31, %eax
+	shlq	$16, %rax
+	orq	%rcx, %rax
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movzwl	522(%rsp), %ecx
+	movzbl	524(%rsp), %eax
+	shll	$16, %eax
+	orl	%ecx, %eax
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movzwl	192(%rsp), %ecx
+	movl	%r14d, %eax
+	andl	$2031616, %eax                  # imm = 0x1F0000
 	orq	%rcx, %rax
 	movq	%rax, %r8
-	movzwl	261(%rsp), %ecx
-	movzbl	263(%rsp), %esi
-	shll	$16, %esi
-	orl	%ecx, %esi
-	movzwl	269(%rsp), %ecx
-	movzbl	271(%rsp), %eax
-	shll	$16, %eax
-	orl	%ecx, %eax
-	movq	%rax, 24(%rsp)                  # 8-byte Spill
-	movzwl	274(%rsp), %ecx
-	movzbl	276(%rsp), %eax
-	shlq	$16, %rax
-	orq	%rcx, %rax
-	movq	%rax, 144(%rsp)                 # 8-byte Spill
-	movzwl	277(%rsp), %ecx
-	movzbl	279(%rsp), %eax
-	andl	$31, %eax
-	shlq	$16, %rax
-	orq	%rcx, %rax
-	movq	%rax, 48(%rsp)                  # 8-byte Spill
-	movzwl	282(%rsp), %ecx
-	movzbl	284(%rsp), %eax
-	shll	$16, %eax
-	orl	%ecx, %eax
-	movq	%rax, 56(%rsp)                  # 8-byte Spill
-	movzwl	320(%rsp), %ecx
-	movzbl	322(%rsp), %r13d
-	andl	$31, %r13d
-	shlq	$16, %r13
-	orq	%rcx, %r13
-	movzwl	325(%rsp), %ecx
-	movzbl	327(%rsp), %ebp
-	shll	$16, %ebp
-	orl	%ecx, %ebp
-	movzwl	333(%rsp), %ecx
-	movzbl	335(%rsp), %r11d
-	shll	$16, %r11d
-	orl	%ecx, %r11d
-	movzwl	338(%rsp), %ecx
-	movzbl	340(%rsp), %edx
+	movzwl	205(%rsp), %ecx
+	movzbl	207(%rsp), %r10d
+	shll	$16, %r10d
+	orl	%ecx, %r10d
+	movzwl	210(%rsp), %ecx
+	movzbl	212(%rsp), %edx
 	shlq	$16, %rdx
 	orq	%rcx, %rdx
-	movq	%rdx, 16(%rsp)                  # 8-byte Spill
-	movzwl	341(%rsp), %ecx
-	movzbl	343(%rsp), %edx
+	movq	%rdx, (%rsp)                    # 8-byte Spill
+	movzwl	213(%rsp), %ecx
+	movzbl	215(%rsp), %edx
 	andl	$31, %edx
 	shlq	$16, %rdx
 	orq	%rcx, %rdx
-	movq	%rdx, 184(%rsp)                 # 8-byte Spill
-	movzwl	346(%rsp), %ecx
-	movzbl	348(%rsp), %edx
-	shll	$16, %edx
-	orl	%ecx, %edx
 	movq	%rdx, 64(%rsp)                  # 8-byte Spill
-	movzwl	624(%rsp), %ecx
-	movzbl	626(%rsp), %edx
+	movzwl	218(%rsp), %ecx
+	movzbl	220(%rsp), %edx
+	shll	$16, %edx
+	orl	%ecx, %edx
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movzbl	578(%rsp), %edx
 	andl	$31, %edx
 	shlq	$16, %rdx
+	movzwl	576(%rsp), %ecx
 	orq	%rcx, %rdx
-	movq	%rdx, 160(%rsp)                 # 8-byte Spill
-	movzbl	631(%rsp), %edx
+	movq	%rdx, 480(%rsp)                 # 8-byte Spill
+	movzbl	583(%rsp), %edx
 	shll	$16, %edx
-	movzwl	629(%rsp), %ecx
+	movzwl	581(%rsp), %ecx
 	orl	%ecx, %edx
-	movq	%rdx, 240(%rsp)                 # 8-byte Spill
-	movzbl	639(%rsp), %edx
+	movq	%rdx, 472(%rsp)                 # 8-byte Spill
+	movzbl	591(%rsp), %edx
 	shll	$16, %edx
-	movzwl	637(%rsp), %ecx
+	movzwl	589(%rsp), %ecx
 	orl	%ecx, %edx
-	movq	%rdx, 248(%rsp)                 # 8-byte Spill
-	movzbl	644(%rsp), %ecx
-	shlq	$16, %rcx
-	movzwl	642(%rsp), %edx
-	orq	%rdx, %rcx
-	movq	%rcx, 112(%rsp)                 # 8-byte Spill
-	movzbl	652(%rsp), %edi
-	shll	$16, %edi
-	movzwl	650(%rsp), %edx
-	orl	%edx, %edi
-	movq	%rdi, 232(%rsp)                 # 8-byte Spill
-	movl	258(%rsp), %ecx
-	shrl	$5, %ecx
-	andl	$2097151, %ecx                  # imm = 0x1FFFFF
-	movq	%rcx, %rbx
-	movl	322(%rsp), %r15d
-	shrl	$5, %r15d
-	andl	$2097151, %r15d                 # imm = 0x1FFFFF
-	movq	%r8, %rdx
-	imulq	%r15, %rdx
-	movq	%r13, %rdi
-	imulq	%rcx, %rdi
-	addq	%rdx, %rdi
-	movq	%rdi, 224(%rsp)                 # 8-byte Spill
-	shrl	$2, %esi
-	andl	$2097151, %esi                  # imm = 0x1FFFFF
-	movq	%rsi, %rcx
-	movq	%r15, %rdx
-	imulq	%rbx, %rdx
-	movq	%r13, %rsi
-	imulq	%rcx, %rsi
-	movq	%rcx, %r10
-	movq	%rcx, 80(%rsp)                  # 8-byte Spill
-	addq	%rdx, %rsi
-	shrl	$2, %ebp
-	andl	$2097151, %ebp                  # imm = 0x1FFFFF
-	movq	%rbp, %rdx
-	imulq	%r8, %rdx
-	addq	%rdx, %rsi
-	movq	%rsi, 216(%rsp)                 # 8-byte Spill
-	movl	631(%rsp), %edx
-	shrl	$7, %edx
-	andl	$2097151, %edx                  # imm = 0x1FFFFF
-	movq	%rbp, %rsi
-	imulq	%rbx, %rsi
-	movq	%rbx, %r14
-	addq	%rdx, %rsi
-	movq	%rsi, 208(%rsp)                 # 8-byte Spill
-	movl	263(%rsp), %ebx
-	shrl	$7, %ebx
+	movq	%rdx, 488(%rsp)                 # 8-byte Spill
+	movzbl	596(%rsp), %eax
+	shlq	$16, %rax
+	movzwl	594(%rsp), %edx
+	orq	%rdx, %rax
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movzbl	604(%rsp), %esi
+	shll	$16, %esi
+	movzwl	602(%rsp), %edx
+	orl	%edx, %esi
+	movq	%rsi, 464(%rsp)                 # 8-byte Spill
+	movl	498(%rsp), %ebx
+	shrl	$5, %ebx
 	andl	$2097151, %ebx                  # imm = 0x1FFFFF
-	movl	327(%rsp), %r9d
-	shrl	$7, %r9d
-	andl	$2097151, %r9d                  # imm = 0x1FFFFF
-	movq	%r8, %rdx
-	movq	%r8, %rsi
-	imulq	%r9, %rsi
-	movq	%r13, %rax
-	imulq	%rbx, %rax
-	addq	%rsi, %rax
-	movq	%rcx, %rsi
-	imulq	%r15, %rsi
-	addq	%rsi, %rax
-	movq	%rax, 792(%rsp)                 # 8-byte Spill
-	movq	%r9, %rsi
-	movq	%r9, 72(%rsp)                   # 8-byte Spill
-	imulq	%r14, %rsi
-	movq	%r14, %r12
-	movq	%r15, %r8
-	imulq	%rbx, %r8
-	movq	%rbx, %r14
-	addq	%rsi, %r8
-	movl	266(%rsp), %ecx
-	shrl	$4, %ecx
-	andl	$2097151, %ecx                  # imm = 0x1FFFFF
-	movq	%rcx, 96(%rsp)                  # 8-byte Spill
-	movq	%r13, %rax
-	imulq	%rcx, %rax
-	addq	%r8, %rax
-	movl	330(%rsp), %ebx
-	shrl	$4, %ebx
-	andl	$2097151, %ebx                  # imm = 0x1FFFFF
-	movq	%rdx, %rsi
-	movq	%rdx, %rdi
-	imulq	%rbx, %rsi
-	addq	%rsi, %rax
-	movq	%rbp, %rdx
-	movq	%rbp, %rsi
-	imulq	%r10, %rsi
-	addq	%rsi, %rax
-	movq	%rax, 784(%rsp)                 # 8-byte Spill
-	movq	%rbx, %rsi
-	movq	%rbx, 40(%rsp)                  # 8-byte Spill
-	imulq	%r12, %rsi
-	movq	%r12, %rbp
-	movq	%r10, %r8
-	imulq	%r9, %r8
-	addq	%rsi, %r8
-	shrl	%r11d
-	andl	$2097151, %r11d                 # imm = 0x1FFFFF
-	movq	%r11, %rsi
-	movq	%r11, %r10
-	imulq	%rdi, %rsi
-	movq	%rdi, %rcx
-	movq	%rdx, %r9
-	movq	%rdx, 8(%rsp)                   # 8-byte Spill
-	imulq	%r14, %r9
-	movq	%r14, %r12
-	movq	%r14, 104(%rsp)                 # 8-byte Spill
-	addq	%rsi, %r9
-	movq	24(%rsp), %r11                  # 8-byte Reload
-	shrl	%r11d
-	andl	$2097151, %r11d                 # imm = 0x1FFFFF
-	movq	%r11, 24(%rsp)                  # 8-byte Spill
-	movq	%r15, %rsi
-	movq	96(%rsp), %rdi                  # 8-byte Reload
-	imulq	%rdi, %rsi
-	movq	%r13, %rax
-	imulq	%r11, %rax
-	addq	%rsi, %rax
-	addq	%r8, %rax
-	addq	%r9, %rax
-	movq	%rax, 776(%rsp)                 # 8-byte Spill
-	movl	335(%rsp), %eax
-	shrl	$6, %eax
-	andl	$2097151, %eax                  # imm = 0x1FFFFF
-	movq	%rax, 32(%rsp)                  # 8-byte Spill
-	movq	%rcx, %rsi
-	movq	%rcx, %r8
-	imulq	%rax, %rsi
-	movq	%r10, %rcx
-	movq	%r10, %r9
-	imulq	%rbp, %r9
-	movq	%rbp, %r10
-	movq	%rbp, 176(%rsp)                 # 8-byte Spill
-	addq	%rsi, %r9
-	movq	80(%rsp), %r14                  # 8-byte Reload
-	movq	%r14, %rsi
-	imulq	%rbx, %rsi
-	movq	%rdx, %r11
-	imulq	%rdi, %r11
-	movq	%rdi, %rbx
-	addq	%rsi, %r11
-	movl	271(%rsp), %edx
-	shrl	$6, %edx
-	andl	$2097151, %edx                  # imm = 0x1FFFFF
-	movq	%rdx, 88(%rsp)                  # 8-byte Spill
-	movq	72(%rsp), %rbp                  # 8-byte Reload
-	movq	%rbp, %rsi
-	imulq	%r12, %rsi
-	movq	%r13, %rax
-	imulq	%rdx, %rax
-	addq	%rsi, %rax
-	movq	24(%rsp), %rdx                  # 8-byte Reload
-	movq	%rdx, %rsi
-	movq	%r15, 128(%rsp)                 # 8-byte Spill
-	imulq	%r15, %rsi
-	addq	%rsi, %rax
-	addq	%r11, %rax
-	addq	%r9, %rax
-	movq	%rax, 768(%rsp)                 # 8-byte Spill
-	movq	16(%rsp), %rsi                  # 8-byte Reload
-	shrq	$3, %rsi
-	movq	%rsi, 16(%rsp)                  # 8-byte Spill
-	movq	%r8, 136(%rsp)                  # 8-byte Spill
-	imulq	%r8, %rsi
-	movq	%rcx, %rax
-	movq	%rcx, %r12
-	movq	%rcx, 120(%rsp)                 # 8-byte Spill
-	imulq	%r14, %rax
-	addq	%rsi, %rax
-	movq	112(%rsp), %rcx                 # 8-byte Reload
-	shrq	$3, %rcx
-	addq	%rcx, %rax
-	movq	%rax, 760(%rsp)                 # 8-byte Spill
-	movq	32(%rsp), %rdi                  # 8-byte Reload
-	movq	%rdi, %rcx
-	imulq	%r10, %rcx
-	movq	8(%rsp), %r10                   # 8-byte Reload
-	movq	%r10, %rsi
-	imulq	%rdx, %rsi
-	addq	%rcx, %rsi
-	movq	%rbp, %rcx
-	imulq	%rbx, %rcx
-	movq	%rbx, %r11
-	movq	88(%rsp), %rdx                  # 8-byte Reload
-	imulq	%rdx, %r15
-	addq	%rcx, %r15
-	movq	144(%rsp), %rbp                 # 8-byte Reload
-	shrq	$3, %rbp
-	movq	%r13, %rax
-	imulq	%rbp, %rax
-	addq	%r15, %rax
-	movq	40(%rsp), %r15                  # 8-byte Reload
-	movq	%r15, %rcx
-	movq	104(%rsp), %rbx                 # 8-byte Reload
-	imulq	%rbx, %rcx
-	addq	%rcx, %rax
-	addq	%rsi, %rax
-	movq	%rax, 200(%rsp)                 # 8-byte Spill
-	movq	184(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, %rcx
-	imulq	%r8, %rcx
-	movzwl	645(%rsp), %esi
-	addq	%rsi, %rcx
-	imulq	%rdi, %r14
-	movq	%r12, %r9
-	imulq	%rbx, %r9
-	addq	%r14, %r9
-	movq	16(%rsp), %rbx                  # 8-byte Reload
-	movq	%rbx, %rsi
-	movq	176(%rsp), %r12                 # 8-byte Reload
-	imulq	%r12, %rsi
-	addq	%rsi, %r9
-	movq	%r15, %rsi
-	imulq	%r11, %rsi
-	imulq	%rdx, %r10
-	addq	%rsi, %r10
-	movq	%rbp, %rsi
-	movq	%rbp, 144(%rsp)                 # 8-byte Spill
-	movq	128(%rsp), %r14                 # 8-byte Reload
-	imulq	%r14, %rsi
-	movq	%r13, %r8
-	imulq	48(%rsp), %r8                   # 8-byte Folded Reload
-	addq	%rsi, %r8
-	movq	24(%rsp), %r15                  # 8-byte Reload
-	movq	%r15, %rsi
-	movq	72(%rsp), %rdi                  # 8-byte Reload
-	imulq	%rdi, %rsi
-	addq	%rsi, %r8
-	addq	%r10, %r8
-	addq	%r9, %r8
-	addq	%rcx, %r8
-	movq	%r8, 752(%rsp)                  # 8-byte Spill
-	movl	343(%rsp), %edx
+	movl	578(%rsp), %edx
 	shrl	$5, %edx
 	andl	$2097151, %edx                  # imm = 0x1FFFFF
-	movq	%rdx, 112(%rsp)                 # 8-byte Spill
-	movq	136(%rsp), %r10                 # 8-byte Reload
-	movq	%r10, %rcx
-	imulq	%rdx, %rcx
-	movq	%rax, %rsi
-	imulq	%r12, %rsi
-	addq	%rcx, %rsi
-	movl	647(%rsp), %ecx
-	shrl	$5, %ecx
-	andl	$2097151, %ecx                  # imm = 0x1FFFFF
-	addq	%rcx, %rsi
-	movq	%rsi, 744(%rsp)                 # 8-byte Spill
-	movq	32(%rsp), %rdx                  # 8-byte Reload
-	movq	%rdx, %rcx
-	imulq	104(%rsp), %rcx                 # 8-byte Folded Reload
-	movq	120(%rsp), %rsi                 # 8-byte Reload
-	movq	%rsi, %r9
-	imulq	96(%rsp), %r9                   # 8-byte Folded Reload
-	addq	%rcx, %r9
-	imulq	80(%rsp), %rbx                  # 8-byte Folded Reload
-	addq	%rbx, %r9
-	movq	%r15, %rcx
-	imulq	40(%rsp), %rcx                  # 8-byte Folded Reload
-	movq	8(%rsp), %r11                   # 8-byte Reload
-	imulq	%rbp, %r11
-	addq	%rcx, %r11
-	movl	279(%rsp), %r8d
-	shrl	$5, %r8d
-	andl	$2097151, %r8d                  # imm = 0x1FFFFF
-	movq	%r8, 152(%rsp)                  # 8-byte Spill
-	movq	48(%rsp), %rcx                  # 8-byte Reload
-	movq	%rcx, %rbx
-	imulq	%r14, %rbx
-	movq	%r13, %rax
-	imulq	%r8, %rax
-	addq	%rbx, %rax
-	movq	%rdi, %rbx
-	movq	88(%rsp), %rdi                  # 8-byte Reload
-	imulq	%rdi, %rbx
-	addq	%rbx, %rax
-	addq	%r11, %rax
-	addq	%r9, %rax
-	movq	%rax, 192(%rsp)                 # 8-byte Spill
-	movq	112(%rsp), %r9                  # 8-byte Reload
-	imulq	%r12, %r9
-	movq	184(%rsp), %rbp                 # 8-byte Reload
-	movq	%rbp, %r11
-	movq	80(%rsp), %r8                   # 8-byte Reload
-	imulq	%r8, %r11
-	addq	%r9, %r11
-	movq	64(%rsp), %r9                   # 8-byte Reload
-	shrl	$2, %r9d
-	andl	$2097151, %r9d                  # imm = 0x1FFFFF
-	movq	%r9, 64(%rsp)                   # 8-byte Spill
-	imulq	%r10, %r9
-	addq	%r9, %r11
-	imulq	96(%rsp), %rdx                  # 8-byte Folded Reload
-	movq	%rsi, %rbx
-	movq	%rsi, %r12
-	movq	%r15, %rsi
-	imulq	%r15, %rbx
-	addq	%rdx, %rbx
-	movq	16(%rsp), %rdx                  # 8-byte Reload
-	movq	%rdx, %r9
-	imulq	104(%rsp), %r9                  # 8-byte Folded Reload
-	addq	%r9, %rbx
-	movq	40(%rsp), %r14                  # 8-byte Reload
-	movq	%r14, %r9
-	imulq	%rdi, %r9
-	movq	8(%rsp), %rdi                   # 8-byte Reload
-	movq	%rdi, %r15
-	imulq	%rcx, %r15
-	addq	%r9, %r15
-	movq	144(%rsp), %r9                  # 8-byte Reload
-	movq	72(%rsp), %r10                  # 8-byte Reload
-	imulq	%r10, %r9
-	movq	128(%rsp), %rax                 # 8-byte Reload
-	imulq	152(%rsp), %rax                 # 8-byte Folded Reload
-	addq	%r9, %rax
-	movq	56(%rsp), %r9                   # 8-byte Reload
-	shrl	$2, %r9d
-	andl	$2097151, %r9d                  # imm = 0x1FFFFF
-	movq	%r9, 56(%rsp)                   # 8-byte Spill
-	movq	%r13, %rcx
-	imulq	%r9, %rcx
-	addq	%rax, %rcx
-	addq	%r15, %rcx
-	addq	%rbx, %rcx
-	addq	%r11, %rcx
-	movq	%rcx, 736(%rsp)                 # 8-byte Spill
-	movq	%r8, %rax
-	movq	112(%rsp), %r15                 # 8-byte Reload
-	imulq	%r15, %rax
-	movq	%rbp, %rbx
-	movq	104(%rsp), %r9                  # 8-byte Reload
-	imulq	%r9, %rbx
-	addq	%rax, %rbx
-	movl	348(%rsp), %r8d
-	shrq	$7, %r8
-	movq	%r8, 168(%rsp)                  # 8-byte Spill
-	movq	%r13, %rcx
-	movq	136(%rsp), %rax                 # 8-byte Reload
-	imulq	%rax, %rcx
-	movq	%rcx, 728(%rsp)                 # 8-byte Spill
-	imulq	%r8, %rax
-	addq	%rax, %rbx
-	movq	64(%rsp), %rax                  # 8-byte Reload
-	imulq	176(%rsp), %rax                 # 8-byte Folded Reload
-	addq	%rax, %rbx
-	movq	%rsi, %rax
-	movq	32(%rsp), %r8                   # 8-byte Reload
-	imulq	%r8, %rax
-	movq	%r12, %r11
-	movq	88(%rsp), %rsi                  # 8-byte Reload
-	imulq	%rsi, %r11
-	addq	%rax, %r11
-	movq	%rdx, %rax
-	movq	%rdx, %r12
-	movq	96(%rsp), %rbp                  # 8-byte Reload
-	imulq	%rbp, %rax
-	addq	%rax, %r11
-	movq	144(%rsp), %rdx                 # 8-byte Reload
-	movq	%rdx, %rcx
-	imulq	%r14, %rcx
-	movq	%rdi, %rax
-	movq	152(%rsp), %r14                 # 8-byte Reload
-	imulq	%r14, %rax
-	addq	%rcx, %rax
-	movl	284(%rsp), %edi
-	shrq	$7, %rdi
-	movq	%rdi, 696(%rsp)                 # 8-byte Spill
-	movq	48(%rsp), %rcx                  # 8-byte Reload
-	imulq	%r10, %rcx
-	imulq	%rdi, %r13
-	addq	%rcx, %r13
-	movq	56(%rsp), %rdi                  # 8-byte Reload
-	movq	%rdi, %rcx
-	imulq	128(%rsp), %rcx                 # 8-byte Folded Reload
-	addq	%rcx, %r13
-	addq	%rax, %r13
-	addq	%r11, %r13
-	addq	%rbx, %r13
-	movq	%r13, 136(%rsp)                 # 8-byte Spill
-	imulq	%r9, %r15
-	movq	%r12, %rcx
-	movq	24(%rsp), %r12                  # 8-byte Reload
-	imulq	%r12, %rcx
-	addq	%r15, %rcx
-	movq	184(%rsp), %rbx                 # 8-byte Reload
-	movq	%rbx, %rax
-	movq	%rbp, %r13
-	imulq	%rbp, %rax
-	addq	%rax, %rcx
-	movq	%r8, %rax
-	imulq	%rsi, %rax
-	movq	%rsi, %r8
-	movq	120(%rsp), %rbp                 # 8-byte Reload
-	movq	%rbp, %r11
-	imulq	%rdx, %r11
-	addq	%rax, %r11
-	movq	72(%rsp), %r9                   # 8-byte Reload
-	movq	%r9, %rax
-	imulq	%r14, %rax
-	movq	128(%rsp), %r14                 # 8-byte Reload
-	movq	696(%rsp), %r15                 # 8-byte Reload
-	imulq	%r15, %r14
-	addq	%rax, %r14
-	movq	48(%rsp), %r10                  # 8-byte Reload
-	movq	%r10, %rax
-	movq	40(%rsp), %rdx                  # 8-byte Reload
-	imulq	%rdx, %rax
-	addq	%rax, %r14
-	movq	8(%rsp), %rax                   # 8-byte Reload
-	imulq	%rdi, %rax
-	addq	%rax, %r14
-	addq	%r11, %r14
-	addq	%rcx, %r14
-	movq	168(%rsp), %rdi                 # 8-byte Reload
-	movq	176(%rsp), %rax                 # 8-byte Reload
-	imulq	%rdi, %rax
-	addq	%rax, %r14
-	movq	%r14, 128(%rsp)                 # 8-byte Spill
-	movq	64(%rsp), %rcx                  # 8-byte Reload
-	movq	%rcx, %rax
-	movq	80(%rsp), %rsi                  # 8-byte Reload
-	imulq	%rsi, %rax
-	movq	%rax, 176(%rsp)                 # 8-byte Spill
-	imulq	%rdi, %rsi
-	movq	%rsi, %rax
-	movq	%rbx, %r11
-	movq	%r12, %rsi
-	imulq	%r12, %r11
-	addq	%rax, %r11
-	movq	%rcx, %rax
-	movq	104(%rsp), %r12                 # 8-byte Reload
-	imulq	%r12, %rax
-	addq	%rax, %r11
-	movq	%r11, 720(%rsp)                 # 8-byte Spill
-	movq	16(%rsp), %rax                  # 8-byte Reload
-	imulq	%r8, %rax
-	movq	%rbp, %rcx
-	imulq	%r10, %rcx
-	addq	%rax, %rcx
-	movq	112(%rsp), %rdi                 # 8-byte Reload
-	movq	%rdi, %rax
-	imulq	%r13, %rax
-	addq	%rax, %rcx
-	movq	152(%rsp), %r10                 # 8-byte Reload
-	imulq	%r10, %rdx
-	movq	56(%rsp), %r8                   # 8-byte Reload
-	movq	%r8, %r11
-	imulq	%r9, %r11
-	addq	%rdx, %r11
-	movq	144(%rsp), %rbp                 # 8-byte Reload
-	movq	%rbp, %rax
-	movq	32(%rsp), %r14                  # 8-byte Reload
-	imulq	%r14, %rax
-	movq	8(%rsp), %r13                   # 8-byte Reload
-	imulq	%r15, %r13
-	addq	%rax, %r13
-	movq	%r13, %rax
-	addq	%r11, %rax
-	addq	%rcx, %rax
-	movq	%rax, 8(%rsp)                   # 8-byte Spill
-	movq	%rsi, %rax
-	movq	%rdi, %rsi
-	imulq	%rdi, %rax
-	movq	%rbx, %rcx
-	movq	88(%rsp), %rdx                  # 8-byte Reload
-	imulq	%rdx, %rcx
-	addq	%rax, %rcx
-	imulq	168(%rsp), %r12                 # 8-byte Folded Reload
-	addq	%r12, %rcx
-	movq	16(%rsp), %r9                   # 8-byte Reload
-	movq	%r9, %rax
-	imulq	%rbp, %rax
-	movq	120(%rsp), %r12                 # 8-byte Reload
-	movq	%r12, %rdi
-	imulq	%r10, %rdi
-	addq	%rax, %rdi
-	movq	48(%rsp), %r10                  # 8-byte Reload
-	movq	%r10, %rax
-	imulq	%r14, %rax
-	movq	72(%rsp), %r11                  # 8-byte Reload
-	imulq	%r15, %r11
-	addq	%rax, %r11
-	movq	40(%rsp), %r13                  # 8-byte Reload
-	imulq	%r13, %r8
-	addq	%r8, %r11
-	addq	%rdi, %r11
-	addq	%rcx, %r11
-	movq	%r11, 72(%rsp)                  # 8-byte Spill
-	movq	%rsi, %rax
-	movq	%rsi, %r14
-	imulq	%rdx, %rax
-	movq	%rbx, %rcx
-	imulq	%rbp, %rcx
-	addq	%rax, %rcx
-	movq	64(%rsp), %r8                   # 8-byte Reload
-	movq	%r8, %rax
-	movq	96(%rsp), %rdx                  # 8-byte Reload
-	imulq	%rdx, %rax
-	movq	%rax, 80(%rsp)                  # 8-byte Spill
-	movq	168(%rsp), %r11                 # 8-byte Reload
-	imulq	%r11, %rdx
-	addq	%rdx, %rcx
-	movq	32(%rsp), %rsi                  # 8-byte Reload
-	movq	%rsi, %rax
-	movq	152(%rsp), %rdx                 # 8-byte Reload
-	imulq	%rdx, %rax
-	movq	%r13, %rdi
-	imulq	%r15, %rdi
-	addq	%rax, %rdi
-	movq	%r9, %r13
-	movq	%r9, %rax
-	imulq	%r10, %rax
-	addq	%rax, %rdi
-	movq	%r12, %rax
-	movq	56(%rsp), %r9                   # 8-byte Reload
-	imulq	%r9, %rax
-	addq	%rax, %rdi
-	addq	%rcx, %rdi
-	movq	%rdi, 40(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rax
-	imulq	%r14, %rax
-	movq	%r13, %rcx
-	imulq	%rdx, %rcx
-	addq	%rax, %rcx
-	movq	%rbx, %rax
-	imulq	%r10, %rax
-	movq	%r10, %r13
-	addq	%rax, %rcx
-	movq	%r9, %rax
-	imulq	%rsi, %rax
-	movq	%r12, %rdi
-	imulq	%r15, %rdi
-	addq	%rax, %rdi
-	addq	%rcx, %rdi
-	movq	%r8, %r10
-	movq	24(%rsp), %rax                  # 8-byte Reload
-	imulq	%rax, %r10
-	movq	%r10, 104(%rsp)                 # 8-byte Spill
-	imulq	%r11, %rax
-	addq	%rax, %rdi
-	movq	%rdi, 120(%rsp)                 # 8-byte Spill
-	movq	%r8, %rdi
-	movq	%r8, %r12
-	movq	88(%rsp), %rax                  # 8-byte Reload
-	imulq	%rax, %rdi
-	movq	%rdi, 712(%rsp)                 # 8-byte Spill
-	imulq	%r11, %rax
-	movq	%rbx, %rdi
-	imulq	%rdx, %rdi
-	addq	%rax, %rdi
-	movq	%r8, %rax
-	imulq	%rbp, %rax
-	addq	%rax, %rdi
-	movq	%r13, %rax
-	imulq	%r14, %rax
-	imulq	%r15, %rsi
-	addq	%rax, %rsi
-	movq	16(%rsp), %rcx                  # 8-byte Reload
-	movq	%rcx, %rax
-	imulq	%r9, %rax
-	addq	%rax, %rsi
-	movq	%rsi, 32(%rsp)                  # 8-byte Spill
-	movq	%r14, %rax
-	imulq	%rdx, %rax
-	movq	%r15, %r10
-	imulq	%r15, %rcx
-	addq	%rax, %rcx
-	movq	%rbx, %rax
-	imulq	%r9, %rax
-	addq	%rax, %rcx
-	imulq	%r11, %rbp
-	addq	%rbp, %rcx
-	movq	%rcx, 16(%rsp)                  # 8-byte Spill
 	movq	%r8, %rcx
-	imulq	%r13, %rcx
-	movq	%rcx, 704(%rsp)                 # 8-byte Spill
-	imulq	%r11, %r13
-	movq	%r11, %r15
-	movq	%r10, %r8
-	imulq	%r10, %rbx
-	addq	%r13, %rbx
-	movq	%rbx, %r11
-	movq	%r9, %rax
-	imulq	%r14, %rax
-	addq	%rax, %r11
-	movq	%r12, %rax
-	movq	%r12, %r13
-	imulq	%rdx, %r13
-	imulq	%r15, %rdx
-	imulq	%r10, %r14
-	addq	%rdx, %r14
-	movq	%r14, 112(%rsp)                 # 8-byte Spill
-	movq	%rax, %r10
-	movq	%r9, %rcx
-	imulq	%r9, %r10
-	imulq	%r15, %rcx
-	imulq	%r8, %rax
-	addq	%rcx, %rax
-	movq	%rax, 64(%rsp)                  # 8-byte Spill
-	imulq	%r8, %r15
-	movq	160(%rsp), %rax                 # 8-byte Reload
-	movq	728(%rsp), %rcx                 # 8-byte Reload
-	leaq	(%rax,%rcx), %rdx
-	addq	%rcx, %rax
-	addq	$1048576, %rax                  # imm = 0x100000
-	movl	626(%rsp), %ecx
-	shrl	$5, %ecx
-	andl	$2097151, %ecx                  # imm = 0x1FFFFF
-	movq	224(%rsp), %r14                 # 8-byte Reload
-	addq	%rcx, %r14
-	movq	%rax, %rcx
-	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %rdx
-	movq	%rdx, 144(%rsp)                 # 8-byte Spill
-	movq	240(%rsp), %rax                 # 8-byte Reload
+	movq	%r8, %rsi
+	imulq	%rbx, %rsi
+	addq	%rdx, %rsi
+	movq	%rsi, 456(%rsp)                 # 8-byte Spill
+	shrq	$21, %r14
+	andl	$2097151, %r14d                 # imm = 0x1FFFFF
+	movq	%r15, %rsi
+	andl	$2097151, %esi                  # imm = 0x1FFFFF
+	movq	%rsi, %rdx
+	movq	%rsi, %r8
+	imulq	%r9, %rdx
+	movq	%r14, %rsi
+	imulq	%rbx, %rsi
+	addq	%rdx, %rsi
+	movq	%rdi, %rax
 	shrl	$2, %eax
 	andl	$2097151, %eax                  # imm = 0x1FFFFF
-	movq	216(%rsp), %rdx                 # 8-byte Reload
-	leaq	(%rdx,%rax), %rsi
-	movq	%rsi, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rdx
+	movq	%rcx, %r15
+	imulq	%rax, %rdx
+	addq	%rsi, %rdx
+	movq	%rdx, 760(%rsp)                 # 8-byte Spill
+	movl	583(%rsp), %edx
+	shrl	$7, %edx
+	andl	$2097151, %edx                  # imm = 0x1FFFFF
+	movq	%r8, %rsi
+	movq	%r8, %r12
+	movq	%r8, 40(%rsp)                   # 8-byte Spill
+	imulq	%rbx, %rsi
+	addq	%rdx, %rsi
+	movq	%rsi, 752(%rsp)                 # 8-byte Spill
+	movl	503(%rsp), %r11d
+	shrl	$7, %r11d
+	andl	$2097151, %r11d                 # imm = 0x1FFFFF
+	movl	199(%rsp), %edx
+	shrl	$7, %edx
+	andl	$2097151, %edx                  # imm = 0x1FFFFF
+	movq	%r9, %rsi
+	imulq	%rdx, %rsi
+	movq	%rdx, %rdi
+	movq	%rcx, %rdx
+	imulq	%r11, %rdx
+	addq	%rsi, %rdx
+	movq	%rax, %rsi
+	imulq	%r14, %rsi
+	addq	%rsi, %rdx
+	movq	%rdx, 184(%rsp)                 # 8-byte Spill
+	movl	506(%rsp), %ecx
+	shrl	$4, %ecx
+	andl	$2097151, %ecx                  # imm = 0x1FFFFF
+	movq	%r14, %rsi
+	movq	%r14, %r13
+	movq	%r14, 32(%rsp)                  # 8-byte Spill
+	imulq	%r11, %rsi
+	movq	%r11, %rbp
+	movq	%r15, %rdx
+	imulq	%rcx, %rdx
+	movq	%rcx, %r8
+	addq	%rsi, %rdx
+	movq	%rdi, %rsi
+	movq	%rdi, %rcx
+	movq	%rdi, 104(%rsp)                 # 8-byte Spill
+	imulq	%rbx, %rsi
+	addq	%rsi, %rdx
+	movl	202(%rsp), %r14d
+	shrl	$4, %r14d
+	andl	$2097151, %r14d                 # imm = 0x1FFFFF
+	movq	%r9, %rsi
+	imulq	%r14, %rsi
+	addq	%rsi, %rdx
+	movq	%r12, %rsi
+	movq	%rax, %r11
+	imulq	%rax, %rsi
+	addq	%rsi, %rdx
+	movq	%rdx, 744(%rsp)                 # 8-byte Spill
+	movq	%r14, %rsi
+	movq	%r14, 48(%rsp)                  # 8-byte Spill
+	imulq	%rbx, %rsi
+	movq	%rax, %rdi
+	imulq	%rcx, %rdi
+	addq	%rsi, %rdi
+	shrl	%r10d
+	andl	$2097151, %r10d                 # imm = 0x1FFFFF
+	movq	%r10, %rsi
+	movq	%r10, %rdx
+	imulq	%r9, %rsi
+	movq	%r9, %rcx
+	movq	%r12, %r9
+	imulq	%rbp, %r9
+	movq	%rbp, 144(%rsp)                 # 8-byte Spill
+	addq	%rsi, %r9
+	movq	8(%rsp), %r10                   # 8-byte Reload
+	shrl	%r10d
+	andl	$2097151, %r10d                 # imm = 0x1FFFFF
+	movq	%r10, 8(%rsp)                   # 8-byte Spill
+	movq	%r13, %rsi
+	imulq	%r8, %rsi
+	movq	%r8, 16(%rsp)                   # 8-byte Spill
+	movq	%r15, %rax
+	imulq	%r10, %rax
+	addq	%rsi, %rax
+	addq	%rdi, %rax
+	addq	%r9, %rax
+	movq	%rax, 736(%rsp)                 # 8-byte Spill
+	movl	207(%rsp), %r13d
+	shrl	$6, %r13d
+	andl	$2097151, %r13d                 # imm = 0x1FFFFF
+	movq	%rcx, %rsi
+	movq	%rcx, %r12
+	movq	%rcx, 168(%rsp)                 # 8-byte Spill
+	imulq	%r13, %rsi
+	movq	%r13, 56(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r9
+	imulq	%rbx, %r9
+	addq	%rsi, %r9
+	movq	%r11, %rsi
+	movq	%r11, %rcx
+	movq	%r11, 72(%rsp)                  # 8-byte Spill
+	imulq	%r14, %rsi
+	movq	40(%rsp), %rdi                  # 8-byte Reload
+	movq	%rdi, %r14
+	imulq	%r8, %r14
+	addq	%rsi, %r14
+	movl	511(%rsp), %r10d
+	shrl	$6, %r10d
+	andl	$2097151, %r10d                 # imm = 0x1FFFFF
+	movq	104(%rsp), %r8                  # 8-byte Reload
+	movq	%r8, %rsi
+	imulq	%rbp, %rsi
+	movq	%r15, %r11
+	movq	%r15, 152(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	imulq	%r10, %rax
+	addq	%rsi, %rax
+	movq	8(%rsp), %rbp                   # 8-byte Reload
+	movq	%rbp, %rsi
+	movq	32(%rsp), %r15                  # 8-byte Reload
+	imulq	%r15, %rsi
+	addq	%rsi, %rax
+	addq	%r14, %rax
+	addq	%r9, %rax
+	movq	%rax, 728(%rsp)                 # 8-byte Spill
+	movq	(%rsp), %rsi                    # 8-byte Reload
+	shrq	$3, %rsi
+	movq	%rsi, (%rsp)                    # 8-byte Spill
+	imulq	%r12, %rsi
+	movq	%rdx, %rax
+	movq	%rdx, %r12
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	imulq	%rcx, %rax
+	addq	%rsi, %rax
+	movq	88(%rsp), %rcx                  # 8-byte Reload
+	shrq	$3, %rcx
+	addq	%rcx, %rax
+	movq	%rax, 720(%rsp)                 # 8-byte Spill
+	imulq	%rbx, %r13
+	movq	%rdi, %rsi
+	imulq	%rbp, %rsi
+	addq	%r13, %rsi
+	movq	%r8, %r14
+	movq	%r8, %rcx
+	movq	16(%rsp), %rdx                  # 8-byte Reload
+	imulq	%rdx, %rcx
+	movq	%r15, %rdi
+	movq	%r15, %r9
+	imulq	%r10, %r9
+	movq	%r10, %r15
+	movq	%r10, 160(%rsp)                 # 8-byte Spill
+	addq	%rcx, %r9
+	movq	136(%rsp), %r13                 # 8-byte Reload
+	shrq	$3, %r13
+	movq	%r11, %rax
+	imulq	%r13, %rax
+	movq	%r13, %r11
+	addq	%r9, %rax
+	movq	48(%rsp), %r9                   # 8-byte Reload
+	movq	%r9, %rcx
+	movq	144(%rsp), %r8                  # 8-byte Reload
+	imulq	%r8, %rcx
+	addq	%rcx, %rax
+	addq	%rsi, %rax
+	movq	%rax, 176(%rsp)                 # 8-byte Spill
+	movq	(%rsp), %r10                    # 8-byte Reload
+	movq	%r10, %rcx
+	imulq	%rbx, %rcx
+	movq	%r12, %rsi
+	imulq	%r8, %rsi
+	addq	%rcx, %rsi
+	movq	64(%rsp), %r8                   # 8-byte Reload
+	movq	%r8, %rcx
+	movq	168(%rsp), %rax                 # 8-byte Reload
+	imulq	%rax, %rcx
+	addq	%rcx, %rsi
+	movq	%r9, %rcx
+	imulq	%rdx, %rcx
+	movq	40(%rsp), %rbp                  # 8-byte Reload
+	movq	%rbp, %r9
+	imulq	%r15, %r9
+	addq	%rcx, %r9
+	movq	72(%rsp), %r12                  # 8-byte Reload
+	movq	%r12, %rcx
+	movq	56(%rsp), %r13                  # 8-byte Reload
+	imulq	%r13, %rcx
+	addq	%rcx, %r9
+	movq	%r11, %rcx
+	movq	%r11, %rdx
+	movq	%r11, 136(%rsp)                 # 8-byte Spill
+	imulq	%rdi, %rcx
+	movq	152(%rsp), %r15                 # 8-byte Reload
+	movq	%r15, %rdi
+	imulq	80(%rsp), %rdi                  # 8-byte Folded Reload
+	addq	%rcx, %rdi
+	movq	8(%rsp), %rcx                   # 8-byte Reload
+	imulq	%r14, %rcx
+	movq	%r14, %r11
+	addq	%rcx, %rdi
+	addq	%r9, %rdi
+	addq	%rsi, %rdi
+	movzwl	597(%rsp), %ecx
+	addq	%rcx, %rdi
+	movq	%rdi, 712(%rsp)                 # 8-byte Spill
+	movl	215(%rsp), %esi
+	shrl	$5, %esi
+	andl	$2097151, %esi                  # imm = 0x1FFFFF
+	movq	%rsi, 88(%rsp)                  # 8-byte Spill
+	imulq	%rsi, %rax
+	movq	%r10, %r14
+	imulq	%r12, %r14
+	addq	%rax, %r14
+	imulq	%rbx, %r8
+	addq	%r8, %r14
+	movq	%r13, %rcx
+	movq	144(%rsp), %r8                  # 8-byte Reload
+	imulq	%r8, %rcx
+	movq	%rbp, %r13
+	imulq	%rdx, %r13
+	addq	%rcx, %r13
+	movq	24(%rsp), %r12                  # 8-byte Reload
+	movq	%r12, %rcx
+	imulq	16(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	%rcx, %r13
+	movl	519(%rsp), %ecx
+	shrl	$5, %ecx
+	andl	$2097151, %ecx                  # imm = 0x1FFFFF
+	movq	160(%rsp), %rdi                 # 8-byte Reload
+	imulq	%rdi, %r11
+	movq	%r15, %rax
+	imulq	%rcx, %rax
+	movq	%rcx, %r15
+	addq	%r11, %rax
+	movq	80(%rsp), %rsi                  # 8-byte Reload
+	movq	%rsi, %rbp
+	movq	32(%rsp), %r10                  # 8-byte Reload
+	imulq	%r10, %rbp
+	addq	%rbp, %rax
+	movq	8(%rsp), %r9                    # 8-byte Reload
+	movq	%r9, %rbp
+	movq	48(%rsp), %rdx                  # 8-byte Reload
+	imulq	%rdx, %rbp
+	addq	%rbp, %rax
+	addq	%r13, %rax
+	addq	%r14, %rax
+	movq	%rax, 232(%rsp)                 # 8-byte Spill
+	movq	96(%rsp), %r13                  # 8-byte Reload
+	shrl	$2, %r13d
+	andl	$2097151, %r13d                 # imm = 0x1FFFFF
+	movq	%r13, 96(%rsp)                  # 8-byte Spill
+	imulq	168(%rsp), %r13                 # 8-byte Folded Reload
+	movq	64(%rsp), %r14                  # 8-byte Reload
+	imulq	72(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%r13, %r14
+	movq	(%rsp), %r13                    # 8-byte Reload
+	imulq	%r8, %r13
+	movq	%r8, %r11
+	movq	%r12, %rcx
+	imulq	%r9, %rcx
+	addq	%r13, %rcx
+	movq	88(%rsp), %r13                  # 8-byte Reload
+	imulq	%rbx, %r13
+	addq	%r13, %rcx
+	imulq	%rdi, %rdx
+	movq	40(%rsp), %rbp                  # 8-byte Reload
+	imulq	%rsi, %rbp
+	addq	%rdx, %rbp
+	movq	56(%rsp), %r13                  # 8-byte Reload
+	movq	16(%rsp), %r8                   # 8-byte Reload
+	imulq	%r8, %r13
+	addq	%r13, %rbp
+	movq	136(%rsp), %r12                 # 8-byte Reload
+	movq	%r12, %r13
+	imulq	104(%rsp), %r13                 # 8-byte Folded Reload
+	imulq	%r15, %r10
+	movq	%r15, %rsi
+	movq	%r15, 656(%rsp)                 # 8-byte Spill
+	addq	%r13, %r10
+	movq	112(%rsp), %r9                  # 8-byte Reload
+	shrl	$2, %r9d
+	andl	$2097151, %r9d                  # imm = 0x1FFFFF
+	movq	152(%rsp), %r15                 # 8-byte Reload
+	movq	%r15, %rdx
+	imulq	%r9, %rdx
+	addq	%r10, %rdx
+	addq	%rbp, %rdx
+	addq	%rcx, %rdx
+	addq	%r14, %rdx
+	movq	%rdx, 704(%rsp)                 # 8-byte Spill
+	movl	220(%rsp), %edx
+	shrq	$7, %rdx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%r15, %rcx
+	movq	168(%rsp), %rax                 # 8-byte Reload
+	imulq	%rax, %rcx
+	movq	%rcx, 688(%rsp)                 # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	imulq	%rdx, %rax
+	movq	64(%rsp), %rcx                  # 8-byte Reload
+	imulq	%r11, %rcx
+	addq	%rax, %rcx
+	movq	96(%rsp), %rax                  # 8-byte Reload
+	imulq	%rbx, %rax
+	addq	%rax, %rcx
+	movl	604(%rsp), %eax
+	shrq	$7, %rax
+	addq	%rax, %rcx
+	movq	%rcx, 696(%rsp)                 # 8-byte Spill
+	movq	(%rsp), %r13                    # 8-byte Reload
+	movq	%r13, %rax
+	imulq	%r8, %rax
+	movq	24(%rsp), %r11                  # 8-byte Reload
+	movq	%r11, %rcx
+	movq	%rdi, %r10
+	imulq	%rdi, %rcx
+	addq	%rax, %rcx
+	movq	72(%rsp), %rax                  # 8-byte Reload
+	movq	88(%rsp), %rdi                  # 8-byte Reload
+	imulq	%rdi, %rax
+	addq	%rax, %rcx
+	movq	%r12, %rax
+	imulq	48(%rsp), %rax                  # 8-byte Folded Reload
+	movq	40(%rsp), %rbp                  # 8-byte Reload
+	imulq	%rsi, %rbp
+	addq	%rax, %rbp
+	movq	8(%rsp), %rdx                   # 8-byte Reload
+	movq	%rdx, %rax
+	movq	56(%rsp), %rsi                  # 8-byte Reload
+	imulq	%rsi, %rax
+	addq	%rax, %rbp
+	movl	524(%rsp), %r14d
+	shrq	$7, %r14
+	movq	80(%rsp), %rax                  # 8-byte Reload
+	movq	104(%rsp), %r12                 # 8-byte Reload
+	imulq	%r12, %rax
+	imulq	%r14, %r15
+	movq	%r14, 648(%rsp)                 # 8-byte Spill
+	addq	%rax, %r15
+	movq	%r9, %r8
+	movq	%r9, 112(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	movq	32(%rsp), %r9                   # 8-byte Reload
+	imulq	%r9, %rax
+	addq	%rax, %r15
+	addq	%rbp, %r15
+	addq	%rcx, %r15
+	movq	%r15, 152(%rsp)                 # 8-byte Spill
+	imulq	144(%rsp), %rdi                 # 8-byte Folded Reload
+	movq	%r13, %rcx
+	imulq	%rdx, %rcx
+	addq	%rdi, %rcx
+	movq	64(%rsp), %rdi                  # 8-byte Reload
+	movq	%rdi, %rax
+	imulq	16(%rsp), %rax                  # 8-byte Folded Reload
+	addq	%rax, %rcx
+	imulq	%r10, %rsi
+	imulq	136(%rsp), %r11                 # 8-byte Folded Reload
+	addq	%rsi, %r11
+	movq	%r9, %r15
+	movq	128(%rsp), %rax                 # 8-byte Reload
+	imulq	%r9, %rax
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%r12, %rax
+	movq	656(%rsp), %r12                 # 8-byte Reload
+	imulq	%r12, %rax
+	imulq	%r14, %r15
+	addq	%rax, %r15
+	movq	80(%rsp), %rdx                  # 8-byte Reload
+	movq	%rdx, %rax
+	movq	48(%rsp), %r13                  # 8-byte Reload
+	imulq	%r13, %rax
+	addq	%rax, %r15
+	movq	40(%rsp), %r9                   # 8-byte Reload
+	movq	%r9, %rax
+	imulq	%r8, %rax
+	addq	%rax, %r15
+	movq	%r15, %rax
+	addq	%r11, %rax
+	addq	%rcx, %rax
+	movq	120(%rsp), %r8                  # 8-byte Reload
+	imulq	%r8, %rbx
+	addq	%rbx, %rax
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	88(%rsp), %rbx                  # 8-byte Reload
+	movq	%rbx, %rax
+	imulq	16(%rsp), %rax                  # 8-byte Folded Reload
+	movq	%rdi, %rcx
+	movq	8(%rsp), %rsi                   # 8-byte Reload
+	imulq	%rsi, %rcx
+	addq	%rax, %rcx
+	movq	96(%rsp), %r10                  # 8-byte Reload
+	movq	%r10, %rax
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	imulq	%r11, %rax
+	movq	%rax, 168(%rsp)                 # 8-byte Spill
+	imulq	%r8, %r11
+	addq	%r11, %rcx
+	movq	(%rsp), %rax                    # 8-byte Reload
+	movq	160(%rsp), %r8                  # 8-byte Reload
+	imulq	%r8, %rax
+	movq	24(%rsp), %r11                  # 8-byte Reload
+	imulq	%rdx, %r11
+	addq	%rax, %r11
+	movq	%r13, %rax
+	movq	%r12, %r14
+	imulq	%r12, %rax
+	movq	648(%rsp), %rdx                 # 8-byte Reload
+	imulq	%rdx, %r9
+	addq	%rax, %r9
+	movq	136(%rsp), %rbp                 # 8-byte Reload
+	movq	%rbp, %rax
+	movq	56(%rsp), %r13                  # 8-byte Reload
+	imulq	%r13, %rax
+	addq	%rax, %r9
+	movq	112(%rsp), %rdi                 # 8-byte Reload
+	movq	%rdi, %rax
+	movq	104(%rsp), %r12                 # 8-byte Reload
+	imulq	%r12, %rax
+	addq	%rax, %r9
+	addq	%r11, %r9
+	addq	%rcx, %r9
+	movq	%r9, 40(%rsp)                   # 8-byte Spill
+	imulq	%rbx, %rsi
+	movq	64(%rsp), %r11                  # 8-byte Reload
+	movq	%r11, %rcx
+	movq	%r8, %r15
+	imulq	%r8, %rcx
+	addq	%rsi, %rcx
+	movq	%r10, %rbx
+	movq	%r10, %rax
+	movq	144(%rsp), %rsi                 # 8-byte Reload
+	imulq	%rsi, %rax
+	movq	%rax, 672(%rsp)                 # 8-byte Spill
+	movq	120(%rsp), %r9                  # 8-byte Reload
+	imulq	%r9, %rsi
+	addq	%rsi, %rcx
+	movq	(%rsp), %rax                    # 8-byte Reload
+	imulq	%rbp, %rax
+	movq	%rbp, %r10
+	movq	24(%rsp), %r8                   # 8-byte Reload
+	imulq	%r14, %r8
+	addq	%rax, %r8
+	movq	80(%rsp), %rbp                  # 8-byte Reload
+	movq	%rbp, %rax
+	imulq	%r13, %rax
+	imulq	%rdx, %r12
+	movq	%rdx, %r13
+	addq	%rax, %r12
+	movq	%rdi, %rax
+	movq	48(%rsp), %rdi                  # 8-byte Reload
+	imulq	%rdi, %rax
+	addq	%rax, %r12
+	addq	%r8, %r12
+	addq	%rcx, %r12
+	movq	%r12, 104(%rsp)                 # 8-byte Spill
+	movq	88(%rsp), %rsi                  # 8-byte Reload
+	movq	%rsi, %rax
+	imulq	%r15, %rax
+	movq	%r11, %rcx
+	movq	%r11, %r15
+	imulq	%r10, %rcx
+	addq	%rax, %rcx
+	movq	%rbx, %r12
+	movq	%rbx, %rax
+	movq	16(%rsp), %rdx                  # 8-byte Reload
+	imulq	%rdx, %rax
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	imulq	%r9, %rdx
+	addq	%rdx, %rcx
+	movq	56(%rsp), %rdx                  # 8-byte Reload
+	movq	%rdx, %rax
+	imulq	%r14, %rax
+	movq	%rdi, %r8
+	imulq	%r13, %r8
+	addq	%rax, %r8
+	movq	(%rsp), %rbx                    # 8-byte Reload
+	movq	%rbx, %rax
+	movq	%rbp, %r11
+	imulq	%rbp, %rax
+	addq	%rax, %r8
+	movq	24(%rsp), %rbp                  # 8-byte Reload
+	movq	%rbp, %rax
+	movq	112(%rsp), %rdi                 # 8-byte Reload
+	imulq	%rdi, %rax
+	addq	%rax, %r8
+	addq	%rcx, %r8
+	movq	%r8, 48(%rsp)                   # 8-byte Spill
+	movq	%r10, %rax
+	imulq	%rsi, %rax
+	movq	%rbx, %rcx
+	imulq	%r14, %rcx
+	addq	%rax, %rcx
+	movq	%r15, %rax
+	imulq	%r11, %rax
+	addq	%rax, %rcx
+	movq	%rdi, %rax
+	imulq	%rdx, %rax
+	movq	%rdx, %r9
+	movq	%rbp, %rdx
+	imulq	%r13, %rdx
+	addq	%rax, %rdx
+	addq	%rcx, %rdx
+	movq	%r12, %rcx
+	movq	8(%rsp), %rax                   # 8-byte Reload
+	imulq	%rax, %rcx
+	movq	%rcx, 664(%rsp)                 # 8-byte Spill
+	movq	120(%rsp), %r8                  # 8-byte Reload
+	imulq	%r8, %rax
+	addq	%rax, %rdx
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r12, %rax
+	movq	160(%rsp), %rcx                 # 8-byte Reload
+	imulq	%rcx, %rax
+	movq	%rax, 680(%rsp)                 # 8-byte Spill
+	imulq	%r8, %rcx
+	movq	%r8, %rbp
+	movq	%r15, %r8
+	imulq	%r14, %r8
+	addq	%rcx, %r8
+	movq	%r12, %rax
+	imulq	%r10, %rax
+	addq	%rax, %r8
+	movq	%r11, %rax
+	movq	%rsi, %rdx
+	imulq	%rsi, %rax
+	movq	%r9, %rsi
+	imulq	%r13, %rsi
+	addq	%rax, %rsi
+	movq	%rbx, %rcx
+	movq	%rbx, %rax
+	imulq	%rdi, %rax
+	addq	%rax, %rsi
+	movq	%rsi, 56(%rsp)                  # 8-byte Spill
+	movq	%rdx, %rax
+	imulq	%r14, %rax
+	imulq	%r13, %rcx
+	addq	%rax, %rcx
+	movq	%r15, %rax
+	imulq	%rdi, %rax
+	addq	%rax, %rcx
+	imulq	%rbp, %r10
+	addq	%r10, %rcx
+	movq	%rcx, (%rsp)                    # 8-byte Spill
+	movq	%r12, %r10
+	movq	%r11, %rax
+	imulq	%r11, %r10
+	imulq	%rbp, %rax
+	imulq	%r13, %r15
+	addq	%rax, %r15
+	movq	%rdi, %rax
+	movq	%rdx, %rcx
+	imulq	%rdx, %rax
+	addq	%rax, %r15
+	movq	%r15, 64(%rsp)                  # 8-byte Spill
+	movq	%r12, %rax
+	movq	%r12, %r11
+	imulq	%r14, %r11
+	imulq	%rbp, %r14
+	imulq	%r13, %rcx
+	addq	%r14, %rcx
+	movq	%rcx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, %rcx
+	movq	%rdi, %rdx
+	imulq	%rdi, %rcx
+	imulq	%rbp, %rdx
+	imulq	%r13, %rax
+	addq	%rdx, %rax
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	imulq	%r13, %rbp
+	movq	%rbp, %r14
+	movq	480(%rsp), %rax                 # 8-byte Reload
+	movq	688(%rsp), %rsi                 # 8-byte Reload
+	leaq	(%rax,%rsi), %rdx
+	addq	%rsi, %rax
+	addq	$1048576, %rax                  # imm = 0x100000
+	movq	456(%rsp), %r12                 # 8-byte Reload
+	addq	128(%rsp), %r12                 # 8-byte Folded Reload
+	movq	%rax, %rsi
+	andq	$-2097152, %rax                 # imm = 0xFFE00000
+	subq	%rax, %rdx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	472(%rsp), %rax                 # 8-byte Reload
+	shrl	$2, %eax
+	andl	$2097151, %eax                  # imm = 0x1FFFFF
+	movq	760(%rsp), %rdx                 # 8-byte Reload
+	leaq	(%rdx,%rax), %rdi
+	movq	%rdi, 8(%rsp)                   # 8-byte Spill
 	addq	%rax, %rdx
 	addq	$1048576, %rdx                  # imm = 0x100000
-	movq	792(%rsp), %r12                 # 8-byte Reload
-	addq	208(%rsp), %r12                 # 8-byte Folded Reload
-	movl	634(%rsp), %eax
+	movq	184(%rsp), %rax                 # 8-byte Reload
+	addq	752(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, 184(%rsp)                 # 8-byte Spill
+	movl	586(%rsp), %eax
 	shrl	$4, %eax
 	andl	$2097151, %eax                  # imm = 0x1FFFFF
-	movq	784(%rsp), %rsi                 # 8-byte Reload
-	leaq	(%rsi,%rax), %r8
-	addq	%rax, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, %rax
+	movq	744(%rsp), %r9                  # 8-byte Reload
+	leaq	(%r9,%rax), %rdi
+	leaq	(%rax,%r9), %rbx
+	addq	$1048576, %rbx                  # imm = 0x100000
+	movq	%rbx, %rax
 	shrq	$21, %rax
-	addq	776(%rsp), %rax                 # 8-byte Folded Reload
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %r8
-	movq	%r8, 88(%rsp)                   # 8-byte Spill
-	movl	639(%rsp), %esi
-	shrl	$6, %esi
-	andl	$2097151, %esi                  # imm = 0x1FFFFF
-	movq	768(%rsp), %r9                  # 8-byte Reload
-	leaq	(%r9,%rsi), %r8
-	movq	%r8, 168(%rsp)                  # 8-byte Spill
-	addq	%r9, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, 48(%rsp)                  # 8-byte Spill
-	movq	760(%rsp), %rsi                 # 8-byte Reload
-	addq	%rsi, 200(%rsp)                 # 8-byte Folded Spill
-	movzbl	647(%rsp), %esi
-	andl	$31, %esi
-	shlq	$16, %rsi
-	movq	752(%rsp), %r9                  # 8-byte Reload
-	leaq	(%r9,%rsi), %r8
-	movq	%r8, 160(%rsp)                  # 8-byte Spill
-	addq	%r9, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, 56(%rsp)                  # 8-byte Spill
-	movq	744(%rsp), %rsi                 # 8-byte Reload
-	addq	%rsi, 192(%rsp)                 # 8-byte Folded Spill
-	movq	232(%rsp), %rsi                 # 8-byte Reload
-	shrl	$2, %esi
-	andl	$2097151, %esi                  # imm = 0x1FFFFF
-	movq	736(%rsp), %r9                  # 8-byte Reload
-	leaq	(%r9,%rsi), %rbp
-	movq	%rbp, 184(%rsp)                 # 8-byte Spill
-	addq	%r9, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, 24(%rsp)                  # 8-byte Spill
-	movl	652(%rsp), %esi
-	shrq	$7, %rsi
-	addq	%rsi, 136(%rsp)                 # 8-byte Folded Spill
-	movq	720(%rsp), %rsi                 # 8-byte Reload
-	addq	%rsi, 8(%rsp)                   # 8-byte Folded Spill
-	movq	104(%rsp), %rsi                 # 8-byte Reload
-	addq	%rsi, 40(%rsp)                  # 8-byte Folded Spill
-	addq	%rdi, 32(%rsp)                  # 8-byte Folded Spill
-	movq	16(%rsp), %rsi                  # 8-byte Reload
-	movq	704(%rsp), %r8                  # 8-byte Reload
-	leaq	(%rsi,%r8), %rdi
-	addq	%r8, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	addq	%r13, %r11
-	movq	%rsi, %rbp
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %rdi
-	movq	112(%rsp), %rsi                 # 8-byte Reload
-	leaq	(%rsi,%r10), %r9
-	addq	%r10, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, %r13
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %r9
-	leaq	1048576(%r15), %rsi
-	movq	%rsi, %rbx
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %r15
-	shrq	$21, %rcx
-	leaq	(%r14,%rcx), %r8
-	addq	%r14, %rcx
+	addq	736(%rsp), %rax                 # 8-byte Folded Reload
+	andq	$-2097152, %rbx                 # imm = 0xFFE00000
+	subq	%rbx, %rdi
+	movq	%rdi, 112(%rsp)                 # 8-byte Spill
+	movl	591(%rsp), %ebx
+	shrl	$6, %ebx
+	andl	$2097151, %ebx                  # imm = 0x1FFFFF
+	movq	728(%rsp), %r9                  # 8-byte Reload
+	leaq	(%r9,%rbx), %r13
+	movq	%r13, 128(%rsp)                 # 8-byte Spill
+	addq	%rbx, %r9
+	addq	$1048576, %r9                   # imm = 0x100000
+	movq	%r9, 80(%rsp)                   # 8-byte Spill
+	movq	176(%rsp), %rdi                 # 8-byte Reload
+	addq	720(%rsp), %rdi                 # 8-byte Folded Reload
+	movq	%rdi, 176(%rsp)                 # 8-byte Spill
+	movzbl	599(%rsp), %ebx
+	andl	$31, %ebx
+	shlq	$16, %rbx
+	movq	712(%rsp), %r13                 # 8-byte Reload
+	leaq	(%rbx,%r13), %rdi
+	movq	%rdi, 120(%rsp)                 # 8-byte Spill
+	addq	%r13, %rbx
+	addq	$1048576, %rbx                  # imm = 0x100000
+	movq	%rbx, 16(%rsp)                  # 8-byte Spill
+	movl	599(%rsp), %ebx
+	shrl	$5, %ebx
+	andl	$2097151, %ebx                  # imm = 0x1FFFFF
+	addq	%rbx, 232(%rsp)                 # 8-byte Folded Spill
+	movq	464(%rsp), %rbx                 # 8-byte Reload
+	shrl	$2, %ebx
+	andl	$2097151, %ebx                  # imm = 0x1FFFFF
+	movq	704(%rsp), %r13                 # 8-byte Reload
+	leaq	(%rbx,%r13), %rbp
+	movq	%rbp, 144(%rsp)                 # 8-byte Spill
+	leaq	(%rbx,%r13), %rbp
+	addq	$1048576, %rbp                  # imm = 0x100000
+	movq	%rbp, 160(%rsp)                 # 8-byte Spill
+	movq	152(%rsp), %r13                 # 8-byte Reload
+	addq	696(%rsp), %r13                 # 8-byte Folded Reload
+	movq	672(%rsp), %rbx                 # 8-byte Reload
+	addq	%rbx, 40(%rsp)                  # 8-byte Folded Spill
+	movq	664(%rsp), %rdi                 # 8-byte Reload
+	addq	%rdi, 48(%rsp)                  # 8-byte Folded Spill
+	movq	56(%rsp), %r9                   # 8-byte Reload
+	addq	%r8, %r9
+	movq	(%rsp), %rdi                    # 8-byte Reload
+	leaq	(%rdi,%r10), %r15
+	addq	%rdi, %r10
+	addq	$1048576, %r10                  # imm = 0x100000
+	movq	64(%rsp), %r8                   # 8-byte Reload
+	addq	%r11, %r8
+	movq	%r10, %r11
+	andq	$-2097152, %r10                 # imm = 0xFFE00000
+	subq	%r10, %r15
+	movq	88(%rsp), %rdi                  # 8-byte Reload
+	leaq	(%rdi,%rcx), %rbx
+	addq	%rdi, %rcx
 	addq	$1048576, %rcx                  # imm = 0x100000
 	movq	%rcx, %r10
-	shrq	$21, %r10
-	addq	96(%rsp), %r10                  # 8-byte Folded Reload
+	andq	$-2097152, %rcx                 # imm = 0xFFE00000
+	subq	%rcx, %rbx
+	leaq	1048576(%r14), %rcx
+	movq	%rcx, (%rsp)                    # 8-byte Spill
+	andq	$-2097152, %rcx                 # imm = 0xFFE00000
+	subq	%rcx, %r14
+	shrq	$21, %rsi
+	leaq	(%r12,%rsi), %rdi
+	leaq	(%rsi,%r12), %rcx
+	addq	$1048576, %rcx                  # imm = 0x100000
+	movq	%rcx, %r12
+	shrq	$21, %r12
+	addq	8(%rsp), %r12                   # 8-byte Folded Reload
 	movq	%rdx, %rsi
 	andq	$-2097152, %rdx                 # imm = 0xFFE00000
-	subq	%rdx, %r10
-	movq	%r10, 104(%rsp)                 # 8-byte Spill
+	subq	%rdx, %r12
+	movq	%r12, 56(%rsp)                  # 8-byte Spill
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %r8
-	movq	%r8, 112(%rsp)                  # 8-byte Spill
+	subq	%rcx, %rdi
+	movq	%rdi, 64(%rsp)                  # 8-byte Spill
 	shrq	$21, %rsi
-	leaq	(%r12,%rsi), %rdx
-	leaq	(%rsi,%r12), %rcx
+	movq	184(%rsp), %rcx                 # 8-byte Reload
+	leaq	(%rcx,%rsi), %rdx
+	addq	%rsi, %rcx
 	addq	$1048576, %rcx                  # imm = 0x100000
 	movq	%rcx, %rsi
 	shrq	$21, %rsi
-	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
-	movq	%rsi, 88(%rsp)                  # 8-byte Spill
+	addq	112(%rsp), %rsi                 # 8-byte Folded Reload
+	movq	%rsi, 112(%rsp)                 # 8-byte Spill
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
 	subq	%rcx, %rdx
-	movq	%rdx, 96(%rsp)                  # 8-byte Spill
-	movq	248(%rsp), %rcx                 # 8-byte Reload
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	488(%rsp), %rcx                 # 8-byte Reload
 	shrl	%ecx
 	andl	$2097151, %ecx                  # imm = 0x1FFFFF
 	leaq	(%rax,%rcx), %rdx
 	movq	%rdx, 152(%rsp)                 # 8-byte Spill
 	addq	%rcx, %rax
 	addq	$1048576, %rax                  # imm = 0x100000
-	movq	%rax, 16(%rsp)                  # 8-byte Spill
-	movq	48(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	80(%rsp), %rax                  # 8-byte Reload
 	shrq	$21, %rax
-	movq	200(%rsp), %rcx                 # 8-byte Reload
-	leaq	(%rcx,%rax), %r12
+	movq	176(%rsp), %rcx                 # 8-byte Reload
+	leaq	(%rcx,%rax), %rdx
+	movq	%rdx, 464(%rsp)                 # 8-byte Spill
+	addq	%rcx, %rax
+	addq	$1048576, %rax                  # imm = 0x100000
+	movq	%rax, 472(%rsp)                 # 8-byte Spill
+	shrq	$21, %rax
+	addq	120(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, 480(%rsp)                 # 8-byte Spill
+	movq	16(%rsp), %rax                  # 8-byte Reload
+	shrq	$21, %rax
+	movq	232(%rsp), %rcx                 # 8-byte Reload
+	leaq	(%rcx,%rax), %rdx
+	movq	%rdx, 488(%rsp)                 # 8-byte Spill
 	addq	%rcx, %rax
 	addq	$1048576, %rax                  # imm = 0x100000
 	movq	%rax, 232(%rsp)                 # 8-byte Spill
+	movq	%rbp, %rax
 	shrq	$21, %rax
-	addq	160(%rsp), %rax                 # 8-byte Folded Reload
-	movq	%rax, 240(%rsp)                 # 8-byte Spill
-	movq	56(%rsp), %rax                  # 8-byte Reload
-	shrq	$21, %rax
-	movq	192(%rsp), %rcx                 # 8-byte Reload
-	leaq	(%rcx,%rax), %rdx
-	movq	%rdx, 160(%rsp)                 # 8-byte Spill
-	addq	%rcx, %rax
+	leaq	(%rax,%r13), %rdx
+	movq	%rdx, 176(%rsp)                 # 8-byte Spill
+	addq	%r13, %rax
 	addq	$1048576, %rax                  # imm = 0x100000
-	movq	%rax, 248(%rsp)                 # 8-byte Spill
-	movq	24(%rsp), %rax                  # 8-byte Reload
-	shrq	$21, %rax
-	movq	136(%rsp), %rcx                 # 8-byte Reload
-	leaq	(%rcx,%rax), %rdx
-	movq	%rdx, 192(%rsp)                 # 8-byte Spill
-	addq	%rcx, %rax
-	addq	$1048576, %rax                  # imm = 0x100000
-	movq	%rax, 136(%rsp)                 # 8-byte Spill
-	movq	120(%rsp), %rdx                 # 8-byte Reload
-	movq	712(%rsp), %rsi                 # 8-byte Reload
-	leaq	(%rsi,%rdx), %rax
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	24(%rsp), %rsi                  # 8-byte Reload
+	movq	680(%rsp), %rdi                 # 8-byte Reload
+	leaq	(%rdi,%rsi), %rax
 	addq	$1048576, %rax                  # imm = 0x100000
 	movq	%rax, %rcx
 	shrq	$21, %rcx
-	movq	32(%rsp), %r10                  # 8-byte Reload
-	leaq	(%r10,%rcx), %r8
-	addq	%r10, %rcx
+	movq	%r9, %rdx
+	addq	%rcx, %r9
+	addq	%rdx, %rcx
 	addq	$1048576, %rcx                  # imm = 0x100000
-	movq	%rcx, %r10
-	shrq	$21, %r10
-	addq	%rdi, %r10
+	movq	%rcx, %rdx
+	shrq	$21, %rdx
+	addq	%r15, %rdx
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %r8
-	movq	%r8, 200(%rsp)                  # 8-byte Spill
-	shrq	$21, %rbp
-	leaq	(%r11,%rbp), %rdi
-	leaq	(%r11,%rbp), %rcx
+	subq	%rcx, %r9
+	movq	%r9, 184(%rsp)                  # 8-byte Spill
+	shrq	$21, %r11
+	movq	%r8, %rcx
+	addq	%r11, %r8
+	addq	%r11, %rcx
 	addq	$1048576, %rcx                  # imm = 0x100000
 	movq	%rcx, %r11
 	shrq	$21, %r11
-	addq	%r9, %r11
-	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %rdi
-	shrq	$21, %r13
-	movq	64(%rsp), %rcx                  # 8-byte Reload
-	leaq	(%rcx,%r13), %r8
-	addq	%r13, %rcx
-	addq	$1048576, %rcx                  # imm = 0x100000
-	movq	%rcx, %r13
-	shrq	$21, %r13
-	addq	%r15, %r13
+	addq	%rbx, %r11
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
 	subq	%rcx, %r8
-	shrq	$21, %rbx
-	imulq	$-683901, %rbx, %rcx            # imm = 0xFFF59083
-	addq	%rsi, %rcx
-	addq	%rdx, %rcx
-	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %rcx
-	movq	%rcx, 120(%rsp)                 # 8-byte Spill
-	imulq	$666643, %rbx, %rax             # imm = 0xA2C13
-	movq	%rbx, 64(%rsp)                  # 8-byte Spill
-	imulq	$470296, %r13, %rcx             # imm = 0x72D18
-	addq	%rax, %rcx
-	imulq	$666643, %r13, %rax             # imm = 0xA2C13
-	movq	%r8, %rdx
-	imulq	$470296, %r8, %rsi              # imm = 0x72D18
-	addq	%rax, %rsi
-	imulq	$654183, %r8, %r8               # imm = 0x9FB67
-	addq	%rcx, %r8
-	imulq	$-997805, %r13, %rax            # imm = 0xFFF0C653
-	imulq	$136657, %rdx, %rcx             # imm = 0x215D1
-	movq	%rdx, %r15
-	addq	%rax, %rcx
-	movq	%rcx, 224(%rsp)                 # 8-byte Spill
-	imulq	$-997805, %rbx, %rdx            # imm = 0xFFF0C653
-	movq	80(%rsp), %rcx                  # 8-byte Reload
-	addq	%rcx, %rdx
-	movq	72(%rsp), %rax                  # 8-byte Reload
-	addq	%rax, %rcx
+	shrq	$21, %r10
+	movq	96(%rsp), %rcx                  # 8-byte Reload
+	leaq	(%rcx,%r10), %r13
+	addq	%r10, %rcx
 	addq	$1048576, %rcx                  # imm = 0x100000
-	addq	%rax, %rdx
-	movq	%rcx, 72(%rsp)                  # 8-byte Spill
+	movq	%rcx, %r12
+	shrq	$21, %r12
+	addq	%r14, %r12
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %rdx
-	movq	176(%rsp), %r14                 # 8-byte Reload
-	movq	128(%rsp), %rax                 # 8-byte Reload
-	leaq	(%r14,%rax), %rcx
-	addq	$1048576, %rcx                  # imm = 0x100000
-	movq	%rcx, %r9
-	shrq	$21, %r9
-	movq	%r9, 80(%rsp)                   # 8-byte Spill
-	movq	8(%rsp), %rax                   # 8-byte Reload
-	addq	%rax, %r9
-	addq	$1048576, %r9                   # imm = 0x100000
-	movq	%r9, 216(%rsp)                  # 8-byte Spill
-	shrq	$21, %r9
-	addq	%r9, %rdx
-	imulq	$136657, %r13, %r9              # imm = 0x215D1
-	addq	%r9, %rdx
-	imulq	$666643, %r15, %r9              # imm = 0xA2C13
-	movq	%r15, %rbx
-	movq	%r15, 208(%rsp)                 # 8-byte Spill
-	imulq	$470296, %r11, %rbp             # imm = 0x72D18
-	addq	%r9, %rbp
-	imulq	$654183, %r11, %r9              # imm = 0x9FB67
+	subq	%rcx, %r13
+	movq	(%rsp), %rcx                    # 8-byte Reload
+	shrq	$21, %rcx
+	imulq	$-683901, %rcx, %r9             # imm = 0xFFF59083
+	addq	%rdi, %r9
 	addq	%rsi, %r9
-	imulq	$-997805, %r11, %rax            # imm = 0xFFF0C653
-	addq	%r8, %rax
-	imulq	$666643, %rdi, %rsi             # imm = 0xA2C13
-	addq	%r12, %rsi
-	imulq	$666643, %r11, %r8              # imm = 0xA2C13
-	imulq	$470296, %rdi, %r12             # imm = 0x72D18
-	addq	%r8, %r12
-	imulq	$654183, %rdi, %r15             # imm = 0x9FB67
-	addq	%rbp, %r15
-	imulq	$-997805, %rdi, %r8             # imm = 0xFFF0C653
-	addq	%r9, %r8
-	imulq	$136657, %rdi, %r9              # imm = 0x215D1
-	addq	%rax, %r9
-	imulq	$470296, 64(%rsp), %rbp         # 8-byte Folded Reload
-                                        # imm = 0x72D18
-	addq	%r14, %rbp
-	addq	128(%rsp), %rbp                 # 8-byte Folded Reload
-	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %rbp
-	imulq	$654183, %r13, %rax             # imm = 0x9FB67
-	addq	%rax, %rbp
-	imulq	$-997805, %rbx, %rax            # imm = 0xFFF0C653
-	addq	%rax, %rbp
-	imulq	$136657, %r11, %rax             # imm = 0x215D1
-	addq	%rax, %rbp
-	imulq	$-683901, %rdi, %rax            # imm = 0xFFF59083
-	addq	%rax, %rbp
-	imulq	$666643, %r10, %rcx             # imm = 0xA2C13
-	addq	168(%rsp), %rcx                 # 8-byte Folded Reload
-	movq	48(%rsp), %rax                  # 8-byte Reload
-	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %rcx
-	imulq	$470296, %r10, %rax             # imm = 0x72D18
-	addq	%rsi, %rax
-	movq	232(%rsp), %rsi                 # 8-byte Reload
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %rax
-	movq	%rax, 32(%rsp)                  # 8-byte Spill
-	imulq	$654183, %r10, %rsi             # imm = 0x9FB67
-	addq	%r12, %rsi
-	addq	240(%rsp), %rsi                 # 8-byte Folded Reload
-	movq	56(%rsp), %rax                  # 8-byte Reload
-	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %rsi
-	movq	%rsi, %r14
-	movq	%rsi, 48(%rsp)                  # 8-byte Spill
-	imulq	$-997805, %r10, %rbx            # imm = 0xFFF0C653
-	addq	160(%rsp), %rbx                 # 8-byte Folded Reload
-	addq	%r15, %rbx
-	movq	248(%rsp), %rsi                 # 8-byte Reload
-	movq	%rsi, %rax
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %rbx
-	shrq	$21, %rax
-	imulq	$136657, %r10, %r15             # imm = 0x215D1
-	addq	%rax, %r15
-	addq	%r8, %r15
-	addq	184(%rsp), %r15                 # 8-byte Folded Reload
-	movq	24(%rsp), %rax                  # 8-byte Reload
-	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %r15
-	imulq	$-683901, %r10, %r10            # imm = 0xFFF59083
-	addq	192(%rsp), %r10                 # 8-byte Folded Reload
-	addq	%r9, %r10
-	movq	136(%rsp), %rsi                 # 8-byte Reload
-	movq	%rsi, %rax
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %r10
-	movq	16(%rsp), %rsi                  # 8-byte Reload
-	shrq	$21, %rsi
-	leaq	(%rcx,%rsi), %rdi
-	movq	%rdi, 24(%rsp)                  # 8-byte Spill
-	addq	%rsi, %rcx
-	addq	$1048576, %rcx                  # imm = 0x100000
-	movq	%rcx, 56(%rsp)                  # 8-byte Spill
-	shrq	$21, %rax
-	leaq	(%rax,%rbp), %r9
-	addq	%rbp, %rax
-	addq	$1048576, %rax                  # imm = 0x100000
-	movq	64(%rsp), %r8                   # 8-byte Reload
-	imulq	$654183, %r8, %rbp              # imm = 0x9FB67
-	addq	8(%rsp), %rbp                   # 8-byte Folded Reload
-	addq	80(%rsp), %rbp                  # 8-byte Folded Reload
-	movq	216(%rsp), %rcx                 # 8-byte Reload
-	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %rbp
-	addq	224(%rsp), %rbp                 # 8-byte Folded Reload
-	imulq	$-683901, %r11, %rcx            # imm = 0xFFF59083
-	addq	%rcx, %rbp
-	movq	%rax, %rsi
 	andq	$-2097152, %rax                 # imm = 0xFFE00000
 	subq	%rax, %r9
-	imulq	$-683901, 208(%rsp), %rax       # 8-byte Folded Reload
-                                        # imm = 0xFFF59083
-	leaq	(%rdx,%rax), %r11
-	addq	%rax, %rdx
-	addq	$1048576, %rdx                  # imm = 0x100000
-	movq	72(%rsp), %rdi                  # 8-byte Reload
+	movq	%r9, 24(%rsp)                   # 8-byte Spill
+	imulq	$666643, %rcx, %rax             # imm = 0xA2C13
+	movq	%rcx, %rsi
+	movq	%rcx, (%rsp)                    # 8-byte Spill
+	imulq	$470296, %r12, %rcx             # imm = 0x72D18
+	addq	%rax, %rcx
+	imulq	$666643, %r12, %rax             # imm = 0xA2C13
+	imulq	$470296, %r13, %r9              # imm = 0x72D18
+	addq	%rax, %r9
+	imulq	$654183, %r13, %r14             # imm = 0x9FB67
+	addq	%rcx, %r14
+	imulq	$-997805, %r12, %rcx            # imm = 0xFFF0C653
+	imulq	$136657, %r13, %rax             # imm = 0x215D1
+	addq	%rcx, %rax
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	imulq	$-997805, %rsi, %rsi            # imm = 0xFFF0C653
+	movq	72(%rsp), %rcx                  # 8-byte Reload
+	addq	%rcx, %rsi
+	movq	104(%rsp), %rax                 # 8-byte Reload
+	leaq	(%rcx,%rax), %rdi
+	addq	$1048576, %rdi                  # imm = 0x100000
+	addq	%rax, %rsi
+	movq	%rdi, 104(%rsp)                 # 8-byte Spill
+	andq	$-2097152, %rdi                 # imm = 0xFFE00000
+	subq	%rdi, %rsi
+	movq	168(%rsp), %rbp                 # 8-byte Reload
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	leaq	(%rax,%rbp), %r10
+	addq	$1048576, %r10                  # imm = 0x100000
+	movq	%r10, %rcx
+	shrq	$21, %rcx
+	movq	%rcx, 72(%rsp)                  # 8-byte Spill
+	movq	40(%rsp), %rax                  # 8-byte Reload
+	leaq	(%rcx,%rax), %rdi
+	addq	$1048576, %rdi                  # imm = 0x100000
+	movq	%rdi, 456(%rsp)                 # 8-byte Spill
 	shrq	$21, %rdi
-	imulq	$136657, %r8, %rax              # imm = 0x215D1
-	movq	40(%rsp), %rcx                  # 8-byte Reload
-	addq	%rcx, %rax
-	addq	%rdi, %rcx
-	addq	$1048576, %rcx                  # imm = 0x100000
-	addq	%rdi, %rax
-	movq	%rcx, %r8
-	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %rax
-	imulq	$-683901, %r13, %rcx            # imm = 0xFFF59083
-	addq	%rcx, %rax
-	movq	%rdx, %rcx
-	andq	$-2097152, %rdx                 # imm = 0xFFE00000
-	subq	%rdx, %r11
-	shrq	$21, %r8
-	movq	120(%rsp), %rdx                 # 8-byte Reload
-	leaq	(%rdx,%r8), %rdi
-	addq	%r8, %rdx
-	addq	$1048576, %rdx                  # imm = 0x100000
-	movq	%rdx, %r8
-	sarq	$21, %r8
-	addq	200(%rsp), %r8                  # 8-byte Folded Reload
-	movq	%r8, 40(%rsp)                   # 8-byte Spill
-	andq	$-2097152, %rdx                 # imm = 0xFFE00000
-	subq	%rdx, %rdi
-	leaq	1048576(%r14), %r13
-	movq	%r13, %rdx
-	sarq	$21, %rdx
-	leaq	(%rbx,%rdx), %r8
-	movq	%r8, 8(%rsp)                    # 8-byte Spill
-	leaq	(%rbx,%rdx), %r12
-	addq	$1048576, %r12                  # imm = 0x100000
-	leaq	1048576(%r15), %r14
-	movq	%r14, %rdx
-	sarq	$21, %rdx
-	leaq	(%r10,%rdx), %rbx
-	addq	%r10, %rdx
-	addq	$1048576, %rdx                  # imm = 0x100000
-	movq	%rdx, %r8
-	sarq	$21, %r8
-	addq	%r9, %r8
-	andq	$-2097152, %rdx                 # imm = 0xFFE00000
-	subq	%rdx, %rbx
-	movq	%rbx, 128(%rsp)                 # 8-byte Spill
-	sarq	$21, %rsi
-	leaq	(%rsi,%rbp), %r10
-	addq	%rbp, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, %rdx
-	sarq	$21, %rdx
-	addq	%r11, %rdx
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %r10
-	sarq	$21, %rcx
-	leaq	(%rax,%rcx), %rbp
-	addq	%rcx, %rax
-	addq	$1048576, %rax                  # imm = 0x100000
-	movq	%rax, %rbx
-	sarq	$21, %rbx
+	addq	%rdi, %rsi
+	imulq	$136657, %r12, %rdi             # imm = 0x215D1
+	addq	%rdi, %rsi
+	imulq	$666643, %r13, %rdi             # imm = 0xA2C13
+	imulq	$470296, %r11, %rbx             # imm = 0x72D18
 	addq	%rdi, %rbx
-	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %rbp
-	movq	40(%rsp), %r9                   # 8-byte Reload
-	imulq	$666643, %r9, %rax              # imm = 0xA2C13
-	addq	152(%rsp), %rax                 # 8-byte Folded Reload
+	imulq	$654183, %r11, %rax             # imm = 0x9FB67
+	addq	%r9, %rax
+	imulq	$-997805, %r11, %rcx            # imm = 0xFFF0C653
+	addq	%r14, %rcx
+	imulq	$666643, %r8, %rdi              # imm = 0xA2C13
+	addq	464(%rsp), %rdi                 # 8-byte Folded Reload
+	imulq	$666643, %r11, %r14             # imm = 0xA2C13
+	imulq	$470296, %r8, %r9               # imm = 0x72D18
+	addq	%r14, %r9
+	imulq	$654183, %r8, %r15              # imm = 0x9FB67
+	addq	%rbx, %r15
+	imulq	$-997805, %r8, %r14             # imm = 0xFFF0C653
+	addq	%rax, %r14
+	imulq	$136657, %r8, %rbx              # imm = 0x215D1
+	addq	%rcx, %rbx
+	imulq	$470296, (%rsp), %rax           # 8-byte Folded Reload
+                                        # imm = 0x72D18
+	addq	%rbp, %rax
+	addq	32(%rsp), %rax                  # 8-byte Folded Reload
+	andq	$-2097152, %r10                 # imm = 0xFFE00000
+	subq	%r10, %rax
+	imulq	$654183, %r12, %rcx             # imm = 0x9FB67
+	addq	%rcx, %rax
+	imulq	$-997805, %r13, %rcx            # imm = 0xFFF0C653
+	movq	%r13, %rbp
+	addq	%rcx, %rax
+	imulq	$136657, %r11, %rcx             # imm = 0x215D1
+	addq	%rcx, %rax
+	imulq	$-683901, %r8, %rcx             # imm = 0xFFF59083
+	addq	%rcx, %rax
+	imulq	$666643, %rdx, %r8              # imm = 0xA2C13
+	addq	128(%rsp), %r8                  # 8-byte Folded Reload
+	movq	80(%rsp), %rcx                  # 8-byte Reload
+	andq	$-2097152, %rcx                 # imm = 0xFFE00000
+	subq	%rcx, %r8
+	imulq	$470296, %rdx, %rcx             # imm = 0x72D18
+	addq	%rdi, %rcx
+	movq	472(%rsp), %rdi                 # 8-byte Reload
+	andq	$-2097152, %rdi                 # imm = 0xFFE00000
+	subq	%rdi, %rcx
+	movq	%rcx, 32(%rsp)                  # 8-byte Spill
+	imulq	$654183, %rdx, %rdi             # imm = 0x9FB67
+	addq	%r9, %rdi
+	addq	480(%rsp), %rdi                 # 8-byte Folded Reload
 	movq	16(%rsp), %rcx                  # 8-byte Reload
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %rax
-	imulq	$470296, %r9, %rcx              # imm = 0x72D18
-	addq	24(%rsp), %rcx                  # 8-byte Folded Reload
-	movq	56(%rsp), %rsi                  # 8-byte Reload
-	movq	%rsi, 16(%rsp)                  # 8-byte Spill
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %rcx
-	imulq	$136657, %r9, %rsi              # imm = 0x215D1
-	addq	8(%rsp), %rsi                   # 8-byte Folded Reload
-	imulq	$-683901, %r9, %r11             # imm = 0xFFF59083
-	addq	%r15, %r11
-	movq	%r12, %rdi
-	sarq	$21, %rdi
-	addq	%rdi, %r11
-	andq	$-2097152, %r14                 # imm = 0xFFE00000
-	subq	%r14, %r11
-	movq	%r11, 8(%rsp)                   # 8-byte Spill
-	imulq	$666643, %rbx, %rdi             # imm = 0xA2C13
-	addq	88(%rsp), %rdi                  # 8-byte Folded Reload
-	imulq	$470296, %rbx, %r11             # imm = 0x72D18
-	addq	%rax, %r11
-	imulq	$654183, %rbx, %r14             # imm = 0x9FB67
-	addq	%rcx, %r14
-	imulq	$-683901, %rbx, %rax            # imm = 0xFFF59083
-	addq	%rsi, %rax
-	andq	$-2097152, %r12                 # imm = 0xFFE00000
-	subq	%r12, %rax
-	movq	%rax, 72(%rsp)                  # 8-byte Spill
-	imulq	$666643, %rbp, %rcx             # imm = 0xA2C13
-	addq	96(%rsp), %rcx                  # 8-byte Folded Reload
-	imulq	$470296, %rbp, %r15             # imm = 0x72D18
-	addq	%rdi, %r15
-	imulq	$654183, %rbp, %rdi             # imm = 0x9FB67
-	addq	%r11, %rdi
-	imulq	$-997805, %rbp, %rax            # imm = 0xFFF0C653
-	movq	%rbp, 80(%rsp)                  # 8-byte Spill
-	addq	%r14, %rax
-	movq	16(%rsp), %r11                  # 8-byte Reload
-	sarq	$21, %r11
-	movq	%r11, 16(%rsp)                  # 8-byte Spill
-	movq	32(%rsp), %rsi                  # 8-byte Reload
-	addq	%r11, %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rsi, 120(%rsp)                 # 8-byte Spill
-	sarq	$21, %rsi
-	imulq	$-683901, %rbp, %r11            # imm = 0xFFF59083
-	addq	%rsi, %r11
-	imulq	$-997805, %r9, %r14             # imm = 0xFFF0C653
-	addq	48(%rsp), %r14                  # 8-byte Folded Reload
-	imulq	$136657, %rbx, %rsi             # imm = 0x215D1
-	addq	%rsi, %r14
-	addq	%r11, %r14
-	andq	$-2097152, %r13                 # imm = 0xFFE00000
-	subq	%r13, %r14
-	imulq	$666643, %rdx, %rsi             # imm = 0xA2C13
-	addq	104(%rsp), %rsi                 # 8-byte Folded Reload
-	imulq	$470296, %rdx, %r12             # imm = 0x72D18
-	addq	%rcx, %r12
-	imulq	$654183, %rdx, %r11             # imm = 0x9FB67
-	addq	%r15, %r11
-	imulq	$-997805, %rdx, %r13            # imm = 0xFFF0C653
-	addq	%rdi, %r13
-	imulq	$666643, %r10, %r15             # imm = 0xA2C13
-	addq	112(%rsp), %r15                 # 8-byte Folded Reload
-	imulq	$654183, %r10, %rbp             # imm = 0x9FB67
-	addq	%r12, %rbp
-	imulq	$136657, %r10, %r9              # imm = 0x215D1
-	addq	%r13, %r9
-	imulq	$136657, %rdx, %r13             # imm = 0x215D1
-	addq	%rax, %r13
-	imulq	$654183, %r8, %rcx              # imm = 0x9FB67
-	addq	%rsi, %rcx
-	imulq	$136657, %r8, %rdi              # imm = 0x215D1
-	addq	%r11, %rdi
-	imulq	$666643, %r8, %rsi              # imm = 0xA2C13
-	movq	144(%rsp), %r11                 # 8-byte Reload
-	leaq	(%rsi,%r11), %rax
-	leaq	(%rsi,%r11), %r12
-	addq	$1048576, %r12                  # imm = 0x100000
-	imulq	$470296, %r8, %rsi              # imm = 0x72D18
-	addq	%r15, %rsi
-	movq	%r12, %r11
-	andq	$-2097152, %r12                 # imm = 0xFFE00000
-	subq	%r12, %rax
-	movq	%rax, 56(%rsp)                  # 8-byte Spill
-	imulq	$470296, %r10, %r15             # imm = 0x72D18
-	leaq	(%rcx,%r15), %rax
-	movq	%rax, 24(%rsp)                  # 8-byte Spill
-	addq	%rcx, %r15
-	addq	$1048576, %r15                  # imm = 0x100000
-	imulq	$-997805, %r8, %rax             # imm = 0xFFF0C653
-	addq	%rbp, %rax
-	imulq	$-997805, %r10, %r12            # imm = 0xFFF0C653
-	leaq	(%rdi,%r12), %rbp
-	movq	%rbp, 64(%rsp)                  # 8-byte Spill
-	leaq	(%r12,%rdi), %rbp
-	addq	$1048576, %rbp                  # imm = 0x100000
-	imulq	$-683901, %r8, %r8              # imm = 0xFFF59083
-	addq	%r9, %r8
-	imulq	$-683901, %r10, %rcx            # imm = 0xFFF59083
-	leaq	(%rcx,%r13), %r10
-	addq	%r13, %rcx
-	addq	$1048576, %rcx                  # imm = 0x100000
-	imulq	$654183, 40(%rsp), %rdi         # 8-byte Folded Reload
-                                        # imm = 0x9FB67
-	addq	32(%rsp), %rdi                  # 8-byte Folded Reload
-	addq	16(%rsp), %rdi                  # 8-byte Folded Reload
-	imulq	$-997805, %rbx, %r9             # imm = 0xFFF0C653
+	subq	%rcx, %rdi
+	movq	%rdi, %r13
+	movq	%rdi, 128(%rsp)                 # 8-byte Spill
+	imulq	$-997805, %rdx, %rcx            # imm = 0xFFF0C653
+	addq	488(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r15, %rcx
+	movq	232(%rsp), %rdi                 # 8-byte Reload
+	movq	%rdi, %r9
+	andq	$-2097152, %rdi                 # imm = 0xFFE00000
+	subq	%rdi, %rcx
+	shrq	$21, %r9
+	imulq	$136657, %rdx, %rdi             # imm = 0x215D1
 	addq	%r9, %rdi
-	imulq	$136657, 80(%rsp), %r9          # 8-byte Folded Reload
-                                        # imm = 0x215D1
-	addq	%r9, %rdi
-	movq	120(%rsp), %r9                  # 8-byte Reload
+	addq	%r14, %rdi
+	addq	144(%rsp), %rdi                 # 8-byte Folded Reload
+	movq	160(%rsp), %r9                  # 8-byte Reload
 	andq	$-2097152, %r9                  # imm = 0xFFE00000
 	subq	%r9, %rdi
 	imulq	$-683901, %rdx, %rdx            # imm = 0xFFF59083
-	addq	%rdx, %rdi
+	addq	176(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	%rbx, %rdx
+	movq	120(%rsp), %r10                 # 8-byte Reload
+	movq	%r10, %r9
+	andq	$-2097152, %r10                 # imm = 0xFFE00000
+	subq	%r10, %rdx
+	movq	8(%rsp), %r10                   # 8-byte Reload
+	shrq	$21, %r10
+	leaq	(%r8,%r10), %rbx
+	movq	%rbx, 16(%rsp)                  # 8-byte Spill
+	addq	%r10, %r8
+	addq	$1048576, %r8                   # imm = 0x100000
+	movq	%r8, 80(%rsp)                   # 8-byte Spill
+	shrq	$21, %r9
+	leaq	(%rax,%r9), %r14
+	addq	%rax, %r9
+	addq	$1048576, %r9                   # imm = 0x100000
+	movq	(%rsp), %r10                    # 8-byte Reload
+	imulq	$654183, %r10, %rax             # imm = 0x9FB67
+	addq	40(%rsp), %rax                  # 8-byte Folded Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	movq	456(%rsp), %r8                  # 8-byte Reload
+	andq	$-2097152, %r8                  # imm = 0xFFE00000
+	subq	%r8, %rax
+	addq	96(%rsp), %rax                  # 8-byte Folded Reload
+	imulq	$-683901, %r11, %r8             # imm = 0xFFF59083
+	addq	%r8, %rax
+	movq	%r9, %r8
+	andq	$-2097152, %r9                  # imm = 0xFFE00000
+	subq	%r9, %r14
+	imulq	$-683901, %rbp, %r9             # imm = 0xFFF59083
+	leaq	(%rsi,%r9), %rbx
+	addq	%rsi, %r9
+	addq	$1048576, %r9                   # imm = 0x100000
+	movq	104(%rsp), %r11                 # 8-byte Reload
+	shrq	$21, %r11
+	imulq	$136657, %r10, %rbp             # imm = 0x215D1
+	movq	48(%rsp), %rsi                  # 8-byte Reload
+	addq	%rsi, %rbp
+	addq	%r11, %rsi
+	addq	$1048576, %rsi                  # imm = 0x100000
+	addq	%r11, %rbp
+	movq	%rsi, %r11
+	andq	$-2097152, %rsi                 # imm = 0xFFE00000
+	subq	%rsi, %rbp
+	imulq	$-683901, %r12, %rsi            # imm = 0xFFF59083
+	addq	%rsi, %rbp
+	movq	%r9, %rsi
+	andq	$-2097152, %r9                  # imm = 0xFFE00000
+	subq	%r9, %rbx
+	shrq	$21, %r11
+	movq	24(%rsp), %r9                   # 8-byte Reload
+	leaq	(%r9,%r11), %r10
+	addq	%r11, %r9
+	addq	$1048576, %r9                   # imm = 0x100000
+	movq	%r9, %r12
+	sarq	$21, %r12
+	addq	184(%rsp), %r12                 # 8-byte Folded Reload
+	andq	$-2097152, %r9                  # imm = 0xFFE00000
+	subq	%r9, %r10
+	leaq	1048576(%r13), %r9
+	movq	%r9, 24(%rsp)                   # 8-byte Spill
+	sarq	$21, %r9
+	leaq	(%rcx,%r9), %r11
+	movq	%r11, (%rsp)                    # 8-byte Spill
+	leaq	(%rcx,%r9), %r13
+	addq	$1048576, %r13                  # imm = 0x100000
+	leaq	1048576(%rdi), %rcx
 	movq	%rcx, %r9
+	sarq	$21, %r9
+	leaq	(%rdx,%r9), %r11
+	addq	%r9, %rdx
+	addq	$1048576, %rdx                  # imm = 0x100000
+	movq	%rdx, %r9
+	sarq	$21, %r9
+	addq	%r14, %r9
+	andq	$-2097152, %rdx                 # imm = 0xFFE00000
+	subq	%rdx, %r11
+	movq	%r11, 40(%rsp)                  # 8-byte Spill
+	sarq	$21, %r8
+	leaq	(%rax,%r8), %rdx
+	addq	%r8, %rax
+	addq	$1048576, %rax                  # imm = 0x100000
+	movq	%rax, %r15
+	sarq	$21, %r15
+	addq	%rbx, %r15
+	andq	$-2097152, %rax                 # imm = 0xFFE00000
+	subq	%rax, %rdx
+	movq	%rdx, %r8
+	sarq	$21, %rsi
+	leaq	(%rsi,%rbp), %r11
+	leaq	(%rsi,%rbp), %rax
+	addq	$1048576, %rax                  # imm = 0x100000
+	movq	%rax, %rbx
+	sarq	$21, %rbx
+	addq	%r10, %rbx
+	andq	$-2097152, %rax                 # imm = 0xFFE00000
+	subq	%rax, %r11
+	imulq	$666643, %r12, %rax             # imm = 0xA2C13
+	addq	152(%rsp), %rax                 # 8-byte Folded Reload
+	movq	8(%rsp), %rdx                   # 8-byte Reload
+	andq	$-2097152, %rdx                 # imm = 0xFFE00000
+	subq	%rdx, %rax
+	imulq	$470296, %r12, %rdx             # imm = 0x72D18
+	addq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	movq	80(%rsp), %rsi                  # 8-byte Reload
+	movq	%rsi, %r14
+	andq	$-2097152, %rsi                 # imm = 0xFFE00000
+	subq	%rsi, %rdx
+	imulq	$136657, %r12, %rsi             # imm = 0x215D1
+	addq	(%rsp), %rsi                    # 8-byte Folded Reload
+	imulq	$-683901, %r12, %r10            # imm = 0xFFF59083
+	movq	%r12, 72(%rsp)                  # 8-byte Spill
+	addq	%rdi, %r10
+	movq	%r13, %rdi
+	sarq	$21, %rdi
+	addq	%rdi, %r10
 	andq	$-2097152, %rcx                 # imm = 0xFFE00000
 	subq	%rcx, %r10
-	leaq	1048576(%r14), %rcx
-	movq	%rcx, %r12
-	andq	$-2097152, %rcx                 # imm = 0xFFE00000
-	subq	%rcx, %r14
-	sarq	$21, %r11
-	leaq	(%rsi,%r11), %rbx
-	leaq	(%r11,%rsi), %rdx
-	addq	$1048576, %rdx                  # imm = 0x100000
-	movq	%r15, %rcx
-	sarq	$21, %rcx
-	leaq	(%rax,%rcx), %r13
-	leaq	(%rcx,%rax), %rsi
-	addq	$1048576, %rsi                  # imm = 0x100000
-	movq	%rbp, %rax
+	movq	%r10, (%rsp)                    # 8-byte Spill
+	imulq	$666643, %rbx, %rcx             # imm = 0xA2C13
+	addq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	imulq	$470296, %rbx, %rdi             # imm = 0x72D18
+	addq	%rax, %rdi
+	imulq	$654183, %rbx, %rax             # imm = 0x9FB67
+	addq	%rdx, %rax
+	imulq	$-683901, %rbx, %rdx            # imm = 0xFFF59083
+	addq	%rsi, %rdx
+	andq	$-2097152, %r13                 # imm = 0xFFE00000
+	subq	%r13, %rdx
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	imulq	$666643, %r11, %rsi             # imm = 0xA2C13
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	imulq	$470296, %r11, %r13             # imm = 0x72D18
+	addq	%rcx, %r13
+	imulq	$654183, %r11, %rbp             # imm = 0x9FB67
+	addq	%rdi, %rbp
+	imulq	$-997805, %r11, %r10            # imm = 0xFFF0C653
+	movq	%r11, 96(%rsp)                  # 8-byte Spill
+	addq	%rax, %r10
+	sarq	$21, %r14
+	movq	%r14, 16(%rsp)                  # 8-byte Spill
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	%r14, %rax
+	addq	$1048576, %rax                  # imm = 0x100000
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
 	sarq	$21, %rax
-	leaq	(%r8,%rax), %rcx
-	movq	%rcx, 48(%rsp)                  # 8-byte Spill
-	addq	%rax, %r8
-	addq	$1048576, %r8                   # imm = 0x100000
-	movq	%r8, %r11
-	sarq	$21, %r11
-	addq	%r10, %r11
-	sarq	$21, %r9
-	leaq	(%rdi,%r9), %rcx
-	leaq	(%r9,%rdi), %rax
+	imulq	$-683901, %r11, %rdx            # imm = 0xFFF59083
+	addq	%rax, %rdx
+	imulq	$-997805, %r12, %r14            # imm = 0xFFF0C653
+	addq	128(%rsp), %r14                 # 8-byte Folded Reload
+	imulq	$136657, %rbx, %rax             # imm = 0x215D1
+	addq	%rax, %r14
+	addq	%rdx, %r14
+	movq	24(%rsp), %rax                  # 8-byte Reload
+	andq	$-2097152, %rax                 # imm = 0xFFE00000
+	subq	%rax, %r14
+	imulq	$666643, %r15, %rdx             # imm = 0xA2C13
+	addq	56(%rsp), %rdx                  # 8-byte Folded Reload
+	imulq	$470296, %r15, %rcx             # imm = 0x72D18
+	addq	%rsi, %rcx
+	imulq	$654183, %r15, %rdi             # imm = 0x9FB67
+	addq	%r13, %rdi
+	imulq	$-997805, %r15, %rax            # imm = 0xFFF0C653
+	addq	%rbp, %rax
+	imulq	$666643, %r8, %r13              # imm = 0xA2C13
+	addq	64(%rsp), %r13                  # 8-byte Folded Reload
+	imulq	$654183, %r8, %rbp              # imm = 0x9FB67
+	addq	%rcx, %rbp
+	imulq	$136657, %r8, %r11              # imm = 0x215D1
+	addq	%rax, %r11
+	imulq	$136657, %r15, %rsi             # imm = 0x215D1
+	addq	%r10, %rsi
+	imulq	$654183, %r9, %rcx              # imm = 0x9FB67
+	addq	%rdx, %rcx
+	imulq	$136657, %r9, %r10              # imm = 0x215D1
+	addq	%rdi, %r10
+	imulq	$666643, %r9, %rdx              # imm = 0xA2C13
+	movq	136(%rsp), %rdi                 # 8-byte Reload
+	leaq	(%rdx,%rdi), %rax
+	addq	%rdi, %rdx
+	addq	$1048576, %rdx                  # imm = 0x100000
+	imulq	$470296, %r9, %r12              # imm = 0x72D18
+	addq	%r13, %r12
+	movq	%rdx, %rdi
+	andq	$-2097152, %rdx                 # imm = 0xFFE00000
+	subq	%rdx, %rax
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	imulq	$470296, %r8, %rdx              # imm = 0x72D18
+	leaq	(%rcx,%rdx), %rax
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	leaq	(%rdx,%rcx), %r13
+	addq	$1048576, %r13                  # imm = 0x100000
+	imulq	$-997805, %r9, %rcx             # imm = 0xFFF0C653
+	addq	%rbp, %rcx
+	imulq	$-997805, %r8, %rdx             # imm = 0xFFF0C653
+	leaq	(%r10,%rdx), %rbp
+	movq	%rbp, 8(%rsp)                   # 8-byte Spill
+	leaq	(%rdx,%r10), %rbp
+	addq	$1048576, %rbp                  # imm = 0x100000
+	imulq	$-683901, %r9, %r9              # imm = 0xFFF59083
+	addq	%r11, %r9
+	imulq	$-683901, %r8, %rdx             # imm = 0xFFF59083
+	leaq	(%rsi,%rdx), %r11
+	addq	%rsi, %rdx
+	addq	$1048576, %rdx                  # imm = 0x100000
+	imulq	$654183, 72(%rsp), %rax         # 8-byte Folded Reload
+                                        # imm = 0x9FB67
+	addq	32(%rsp), %rax                  # 8-byte Folded Reload
+	addq	16(%rsp), %rax                  # 8-byte Folded Reload
+	imulq	$-997805, %rbx, %rsi            # imm = 0xFFF0C653
+	addq	%rsi, %rax
+	imulq	$136657, 96(%rsp), %rsi         # 8-byte Folded Reload
+                                        # imm = 0x215D1
+	addq	%rsi, %rax
+	movq	104(%rsp), %rsi                 # 8-byte Reload
+	andq	$-2097152, %rsi                 # imm = 0xFFE00000
+	subq	%rsi, %rax
+	imulq	$-683901, %r15, %rsi            # imm = 0xFFF59083
+	addq	%rsi, %rax
+	movq	%rdx, %rsi
+	andq	$-2097152, %rdx                 # imm = 0xFFE00000
+	subq	%rdx, %r11
+	leaq	1048576(%r14), %rdx
+	movq	%rdx, %r10
+	andq	$-2097152, %rdx                 # imm = 0xFFE00000
+	subq	%rdx, %r14
+	sarq	$21, %rdi
+	leaq	(%r12,%rdi), %r8
+	leaq	(%rdi,%r12), %r15
+	addq	$1048576, %r15                  # imm = 0x100000
+	movq	%r13, %rdx
+	sarq	$21, %rdx
+	leaq	(%rcx,%rdx), %rbx
+	leaq	(%rdx,%rcx), %rdi
+	addq	$1048576, %rdi                  # imm = 0x100000
+	movq	%rbp, %rcx
+	sarq	$21, %rcx
+	leaq	(%r9,%rcx), %rdx
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%r9), %rdx
+	addq	$1048576, %rdx                  # imm = 0x100000
+	movq	%rdx, %r12
+	sarq	$21, %r12
+	addq	%r11, %r12
+	sarq	$21, %rsi
+	leaq	(%rax,%rsi), %r11
+	addq	%rsi, %rax
 	addq	$1048576, %rax                  # imm = 0x100000
 	movq	%rax, %r9
 	sarq	$21, %r9
 	addq	%r14, %r9
 	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %rcx
-	movq	%rcx, 32(%rsp)                  # 8-byte Spill
-	sarq	$21, %r12
-	movq	72(%rsp), %rax                  # 8-byte Reload
-	leaq	(%rax,%r12), %rcx
-	addq	%r12, %rax
+	subq	%rax, %r11
+	sarq	$21, %r10
+	movq	48(%rsp), %rax                  # 8-byte Reload
+	leaq	(%rax,%r10), %rcx
+	addq	%r10, %rax
 	addq	$1048576, %rax                  # imm = 0x100000
-	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
 	andq	$-2097152, %rax                 # imm = 0xFFE00000
 	subq	%rax, %rcx
-	movq	8(%rsp), %rax                   # 8-byte Reload
-	leaq	1048576(%rax), %r10
-	movq	%r10, %rax
+	movq	%rcx, 48(%rsp)                  # 8-byte Spill
+	movq	(%rsp), %rax                    # 8-byte Reload
+	leaq	1048576(%rax), %r14
+	movq	%r14, %rax
 	sarq	$21, %rax
-	movq	128(%rsp), %rdi                 # 8-byte Reload
-	leaq	(%rdi,%rax), %r14
-	addq	%rdi, %rax
+	movq	40(%rsp), %rcx                  # 8-byte Reload
+	leaq	(%rcx,%rax), %r10
+	addq	%rcx, %rax
 	addq	$1048576, %rax                  # imm = 0x100000
-	movq	%rax, %r12
+	movq	%rax, %rsi
 	andq	$-2097152, %rax                 # imm = 0xFFE00000
-	subq	%rax, %r14
-	movq	%r14, 16(%rsp)                  # 8-byte Spill
-	sarq	$21, %r12
-	imulq	$666643, %r12, %r14             # imm = 0xA2C13
-	addq	56(%rsp), %r14                  # 8-byte Folded Reload
-	imulq	$470296, %r12, %rax             # imm = 0x72D18
-	addq	%rbx, %rax
-	movq	%rdx, %rdi
-	andq	$-2097152, %rdx                 # imm = 0xFFE00000
-	subq	%rdx, %rax
-	imulq	$654183, %r12, %rbx             # imm = 0x9FB67
-	addq	24(%rsp), %rbx                  # 8-byte Folded Reload
+	subq	%rax, %r10
+	movq	%r10, 40(%rsp)                  # 8-byte Spill
+	sarq	$21, %rsi
+	imulq	$666643, %rsi, %r10             # imm = 0xA2C13
+	addq	24(%rsp), %r10                  # 8-byte Folded Reload
+	imulq	$470296, %rsi, %rcx             # imm = 0x72D18
+	addq	%r8, %rcx
+	movq	%r15, %r8
 	andq	$-2097152, %r15                 # imm = 0xFFE00000
-	subq	%r15, %rbx
-	sarq	$21, %rdi
-	addq	%rdi, %rbx
-	imulq	$-997805, %r12, %r15            # imm = 0xFFF0C653
-	addq	%r13, %r15
-	movq	%rsi, %rdx
-	andq	$-2097152, %rsi                 # imm = 0xFFE00000
-	subq	%rsi, %r15
-	imulq	$136657, %r12, %rdi             # imm = 0x215D1
-	addq	64(%rsp), %rdi                  # 8-byte Folded Reload
-	andq	$-2097152, %rbp                 # imm = 0xFFE00000
-	subq	%rbp, %rdi
-	sarq	$21, %rdx
-	addq	%rdx, %rdi
-	imulq	$-683901, %r12, %rsi            # imm = 0xFFF59083
-	addq	48(%rsp), %rsi                  # 8-byte Folded Reload
-	andq	$-2097152, %r8                  # imm = 0xFFE00000
-	subq	%r8, %rsi
-	movq	%r14, %r8
+	subq	%r15, %rcx
+	imulq	$654183, %rsi, %rax             # imm = 0x9FB67
+	addq	64(%rsp), %rax                  # 8-byte Folded Reload
+	andq	$-2097152, %r13                 # imm = 0xFFE00000
+	subq	%r13, %rax
 	sarq	$21, %r8
-	addq	%rax, %r8
-	movq	%r8, %rdx
+	addq	%r8, %rax
+	imulq	$-997805, %rsi, %r8             # imm = 0xFFF0C653
+	addq	%rbx, %r8
+	movq	%rdi, %rbx
+	andq	$-2097152, %rdi                 # imm = 0xFFE00000
+	subq	%rdi, %r8
+	imulq	$136657, %rsi, %r15             # imm = 0x215D1
+	addq	8(%rsp), %r15                   # 8-byte Folded Reload
+	andq	$-2097152, %rbp                 # imm = 0xFFE00000
+	subq	%rbp, %r15
+	sarq	$21, %rbx
+	addq	%rbx, %r15
+	imulq	$-683901, %rsi, %rdi            # imm = 0xFFF59083
+	addq	56(%rsp), %rdi                  # 8-byte Folded Reload
+	andq	$-2097152, %rdx                 # imm = 0xFFE00000
+	subq	%rdx, %rdi
+	movq	%r10, %rsi
+	sarq	$21, %rsi
+	addq	%rcx, %rsi
+	movq	%rsi, %rdx
 	sarq	$21, %rdx
-	addq	%rbx, %rdx
+	addq	%rax, %rdx
 	movq	%rdx, %rbx
 	sarq	$21, %rbx
-	addq	%r15, %rbx
-	movq	%rbx, %r15
-	sarq	$21, %r15
-	addq	%rdi, %r15
-	movq	%r15, %r13
+	addq	%r8, %rbx
+	movq	%rbx, %r8
+	sarq	$21, %r8
+	addq	%r15, %r8
+	movq	%r8, %r13
 	sarq	$21, %r13
-	addq	%rsi, %r13
+	addq	%rdi, %r13
 	movq	%r13, %rdi
 	sarq	$21, %rdi
-	addq	%r11, %rdi
-	movq	%rdi, %rsi
-	sarq	$21, %rsi
-	addq	32(%rsp), %rsi                  # 8-byte Folded Reload
-	movq	%rsi, %r12
+	addq	%r12, %rdi
+	movq	%rdi, %r15
+	sarq	$21, %r15
+	addq	%r11, %r15
+	movq	%r15, %r12
 	sarq	$21, %r12
 	addq	%r9, %r12
 	movq	%r12, %rbp
 	sarq	$21, %rbp
-	addq	%rcx, %rbp
-	andq	$-2097152, %r10                 # imm = 0xFFE00000
-	movq	40(%rsp), %rcx                  # 8-byte Reload
+	addq	48(%rsp), %rbp                  # 8-byte Folded Reload
+	andq	$-2097152, %r14                 # imm = 0xFFE00000
+	movq	32(%rsp), %rcx                  # 8-byte Reload
 	sarq	$21, %rcx
-	andl	$2097151, %r14d                 # imm = 0x1FFFFF
-	andl	$2097151, %r8d                  # imm = 0x1FFFFF
+	andl	$2097151, %r10d                 # imm = 0x1FFFFF
+	andl	$2097151, %esi                  # imm = 0x1FFFFF
 	andl	$2097151, %edx                  # imm = 0x1FFFFF
 	andl	$2097151, %ebx                  # imm = 0x1FFFFF
-	andl	$2097151, %r15d                 # imm = 0x1FFFFF
-	movq	8(%rsp), %r9                    # 8-byte Reload
-	subq	%r10, %r9
+	andl	$2097151, %r8d                  # imm = 0x1FFFFF
+	movq	(%rsp), %r9                     # 8-byte Reload
+	subq	%r14, %r9
 	movq	%rbp, %rax
 	sarq	$21, %rax
 	addq	%rcx, %r9
@@ -11136,35 +13714,35 @@ ED25519_sign:                           # @ED25519_sign
 	movq	%r9, %rcx
 	movq	%r9, %r11
 	sarq	$21, %rcx
-	addq	16(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	40(%rsp), %rcx                  # 8-byte Folded Reload
 	movq	%rcx, %r9
 	sarq	$21, %r9
 	imulq	$666643, %r9, %rax              # imm = 0xA2C13
-	addq	%r14, %rax
+	addq	%r10, %rax
 	imulq	$470296, %r9, %r10              # imm = 0x72D18
-	addq	%r8, %r10
-	imulq	$654183, %r9, %r8               # imm = 0x9FB67
-	addq	%rdx, %r8
+	addq	%rsi, %r10
+	imulq	$654183, %r9, %rsi              # imm = 0x9FB67
+	addq	%rdx, %rsi
 	imulq	$-997805, %r9, %rdx             # imm = 0xFFF0C653
 	addq	%rbx, %rdx
 	imulq	$136657, %r9, %rbx              # imm = 0x215D1
-	addq	%r15, %rbx
+	addq	%r8, %rbx
 	andl	$2097151, %r13d                 # imm = 0x1FFFFF
 	andl	$2097151, %edi                  # imm = 0x1FFFFF
-	andl	$2097151, %esi                  # imm = 0x1FFFFF
+	andl	$2097151, %r15d                 # imm = 0x1FFFFF
 	andl	$2097151, %r12d                 # imm = 0x1FFFFF
 	andl	$2097151, %ebp                  # imm = 0x1FFFFF
 	andl	$2097151, %r11d                 # imm = 0x1FFFFF
-	movq	%r11, 8(%rsp)                   # 8-byte Spill
+	movq	%r11, (%rsp)                    # 8-byte Spill
 	andl	$2097151, %ecx                  # imm = 0x1FFFFF
-	imulq	$-683901, %r9, %r15             # imm = 0xFFF59083
-	addq	%r13, %r15
+	imulq	$-683901, %r9, %r8              # imm = 0xFFF59083
+	addq	%r13, %r8
 	movq	%rax, %r13
 	sarq	$21, %r13
 	addq	%r10, %r13
 	movq	%r13, %r14
 	sarq	$21, %r14
-	addq	%r8, %r14
+	addq	%rsi, %r14
 	movq	%r14, %r11
 	sarq	$21, %r11
 	addq	%rdx, %r11
@@ -11173,13 +13751,13 @@ ED25519_sign:                           # @ED25519_sign
 	addq	%rbx, %r10
 	movq	%r10, %r9
 	sarq	$21, %r9
-	addq	%r15, %r9
+	addq	%r8, %r9
 	movq	%r9, %r8
 	sarq	$21, %r8
 	addq	%rdi, %r8
 	movq	%r8, %rdi
 	sarq	$21, %rdi
-	addq	%rsi, %rdi
+	addq	%r15, %rdi
 	movq	%rdi, %rbx
 	sarq	$21, %rbx
 	addq	%r12, %rbx
@@ -11188,11 +13766,11 @@ ED25519_sign:                           # @ED25519_sign
 	addq	%rbp, %rsi
 	movq	%rsi, %rdx
 	sarq	$21, %rdx
-	addq	8(%rsp), %rdx                   # 8-byte Folded Reload
+	addq	(%rsp), %rdx                    # 8-byte Folded Reload
 	movq	%rdx, %r15
 	sarq	$21, %r15
 	addq	%rcx, %r15
-	movq	392(%rsp), %rbp                 # 8-byte Reload
+	movq	568(%rsp), %rbp                 # 8-byte Reload
 	movb	%al, 32(%rbp)
 	movb	%ah, 33(%rbp)
 	shrl	$16, %eax
@@ -11302,7 +13880,7 @@ ED25519_sign:                           # @ED25519_sign
 	shrq	$17, %r15
 	movb	%r15b, 63(%rbp)
 	movl	$1, %eax
-	addq	$1080, %rsp                     # imm = 0x438
+	addq	$1048, %rsp                     # imm = 0x418
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -11310,8 +13888,8 @@ ED25519_sign:                           # @ED25519_sign
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end103:
-	.size	ED25519_sign, .Lfunc_end103-ED25519_sign
+.Lfunc_end98:
+	.size	ED25519_sign, .Lfunc_end98-ED25519_sign
                                         # -- End function
 	.globl	SHA512                          # -- Begin function SHA512
 	.p2align	4, 0x90
@@ -11320,9 +13898,10 @@ SHA512:                                 # @SHA512
 # %bb.0:
 	pushq	%r15
 	pushq	%r14
+	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$216, %rsp
+	subq	$224, %rsp
 	movq	%rdx, %rbx
 	movabsq	$7640891576956012808, %rax      # imm = 0x6A09E667F3BCC908
 	movq	%rax, (%rsp)
@@ -11344,71 +13923,172 @@ SHA512:                                 # @SHA512
 	movq	%rax, 208(%rsp)
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rsp)
+	leaq	80(%rsp), %r14
 	testq	%rsi, %rsi
-	je	.LBB104_6
-# %bb.1:
-	movq	%rsi, %r15
-	movq	%rdi, %r14
+	je	.LBB99_1
+# %bb.2:
+	movq	%rsi, %r12
+	movq	%rdi, %r15
 	leaq	(,%rsi,8), %rax
 	movq	%rsi, %rcx
 	shrq	$61, %rcx
 	movq	%rcx, 72(%rsp)
 	movq	%rax, 64(%rsp)
 	cmpq	$128, %rsi
-	jb	.LBB104_2
-# %bb.3:
-	movq	%r15, %rdx
+	jb	.LBB99_3
+# %bb.4:
+	movq	%r12, %rdx
 	shrq	$7, %rdx
 	movq	%rsp, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	movl	%r12d, %r13d
+	andl	$127, %r13d
+	je	.LBB99_23
+# %bb.5:
+	addq	%r12, %r15
+	subq	%r13, %r15
+	jmp	.LBB99_6
+.LBB99_1:
+	movl	212(%rsp), %r12d
+	movb	$-128, 80(%rsp)
+	movl	$1, %edi
+	jmp	.LBB99_12
+.LBB99_3:
+	movq	%r12, %r13
+.LBB99_6:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+	movl	%r13d, 208(%rsp)
+	jmp	.LBB99_7
+.LBB99_23:
+	movl	208(%rsp), %r13d
+.LBB99_7:
+	movl	212(%rsp), %r12d
+	movl	%r13d, %eax
+	movb	$-128, 80(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r13d
+	jb	.LBB99_11
+# %bb.8:
+	cmpl	$127, %eax
+	je	.LBB99_10
+# %bb.9:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB99_10:
+	movq	%rsp, %rdi
+	movl	$1, %edx
 	movq	%r14, %rsi
 	callq	sha512_block_data_order
-	movl	%r15d, %r12d
-	andl	$127, %r12d
-	je	.LBB104_6
-# %bb.4:
-	addq	%r15, %r14
-	subq	%r12, %r14
-	jmp	.LBB104_5
-.LBB104_2:
-	movq	%r15, %r12
-.LBB104_5:
-	leaq	80(%rsp), %rdi
+	xorl	%edi, %edi
+	jmp	.LBB99_12
+.LBB99_11:
+	cmpq	$112, %rdi
+	je	.LBB99_13
+.LBB99_12:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB99_13:
+	movq	64(%rsp), %rax
+	movq	72(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%rsp)
+	bswapq	%rax
+	movq	%rax, 200(%rsp)
+	movq	%rsp, %r15
+	movl	$1, %edx
+	movq	%r15, %rdi
 	movq	%r14, %rsi
-	movq	%r12, %rdx
-	callq	memcpy@PLT
-	movl	%r12d, 208(%rsp)
-.LBB104_6:
-	movl	212(%rsp), %esi
-	movq	%rsp, %r14
-	movq	%rbx, %rdi
-	movq	%r14, %rdx
-	callq	sha512_final_impl
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB99_22
+# %bb.14:
+	cmpl	$8, %r12d
+	jb	.LBB99_22
+# %bb.15:
+	shrl	$3, %r12d
+	leaq	-1(%r12), %rcx
+	movl	%r12d, %eax
+	andl	$3, %eax
+	cmpq	$3, %rcx
+	jae	.LBB99_17
+# %bb.16:
+	xorl	%edx, %edx
+	movq	%rbx, %rcx
+	jmp	.LBB99_19
+.LBB99_17:
+	andl	$-4, %r12d
+	xorl	%edx, %edx
+	movq	%rbx, %rcx
+	.p2align	4, 0x90
+.LBB99_18:                              # =>This Inner Loop Header: Depth=1
+	movq	(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rcx)
+	movq	8(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 8(%rcx)
+	movq	16(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 16(%rcx)
+	movq	24(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 24(%rcx)
+	addq	$32, %rcx
+	addq	$4, %rdx
+	cmpq	%rdx, %r12
+	jne	.LBB99_18
+.LBB99_19:
+	testq	%rax, %rax
+	je	.LBB99_22
+# %bb.20:                               # %.preheader
+	leaq	(%rsp,%rdx,8), %rdx
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB99_21:                              # =>This Inner Loop Header: Depth=1
+	movq	(%rdx,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rcx,%rsi,8)
+	incq	%rsi
+	cmpq	%rsi, %rax
+	jne	.LBB99_21
+.LBB99_22:
 	xorps	%xmm0, %xmm0
-	movaps	%xmm0, (%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 176(%rsp)
 	movaps	%xmm0, 192(%rsp)
+	movaps	%xmm0, 176(%rsp)
+	movaps	%xmm0, 160(%rsp)
+	movaps	%xmm0, 144(%rsp)
+	movaps	%xmm0, 128(%rsp)
+	movaps	%xmm0, 112(%rsp)
+	movaps	%xmm0, 96(%rsp)
+	movaps	%xmm0, 80(%rsp)
+	movaps	%xmm0, 64(%rsp)
+	movaps	%xmm0, 48(%rsp)
+	movaps	%xmm0, 32(%rsp)
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm0, (%rsp)
 	movq	$0, 208(%rsp)
 	#APP
 	#NO_APP
 	movq	%rbx, %rax
-	addq	$216, %rsp
+	addq	$224, %rsp
 	popq	%rbx
 	popq	%r12
+	popq	%r13
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end104:
-	.size	SHA512, .Lfunc_end104-SHA512
+.Lfunc_end99:
+	.size	SHA512, .Lfunc_end99-SHA512
                                         # -- End function
 	.globl	SHA512_Init                     # -- Begin function SHA512_Init
 	.p2align	4, 0x90
@@ -11437,8 +14117,8 @@ SHA512_Init:                            # @SHA512_Init
 	movups	%xmm0, 64(%rdi)
 	movl	$1, %eax
 	retq
-.Lfunc_end105:
-	.size	SHA512_Init, .Lfunc_end105-SHA512_Init
+.Lfunc_end100:
+	.size	SHA512_Init, .Lfunc_end100-SHA512_Init
                                         # -- End function
 	.globl	SHA512_Update                   # -- Begin function SHA512_Update
 	.p2align	4, 0x90
@@ -11451,7 +14131,7 @@ SHA512_Update:                          # @SHA512_Update
 	pushq	%r12
 	pushq	%rbx
 	testq	%rdx, %rdx
-	je	.LBB106_12
+	je	.LBB101_12
 # %bb.1:
 	movq	%rdx, %rbx
 	movq	%rsi, %r15
@@ -11464,12 +14144,12 @@ SHA512_Update:                          # @SHA512_Update
 	leaq	80(%rdi), %r12
 	movl	208(%rdi), %edi
 	testq	%rdi, %rdi
-	je	.LBB106_7
+	je	.LBB101_7
 # %bb.2:
 	movl	$128, %r13d
 	subq	%rdi, %r13
 	cmpq	%rbx, %r13
-	jbe	.LBB106_4
+	jbe	.LBB101_4
 # %bb.3:
 	addq	%rdi, %r12
 	movq	%r12, %rdi
@@ -11477,16 +14157,16 @@ SHA512_Update:                          # @SHA512_Update
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
 	addl	208(%r14), %ebx
-	jmp	.LBB106_11
-.LBB106_4:
+	jmp	.LBB101_11
+.LBB101_4:
 	cmpl	$128, %edi
-	je	.LBB106_6
+	je	.LBB101_6
 # %bb.5:
 	addq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%r13, %rdx
 	callq	memcpy@PLT
-.LBB106_6:
+.LBB101_6:
 	movl	$0, 208(%r14)
 	subq	%r13, %rbx
 	addq	%r13, %r15
@@ -11494,9 +14174,9 @@ SHA512_Update:                          # @SHA512_Update
 	movq	%r14, %rdi
 	movq	%r12, %rsi
 	callq	sha512_block_data_order
-.LBB106_7:
+.LBB101_7:
 	cmpq	$128, %rbx
-	jb	.LBB106_9
+	jb	.LBB101_9
 # %bb.8:
 	movq	%rbx, %rdx
 	shrq	$7, %rdx
@@ -11506,17 +14186,17 @@ SHA512_Update:                          # @SHA512_Update
 	addq	%rbx, %r15
 	andl	$127, %ebx
 	subq	%rbx, %r15
-.LBB106_9:
+.LBB101_9:
 	testq	%rbx, %rbx
-	je	.LBB106_12
+	je	.LBB101_12
 # %bb.10:
 	movq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
-.LBB106_11:
+.LBB101_11:
 	movl	%ebx, 208(%r14)
-.LBB106_12:
+.LBB101_12:
 	movl	$1, %eax
 	popq	%rbx
 	popq	%r12
@@ -11524,22 +14204,127 @@ SHA512_Update:                          # @SHA512_Update
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end106:
-	.size	SHA512_Update, .Lfunc_end106-SHA512_Update
+.Lfunc_end101:
+	.size	SHA512_Update, .Lfunc_end101-SHA512_Update
                                         # -- End function
 	.globl	SHA512_Final                    # -- Begin function SHA512_Final
 	.p2align	4, 0x90
 	.type	SHA512_Final,@function
 SHA512_Final:                           # @SHA512_Final
 # %bb.0:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r12
+	pushq	%rbx
 	pushq	%rax
-	movq	%rsi, %rdx
-	movl	212(%rsi), %esi
-	callq	sha512_final_impl
-	popq	%rcx
+	movq	%rsi, %r14
+	movq	%rdi, %rbx
+	movl	208(%rsi), %eax
+	movl	212(%rsi), %r12d
+	leaq	80(%rsi), %r15
+	leaq	1(%rax), %rdi
+	movb	$-128, 80(%rsi,%rax)
+	cmpq	$112, %rax
+	jb	.LBB102_4
+# %bb.1:
+	cmpl	$127, %eax
+	je	.LBB102_3
+# %bb.2:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB102_3:
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB102_5
+.LBB102_4:
+	cmpq	$112, %rdi
+	je	.LBB102_6
+.LBB102_5:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB102_6:
+	movq	64(%r14), %rax
+	movq	72(%r14), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%r14)
+	bswapq	%rax
+	movq	%rax, 200(%r14)
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB102_7
+# %bb.8:
+	movl	$1, %eax
+	cmpl	$8, %r12d
+	jb	.LBB102_16
+# %bb.9:
+	shrq	$3, %r12
+	leaq	-1(%r12), %rdx
+	movl	%r12d, %ecx
+	andl	$3, %ecx
+	cmpq	$3, %rdx
+	jae	.LBB102_11
+# %bb.10:
+	xorl	%edx, %edx
+	jmp	.LBB102_13
+.LBB102_7:
+	xorl	%eax, %eax
+	jmp	.LBB102_16
+.LBB102_11:
+	andl	$-4, %r12d
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB102_12:                             # =>This Inner Loop Header: Depth=1
+	movq	(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rbx)
+	movq	8(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 8(%rbx)
+	movq	16(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 16(%rbx)
+	movq	24(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 24(%rbx)
+	addq	$32, %rbx
+	addq	$4, %rdx
+	cmpq	%rdx, %r12
+	jne	.LBB102_12
+.LBB102_13:
+	testq	%rcx, %rcx
+	je	.LBB102_16
+# %bb.14:                               # %.preheader
+	leaq	(%r14,%rdx,8), %rdx
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB102_15:                             # =>This Inner Loop Header: Depth=1
+	movq	(%rdx,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rbx,%rsi,8)
+	incq	%rsi
+	cmpq	%rsi, %rcx
+	jne	.LBB102_15
+.LBB102_16:
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r14
+	popq	%r15
 	retq
-.Lfunc_end107:
-	.size	SHA512_Final, .Lfunc_end107-SHA512_Final
+.Lfunc_end102:
+	.size	SHA512_Final, .Lfunc_end102-SHA512_Final
                                         # -- End function
 	.globl	ED25519_verify                  # -- Begin function ED25519_verify
 	.p2align	4, 0x90
@@ -11552,137 +14337,47 @@ ED25519_verify:                         # @ED25519_verify
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$3128, %rsp                     # imm = 0xC38
+	subq	$3048, %rsp                     # imm = 0xBE8
 	xorl	%ebp, %ebp
 	cmpb	$31, 63(%rdx)
-	ja	.LBB108_274
+	ja	.LBB103_170
 # %bb.1:
-	movq	%rcx, %r15
-	movq	%rdx, %r12
+	movq	%rcx, %r12
+	movq	%rdx, %r13
 	movq	%rsi, %rbx
 	movq	%rdi, %r14
-	leaq	336(%rsp), %rdi
+	leaq	328(%rsp), %rdi
 	movq	%rcx, %rsi
 	callq	x25519_ge_frombytes_vartime
 	testl	%eax, %eax
-	je	.LBB108_274
+	je	.LBB103_170
 # %bb.2:
-	movq	%r14, 168(%rsp)                 # 8-byte Spill
-	movabsq	$2476979795053773, %r13         # imm = 0x8CCCCCCCCCCCD
-	movq	336(%rsp), %rax
-	cmpq	%r13, %rax
-	jae	.LBB108_275
-# %bb.3:
-	movq	344(%rsp), %rcx
-	cmpq	%r13, %rcx
-	jae	.LBB108_275
-# %bb.4:
-	movq	352(%rsp), %rdx
-	cmpq	%r13, %rdx
-	jae	.LBB108_275
-# %bb.5:
-	movq	360(%rsp), %rsi
-	cmpq	%r13, %rsi
-	jae	.LBB108_275
-# %bb.6:
-	movq	368(%rsp), %r8
-	cmpq	%r13, %r8
-	jae	.LBB108_275
-# %bb.7:
-	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
-	movabsq	$2251799813685247, %r14         # imm = 0x7FFFFFFFFFFFF
-	movq	%rbp, %rdi
-	subq	%rax, %rdi
-	addq	$-36, %rdi
-	movq	%rbp, %rax
-	subq	%rcx, %rax
-	movq	%rbp, %r9
-	subq	%rdx, %r9
-	movq	%rbp, %r10
-	subq	%rsi, %r10
-	movq	%rbp, %r11
-	subq	%r8, %r11
-	movq	%rdi, %rcx
-	shrq	$51, %rcx
-	addq	%rax, %rcx
-	movq	%rcx, %rax
-	shrq	$51, %rax
-	addq	%r9, %rax
-	movq	%rax, %rdx
-	shrq	$51, %rdx
-	addq	%r10, %rdx
-	movq	%rdx, %rsi
-	shrq	$51, %rsi
-	addq	%r11, %rsi
-	andq	%r14, %rdi
-	movq	%rsi, %r8
-	shrq	$51, %r8
-	leaq	(%r8,%r8,8), %r9
-	leaq	(%r8,%r9,2), %r8
-	addq	%rdi, %r8
-	movq	%r8, %rdi
-	shrq	$51, %rdi
-	andq	%r14, %rcx
-	addq	%rdi, %rcx
-	andq	%r14, %r8
-	movq	%rcx, %rdi
-	andq	%r14, %rdi
-	shrq	$51, %rcx
-	andq	%r14, %rax
-	addq	%rcx, %rax
-	andq	%r14, %rdx
-	andq	%r14, %rsi
-	movq	%r8, 336(%rsp)
-	movq	%rdi, 344(%rsp)
-	movq	%rax, 352(%rsp)
-	movq	%rdx, 360(%rsp)
-	movq	%rsi, 368(%rsp)
-	movq	456(%rsp), %rcx
-	cmpq	%r13, %rcx
-	jae	.LBB108_275
-# %bb.8:
-	movq	464(%rsp), %rdx
-	cmpq	%r13, %rdx
-	jae	.LBB108_275
-# %bb.9:
-	movq	472(%rsp), %rsi
-	cmpq	%r13, %rsi
-	jae	.LBB108_275
-# %bb.10:
-	movq	480(%rsp), %rdi
-	cmpq	%r13, %rdi
-	jae	.LBB108_275
-# %bb.11:
-	movq	488(%rsp), %r9
-	cmpq	%r13, %r9
-	jae	.LBB108_275
-# %bb.12:
-	movabsq	$1152921504606846976, %rax      # imm = 0x1000000000000000
-	movq	%rbp, %r8
-	subq	%rcx, %r8
-	addq	$-36, %r8
-	movq	%rbp, %rcx
-	subq	%rdx, %rcx
-	movq	%rbp, %r10
-	subq	%rsi, %r10
-	movq	%rbp, %r11
-	subq	%rdi, %r11
-	movq	%rbp, %r13
-	subq	%r9, %r13
+	movabsq	$4503599627370494, %r11         # imm = 0xFFFFFFFFFFFFE
+	leaq	-36(%r11), %rax
+	movq	%rax, %r8
+	subq	328(%rsp), %r8
+	movq	%r11, %rcx
+	subq	336(%rsp), %rcx
+	movq	%r11, %rsi
+	subq	344(%rsp), %rsi
+	movabsq	$2251799813685247, %r15         # imm = 0x7FFFFFFFFFFFF
+	movq	%r11, %rdi
+	subq	352(%rsp), %rdi
+	movq	%r11, %r9
+	subq	360(%rsp), %r9
 	movq	%r8, %rdx
 	shrq	$51, %rdx
 	addq	%rcx, %rdx
 	movq	%rdx, %rcx
 	shrq	$51, %rcx
-	addq	%r10, %rcx
+	addq	%rsi, %rcx
 	movq	%rcx, %rsi
 	shrq	$51, %rsi
-	addq	%r11, %rsi
+	addq	%rdi, %rsi
 	movq	%rsi, %rdi
 	shrq	$51, %rdi
-	addq	%r13, %rdi
-	movabsq	$2251799813685247, %r11         # imm = 0x7FFFFFFFFFFFF
-	andq	%r11, %r8
+	addq	%r9, %rdi
+	andq	%r15, %r8
 	movq	%rdi, %r9
 	shrq	$51, %r9
 	leaq	(%r9,%r9,8), %r10
@@ -11690,100 +14385,148 @@ ED25519_verify:                         # @ED25519_verify
 	addq	%r8, %r9
 	movq	%r9, %r8
 	shrq	$51, %r8
-	andq	%r11, %rdx
+	andq	%r15, %rdx
 	addq	%r8, %rdx
-	andq	%r11, %r9
+	andq	%r15, %r9
 	movq	%rdx, %r8
-	andq	%r11, %r8
+	andq	%r15, %r8
 	shrq	$51, %rdx
-	andq	%r11, %rcx
+	andq	%r15, %rcx
 	addq	%rdx, %rcx
-	andq	%r11, %rsi
-	andq	%r11, %rdi
-	movq	%r9, 456(%rsp)
-	movq	%r8, 464(%rsp)
-	movq	%rcx, 472(%rsp)
-	movq	%rsi, 480(%rsp)
-	movq	%rdi, 488(%rsp)
-	movups	(%r12), %xmm3
-	movups	16(%r12), %xmm2
-	movdqu	32(%r12), %xmm0
-	movdqu	48(%r12), %xmm1
-	movdqa	%xmm1, 576(%rsp)
-	movdqa	%xmm0, 560(%rsp)
+	andq	%r15, %rsi
+	andq	%r15, %rdi
+	movq	%r9, 328(%rsp)
+	movq	%r8, 336(%rsp)
+	movq	%rcx, 344(%rsp)
+	movq	%rsi, 352(%rsp)
+	movq	%rdi, 360(%rsp)
+	subq	448(%rsp), %rax
+	movq	%r11, %rdx
+	subq	456(%rsp), %rdx
+	movq	%r11, %rdi
+	subq	464(%rsp), %rdi
+	movq	%r11, %r8
+	subq	472(%rsp), %r8
+	movabsq	$1152921504606846976, %rcx      # imm = 0x1000000000000000
+	movq	%r11, %r9
+	subq	480(%rsp), %r9
+	movq	%rax, %rsi
+	shrq	$51, %rsi
+	addq	%rdx, %rsi
+	movq	%rsi, %rdx
+	shrq	$51, %rdx
+	addq	%rdi, %rdx
+	movq	%rdx, %rdi
+	shrq	$51, %rdi
+	addq	%r8, %rdi
+	movq	%rdi, %r8
+	shrq	$51, %r8
+	addq	%r9, %r8
+	andq	%r15, %rax
+	movq	%r8, %r9
+	shrq	$51, %r9
+	leaq	(%r9,%r9,8), %r10
+	leaq	(%r9,%r10,2), %r9
+	addq	%rax, %r9
+	movq	%r9, %rax
+	shrq	$51, %rax
+	andq	%r15, %rsi
+	addq	%rax, %rsi
+	andq	%r15, %r9
+	movq	%rsi, %rax
+	andq	%r15, %rax
+	shrq	$51, %rsi
+	andq	%r15, %rdx
+	addq	%rsi, %rdx
+	andq	%r15, %rdi
+	andq	%r15, %r8
+	movq	%r9, 448(%rsp)
+	movq	%rax, 456(%rsp)
+	movq	%rdx, 464(%rsp)
+	movq	%rdi, 472(%rsp)
+	movq	%r8, 480(%rsp)
+	movups	(%r13), %xmm3
+	movups	16(%r13), %xmm2
+	movdqu	32(%r13), %xmm0
+	movdqu	48(%r13), %xmm1
+	movdqa	%xmm1, 512(%rsp)
+	movdqa	%xmm0, 496(%rsp)
 	xorl	%ebp, %ebp
-	cmpq	%rax, 584(%rsp)
-	ja	.LBB108_274
-# %bb.13:
-	movq	168(%rsp), %r14                 # 8-byte Reload
-	jne	.LBB108_18
-# %bb.14:
-	cmpq	$0, 576(%rsp)
-	jne	.LBB108_274
-# %bb.15:
+	cmpq	%rcx, 520(%rsp)
+	ja	.LBB103_170
+# %bb.3:
+	jne	.LBB103_8
+# %bb.4:
+	cmpq	$0, 512(%rsp)
+	jne	.LBB103_170
+# %bb.5:
 	movabsq	$1503914060200516822, %rax      # imm = 0x14DEF9DEA2F79CD6
-	cmpq	%rax, 568(%rsp)
-	ja	.LBB108_274
-# %bb.16:
-	jne	.LBB108_18
-# %bb.17:
+	cmpq	%rax, 504(%rsp)
+	ja	.LBB103_170
+# %bb.6:
+	jne	.LBB103_8
+# %bb.7:
 	movabsq	$6346243789798364140, %rax      # imm = 0x5812631A5CF5D3EC
-	cmpq	%rax, 560(%rsp)
-	ja	.LBB108_274
-.LBB108_18:
+	cmpq	%rax, 496(%rsp)
+	ja	.LBB103_170
+.LBB103_8:
 	movabsq	$7640891576956012808, %rax      # imm = 0x6A09E667F3BCC908
-	movq	%rax, 1400(%rsp)
+	movq	%rax, 1040(%rsp)
 	movabsq	$-4942790177534073029, %rax     # imm = 0xBB67AE8584CAA73B
-	movq	%rax, 1408(%rsp)
+	movq	%rax, 1048(%rsp)
 	movabsq	$4354685564936845355, %rax      # imm = 0x3C6EF372FE94F82B
-	movq	%rax, 1416(%rsp)
+	movq	%rax, 1056(%rsp)
 	movabsq	$-6534734903238641935, %rax     # imm = 0xA54FF53A5F1D36F1
-	movq	%rax, 1424(%rsp)
+	movq	%rax, 1064(%rsp)
 	movabsq	$5840696475078001361, %rax      # imm = 0x510E527FADE682D1
-	movq	%rax, 1432(%rsp)
+	movq	%rax, 1072(%rsp)
 	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
-	movq	%rax, 1440(%rsp)
+	movq	%rax, 1080(%rsp)
 	movabsq	$2270897969802886507, %rax      # imm = 0x1F83D9ABFB41BD6B
-	movq	%rax, 1448(%rsp)
+	movq	%rax, 1088(%rsp)
 	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
-	movq	%rax, 1456(%rsp)
-	movq	$0, 1472(%rsp)
-	movl	$64, 1612(%rsp)
+	movq	%rax, 1096(%rsp)
+	movq	$0, 1112(%rsp)
+	movl	$64, 1252(%rsp)
+	leaq	1120(%rsp), %r15
+	movups	(%r13), %xmm0
+	movups	16(%r13), %xmm1
+	movups	%xmm0, 1120(%rsp)
+	movups	%xmm1, 1136(%rsp)
+	movq	$512, 1104(%rsp)                # imm = 0x200
 	movups	(%r12), %xmm0
 	movups	16(%r12), %xmm1
-	movups	%xmm0, 1480(%rsp)
-	movups	%xmm1, 1496(%rsp)
-	movq	$512, 1464(%rsp)                # imm = 0x200
-	movups	(%r15), %xmm0
-	movups	16(%r15), %xmm1
-	movups	%xmm0, 1512(%rsp)
-	movups	%xmm1, 1528(%rsp)
-	movl	$64, 1608(%rsp)
+	movups	%xmm0, 1152(%rsp)
+	movups	%xmm1, 1168(%rsp)
+	movl	$64, 1248(%rsp)
 	testq	%rbx, %rbx
-	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
-	movaps	%xmm2, 1376(%rsp)               # 16-byte Spill
-	movaps	%xmm3, 1360(%rsp)               # 16-byte Spill
-	je	.LBB108_26
-# %bb.19:
+	movaps	%xmm2, 1520(%rsp)               # 16-byte Spill
+	movaps	%xmm3, 1504(%rsp)               # 16-byte Spill
+	je	.LBB103_9
+# %bb.10:
 	leaq	(,%rbx,8), %rax
 	leaq	512(,%rbx,8), %rcx
 	movq	%rbx, %rdx
 	shrq	$61, %rdx
 	cmpq	$-512, %rax                     # imm = 0xFE00
 	sbbq	$-1, %rdx
-	movq	%rdx, 1472(%rsp)
-	movq	%rcx, 1464(%rsp)
-	leaq	1544(%rsp), %rdi
+	movq	%rdx, 1112(%rsp)
+	movq	%rcx, 1104(%rsp)
+	leaq	1184(%rsp), %rdi
 	cmpq	$63, %rbx
-	ja	.LBB108_21
-# %bb.20:
+	ja	.LBB103_12
+# %bb.11:
 	movq	%r14, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
-	addl	1608(%rsp), %ebx
-	jmp	.LBB108_25
-.LBB108_21:
-	leaq	1480(%rsp), %r15
+	addl	1248(%rsp), %ebx
+	jmp	.LBB103_17
+.LBB103_9:
+	movl	1252(%rsp), %r14d
+	movb	$-128, 1184(%rsp)
+	movl	$65, %edi
+	jmp	.LBB103_23
+.LBB103_12:
 	movups	(%r14), %xmm0
 	movups	16(%r14), %xmm1
 	movups	32(%r14), %xmm2
@@ -11792,77 +14535,167 @@ ED25519_verify:                         # @ED25519_verify
 	movups	%xmm2, 32(%rdi)
 	movups	%xmm1, 16(%rdi)
 	movups	%xmm0, (%rdi)
-	movl	$0, 1608(%rsp)
+	movl	$0, 1248(%rsp)
 	leaq	-64(%rbx), %r12
 	leaq	64(%r14), %r13
-	leaq	1400(%rsp), %rdi
+	leaq	1040(%rsp), %rdi
 	movl	$1, %edx
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	cmpq	$128, %r12
-	jb	.LBB108_23
-# %bb.22:
+	jb	.LBB103_14
+# %bb.13:
 	movq	%r12, %rdx
 	shrq	$7, %rdx
-	leaq	1400(%rsp), %rdi
+	leaq	1040(%rsp), %rdi
 	movq	%r13, %rsi
 	callq	sha512_block_data_order
 	addq	%rbx, %r14
 	andl	$127, %r12d
 	subq	%r12, %r14
 	movq	%r14, %r13
-.LBB108_23:
+.LBB103_14:
 	testq	%r12, %r12
-	je	.LBB108_26
-# %bb.24:
+	je	.LBB103_15
+# %bb.16:
 	movq	%r15, %rdi
 	movq	%r13, %rsi
 	movq	%r12, %rdx
 	callq	memcpy@PLT
 	movl	%r12d, %ebx
-.LBB108_25:
-	movl	%ebx, 1608(%rsp)
-.LBB108_26:
-	leaq	456(%rsp), %rbx
-	movl	1612(%rsp), %esi
-	leaq	3056(%rsp), %r14
-	leaq	1400(%rsp), %rdx
-	movq	%r14, %rdi
-	callq	sha512_final_impl
-	movq	%r14, %rdi
+.LBB103_17:
+	movl	%ebx, 1248(%rsp)
+.LBB103_18:
+	movl	1252(%rsp), %r14d
+	movl	%ebx, %eax
+	movb	$-128, 1120(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %ebx
+	jb	.LBB103_22
+# %bb.19:
+	cmpl	$127, %eax
+	je	.LBB103_21
+# %bb.20:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB103_21:
+	leaq	1040(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB103_23
+.LBB103_22:
+	cmpq	$112, %rdi
+	je	.LBB103_24
+.LBB103_23:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB103_24:
+	movq	1104(%rsp), %rax
+	movq	1112(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 1232(%rsp)
+	bswapq	%rax
+	movq	%rax, 1240(%rsp)
+	leaq	1040(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	cmpl	$8, %r14d
+	jb	.LBB103_32
+# %bb.25:
+	shrl	$3, %r14d
+	leaq	-1(%r14), %rcx
+	movl	%r14d, %eax
+	andl	$3, %eax
+	cmpq	$3, %rcx
+	jae	.LBB103_27
+# %bb.26:
+	leaq	2816(%rsp), %rcx
+	xorl	%edx, %edx
+	jmp	.LBB103_29
+.LBB103_27:
+	andl	$-4, %r14d
+	leaq	2816(%rsp), %rcx
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB103_28:                             # =>This Inner Loop Header: Depth=1
+	movq	1040(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rcx)
+	movq	1048(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 8(%rcx)
+	movq	1056(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 16(%rcx)
+	movq	1064(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 24(%rcx)
+	addq	$32, %rcx
+	addq	$4, %rdx
+	cmpq	%rdx, %r14
+	jne	.LBB103_28
+.LBB103_29:
+	testq	%rax, %rax
+	je	.LBB103_32
+# %bb.30:                               # %.preheader16
+	leaq	(%rsp,%rdx,8), %rdx
+	addq	$1040, %rdx                     # imm = 0x410
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB103_31:                             # =>This Inner Loop Header: Depth=1
+	movq	(%rdx,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rcx,%rsi,8)
+	incq	%rsi
+	cmpq	%rsi, %rax
+	jne	.LBB103_31
+.LBB103_32:
+	leaq	448(%rsp), %rbx
+	leaq	2816(%rsp), %rdi
 	callq	x25519_sc_reduce
 	xorl	%eax, %eax
 	.p2align	4, 0x90
-.LBB108_27:                             # =>This Inner Loop Header: Depth=1
+.LBB103_33:                             # =>This Inner Loop Header: Depth=1
 	movl	%eax, %ecx
 	shrl	$3, %ecx
 	movl	%eax, %edx
 	andl	$6, %edx
-	movzbl	3056(%rsp,%rcx), %ecx
+	movzbl	2816(%rsp,%rcx), %ecx
 	btl	%edx, %ecx
-	setb	848(%rsp,%rax)
+	setb	784(%rsp,%rax)
 	leal	1(%rax), %edx
 	movzbl	%dl, %edx
 	andl	$7, %edx
 	btl	%edx, %ecx
-	setb	849(%rsp,%rax)
+	setb	785(%rsp,%rax)
 	addq	$2, %rax
 	cmpq	$256, %rax                      # imm = 0x100
-	jne	.LBB108_27
-# %bb.28:                               # %.preheader15
+	jne	.LBB103_33
+# %bb.34:                               # %.preheader15
 	movl	$1, %eax
 	movl	$2, %ecx
 	movl	$3, %edx
 	movl	$4, %esi
 	movl	$5, %edi
 	xorl	%r8d, %r8d
-	movabsq	$2476979795053773, %r15         # imm = 0x8CCCCCCCCCCCD
-	jmp	.LBB108_29
-.LBB108_83:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	%r11b, 848(%rsp,%r8)
-	movb	$0, 853(%rsp,%rax)
+	jmp	.LBB103_35
+.LBB103_15:
+	movl	1248(%rsp), %ebx
+	jmp	.LBB103_18
+.LBB103_89:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	%r11b, 784(%rsp,%r8)
+	movb	$0, 789(%rsp,%rax)
 	.p2align	4, 0x90
-.LBB108_84:                             #   in Loop: Header=BB108_29 Depth=1
+.LBB103_90:                             #   in Loop: Header=BB103_35 Depth=1
 	incq	%r8
 	incq	%rax
 	incq	%rcx
@@ -11870,274 +14703,274 @@ ED25519_verify:                         # @ED25519_verify
 	incq	%rsi
 	incq	%rdi
 	cmpq	$256, %r8                       # imm = 0x100
-	je	.LBB108_85
-.LBB108_29:                             # =>This Loop Header: Depth=1
-                                        #     Child Loop BB108_36 Depth 2
-                                        #     Child Loop BB108_44 Depth 2
-                                        #     Child Loop BB108_53 Depth 2
-                                        #     Child Loop BB108_62 Depth 2
-                                        #     Child Loop BB108_71 Depth 2
-                                        #     Child Loop BB108_80 Depth 2
-	cmpb	$0, 848(%rsp,%r8)
-	je	.LBB108_84
-# %bb.30:                               #   in Loop: Header=BB108_29 Depth=1
+	je	.LBB103_91
+.LBB103_35:                             # =>This Loop Header: Depth=1
+                                        #     Child Loop BB103_42 Depth 2
+                                        #     Child Loop BB103_50 Depth 2
+                                        #     Child Loop BB103_59 Depth 2
+                                        #     Child Loop BB103_68 Depth 2
+                                        #     Child Loop BB103_77 Depth 2
+                                        #     Child Loop BB103_86 Depth 2
+	cmpb	$0, 784(%rsp,%r8)
+	je	.LBB103_90
+# %bb.36:                               #   in Loop: Header=BB103_35 Depth=1
 	cmpq	$254, %r8
-	ja	.LBB108_84
-# %bb.31:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%rax), %r10d
+	ja	.LBB103_90
+# %bb.37:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_39
-# %bb.32:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%r8), %r9d
+	je	.LBB103_45
+# %bb.38:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%r8), %r9d
 	leal	(%r9,%r10,2), %r11d
 	cmpl	$15, %r11d
-	jg	.LBB108_34
-# %bb.33:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r11b, 848(%rsp,%r8)
-	movb	$0, 848(%rsp,%rax)
+	jg	.LBB103_40
+# %bb.39:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r11b, 784(%rsp,%r8)
+	movb	$0, 784(%rsp,%rax)
 	cmpq	$253, %r8
-	ja	.LBB108_84
-	jmp	.LBB108_40
-.LBB108_34:                             #   in Loop: Header=BB108_29 Depth=1
+	ja	.LBB103_90
+	jmp	.LBB103_46
+.LBB103_40:                             #   in Loop: Header=BB103_35 Depth=1
 	addl	%r10d, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_84
-# %bb.35:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r9b, 848(%rsp,%r8)
+	jl	.LBB103_90
+# %bb.41:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r9b, 784(%rsp,%r8)
 	movq	%r8, %r9
 	.p2align	4, 0x90
-.LBB108_36:                             #   Parent Loop BB108_29 Depth=1
+.LBB103_42:                             #   Parent Loop BB103_35 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 849(%rsp,%r9)
-	je	.LBB108_37
-# %bb.38:                               #   in Loop: Header=BB108_36 Depth=2
-	movb	$0, 849(%rsp,%r9)
+	cmpb	$0, 785(%rsp,%r9)
+	je	.LBB103_43
+# %bb.44:                               #   in Loop: Header=BB103_42 Depth=2
+	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_36
+	jb	.LBB103_42
 	.p2align	4, 0x90
-.LBB108_39:                             #   in Loop: Header=BB108_29 Depth=1
+.LBB103_45:                             #   in Loop: Header=BB103_35 Depth=1
 	cmpq	$253, %r8
-	ja	.LBB108_84
-.LBB108_40:                             #   in Loop: Header=BB108_29 Depth=1
-	movsbl	849(%rsp,%rax), %r10d
+	ja	.LBB103_90
+.LBB103_46:                             #   in Loop: Header=BB103_35 Depth=1
+	movsbl	785(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_48
-# %bb.41:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%r8), %r9d
+	je	.LBB103_54
+# %bb.47:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%r8), %r9d
 	leal	(%r9,%r10,4), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_42
-# %bb.47:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r11b, 848(%rsp,%r8)
-	movb	$0, 849(%rsp,%rax)
+	jge	.LBB103_48
+# %bb.53:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r11b, 784(%rsp,%r8)
+	movb	$0, 785(%rsp,%rax)
 	cmpq	$252, %r8
-	ja	.LBB108_84
-	jmp	.LBB108_49
-.LBB108_42:                             #   in Loop: Header=BB108_29 Depth=1
+	ja	.LBB103_90
+	jmp	.LBB103_55
+.LBB103_48:                             #   in Loop: Header=BB103_35 Depth=1
 	shll	$2, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_84
-# %bb.43:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r9b, 848(%rsp,%r8)
+	jl	.LBB103_90
+# %bb.49:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r9b, 784(%rsp,%r8)
 	movq	%rax, %r9
 	.p2align	4, 0x90
-.LBB108_44:                             #   Parent Loop BB108_29 Depth=1
+.LBB103_50:                             #   Parent Loop BB103_35 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 849(%rsp,%r9)
-	je	.LBB108_46
-# %bb.45:                               #   in Loop: Header=BB108_44 Depth=2
-	movb	$0, 849(%rsp,%r9)
+	cmpb	$0, 785(%rsp,%r9)
+	je	.LBB103_52
+# %bb.51:                               #   in Loop: Header=BB103_50 Depth=2
+	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_44
-.LBB108_48:                             #   in Loop: Header=BB108_29 Depth=1
+	jb	.LBB103_50
+.LBB103_54:                             #   in Loop: Header=BB103_35 Depth=1
 	cmpq	$252, %r8
-	ja	.LBB108_84
-.LBB108_49:                             #   in Loop: Header=BB108_29 Depth=1
-	movsbl	850(%rsp,%rax), %r10d
+	ja	.LBB103_90
+.LBB103_55:                             #   in Loop: Header=BB103_35 Depth=1
+	movsbl	786(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_57
-# %bb.50:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%r8), %r9d
+	je	.LBB103_63
+# %bb.56:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%r8), %r9d
 	leal	(%r9,%r10,8), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_51
-# %bb.56:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r11b, 848(%rsp,%r8)
-	movb	$0, 850(%rsp,%rax)
-	jmp	.LBB108_57
-.LBB108_37:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	$1, 849(%rsp,%r9)
+	jge	.LBB103_57
+# %bb.62:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r11b, 784(%rsp,%r8)
+	movb	$0, 786(%rsp,%rax)
+	jmp	.LBB103_63
+.LBB103_43:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	$1, 785(%rsp,%r9)
 	cmpq	$253, %r8
-	ja	.LBB108_84
-	jmp	.LBB108_40
-.LBB108_51:                             #   in Loop: Header=BB108_29 Depth=1
+	ja	.LBB103_90
+	jmp	.LBB103_46
+.LBB103_57:                             #   in Loop: Header=BB103_35 Depth=1
 	shll	$3, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_84
-# %bb.52:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r9b, 848(%rsp,%r8)
+	jl	.LBB103_90
+# %bb.58:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r9b, 784(%rsp,%r8)
 	movq	%rcx, %r9
 	.p2align	4, 0x90
-.LBB108_53:                             #   Parent Loop BB108_29 Depth=1
+.LBB103_59:                             #   Parent Loop BB103_35 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 849(%rsp,%r9)
-	je	.LBB108_55
-# %bb.54:                               #   in Loop: Header=BB108_53 Depth=2
-	movb	$0, 849(%rsp,%r9)
+	cmpb	$0, 785(%rsp,%r9)
+	je	.LBB103_61
+# %bb.60:                               #   in Loop: Header=BB103_59 Depth=2
+	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_53
-	jmp	.LBB108_57
-.LBB108_46:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	$1, 849(%rsp,%r9)
+	jb	.LBB103_59
+	jmp	.LBB103_63
+.LBB103_52:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	$1, 785(%rsp,%r9)
 	cmpq	$252, %r8
-	ja	.LBB108_84
-	jmp	.LBB108_49
-.LBB108_55:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	$1, 849(%rsp,%r9)
-.LBB108_57:                             #   in Loop: Header=BB108_29 Depth=1
+	ja	.LBB103_90
+	jmp	.LBB103_55
+.LBB103_61:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	$1, 785(%rsp,%r9)
+.LBB103_63:                             #   in Loop: Header=BB103_35 Depth=1
 	cmpq	$251, %r8
-	ja	.LBB108_84
-# %bb.58:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	851(%rsp,%rax), %r10d
+	ja	.LBB103_90
+# %bb.64:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	787(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_66
-# %bb.59:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%r8), %r9d
+	je	.LBB103_72
+# %bb.65:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%r8), %r9d
 	shll	$4, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_60
-# %bb.65:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r11b, 848(%rsp,%r8)
-	movb	$0, 851(%rsp,%rax)
-	jmp	.LBB108_66
-.LBB108_60:                             #   in Loop: Header=BB108_29 Depth=1
+	jge	.LBB103_66
+# %bb.71:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r11b, 784(%rsp,%r8)
+	movb	$0, 787(%rsp,%rax)
+	jmp	.LBB103_72
+.LBB103_66:                             #   in Loop: Header=BB103_35 Depth=1
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_84
-# %bb.61:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r9b, 848(%rsp,%r8)
+	jl	.LBB103_90
+# %bb.67:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r9b, 784(%rsp,%r8)
 	movq	%rdx, %r9
 	.p2align	4, 0x90
-.LBB108_62:                             #   Parent Loop BB108_29 Depth=1
+.LBB103_68:                             #   Parent Loop BB103_35 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 849(%rsp,%r9)
-	je	.LBB108_64
-# %bb.63:                               #   in Loop: Header=BB108_62 Depth=2
-	movb	$0, 849(%rsp,%r9)
+	cmpb	$0, 785(%rsp,%r9)
+	je	.LBB103_70
+# %bb.69:                               #   in Loop: Header=BB103_68 Depth=2
+	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_62
-	jmp	.LBB108_66
-.LBB108_64:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	$1, 849(%rsp,%r9)
-.LBB108_66:                             #   in Loop: Header=BB108_29 Depth=1
+	jb	.LBB103_68
+	jmp	.LBB103_72
+.LBB103_70:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	$1, 785(%rsp,%r9)
+.LBB103_72:                             #   in Loop: Header=BB103_35 Depth=1
 	cmpq	$250, %r8
-	ja	.LBB108_84
-# %bb.67:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	852(%rsp,%rax), %r10d
+	ja	.LBB103_90
+# %bb.73:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	788(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_75
-# %bb.68:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%r8), %r9d
+	je	.LBB103_81
+# %bb.74:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%r8), %r9d
 	shll	$5, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_69
-# %bb.74:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r11b, 848(%rsp,%r8)
-	movb	$0, 852(%rsp,%rax)
-	jmp	.LBB108_75
-.LBB108_69:                             #   in Loop: Header=BB108_29 Depth=1
+	jge	.LBB103_75
+# %bb.80:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r11b, 784(%rsp,%r8)
+	movb	$0, 788(%rsp,%rax)
+	jmp	.LBB103_81
+.LBB103_75:                             #   in Loop: Header=BB103_35 Depth=1
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_84
-# %bb.70:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r9b, 848(%rsp,%r8)
+	jl	.LBB103_90
+# %bb.76:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r9b, 784(%rsp,%r8)
 	movq	%rsi, %r9
-.LBB108_71:                             #   Parent Loop BB108_29 Depth=1
+.LBB103_77:                             #   Parent Loop BB103_35 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 849(%rsp,%r9)
-	je	.LBB108_73
-# %bb.72:                               #   in Loop: Header=BB108_71 Depth=2
-	movb	$0, 849(%rsp,%r9)
+	cmpb	$0, 785(%rsp,%r9)
+	je	.LBB103_79
+# %bb.78:                               #   in Loop: Header=BB103_77 Depth=2
+	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_71
-	jmp	.LBB108_75
-.LBB108_73:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	$1, 849(%rsp,%r9)
-.LBB108_75:                             #   in Loop: Header=BB108_29 Depth=1
+	jb	.LBB103_77
+	jmp	.LBB103_81
+.LBB103_79:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	$1, 785(%rsp,%r9)
+.LBB103_81:                             #   in Loop: Header=BB103_35 Depth=1
 	cmpq	$249, %r8
-	ja	.LBB108_84
-# %bb.76:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	853(%rsp,%rax), %r10d
+	ja	.LBB103_90
+# %bb.82:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	789(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_84
-# %bb.77:                               #   in Loop: Header=BB108_29 Depth=1
-	movsbl	848(%rsp,%r8), %r9d
+	je	.LBB103_90
+# %bb.83:                               #   in Loop: Header=BB103_35 Depth=1
+	movsbl	784(%rsp,%r8), %r9d
 	shll	$6, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jl	.LBB108_83
-# %bb.78:                               #   in Loop: Header=BB108_29 Depth=1
+	jl	.LBB103_89
+# %bb.84:                               #   in Loop: Header=BB103_35 Depth=1
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_84
-# %bb.79:                               #   in Loop: Header=BB108_29 Depth=1
-	movb	%r9b, 848(%rsp,%r8)
+	jl	.LBB103_90
+# %bb.85:                               #   in Loop: Header=BB103_35 Depth=1
+	movb	%r9b, 784(%rsp,%r8)
 	movq	%rdi, %r9
-.LBB108_80:                             #   Parent Loop BB108_29 Depth=1
+.LBB103_86:                             #   Parent Loop BB103_35 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 849(%rsp,%r9)
-	je	.LBB108_82
-# %bb.81:                               #   in Loop: Header=BB108_80 Depth=2
-	movb	$0, 849(%rsp,%r9)
+	cmpb	$0, 785(%rsp,%r9)
+	je	.LBB103_88
+# %bb.87:                               #   in Loop: Header=BB103_86 Depth=2
+	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_80
-	jmp	.LBB108_84
-.LBB108_82:                             #   in Loop: Header=BB108_29 Depth=1
-	movb	$1, 849(%rsp,%r9)
-	jmp	.LBB108_84
-.LBB108_85:                             # %.preheader8
+	jb	.LBB103_86
+	jmp	.LBB103_90
+.LBB103_88:                             #   in Loop: Header=BB103_35 Depth=1
+	movb	$1, 785(%rsp,%r9)
+	jmp	.LBB103_90
+.LBB103_91:                             # %.preheader8
 	xorl	%eax, %eax
 	.p2align	4, 0x90
-.LBB108_86:                             # =>This Inner Loop Header: Depth=1
+.LBB103_92:                             # =>This Inner Loop Header: Depth=1
 	movl	%eax, %ecx
 	shrl	$3, %ecx
 	movl	%eax, %edx
 	andl	$6, %edx
-	movzbl	560(%rsp,%rcx), %ecx
+	movzbl	496(%rsp,%rcx), %ecx
 	btl	%edx, %ecx
-	setb	592(%rsp,%rax)
+	setb	528(%rsp,%rax)
 	leal	1(%rax), %edx
 	movzbl	%dl, %edx
 	andl	$7, %edx
 	btl	%edx, %ecx
-	setb	593(%rsp,%rax)
+	setb	529(%rsp,%rax)
 	addq	$2, %rax
 	cmpq	$256, %rax                      # imm = 0x100
-	jne	.LBB108_86
-# %bb.87:                               # %.preheader
+	jne	.LBB103_92
+# %bb.93:                               # %.preheader
 	movl	$1, %eax
 	movl	$2, %ecx
 	movl	$3, %edx
 	movl	$4, %esi
 	movl	$5, %edi
 	xorl	%r8d, %r8d
-	jmp	.LBB108_88
-.LBB108_142:                            #   in Loop: Header=BB108_88 Depth=1
-	movb	%r11b, 592(%rsp,%r8)
-	movb	$0, 597(%rsp,%rax)
+	jmp	.LBB103_94
+.LBB103_148:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	%r11b, 528(%rsp,%r8)
+	movb	$0, 533(%rsp,%rax)
 	.p2align	4, 0x90
-.LBB108_143:                            #   in Loop: Header=BB108_88 Depth=1
+.LBB103_149:                            #   in Loop: Header=BB103_94 Depth=1
 	incq	%r8
 	incq	%rax
 	incq	%rcx
@@ -12145,1601 +14978,1219 @@ ED25519_verify:                         # @ED25519_verify
 	incq	%rsi
 	incq	%rdi
 	cmpq	$256, %r8                       # imm = 0x100
-	je	.LBB108_144
-.LBB108_88:                             # =>This Loop Header: Depth=1
-                                        #     Child Loop BB108_95 Depth 2
-                                        #     Child Loop BB108_103 Depth 2
-                                        #     Child Loop BB108_112 Depth 2
-                                        #     Child Loop BB108_121 Depth 2
-                                        #     Child Loop BB108_130 Depth 2
-                                        #     Child Loop BB108_139 Depth 2
-	cmpb	$0, 592(%rsp,%r8)
-	je	.LBB108_143
-# %bb.89:                               #   in Loop: Header=BB108_88 Depth=1
+	je	.LBB103_150
+.LBB103_94:                             # =>This Loop Header: Depth=1
+                                        #     Child Loop BB103_101 Depth 2
+                                        #     Child Loop BB103_109 Depth 2
+                                        #     Child Loop BB103_118 Depth 2
+                                        #     Child Loop BB103_127 Depth 2
+                                        #     Child Loop BB103_136 Depth 2
+                                        #     Child Loop BB103_145 Depth 2
+	cmpb	$0, 528(%rsp,%r8)
+	je	.LBB103_149
+# %bb.95:                               #   in Loop: Header=BB103_94 Depth=1
 	cmpq	$254, %r8
-	ja	.LBB108_143
-# %bb.90:                               #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%rax), %r10d
+	ja	.LBB103_149
+# %bb.96:                               #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_98
-# %bb.91:                               #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%r8), %r9d
+	je	.LBB103_104
+# %bb.97:                               #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%r8), %r9d
 	leal	(%r9,%r10,2), %r11d
 	cmpl	$15, %r11d
-	jg	.LBB108_93
-# %bb.92:                               #   in Loop: Header=BB108_88 Depth=1
-	movb	%r11b, 592(%rsp,%r8)
-	movb	$0, 592(%rsp,%rax)
+	jg	.LBB103_99
+# %bb.98:                               #   in Loop: Header=BB103_94 Depth=1
+	movb	%r11b, 528(%rsp,%r8)
+	movb	$0, 528(%rsp,%rax)
 	cmpq	$253, %r8
-	ja	.LBB108_143
-	jmp	.LBB108_99
-.LBB108_93:                             #   in Loop: Header=BB108_88 Depth=1
+	ja	.LBB103_149
+	jmp	.LBB103_105
+.LBB103_99:                             #   in Loop: Header=BB103_94 Depth=1
 	addl	%r10d, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_143
-# %bb.94:                               #   in Loop: Header=BB108_88 Depth=1
-	movb	%r9b, 592(%rsp,%r8)
+	jl	.LBB103_149
+# %bb.100:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r9b, 528(%rsp,%r8)
 	movq	%r8, %r9
 	.p2align	4, 0x90
-.LBB108_95:                             #   Parent Loop BB108_88 Depth=1
+.LBB103_101:                            #   Parent Loop BB103_94 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 593(%rsp,%r9)
-	je	.LBB108_96
-# %bb.97:                               #   in Loop: Header=BB108_95 Depth=2
-	movb	$0, 593(%rsp,%r9)
+	cmpb	$0, 529(%rsp,%r9)
+	je	.LBB103_102
+# %bb.103:                              #   in Loop: Header=BB103_101 Depth=2
+	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_95
+	jb	.LBB103_101
 	.p2align	4, 0x90
-.LBB108_98:                             #   in Loop: Header=BB108_88 Depth=1
+.LBB103_104:                            #   in Loop: Header=BB103_94 Depth=1
 	cmpq	$253, %r8
-	ja	.LBB108_143
-.LBB108_99:                             #   in Loop: Header=BB108_88 Depth=1
-	movsbl	593(%rsp,%rax), %r10d
+	ja	.LBB103_149
+.LBB103_105:                            #   in Loop: Header=BB103_94 Depth=1
+	movsbl	529(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_107
-# %bb.100:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%r8), %r9d
+	je	.LBB103_113
+# %bb.106:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%r8), %r9d
 	leal	(%r9,%r10,4), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_101
-# %bb.106:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r11b, 592(%rsp,%r8)
-	movb	$0, 593(%rsp,%rax)
+	jge	.LBB103_107
+# %bb.112:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r11b, 528(%rsp,%r8)
+	movb	$0, 529(%rsp,%rax)
 	cmpq	$252, %r8
-	ja	.LBB108_143
-	jmp	.LBB108_108
-.LBB108_101:                            #   in Loop: Header=BB108_88 Depth=1
+	ja	.LBB103_149
+	jmp	.LBB103_114
+.LBB103_107:                            #   in Loop: Header=BB103_94 Depth=1
 	shll	$2, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_143
-# %bb.102:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r9b, 592(%rsp,%r8)
+	jl	.LBB103_149
+# %bb.108:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r9b, 528(%rsp,%r8)
 	movq	%rax, %r9
 	.p2align	4, 0x90
-.LBB108_103:                            #   Parent Loop BB108_88 Depth=1
+.LBB103_109:                            #   Parent Loop BB103_94 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 593(%rsp,%r9)
-	je	.LBB108_105
-# %bb.104:                              #   in Loop: Header=BB108_103 Depth=2
-	movb	$0, 593(%rsp,%r9)
+	cmpb	$0, 529(%rsp,%r9)
+	je	.LBB103_111
+# %bb.110:                              #   in Loop: Header=BB103_109 Depth=2
+	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_103
-.LBB108_107:                            #   in Loop: Header=BB108_88 Depth=1
+	jb	.LBB103_109
+.LBB103_113:                            #   in Loop: Header=BB103_94 Depth=1
 	cmpq	$252, %r8
-	ja	.LBB108_143
-.LBB108_108:                            #   in Loop: Header=BB108_88 Depth=1
-	movsbl	594(%rsp,%rax), %r10d
+	ja	.LBB103_149
+.LBB103_114:                            #   in Loop: Header=BB103_94 Depth=1
+	movsbl	530(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_116
-# %bb.109:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%r8), %r9d
+	je	.LBB103_122
+# %bb.115:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%r8), %r9d
 	leal	(%r9,%r10,8), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_110
-# %bb.115:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r11b, 592(%rsp,%r8)
-	movb	$0, 594(%rsp,%rax)
-	jmp	.LBB108_116
-.LBB108_96:                             #   in Loop: Header=BB108_88 Depth=1
-	movb	$1, 593(%rsp,%r9)
+	jge	.LBB103_116
+# %bb.121:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r11b, 528(%rsp,%r8)
+	movb	$0, 530(%rsp,%rax)
+	jmp	.LBB103_122
+.LBB103_102:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	$1, 529(%rsp,%r9)
 	cmpq	$253, %r8
-	ja	.LBB108_143
-	jmp	.LBB108_99
-.LBB108_110:                            #   in Loop: Header=BB108_88 Depth=1
+	ja	.LBB103_149
+	jmp	.LBB103_105
+.LBB103_116:                            #   in Loop: Header=BB103_94 Depth=1
 	shll	$3, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_143
-# %bb.111:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r9b, 592(%rsp,%r8)
+	jl	.LBB103_149
+# %bb.117:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r9b, 528(%rsp,%r8)
 	movq	%rcx, %r9
 	.p2align	4, 0x90
-.LBB108_112:                            #   Parent Loop BB108_88 Depth=1
+.LBB103_118:                            #   Parent Loop BB103_94 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 593(%rsp,%r9)
-	je	.LBB108_114
-# %bb.113:                              #   in Loop: Header=BB108_112 Depth=2
-	movb	$0, 593(%rsp,%r9)
+	cmpb	$0, 529(%rsp,%r9)
+	je	.LBB103_120
+# %bb.119:                              #   in Loop: Header=BB103_118 Depth=2
+	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_112
-	jmp	.LBB108_116
-.LBB108_105:                            #   in Loop: Header=BB108_88 Depth=1
-	movb	$1, 593(%rsp,%r9)
+	jb	.LBB103_118
+	jmp	.LBB103_122
+.LBB103_111:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	$1, 529(%rsp,%r9)
 	cmpq	$252, %r8
-	ja	.LBB108_143
-	jmp	.LBB108_108
-.LBB108_114:                            #   in Loop: Header=BB108_88 Depth=1
-	movb	$1, 593(%rsp,%r9)
-.LBB108_116:                            #   in Loop: Header=BB108_88 Depth=1
+	ja	.LBB103_149
+	jmp	.LBB103_114
+.LBB103_120:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	$1, 529(%rsp,%r9)
+.LBB103_122:                            #   in Loop: Header=BB103_94 Depth=1
 	cmpq	$251, %r8
-	ja	.LBB108_143
-# %bb.117:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	595(%rsp,%rax), %r10d
+	ja	.LBB103_149
+# %bb.123:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	531(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_125
-# %bb.118:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%r8), %r9d
+	je	.LBB103_131
+# %bb.124:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%r8), %r9d
 	shll	$4, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_119
-# %bb.124:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r11b, 592(%rsp,%r8)
-	movb	$0, 595(%rsp,%rax)
-	jmp	.LBB108_125
-.LBB108_119:                            #   in Loop: Header=BB108_88 Depth=1
+	jge	.LBB103_125
+# %bb.130:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r11b, 528(%rsp,%r8)
+	movb	$0, 531(%rsp,%rax)
+	jmp	.LBB103_131
+.LBB103_125:                            #   in Loop: Header=BB103_94 Depth=1
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_143
-# %bb.120:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r9b, 592(%rsp,%r8)
+	jl	.LBB103_149
+# %bb.126:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r9b, 528(%rsp,%r8)
 	movq	%rdx, %r9
 	.p2align	4, 0x90
-.LBB108_121:                            #   Parent Loop BB108_88 Depth=1
+.LBB103_127:                            #   Parent Loop BB103_94 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 593(%rsp,%r9)
-	je	.LBB108_123
-# %bb.122:                              #   in Loop: Header=BB108_121 Depth=2
-	movb	$0, 593(%rsp,%r9)
+	cmpb	$0, 529(%rsp,%r9)
+	je	.LBB103_129
+# %bb.128:                              #   in Loop: Header=BB103_127 Depth=2
+	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_121
-	jmp	.LBB108_125
-.LBB108_123:                            #   in Loop: Header=BB108_88 Depth=1
-	movb	$1, 593(%rsp,%r9)
-.LBB108_125:                            #   in Loop: Header=BB108_88 Depth=1
+	jb	.LBB103_127
+	jmp	.LBB103_131
+.LBB103_129:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	$1, 529(%rsp,%r9)
+.LBB103_131:                            #   in Loop: Header=BB103_94 Depth=1
 	cmpq	$250, %r8
-	ja	.LBB108_143
-# %bb.126:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	596(%rsp,%rax), %r10d
+	ja	.LBB103_149
+# %bb.132:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	532(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_134
-# %bb.127:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%r8), %r9d
+	je	.LBB103_140
+# %bb.133:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%r8), %r9d
 	shll	$5, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB108_128
-# %bb.133:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r11b, 592(%rsp,%r8)
-	movb	$0, 596(%rsp,%rax)
-	jmp	.LBB108_134
-.LBB108_128:                            #   in Loop: Header=BB108_88 Depth=1
+	jge	.LBB103_134
+# %bb.139:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r11b, 528(%rsp,%r8)
+	movb	$0, 532(%rsp,%rax)
+	jmp	.LBB103_140
+.LBB103_134:                            #   in Loop: Header=BB103_94 Depth=1
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_143
-# %bb.129:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r9b, 592(%rsp,%r8)
+	jl	.LBB103_149
+# %bb.135:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r9b, 528(%rsp,%r8)
 	movq	%rsi, %r9
-.LBB108_130:                            #   Parent Loop BB108_88 Depth=1
+.LBB103_136:                            #   Parent Loop BB103_94 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 593(%rsp,%r9)
-	je	.LBB108_132
-# %bb.131:                              #   in Loop: Header=BB108_130 Depth=2
-	movb	$0, 593(%rsp,%r9)
+	cmpb	$0, 529(%rsp,%r9)
+	je	.LBB103_138
+# %bb.137:                              #   in Loop: Header=BB103_136 Depth=2
+	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_130
-	jmp	.LBB108_134
-.LBB108_132:                            #   in Loop: Header=BB108_88 Depth=1
-	movb	$1, 593(%rsp,%r9)
-.LBB108_134:                            #   in Loop: Header=BB108_88 Depth=1
+	jb	.LBB103_136
+	jmp	.LBB103_140
+.LBB103_138:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	$1, 529(%rsp,%r9)
+.LBB103_140:                            #   in Loop: Header=BB103_94 Depth=1
 	cmpq	$249, %r8
-	ja	.LBB108_143
-# %bb.135:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	597(%rsp,%rax), %r10d
+	ja	.LBB103_149
+# %bb.141:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	533(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB108_143
-# %bb.136:                              #   in Loop: Header=BB108_88 Depth=1
-	movsbl	592(%rsp,%r8), %r9d
+	je	.LBB103_149
+# %bb.142:                              #   in Loop: Header=BB103_94 Depth=1
+	movsbl	528(%rsp,%r8), %r9d
 	shll	$6, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jl	.LBB108_142
-# %bb.137:                              #   in Loop: Header=BB108_88 Depth=1
+	jl	.LBB103_148
+# %bb.143:                              #   in Loop: Header=BB103_94 Depth=1
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB108_143
-# %bb.138:                              #   in Loop: Header=BB108_88 Depth=1
-	movb	%r9b, 592(%rsp,%r8)
+	jl	.LBB103_149
+# %bb.144:                              #   in Loop: Header=BB103_94 Depth=1
+	movb	%r9b, 528(%rsp,%r8)
 	movq	%rdi, %r9
-.LBB108_139:                            #   Parent Loop BB108_88 Depth=1
+.LBB103_145:                            #   Parent Loop BB103_94 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
-	cmpb	$0, 593(%rsp,%r9)
-	je	.LBB108_141
-# %bb.140:                              #   in Loop: Header=BB108_139 Depth=2
-	movb	$0, 593(%rsp,%r9)
+	cmpb	$0, 529(%rsp,%r9)
+	je	.LBB103_147
+# %bb.146:                              #   in Loop: Header=BB103_145 Depth=2
+	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB108_139
-	jmp	.LBB108_143
-.LBB108_141:                            #   in Loop: Header=BB108_88 Depth=1
-	movb	$1, 593(%rsp,%r9)
-	jmp	.LBB108_143
-.LBB108_144:
-	movq	376(%rsp), %rax
-	cmpq	%r15, %rax
-	jae	.LBB108_277
-# %bb.145:
-	movq	384(%rsp), %rcx
-	cmpq	%r15, %rcx
-	jae	.LBB108_277
-# %bb.146:
-	movq	392(%rsp), %rdx
-	cmpq	%r15, %rdx
-	jae	.LBB108_277
-# %bb.147:
-	movq	400(%rsp), %rsi
-	cmpq	%r15, %rsi
-	jae	.LBB108_277
-# %bb.148:
-	movq	408(%rsp), %rdi
-	cmpq	%r15, %rdi
-	jae	.LBB108_277
-# %bb.149:
+	jb	.LBB103_145
+	jmp	.LBB103_149
+.LBB103_147:                            #   in Loop: Header=BB103_94 Depth=1
+	movb	$1, 529(%rsp,%r9)
+	jmp	.LBB103_149
+.LBB103_150:
+	movq	368(%rsp), %rsi
+	movq	328(%rsp), %rdi
 	movq	336(%rsp), %r8
-	cmpq	%r15, %r8
-	jae	.LBB108_276
-# %bb.150:
-	movq	344(%rsp), %r9
-	cmpq	%r15, %r9
-	jae	.LBB108_276
-# %bb.151:
-	movq	352(%rsp), %r10
-	cmpq	%r15, %r10
-	jae	.LBB108_276
-# %bb.152:
-	movq	360(%rsp), %r11
-	cmpq	%r15, %r11
-	jae	.LBB108_276
-# %bb.153:
-	movq	368(%rsp), %r14
-	cmpq	%r15, %r14
-	jae	.LBB108_276
-# %bb.154:
-	leaq	(%r8,%rax), %r15
-	movq	%r15, 1616(%rsp)
-	leaq	(%r9,%rcx), %r15
-	movq	%r15, 1624(%rsp)
-	leaq	(%r10,%rdx), %r15
-	movq	%r15, 1632(%rsp)
-	leaq	(%r11,%rsi), %r15
-	movq	%r15, 1640(%rsp)
-	leaq	(%r14,%rdi), %r15
-	movq	%r15, 1648(%rsp)
+	leaq	(%rdi,%rsi), %r9
+	movq	376(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	384(%rsp), %rcx
+	movq	344(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	392(%rsp), %rdx
+	movq	352(%rsp), %r15
+	movq	%r9, 1536(%rsp)
+	leaq	(%r15,%rdx), %r9
+	movq	%r10, 1544(%rsp)
+	movq	400(%rsp), %r10
+	movq	%r14, 1552(%rsp)
+	movq	360(%rsp), %r14
+	movq	%r9, 1560(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 1568(%rsp)
+	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
 	addq	%rbp, %rax
 	subq	%r8, %rax
-	movq	%rbp, %r8
-	subq	%r9, %r8
-	addq	%rcx, %r8
-	movq	%rbp, %rcx
-	subq	%r10, %rcx
-	addq	%rdx, %rcx
-	movq	%rbp, %rdx
-	subq	%r11, %rdx
-	addq	%rsi, %rdx
-	movq	%rbp, %rsi
-	subq	%r14, %rsi
-	addq	%rdi, %rsi
-	addq	$-36, %rax
-	movq	%rax, 1656(%rsp)
-	movq	%r8, 1664(%rsp)
-	movq	%rcx, 1672(%rsp)
-	movq	%rdx, 1680(%rsp)
-	leaq	376(%rsp), %r14
-	movq	%rsi, 1688(%rsp)
-	movups	416(%rsp), %xmm0
-	movups	432(%rsp), %xmm1
-	movaps	%xmm0, 1696(%rsp)
-	movaps	%xmm1, 1712(%rsp)
-	movq	448(%rsp), %rax
-	movq	%rax, 1728(%rsp)
-	leaq	1736(%rsp), %rdi
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r15, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 1576(%rsp)
+	movq	%rax, 1584(%rsp)
+	movq	%rcx, 1592(%rsp)
+	movq	%rdx, 1600(%rsp)
+	movq	%r10, 1608(%rsp)
+	movq	440(%rsp), %rax
+	movq	%rax, 1648(%rsp)
+	movups	408(%rsp), %xmm0
+	movups	424(%rsp), %xmm1
+	movaps	%xmm1, 1632(%rsp)
+	movaps	%xmm0, 1616(%rsp)
+	leaq	1656(%rsp), %rdi
 	leaq	d2(%rip), %rdx
 	movq	%rbx, %rsi
 	callq	fe_mul_impl
-	movq	368(%rsp), %rax
+	movq	360(%rsp), %rax
 	movq	%rax, 32(%rsp)
-	movups	336(%rsp), %xmm0
-	movups	352(%rsp), %xmm1
+	movups	328(%rsp), %xmm0
+	movups	344(%rsp), %xmm1
 	movaps	%xmm1, 16(%rsp)
 	movaps	%xmm0, (%rsp)
-	movups	(%r14), %xmm0
-	movups	16(%r14), %xmm1
+	movups	368(%rsp), %xmm0
 	movups	%xmm0, 40(%rsp)
-	movups	%xmm1, 56(%rsp)
-	movq	32(%r14), %rax
+	movups	384(%rsp), %xmm0
+	movups	%xmm0, 56(%rsp)
+	movq	400(%rsp), %rax
 	movq	%rax, 72(%rsp)
-	movups	416(%rsp), %xmm0
+	movups	408(%rsp), %xmm0
 	movaps	%xmm0, 80(%rsp)
-	movups	432(%rsp), %xmm0
+	movups	424(%rsp), %xmm0
 	movaps	%xmm0, 96(%rsp)
-	movq	448(%rsp), %rax
+	movq	440(%rsp), %rax
 	movq	%rax, 112(%rsp)
-	leaq	176(%rsp), %r12
+	leaq	160(%rsp), %rbx
 	movq	%rsp, %rsi
-	movq	%r12, %rdi
+	movq	%rbx, %rdi
 	callq	ge_p2_dbl
-	leaq	296(%rsp), %r15
-	leaq	2896(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	2936(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	leaq	256(%rsp), %rbp
+	leaq	280(%rsp), %r13
+	leaq	2888(%rsp), %r14
+	movq	%r14, %rdi
 	movq	%rbx, %rsi
-	movq	%rbp, %rdx
+	movq	%r13, %rdx
 	callq	fe_mul_impl
-	leaq	2976(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	3016(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	leaq	1616(%rsp), %rdx
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	movq	%rbx, %rsi
-	movq	%rbp, %rdx
-	callq	fe_mul_impl
-	leaq	80(%rsp), %rdi
-	movq	%rbp, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	120(%rsp), %rdi
-	movq	%r12, %rsi
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB108_277
-# %bb.155:
-	movq	48(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB108_277
-# %bb.156:
-	movq	56(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB108_277
-# %bb.157:
-	movq	64(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB108_277
-# %bb.158:
-	movq	72(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB108_277
-# %bb.159:
-	movq	(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB108_276
-# %bb.160:
-	movq	8(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB108_276
-# %bb.161:
-	movq	16(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB108_276
-# %bb.162:
-	movq	24(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB108_276
-# %bb.163:
-	movq	32(%rsp), %rbx
-	cmpq	%r14, %rbx
-	jae	.LBB108_276
-# %bb.164:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 1776(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 1784(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 1792(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 1800(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 1808(%rsp)
-	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
-	addq	%rbp, %rax
-	subq	%r9, %rax
-	addq	%rbp, %rcx
-	subq	%r8, %rcx
-	addq	%rbp, %rdx
-	subq	%r10, %rdx
-	addq	%rbp, %rsi
-	subq	%r11, %rsi
-	addq	%rbp, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 1816(%rsp)
-	movq	%rcx, 1824(%rsp)
-	movq	%rdx, 1832(%rsp)
-	movq	%rsi, 1840(%rsp)
-	leaq	1776(%rsp), %rbx
-	movq	%rdi, 1848(%rsp)
-	leaq	80(%rsp), %rbp
-	movups	(%rbp), %xmm0
-	movups	16(%rbp), %xmm1
-	movaps	%xmm0, 1856(%rsp)
-	movaps	%xmm1, 1872(%rsp)
-	movq	32(%rbp), %rax
-	movq	%rax, 1888(%rsp)
-	leaq	1896(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	leaq	176(%rsp), %r13
-	leaq	2896(%rsp), %rsi
-	movq	%r13, %rdi
-	movq	%rbx, %rdx
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r13, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	movq	%rbx, %rsi
-	leaq	256(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB108_277
-# %bb.165:
-	movq	48(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB108_277
-# %bb.166:
-	movq	56(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB108_277
-# %bb.167:
-	movq	64(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB108_277
-# %bb.168:
-	movq	72(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB108_277
-# %bb.169:
-	movq	(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB108_276
-# %bb.170:
-	movq	8(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB108_276
-# %bb.171:
-	movq	16(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB108_276
-# %bb.172:
-	movq	24(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB108_276
-# %bb.173:
-	movq	32(%rsp), %rbx
-	cmpq	%r14, %rbx
-	jae	.LBB108_276
-# %bb.174:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 1936(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 1944(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 1952(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 1960(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 1968(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 1976(%rsp)
-	movq	%rcx, 1984(%rsp)
-	movq	%rdx, 1992(%rsp)
-	movq	%rsi, 2000(%rsp)
-	leaq	1936(%rsp), %rbx
-	movq	%rdi, 2008(%rsp)
-	leaq	80(%rsp), %rbp
-	movups	(%rbp), %xmm0
-	movups	16(%rbp), %xmm1
-	movaps	%xmm0, 2016(%rsp)
-	movaps	%xmm1, 2032(%rsp)
-	movq	32(%rbp), %rax
-	movq	%rax, 2048(%rsp)
-	leaq	2056(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	leaq	176(%rsp), %r13
-	leaq	2896(%rsp), %rsi
-	movq	%r13, %rdi
-	movq	%rbx, %rdx
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r13, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	movq	%rbx, %rsi
-	leaq	256(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB108_277
-# %bb.175:
-	movq	48(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB108_277
-# %bb.176:
-	movq	56(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB108_277
-# %bb.177:
-	movq	64(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB108_277
-# %bb.178:
-	movq	72(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB108_277
-# %bb.179:
-	movq	(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB108_276
-# %bb.180:
-	movq	8(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB108_276
-# %bb.181:
-	movq	16(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB108_276
-# %bb.182:
-	movq	24(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB108_276
-# %bb.183:
-	movq	32(%rsp), %rbx
-	cmpq	%r14, %rbx
-	jae	.LBB108_276
-# %bb.184:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 2096(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 2104(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 2112(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 2120(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 2128(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 2136(%rsp)
-	movq	%rcx, 2144(%rsp)
-	movq	%rdx, 2152(%rsp)
-	movq	%rsi, 2160(%rsp)
-	leaq	2096(%rsp), %rbx
-	movq	%rdi, 2168(%rsp)
-	leaq	80(%rsp), %rbp
-	movups	(%rbp), %xmm0
-	movups	16(%rbp), %xmm1
-	movaps	%xmm0, 2176(%rsp)
-	movaps	%xmm1, 2192(%rsp)
-	movq	32(%rbp), %rax
-	movq	%rax, 2208(%rsp)
-	leaq	2216(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	leaq	176(%rsp), %r13
-	leaq	2896(%rsp), %rsi
-	movq	%r13, %rdi
-	movq	%rbx, %rdx
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r13, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	movq	%rbx, %rsi
-	leaq	256(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB108_277
-# %bb.185:
-	movq	48(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB108_277
-# %bb.186:
-	movq	56(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB108_277
-# %bb.187:
-	movq	64(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB108_277
-# %bb.188:
-	movq	72(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB108_277
-# %bb.189:
-	movq	(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB108_276
-# %bb.190:
-	movq	8(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB108_276
-# %bb.191:
-	movq	16(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB108_276
-# %bb.192:
-	movq	24(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB108_276
-# %bb.193:
-	movq	32(%rsp), %rbx
-	cmpq	%r14, %rbx
-	jae	.LBB108_276
-# %bb.194:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 2256(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 2264(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 2272(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 2280(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 2288(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 2296(%rsp)
-	movq	%rcx, 2304(%rsp)
-	movq	%rdx, 2312(%rsp)
-	movq	%rsi, 2320(%rsp)
-	leaq	2256(%rsp), %rbx
-	movq	%rdi, 2328(%rsp)
-	leaq	80(%rsp), %rbp
-	movups	(%rbp), %xmm0
-	movups	16(%rbp), %xmm1
-	movaps	%xmm0, 2336(%rsp)
-	movaps	%xmm1, 2352(%rsp)
-	movq	32(%rbp), %rax
-	movq	%rax, 2368(%rsp)
-	leaq	2376(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	leaq	176(%rsp), %r13
-	leaq	2896(%rsp), %rsi
-	movq	%r13, %rdi
-	movq	%rbx, %rdx
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r13, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	movq	%rbx, %rsi
-	leaq	256(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB108_277
-# %bb.195:
-	movq	48(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB108_277
-# %bb.196:
-	movq	56(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB108_277
-# %bb.197:
-	movq	64(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB108_277
-# %bb.198:
-	movq	72(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB108_277
-# %bb.199:
-	movq	(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB108_276
-# %bb.200:
-	movq	8(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB108_276
-# %bb.201:
-	movq	16(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB108_276
-# %bb.202:
-	movq	24(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB108_276
-# %bb.203:
-	movq	32(%rsp), %rbx
-	cmpq	%r14, %rbx
-	jae	.LBB108_276
-# %bb.204:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 2416(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 2424(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 2432(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 2440(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 2448(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 2456(%rsp)
-	movq	%rcx, 2464(%rsp)
-	movq	%rdx, 2472(%rsp)
-	movq	%rsi, 2480(%rsp)
-	leaq	2416(%rsp), %rbx
-	movq	%rdi, 2488(%rsp)
-	leaq	80(%rsp), %rbp
-	movups	(%rbp), %xmm0
-	movups	16(%rbp), %xmm1
-	movaps	%xmm0, 2496(%rsp)
-	movaps	%xmm1, 2512(%rsp)
-	movq	32(%rbp), %rax
-	movq	%rax, 2528(%rsp)
-	leaq	2536(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	leaq	176(%rsp), %r13
-	leaq	2896(%rsp), %rsi
-	movq	%r13, %rdi
-	movq	%rbx, %rdx
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r13, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	movq	%rbx, %rsi
-	leaq	256(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB108_277
-# %bb.205:
-	movq	48(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB108_277
-# %bb.206:
-	movq	56(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB108_277
-# %bb.207:
-	movq	64(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB108_277
-# %bb.208:
-	movq	72(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB108_277
-# %bb.209:
-	movq	(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB108_276
-# %bb.210:
-	movq	8(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB108_276
-# %bb.211:
-	movq	16(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB108_276
-# %bb.212:
-	movq	24(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB108_276
-# %bb.213:
-	movq	32(%rsp), %rbx
-	cmpq	%r14, %rbx
-	jae	.LBB108_276
-# %bb.214:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 2576(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 2584(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 2592(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 2600(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 2608(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 2616(%rsp)
-	movq	%rcx, 2624(%rsp)
-	movq	%rdx, 2632(%rsp)
-	movq	%rsi, 2640(%rsp)
-	leaq	2576(%rsp), %rbx
-	movq	%rdi, 2648(%rsp)
-	leaq	80(%rsp), %rbp
-	movups	(%rbp), %xmm0
-	movups	16(%rbp), %xmm1
-	movaps	%xmm0, 2656(%rsp)
-	movaps	%xmm1, 2672(%rsp)
-	movq	32(%rbp), %rax
-	movq	%rax, 2688(%rsp)
-	leaq	2696(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rsi
-	callq	fe_mul_impl
-	leaq	176(%rsp), %r13
-	leaq	2896(%rsp), %rsi
-	movq	%r13, %rdi
-	movq	%rbx, %rdx
-	callq	x25519_ge_add
-	movq	%rsp, %rdi
-	movq	%r13, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	leaq	216(%rsp), %rbx
-	movq	%rbx, %rsi
-	leaq	256(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r13, %rsi
-	movq	%rbx, %r13
-	movabsq	$2476979795053773, %r12         # imm = 0x8CCCCCCCCCCCD
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	cmpq	%r12, %rax
-	jae	.LBB108_277
-# %bb.215:
-	movq	48(%rsp), %rcx
-	cmpq	%r12, %rcx
-	jae	.LBB108_277
-# %bb.216:
-	movq	56(%rsp), %rdx
-	cmpq	%r12, %rdx
-	jae	.LBB108_277
-# %bb.217:
-	movq	64(%rsp), %rsi
-	cmpq	%r12, %rsi
-	jae	.LBB108_277
-# %bb.218:
-	movq	72(%rsp), %rdi
-	cmpq	%r12, %rdi
-	jae	.LBB108_277
-# %bb.219:
-	movq	(%rsp), %r9
-	cmpq	%r12, %r9
-	jae	.LBB108_276
-# %bb.220:
-	movq	8(%rsp), %r8
-	cmpq	%r12, %r8
-	jae	.LBB108_276
-# %bb.221:
-	movq	16(%rsp), %r10
-	cmpq	%r12, %r10
-	jae	.LBB108_276
-# %bb.222:
-	movq	24(%rsp), %r11
-	cmpq	%r12, %r11
-	jae	.LBB108_276
-# %bb.223:
-	movq	32(%rsp), %rbx
-	cmpq	%r12, %rbx
-	jae	.LBB108_276
-# %bb.224:
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 2736(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 2744(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 2752(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 2760(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 2768(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 2776(%rsp)
-	movq	%rcx, 2784(%rsp)
-	movq	%rdx, 2792(%rsp)
-	movq	%rsi, 2800(%rsp)
-	movq	%rdi, 2808(%rsp)
-	leaq	80(%rsp), %rax
-	movups	(%rax), %xmm0
-	movups	16(%rax), %xmm1
-	movaps	%xmm0, 2816(%rsp)
-	movaps	%xmm1, 2832(%rsp)
-	movq	32(%rax), %rax
-	movq	%rax, 2848(%rsp)
-	leaq	2856(%rsp), %rdi
-	leaq	d2(%rip), %rdx
-	leaq	120(%rsp), %rsi
-	callq	fe_mul_impl
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 1248(%rsp)
-	movaps	%xmm0, 1232(%rsp)
-	movq	$0, 1264(%rsp)
-	movaps	%xmm0, 1280(%rsp)
-	movaps	%xmm0, 1296(%rsp)
-	movq	$1, 1272(%rsp)
-	movups	%xmm0, 1320(%rsp)
-	movups	%xmm0, 1336(%rsp)
-	movq	$1, 1312(%rsp)
-	movl	$255, %eax
-	leaq	256(%rsp), %r14
-	.p2align	4, 0x90
-.LBB108_225:                            # =>This Inner Loop Header: Depth=1
-	cmpb	$0, 848(%rsp,%rax)
-	jne	.LBB108_232
-# %bb.226:                              #   in Loop: Header=BB108_225 Depth=1
-	cmpb	$0, 592(%rsp,%rax)
-	jne	.LBB108_232
-# %bb.227:                              #   in Loop: Header=BB108_225 Depth=1
-	leal	-1(%rax), %ecx
-	cmpb	$0, 848(%rsp,%rcx)
-	jne	.LBB108_228
-# %bb.229:                              #   in Loop: Header=BB108_225 Depth=1
-	cmpb	$0, 592(%rsp,%rcx)
-	jne	.LBB108_231
-# %bb.230:                              #   in Loop: Header=BB108_225 Depth=1
-	addq	$-2, %rax
-	cmpl	$-1, %eax
-	jne	.LBB108_225
-	jmp	.LBB108_273
-.LBB108_228:
-	decl	%eax
-	jmp	.LBB108_232
-.LBB108_231:                            # %.split_crit_edge
-	decl	%eax
-.LBB108_232:
-	testl	%eax, %eax
-	js	.LBB108_273
-# %bb.233:
-	movl	%eax, %ebp
-	incq	%rbp
-	leaq	176(%rsp), %r15
-	leaq	1232(%rsp), %rsi
-	jmp	.LBB108_234
-	.p2align	4, 0x90
-.LBB108_239:                            #   in Loop: Header=BB108_234 Depth=1
-	movq	%rsp, %rbp
-	movq	%rbp, %rdi
-	leaq	176(%rsp), %r15
+	leaq	2928(%rsp), %rdi
+	leaq	200(%rsp), %r15
+	leaq	240(%rsp), %r12
 	movq	%r15, %rsi
-	leaq	296(%rsp), %r12
 	movq	%r12, %rdx
+	callq	fe_mul_impl
+	leaq	2968(%rsp), %rdi
+	movq	%r12, %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	3008(%rsp), %rdi
+	movq	%rbx, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	leaq	1536(%rsp), %rdx
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%rbx, %rsi
+	movq	%r13, %rdx
 	callq	fe_mul_impl
 	leaq	40(%rsp), %rdi
-	movq	%r13, %rsi
-	leaq	256(%rsp), %rbx
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	leaq	80(%rsp), %rdi
-	movq	%rbx, %rsi
+	movq	%r15, %rsi
 	movq	%r12, %rdx
 	callq	fe_mul_impl
-	leaq	120(%rsp), %rdi
+	leaq	80(%rsp), %rdi
+	movq	%r12, %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	120(%rsp), %r12
+	movq	%r12, %rdi
+	movq	%rbx, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r13
+	movq	%r9, 1696(%rsp)
+	leaq	(%r13,%rdx), %r9
+	movq	%r10, 1704(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 1712(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 1720(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 1728(%rsp)
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r13, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 1736(%rsp)
+	movq	%rax, 1744(%rsp)
+	movq	%rcx, 1752(%rsp)
+	movq	%rdx, 1760(%rsp)
+	leaq	1696(%rsp), %r13
+	movq	%r10, 1768(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 1808(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 1792(%rsp)
+	movaps	%xmm0, 1776(%rsp)
+	leaq	1816(%rsp), %rdi
+	movq	%r12, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	%rbx, %rdi
+	leaq	2888(%rsp), %rsi
+	movq	%r13, %rdx
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%rbx, %rsi
+	movq	%rbx, %r13
+	leaq	280(%rsp), %rbx
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	40(%rsp), %rdi
+	movq	%r15, %rsi
+	leaq	240(%rsp), %r14
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
+	movq	%r14, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	%r12, %rdi
+	movq	%r12, %rbx
+	movq	%r13, %rsi
+	movq	%r13, %r12
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r13
+	movq	%r9, 1856(%rsp)
+	leaq	(%r13,%rdx), %r9
+	movq	%r10, 1864(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 1872(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 1880(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 1888(%rsp)
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r13, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 1896(%rsp)
+	movq	%rax, 1904(%rsp)
+	movq	%rcx, 1912(%rsp)
+	movq	%rdx, 1920(%rsp)
+	leaq	1856(%rsp), %r13
+	movq	%r10, 1928(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 1968(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 1952(%rsp)
+	movaps	%xmm0, 1936(%rsp)
+	leaq	1976(%rsp), %rdi
+	movq	%rbx, %r14
+	movq	%rbx, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	%r12, %rdi
+	leaq	2888(%rsp), %rsi
+	movq	%r13, %rdx
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %r13
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	40(%rsp), %rdi
+	movq	%r15, %rbx
+	movq	%r15, %rsi
+	leaq	240(%rsp), %r15
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
 	movq	%r15, %rsi
 	movq	%r13, %rdx
+	callq	fe_mul_impl
+	movq	%r14, %rdi
+	movq	%r14, %r15
+	movq	%r12, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r13
+	movq	%r9, 2016(%rsp)
+	leaq	(%r13,%rdx), %r9
+	movq	%r10, 2024(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 2032(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 2040(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 2048(%rsp)
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r13, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 2056(%rsp)
+	movq	%rax, 2064(%rsp)
+	movq	%rcx, 2072(%rsp)
+	movq	%rdx, 2080(%rsp)
+	leaq	2016(%rsp), %r14
+	movq	%r10, 2088(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 2128(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 2112(%rsp)
+	movaps	%xmm0, 2096(%rsp)
+	leaq	2136(%rsp), %rdi
+	movq	%r15, %r13
+	movq	%r15, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	%r12, %rdi
+	leaq	2888(%rsp), %rsi
+	movq	%r14, %rdx
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %r15
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	leaq	40(%rsp), %rdi
+	movq	%rbx, %r14
+	movq	%rbx, %rsi
+	leaq	240(%rsp), %rbx
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
+	movq	%rbx, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	%r13, %rdi
+	movq	%r13, %rbx
+	movq	%r12, %rsi
+	movq	%r12, %r15
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r13
+	movq	%r9, 2176(%rsp)
+	leaq	(%r13,%rdx), %r9
+	movq	%r10, 2184(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 2192(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 2200(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 2208(%rsp)
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r13, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 2216(%rsp)
+	movq	%rax, 2224(%rsp)
+	movq	%rcx, 2232(%rsp)
+	movq	%rdx, 2240(%rsp)
+	leaq	2176(%rsp), %r13
+	movq	%r10, 2248(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 2288(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 2272(%rsp)
+	movaps	%xmm0, 2256(%rsp)
+	leaq	2296(%rsp), %rdi
+	movq	%rbx, %r12
+	movq	%rbx, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	%r15, %rdi
+	leaq	2888(%rsp), %rsi
+	movq	%r13, %rdx
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%r15, %rsi
+	movq	%r15, %rbp
+	leaq	280(%rsp), %rbx
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	40(%rsp), %r15
+	movq	%r15, %rdi
+	leaq	200(%rsp), %r14
+	movq	%r14, %rsi
+	leaq	240(%rsp), %r13
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	%r12, %rdi
+	movq	%rbp, %rsi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r13
+	movq	%r9, 2336(%rsp)
+	leaq	(%r13,%rdx), %r9
+	movq	%r10, 2344(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 2352(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 2360(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 2368(%rsp)
+	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r13, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 2376(%rsp)
+	movq	%rax, 2384(%rsp)
+	movq	%rcx, 2392(%rsp)
+	movq	%rdx, 2400(%rsp)
+	leaq	2336(%rsp), %rbx
+	movq	%r10, 2408(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 2448(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 2432(%rsp)
+	movaps	%xmm0, 2416(%rsp)
+	leaq	2456(%rsp), %rdi
+	movq	%r12, %r13
+	movq	%r12, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	leaq	160(%rsp), %r12
+	movq	%r12, %rdi
+	leaq	2888(%rsp), %rsi
+	movq	%rbx, %rdx
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %rbx
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	%r15, %rdi
+	leaq	200(%rsp), %r15
+	movq	%r15, %rsi
+	leaq	240(%rsp), %r14
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
+	movq	%r14, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	%r13, %rdi
+	movq	%r12, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r13
+	movq	%r9, 2496(%rsp)
+	leaq	(%r13,%rdx), %r9
+	movq	%r10, 2504(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 2512(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 2520(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 2528(%rsp)
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r13, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 2536(%rsp)
+	movq	%rax, 2544(%rsp)
+	movq	%rcx, 2552(%rsp)
+	movq	%rdx, 2560(%rsp)
+	leaq	2496(%rsp), %r13
+	movq	%r10, 2568(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 2608(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 2592(%rsp)
+	movaps	%xmm0, 2576(%rsp)
+	leaq	2616(%rsp), %rdi
+	leaq	120(%rsp), %r14
+	movq	%r14, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	movq	%r12, %rdi
+	leaq	2888(%rsp), %rsi
+	movq	%r13, %rdx
+	leaq	240(%rsp), %r13
+	callq	x25519_ge_add
+	movq	%rsp, %rdi
+	movq	%r12, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	40(%rsp), %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	%r14, %rdi
+	movq	%r14, %rbx
+	movq	%r12, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
+	movq	8(%rsp), %r8
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %r14
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r12
+	movq	%r9, 2656(%rsp)
+	leaq	(%r12,%rdx), %r9
+	movq	%r10, 2664(%rsp)
+	movq	72(%rsp), %r10
+	movq	%r14, 2672(%rsp)
+	movq	32(%rsp), %r14
+	movq	%r9, 2680(%rsp)
+	leaq	(%r14,%r10), %r9
+	movq	%r9, 2688(%rsp)
+	addq	%rbp, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%rbp, %rax
+	subq	%r8, %rax
+	addq	%rbp, %rcx
+	subq	%r11, %rcx
+	addq	%rbp, %rdx
+	subq	%r12, %rdx
+	addq	%rbp, %r10
+	subq	%r14, %r10
+	movq	%rsi, 2696(%rsp)
+	movq	%rax, 2704(%rsp)
+	movq	%rcx, 2712(%rsp)
+	movq	%rdx, 2720(%rsp)
+	movq	%r10, 2728(%rsp)
+	movq	112(%rsp), %rax
+	movq	%rax, 2768(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 2752(%rsp)
+	movaps	%xmm0, 2736(%rsp)
+	leaq	2776(%rsp), %rdi
+	movq	%rbx, %rsi
+	leaq	d2(%rip), %rdx
+	callq	fe_mul_impl
+	xorps	%xmm0, %xmm0
+	movaps	%xmm0, 1392(%rsp)
+	movaps	%xmm0, 1376(%rsp)
+	movq	$0, 1408(%rsp)
+	movaps	%xmm0, 1424(%rsp)
+	movaps	%xmm0, 1440(%rsp)
+	movq	$1, 1416(%rsp)
+	movups	%xmm0, 1464(%rsp)
+	movups	%xmm0, 1480(%rsp)
+	movq	$1, 1456(%rsp)
+	movl	$255, %eax
+	.p2align	4, 0x90
+.LBB103_151:                            # =>This Inner Loop Header: Depth=1
+	cmpb	$0, 784(%rsp,%rax)
+	jne	.LBB103_158
+# %bb.152:                              #   in Loop: Header=BB103_151 Depth=1
+	cmpb	$0, 528(%rsp,%rax)
+	jne	.LBB103_158
+# %bb.153:                              #   in Loop: Header=BB103_151 Depth=1
+	leal	-1(%rax), %ecx
+	cmpb	$0, 784(%rsp,%rcx)
+	jne	.LBB103_154
+# %bb.155:                              #   in Loop: Header=BB103_151 Depth=1
+	cmpb	$0, 528(%rsp,%rcx)
+	jne	.LBB103_157
+# %bb.156:                              #   in Loop: Header=BB103_151 Depth=1
+	addq	$-2, %rax
+	cmpl	$-1, %eax
+	jne	.LBB103_151
+	jmp	.LBB103_169
+.LBB103_154:
+	decl	%eax
+	jmp	.LBB103_158
+.LBB103_157:                            # %.split_crit_edge
+	decl	%eax
+.LBB103_158:
+	testl	%eax, %eax
+	js	.LBB103_169
+# %bb.159:
+	movl	%eax, %ebp
+	incq	%rbp
+	leaq	160(%rsp), %r12
+	leaq	1376(%rsp), %r14
+	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
+	decq	%rax
+	movq	%rax, 488(%rsp)                 # 8-byte Spill
+	jmp	.LBB103_160
+	.p2align	4, 0x90
+.LBB103_165:                            #   in Loop: Header=BB103_160 Depth=1
+	movq	%rsp, %rbx
+	movq	%rbx, %rdi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %r15
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	leaq	40(%rsp), %rdi
+	leaq	200(%rsp), %r12
+	movq	%r12, %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	80(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	leaq	120(%rsp), %rdi
+	leaq	160(%rsp), %rsi
+	movq	%r12, %rdx
+	leaq	160(%rsp), %r12
 	callq	fe_mul_impl
 	shrq	%r14
 	imulq	$120, %r14, %rdx
 	leaq	Bi(%rip), %rax
 	addq	%rax, %rdx
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	movq	168(%rsp), %rbp                 # 8-byte Reload
+	movq	%r12, %rdi
+	movq	%rbx, %rsi
 	callq	ge_madd
-.LBB108_272:                            #   in Loop: Header=BB108_234 Depth=1
-	leaq	1232(%rsp), %r14
+.LBB103_168:                            #   in Loop: Header=BB103_160 Depth=1
+	leaq	1376(%rsp), %r14
 	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r12, %rdx
+	movq	%r12, %rsi
+	leaq	280(%rsp), %rbx
+	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	leaq	1272(%rsp), %rdi
+	leaq	1416(%rsp), %rdi
+	leaq	200(%rsp), %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	1456(%rsp), %rdi
 	movq	%r13, %rsi
 	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	leaq	1312(%rsp), %rdi
-	movq	%rbx, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	movq	%r14, %rsi
 	decq	%rbp
-	movq	%rbx, %r14
-	jle	.LBB108_273
-.LBB108_234:                            # =>This Inner Loop Header: Depth=1
-	movq	%r15, %rdi
+	jle	.LBB103_169
+.LBB103_160:                            # =>This Inner Loop Header: Depth=1
+	movq	%r12, %rdi
+	movq	%r14, %rsi
 	callq	ge_p2_dbl
-	movzbl	847(%rsp,%rbp), %ebx
-	testb	%bl, %bl
-	movq	%rbp, 168(%rsp)                 # 8-byte Spill
-	jle	.LBB108_236
-# %bb.235:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	%rsp, %rbp
-	movq	%rbp, %rdi
-	movq	%r15, %rsi
-	leaq	296(%rsp), %r12
+	movzbl	783(%rsp,%rbp), %r14d
+	testb	%r14b, %r14b
+	jle	.LBB103_162
+# %bb.161:                              #   in Loop: Header=BB103_160 Depth=1
+	movq	%rsp, %r15
+	movq	%r15, %rdi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %r12
 	movq	%r12, %rdx
 	callq	fe_mul_impl
 	leaq	40(%rsp), %rdi
-	movq	%r13, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	80(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	leaq	120(%rsp), %rdi
-	movq	%r15, %rsi
+	leaq	200(%rsp), %rbx
+	movq	%rbx, %rsi
 	movq	%r13, %rdx
 	callq	fe_mul_impl
-	shrq	%rbx
-	leaq	(%rbx,%rbx,4), %rax
+	leaq	80(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%r12, %rdx
+	leaq	160(%rsp), %r12
+	callq	fe_mul_impl
+	leaq	120(%rsp), %rdi
+	movq	%r12, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	shrq	%r14
+	leaq	(%r14,%r14,4), %rax
 	shlq	$5, %rax
 	leaq	(%rsp,%rax), %rdx
-	addq	$1616, %rdx                     # imm = 0x650
-	movq	%r15, %rdi
-	movq	%rbp, %rsi
-	movq	168(%rsp), %rbp                 # 8-byte Reload
-	callq	x25519_ge_add
-	jmp	.LBB108_238
-	.p2align	4, 0x90
-.LBB108_236:                            #   in Loop: Header=BB108_234 Depth=1
-	testb	%bl, %bl
-	jns	.LBB108_238
-# %bb.237:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	%rsp, %rdi
-	leaq	176(%rsp), %r15
+	addq	$1536, %rdx                     # imm = 0x600
+	movq	%r12, %rdi
 	movq	%r15, %rsi
-	leaq	296(%rsp), %r12
-	movq	%r12, %rdx
+	callq	x25519_ge_add
+	jmp	.LBB103_164
+	.p2align	4, 0x90
+.LBB103_162:                            #   in Loop: Header=BB103_160 Depth=1
+	testb	%r14b, %r14b
+	jns	.LBB103_164
+# %bb.163:                              #   in Loop: Header=BB103_160 Depth=1
+	movq	%rsp, %rdi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %rbx
+	movq	%rbx, %rdx
 	callq	fe_mul_impl
 	leaq	40(%rsp), %rdi
-	movq	%r13, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	80(%rsp), %rdi
-	movq	%r14, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	leaq	120(%rsp), %rdi
+	leaq	200(%rsp), %r15
 	movq	%r15, %rsi
 	movq	%r13, %rdx
 	callq	fe_mul_impl
-	negb	%bl
-	shrb	%bl
-	movzbl	%bl, %eax
+	leaq	80(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	120(%rsp), %rdi
+	movq	%r12, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	negb	%r14b
+	shrb	%r14b
+	movzbl	%r14b, %eax
 	leaq	(%rax,%rax,4), %rax
 	shlq	$5, %rax
 	leaq	(%rsp,%rax), %rdx
-	addq	$1616, %rdx                     # imm = 0x650
-	movq	%r15, %rdi
+	addq	$1536, %rdx                     # imm = 0x600
+	movq	%r12, %rdi
 	movq	%rsp, %rsi
 	callq	x25519_ge_sub
 	.p2align	4, 0x90
-.LBB108_238:                            #   in Loop: Header=BB108_234 Depth=1
-	movzbl	591(%rsp,%rbp), %r14d
+.LBB103_164:                            #   in Loop: Header=BB103_160 Depth=1
+	movzbl	527(%rsp,%rbp), %r14d
 	testb	%r14b, %r14b
-	jg	.LBB108_239
-# %bb.240:                              #   in Loop: Header=BB108_234 Depth=1
+	jg	.LBB103_165
+# %bb.166:                              #   in Loop: Header=BB103_160 Depth=1
 	testb	%r14b, %r14b
-	leaq	256(%rsp), %rbx
-	leaq	176(%rsp), %r15
-	leaq	296(%rsp), %r12
-	jns	.LBB108_272
-# %bb.241:                              #   in Loop: Header=BB108_234 Depth=1
+	jns	.LBB103_168
+# %bb.167:                              #   in Loop: Header=BB103_160 Depth=1
 	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rdi
-	movq	%r13, %rsi
+	movq	%r12, %rsi
+	leaq	280(%rsp), %rbx
 	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	leaq	80(%rsp), %rdi
-	movq	%rbx, %rsi
-	movq	%r12, %rdx
-	callq	fe_mul_impl
-	leaq	120(%rsp), %rdi
+	leaq	40(%rsp), %rdi
+	leaq	200(%rsp), %r15
 	movq	%r15, %rsi
 	movq	%r13, %rdx
 	callq	fe_mul_impl
-	movq	40(%rsp), %rax
-	movabsq	$2476979795053773, %r12         # imm = 0x8CCCCCCCCCCCD
-	cmpq	%r12, %rax
-	jae	.LBB108_277
-# %bb.242:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	48(%rsp), %rcx
-	cmpq	%r12, %rcx
-	jae	.LBB108_277
-# %bb.243:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	56(%rsp), %rdx
-	cmpq	%r12, %rdx
-	jae	.LBB108_277
-# %bb.244:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	64(%rsp), %rsi
-	cmpq	%r12, %rsi
-	jae	.LBB108_277
-# %bb.245:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	72(%rsp), %rdi
-	cmpq	%r12, %rdi
-	jae	.LBB108_277
-# %bb.246:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	(%rsp), %r9
-	cmpq	%r12, %r9
-	jae	.LBB108_276
-# %bb.247:                              #   in Loop: Header=BB108_234 Depth=1
+	leaq	80(%rsp), %rdi
+	movq	%r13, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	leaq	120(%rsp), %rdi
+	movq	%r12, %rsi
+	movq	%r15, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rsi
+	movq	(%rsp), %rdi
 	movq	8(%rsp), %r8
-	cmpq	%r12, %r8
-	jae	.LBB108_276
-# %bb.248:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	16(%rsp), %r10
-	cmpq	%r12, %r10
-	jae	.LBB108_276
-# %bb.249:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	24(%rsp), %r11
-	cmpq	%r12, %r11
-	jae	.LBB108_276
-# %bb.250:                              #   in Loop: Header=BB108_234 Depth=1
+	leaq	(%rdi,%rsi), %r9
+	movq	48(%rsp), %rax
+	leaq	(%r8,%rax), %r10
+	movq	56(%rsp), %rcx
+	movq	16(%rsp), %r11
+	leaq	(%r11,%rcx), %rbx
+	movq	64(%rsp), %rdx
+	movq	24(%rsp), %r15
+	movq	%r9, 160(%rsp)
+	leaq	(%r15,%rdx), %r9
+	movq	%r10, 168(%rsp)
+	movq	72(%rsp), %r10
+	movq	%rbx, 176(%rsp)
 	movq	32(%rsp), %rbx
-	cmpq	%r12, %rbx
-	jae	.LBB108_276
-# %bb.251:                              #   in Loop: Header=BB108_234 Depth=1
-	leaq	(%r9,%rax), %r15
-	movq	%r15, 176(%rsp)
-	leaq	(%r8,%rcx), %r15
-	movq	%r15, 184(%rsp)
-	leaq	(%r10,%rdx), %r15
-	movq	%r15, 192(%rsp)
-	leaq	(%r11,%rsi), %r15
-	movq	%r15, 200(%rsp)
-	leaq	(%rbx,%rdi), %r15
-	movq	%r15, 208(%rsp)
-	movabsq	$4503599627370494, %r15         # imm = 0xFFFFFFFFFFFFE
-	addq	%r15, %rax
-	subq	%r9, %rax
-	addq	%r15, %rcx
-	subq	%r8, %rcx
-	addq	%r15, %rdx
-	subq	%r10, %rdx
-	addq	%r15, %rsi
-	subq	%r11, %rsi
-	addq	%r15, %rdi
-	subq	%rbx, %rdi
-	addq	$-36, %rax
-	movq	%rax, 216(%rsp)
-	movq	%rcx, 224(%rsp)
-	movq	%rdx, 232(%rsp)
+	movq	%r9, 184(%rsp)
+	leaq	(%rbx,%r10), %r9
+	movq	%r9, 192(%rsp)
+	movabsq	$4503599627370494, %r13         # imm = 0xFFFFFFFFFFFFE
+	addq	%r13, %rsi
+	addq	$-36, %rsi
+	subq	%rdi, %rsi
+	addq	%r13, %rax
+	subq	%r8, %rax
+	addq	%r13, %rcx
+	subq	%r11, %rcx
+	addq	%r13, %rdx
+	subq	%r15, %rdx
+	addq	%r13, %r10
+	subq	%rbx, %r10
+	movq	%rsi, 200(%rsp)
+	movq	%rax, 208(%rsp)
+	movq	%rcx, 216(%rsp)
 	negb	%r14b
 	shrb	%r14b
 	movzbl	%r14b, %eax
 	imulq	$120, %rax, %rbx
-	movq	%rsi, 240(%rsp)
+	movq	%rdx, 224(%rsp)
 	leaq	Bi(%rip), %r15
 	leaq	(%r15,%rbx), %r14
-	movq	%rdi, 248(%rsp)
+	movq	%r10, 232(%rsp)
 	leaq	(%rbx,%r15), %rdx
 	addq	$40, %rdx
-	leaq	1152(%rsp), %rdi
-	leaq	176(%rsp), %rsi
+	leaq	1296(%rsp), %rdi
+	movq	%r12, %rsi
 	callq	fe_mul_impl
-	leaq	1192(%rsp), %rdi
-	movq	%r13, %rsi
+	leaq	1336(%rsp), %rdi
+	leaq	200(%rsp), %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
 	leaq	(%rbx,%r15), %rsi
 	addq	$80, %rsi
-	leaq	1112(%rsp), %rdi
+	leaq	1256(%rsp), %rdi
 	leaq	120(%rsp), %rdx
 	callq	fe_mul_impl
-	movq	80(%rsp), %rdi
-	cmpq	%r12, %rdi
-	jae	.LBB108_277
-# %bb.252:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	88(%rsp), %rax
-	cmpq	%r12, %rax
-	jae	.LBB108_277
-# %bb.253:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	96(%rsp), %rcx
-	cmpq	%r12, %rcx
-	jae	.LBB108_277
-# %bb.254:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	104(%rsp), %rdx
-	cmpq	%r12, %rdx
-	jae	.LBB108_277
-# %bb.255:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	112(%rsp), %r8
-	cmpq	%r12, %r8
-	jae	.LBB108_277
-# %bb.256:                              #   in Loop: Header=BB108_234 Depth=1
-	leaq	(%rdi,%rdi), %r9
-	addq	%rax, %rax
-	addq	%rcx, %rcx
-	addq	%rdx, %rdx
-	addq	%r8, %r8
-	movq	%r9, 296(%rsp)
-	movq	%rax, 304(%rsp)
-	movq	%rcx, 312(%rsp)
-	movq	%rdx, 320(%rsp)
-	movq	%r8, 328(%rsp)
-	movq	1152(%rsp), %rsi
-	cmpq	%r12, %rsi
-	jae	.LBB108_278
-# %bb.257:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1160(%rsp), %r10
-	cmpq	%r12, %r10
-	jae	.LBB108_278
-# %bb.258:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1168(%rsp), %r11
-	cmpq	%r12, %r11
-	jae	.LBB108_278
-# %bb.259:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1176(%rsp), %rbx
-	cmpq	%r12, %rbx
-	jae	.LBB108_278
-# %bb.260:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1184(%rsp), %r14
-	cmpq	%r12, %r14
-	jae	.LBB108_278
-# %bb.261:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	%rcx, 496(%rsp)                 # 8-byte Spill
-	movq	%r14, 528(%rsp)                 # 8-byte Spill
-	movq	%rdx, 504(%rsp)                 # 8-byte Spill
-	movq	%rbx, 536(%rsp)                 # 8-byte Spill
-	movq	%r11, 544(%rsp)                 # 8-byte Spill
-	movq	%r10, 552(%rsp)                 # 8-byte Spill
-	movq	%r9, 512(%rsp)                  # 8-byte Spill
-	movq	%rdi, 520(%rsp)                 # 8-byte Spill
-	movq	1192(%rsp), %r15
-	cmpq	%r12, %r15
-	jae	.LBB108_279
-# %bb.262:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	%r12, %r11
-	movq	1200(%rsp), %r13
-	cmpq	%r12, %r13
-	jae	.LBB108_279
-# %bb.263:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1208(%rsp), %r12
-	cmpq	%r11, %r12
-	jae	.LBB108_279
-# %bb.264:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1216(%rsp), %rdi
-	cmpq	%r11, %rdi
-	jae	.LBB108_279
-# %bb.265:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1224(%rsp), %r9
-	cmpq	%r11, %r9
-	jae	.LBB108_279
-# %bb.266:                              #   in Loop: Header=BB108_234 Depth=1
-	movabsq	$4503599627370494, %rcx         # imm = 0xFFFFFFFFFFFFE
-	leaq	(%rcx,%rsi), %r10
-	subq	%r15, %r10
-	addq	$-36, %r10
+	movq	1296(%rsp), %rsi
+	movq	1304(%rsp), %rdx
+	leaq	(%rsi,%r13), %rdi
+	addq	$-36, %rdi
+	movq	1336(%rsp), %rax
+	movq	1344(%rsp), %rcx
+	subq	%rax, %rdi
+	leaq	(%rdx,%r13), %r8
+	subq	%rcx, %r8
+	movq	1312(%rsp), %r9
+	leaq	(%r9,%r13), %r10
+	movq	1352(%rsp), %r11
+	subq	%r11, %r10
+	movq	1320(%rsp), %rbx
+	leaq	(%rbx,%r13), %r14
+	movq	%rdi, 160(%rsp)
+	movq	1360(%rsp), %r15
+	subq	%r15, %r14
+	movq	%r8, 168(%rsp)
+	movq	1328(%rsp), %r8
 	movq	%r10, 176(%rsp)
-	movq	552(%rsp), %rbx                 # 8-byte Reload
-	leaq	(%rbx,%rcx), %r10
-	subq	%r13, %r10
-	movq	%r10, 184(%rsp)
-	movq	544(%rsp), %r14                 # 8-byte Reload
-	leaq	(%r14,%rcx), %r10
-	subq	%r12, %r10
-	movq	%r10, 192(%rsp)
-	movq	536(%rsp), %rdx                 # 8-byte Reload
-	leaq	(%rdx,%rcx), %r10
-	subq	%rdi, %r10
-	movq	%r10, 200(%rsp)
-	movq	528(%rsp), %rcx                 # 8-byte Reload
-	movabsq	$4503599627370494, %r10         # imm = 0xFFFFFFFFFFFFE
-	addq	%rcx, %r10
-	subq	%r9, %r10
-	movq	%r10, 208(%rsp)
-	addq	%rsi, %r15
-	addq	%rbx, %r13
-	addq	%r14, %r12
-	addq	%rdx, %rdi
-	addq	%rcx, %r9
-	movq	%r15, 216(%rsp)
-	movq	%r13, 224(%rsp)
-	movq	%r12, 232(%rsp)
-	movq	%rdi, 240(%rsp)
-	movq	%r9, 248(%rsp)
-	movq	1112(%rsp), %r9
-	cmpq	%r11, %r9
-	jae	.LBB108_279
-# %bb.267:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	%r11, %rdi
-	movq	1120(%rsp), %r10
-	cmpq	%r11, %r10
-	jae	.LBB108_279
-# %bb.268:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1128(%rsp), %r11
-	cmpq	%rdi, %r11
-	jae	.LBB108_279
-# %bb.269:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1136(%rsp), %r14
-	cmpq	%rdi, %r14
-	jae	.LBB108_279
-# %bb.270:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	1144(%rsp), %rbx
-	cmpq	%rdi, %rbx
-	jae	.LBB108_279
-# %bb.271:                              #   in Loop: Header=BB108_234 Depth=1
-	movq	520(%rsp), %rdi                 # 8-byte Reload
-	shrq	$50, %rdi
-	addq	%rdi, %rax
-	movq	%rax, %rdi
+	leaq	(%r8,%r13), %rdi
+	movq	%r14, 184(%rsp)
+	movq	1368(%rsp), %r10
+	subq	%r10, %rdi
+	movq	%rdi, 192(%rsp)
+	movq	80(%rsp), %rdi
+	addq	%rsi, %rax
+	movq	88(%rsp), %rsi
+	addq	%rdi, %rdi
+	addq	%rdx, %rcx
+	movq	96(%rsp), %rdx
+	addq	%r9, %r11
+	movq	104(%rsp), %r9
+	addq	%rbx, %r15
+	movq	112(%rsp), %rbx
+	addq	%r8, %r10
+	movq	%rax, 200(%rsp)
+	movq	%rcx, 208(%rsp)
+	movq	%r11, 216(%rsp)
+	movq	%r15, 224(%rsp)
+	movq	%r10, 232(%rsp)
+	movq	%rdi, %rax
+	shrq	$51, %rax
+	leaq	(%rax,%rsi,2), %r8
+	movq	%r8, %rax
+	shrq	$51, %rax
+	leaq	(%rax,%rdx,2), %rax
+	movq	%rax, %rcx
+	shrq	$51, %rcx
+	leaq	(%rcx,%r9,2), %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	leaq	(%rdx,%rbx,2), %rdx
+	andq	488(%rsp), %rdi                 # 8-byte Folded Reload
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	leaq	(%rsi,%rsi,8), %r9
+	leaq	(%rsi,%r9,2), %rsi
+	addq	%rdi, %rsi
+	movq	%rsi, %rdi
 	shrq	$51, %rdi
-	movq	496(%rsp), %rcx                 # 8-byte Reload
-	addq	%rdi, %rcx
-	movq	%rcx, %rdi
-	shrq	$51, %rdi
-	movq	504(%rsp), %rdx                 # 8-byte Reload
-	addq	%rdi, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
+	movabsq	$2251799813685247, %r9          # imm = 0x7FFFFFFFFFFFF
+	andq	%r9, %r8
 	addq	%rdi, %r8
+	andq	%r9, %rsi
 	movq	%r8, %rdi
+	andq	%r9, %rdi
 	shrq	$51, %r8
-	leaq	(%r8,%r8,8), %r15
-	leaq	(%r8,%r15,2), %r8
-	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
-	leaq	-1(%r13), %r15
-	movq	512(%rsp), %rsi                 # 8-byte Reload
-	andq	%r15, %rsi
-	andq	%r13, %rdi
-	andq	%r13, %rdx
-	addq	%r8, %rsi
-	movq	%rsi, %r8
-	shrq	$51, %r8
-	andq	%r13, %rax
+	andq	%r9, %rax
 	addq	%r8, %rax
-	movq	%rax, %r8
-	shrq	$51, %r8
-	andq	%r13, %rcx
-	addq	%r8, %rcx
-	andq	%r13, %rax
-	andq	%r13, %rsi
-	movabsq	$4503599627370494, %r15         # imm = 0xFFFFFFFFFFFFE
-	leaq	(%r15,%rsi), %r8
-	subq	%r9, %r8
+	andq	%r9, %rcx
+	andq	%r9, %rdx
+	leaq	(%rsi,%r13), %r8
 	addq	$-36, %r8
-	movq	%r8, 256(%rsp)
-	leaq	(%rax,%r15), %r8
-	subq	%r10, %r8
-	movq	%r8, 264(%rsp)
-	leaq	(%rcx,%r15), %r8
+	movq	1256(%rsp), %r9
+	movq	1264(%rsp), %r10
+	subq	%r9, %r8
+	leaq	(%rdi,%r13), %r11
+	subq	%r10, %r11
+	leaq	(%rax,%r13), %rbx
+	movq	1272(%rsp), %r14
+	subq	%r14, %rbx
+	movq	%r8, 240(%rsp)
+	leaq	(%rcx,%r13), %r8
+	movq	%r11, 248(%rsp)
+	movq	1280(%rsp), %r11
 	subq	%r11, %r8
-	movq	%r8, 272(%rsp)
-	leaq	(%rdx,%r15), %r8
-	subq	%r14, %r8
-	movq	%r8, 280(%rsp)
-	leaq	(%rdi,%r15), %r8
-	subq	%rbx, %r8
-	movq	%r8, 288(%rsp)
+	movq	%rbx, 256(%rsp)
+	leaq	(%rdx,%r13), %rbx
+	leaq	240(%rsp), %r13
+	movq	%r8, 264(%rsp)
+	movq	1288(%rsp), %r8
+	subq	%r8, %rbx
+	movq	%rbx, 272(%rsp)
 	addq	%r9, %rsi
-	addq	%r10, %rax
+	addq	%r10, %rdi
+	addq	%r14, %rax
 	addq	%r11, %rcx
-	addq	%r14, %rdx
-	addq	%rbx, %rdi
-	movq	%rsi, 296(%rsp)
-	movq	%rax, 304(%rsp)
-	movq	%rcx, 312(%rsp)
-	movq	%rdx, 320(%rsp)
-	movq	%rdi, 328(%rsp)
-	leaq	296(%rsp), %r12
-	leaq	216(%rsp), %r13
-	leaq	256(%rsp), %rbx
-	leaq	176(%rsp), %r15
-	jmp	.LBB108_272
-.LBB108_273:
-	leaq	1312(%rsp), %rcx
+	addq	%r8, %rdx
+	movq	%rsi, 280(%rsp)
+	movq	%rdi, 288(%rsp)
+	movq	%rax, 296(%rsp)
+	movq	%rcx, 304(%rsp)
+	movq	%rdx, 312(%rsp)
+	jmp	.LBB103_168
+.LBB103_169:
+	leaq	1456(%rsp), %rcx
 	movq	32(%rcx), %rax
-	movq	%rax, 1648(%rsp)
+	movq	%rax, 1568(%rsp)
 	movups	(%rcx), %xmm0
 	movups	16(%rcx), %xmm1
-	movaps	%xmm1, 1632(%rsp)
-	movaps	%xmm0, 1616(%rsp)
-	leaq	848(%rsp), %rbx
-	leaq	1616(%rsp), %rsi
+	movaps	%xmm1, 1552(%rsp)
+	movaps	%xmm0, 1536(%rsp)
+	leaq	784(%rsp), %rbx
+	leaq	1536(%rsp), %rsi
 	movq	%rbx, %rdi
 	callq	fe_loose_invert
-	leaq	1616(%rsp), %r14
-	leaq	1232(%rsp), %rsi
+	leaq	1536(%rsp), %r14
+	leaq	1376(%rsp), %rsi
 	movq	%r14, %rdi
 	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	leaq	592(%rsp), %r15
+	leaq	528(%rsp), %r15
 	movq	%r15, %rdi
-	leaq	1272(%rsp), %rsi
+	leaq	1416(%rsp), %rsi
 	movq	%rbx, %rdx
 	callq	fe_mul_impl
 	movq	%rsp, %rdi
 	movq	%r15, %rsi
 	callq	fe_tobytes
-	leaq	176(%rsp), %rdi
+	leaq	160(%rsp), %rdi
 	movq	%r14, %rsi
 	callq	fe_tobytes
-	movzbl	176(%rsp), %eax
+	movzbl	160(%rsp), %eax
 	shlb	$7, %al
 	xorb	%al, 31(%rsp)
-	movdqa	1360(%rsp), %xmm0               # 16-byte Reload
+	movdqa	1504(%rsp), %xmm0               # 16-byte Reload
 	pxor	(%rsp), %xmm0
-	movdqa	1376(%rsp), %xmm1               # 16-byte Reload
+	movdqa	1520(%rsp), %xmm1               # 16-byte Reload
 	pxor	16(%rsp), %xmm1
 	por	%xmm0, %xmm1
 	pxor	%xmm0, %xmm0
@@ -13748,9 +16199,9 @@ ED25519_verify:                         # @ED25519_verify
 	xorl	%ebp, %ebp
 	cmpl	$65535, %eax                    # imm = 0xFFFF
 	sete	%bpl
-.LBB108_274:
+.LBB103_170:
 	movl	%ebp, %eax
-	addq	$3128, %rsp                     # imm = 0xC38
+	addq	$3048, %rsp                     # imm = 0xBE8
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -13758,38 +16209,8 @@ ED25519_verify:                         # @ED25519_verify
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB108_277:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB108_276:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.LBB108_275:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_neg(%rip), %rcx
-	movl	$292, %edx                      # imm = 0x124
-	callq	__assert_fail@PLT
-.LBB108_279:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.LBB108_278:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end108:
-	.size	ED25519_verify, .Lfunc_end108-ED25519_verify
+.Lfunc_end103:
+	.size	ED25519_verify, .Lfunc_end103-ED25519_verify
                                         # -- End function
 	.globl	ED25519_keypair_from_seed       # -- Begin function ED25519_keypair_from_seed
 	.p2align	4, 0x90
@@ -13823,6 +16244,7 @@ ED25519_keypair_from_seed:              # @ED25519_keypair_from_seed
 	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
 	movq	%rax, 56(%rsp)
 	movl	$64, 212(%rsp)
+	leaq	80(%rsp), %rsi
 	movq	$0, 72(%rsp)
 	movq	$256, 64(%rsp)                  # imm = 0x100
 	movups	(%rdx), %xmm0
@@ -13830,17 +16252,45 @@ ED25519_keypair_from_seed:              # @ED25519_keypair_from_seed
 	movaps	%xmm0, 80(%rsp)
 	movaps	%xmm1, 96(%rsp)
 	movl	$32, 208(%rsp)
-	leaq	272(%rsp), %r12
-	movq	%rsp, %r13
-	movl	$64, %esi
-	movq	%r12, %rdi
-	movq	%r13, %rdx
-	callq	sha512_final_impl
+	movb	$-128, 112(%rsp)
 	xorps	%xmm0, %xmm0
-	movaps	%xmm0, (%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 48(%rsp)
+	movups	%xmm0, 113(%rsp)
+	movups	%xmm0, 129(%rsp)
+	movups	%xmm0, 145(%rsp)
+	movups	%xmm0, 161(%rsp)
+	movups	%xmm0, 177(%rsp)
+	movq	$0, 192(%rsp)
+	movabsq	$281474976710656, %rax          # imm = 0x1000000000000
+	movq	%rax, 200(%rsp)
+	movq	%rsp, %r12
+	movl	$1, %edx
+	movq	%r12, %rdi
+	callq	sha512_block_data_order
+	movq	(%rsp), %rax
+	movq	8(%rsp), %rcx
+	bswapq	%rax
+	movq	%rax, 224(%rsp)
+	bswapq	%rcx
+	movq	%rcx, 232(%rsp)
+	movq	16(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 240(%rsp)
+	movq	24(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 248(%rsp)
+	movq	32(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rdx, 256(%rsp)
+	movq	40(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rdx, 264(%rsp)
+	movq	48(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rdx, 272(%rsp)
+	movq	56(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rdx, 280(%rsp)
+	xorps	%xmm0, %xmm0
 	movaps	%xmm0, 64(%rsp)
 	movaps	%xmm0, 80(%rsp)
 	movaps	%xmm0, 96(%rsp)
@@ -13850,40 +16300,45 @@ ED25519_keypair_from_seed:              # @ED25519_keypair_from_seed
 	movaps	%xmm0, 160(%rsp)
 	movaps	%xmm0, 176(%rsp)
 	movaps	%xmm0, 192(%rsp)
+	movaps	%xmm0, (%rsp)
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm0, 32(%rsp)
+	movaps	%xmm0, 48(%rsp)
 	movq	$0, 208(%rsp)
 	#APP
 	#NO_APP
-	andb	$-8, 272(%rsp)
-	movzbl	303(%rsp), %eax
-	andb	$63, %al
-	orb	$64, %al
-	movb	%al, 303(%rsp)
-	movq	%rsp, %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	callq	x25519_ge_scalarmult_base
-	movq	112(%rsp), %rax
-	movq	%rax, 256(%rsp)
-	movups	80(%rsp), %xmm0
-	movups	96(%rsp), %xmm1
-	movaps	%xmm1, 240(%rsp)
-	movaps	%xmm0, 224(%rsp)
-	leaq	416(%rsp), %r12
+	andb	$-8, %al
+	movb	%al, 224(%rsp)
+	shrq	$56, %rcx
+	andb	$63, %cl
+	orb	$64, %cl
+	movb	%cl, 255(%rsp)
+	movq	%rsp, %r12
 	leaq	224(%rsp), %rsi
 	movq	%r12, %rdi
+	callq	x25519_ge_scalarmult_base
+	movq	112(%rsp), %rax
+	movq	%rax, 320(%rsp)
+	movups	80(%rsp), %xmm0
+	movups	96(%rsp), %xmm1
+	movaps	%xmm1, 304(%rsp)
+	movaps	%xmm0, 288(%rsp)
+	leaq	416(%rsp), %r13
+	leaq	288(%rsp), %rsi
+	movq	%r13, %rdi
 	callq	fe_loose_invert
-	leaq	224(%rsp), %rbp
+	leaq	288(%rsp), %rbp
 	movq	%rbp, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
+	movq	%r12, %rsi
+	movq	%r13, %rdx
 	callq	fe_mul_impl
 	leaq	40(%rsp), %rsi
-	leaq	376(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rdx
+	leaq	376(%rsp), %r12
+	movq	%r12, %rdi
+	movq	%r13, %rdx
 	callq	fe_mul_impl
 	movq	%r14, %rdi
-	movq	%r13, %rsi
+	movq	%r12, %rsi
 	callq	fe_tobytes
 	leaq	336(%rsp), %rdi
 	movq	%rbp, %rsi
@@ -13907,10 +16362,16 @@ ED25519_keypair_from_seed:              # @ED25519_keypair_from_seed
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end109:
-	.size	ED25519_keypair_from_seed, .Lfunc_end109-ED25519_keypair_from_seed
+.Lfunc_end104:
+	.size	ED25519_keypair_from_seed, .Lfunc_end104-ED25519_keypair_from_seed
                                         # -- End function
-	.globl	X25519                          # -- Begin function X25519
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function X25519
+.LCPI105_0:
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.text
+	.globl	X25519
 	.p2align	4, 0x90
 	.type	X25519,@function
 X25519:                                 # @X25519
@@ -13921,574 +16382,1050 @@ X25519:                                 # @X25519
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$696, %rsp                      # imm = 0x2B8
-	movq	%rdi, 384(%rsp)                 # 8-byte Spill
-	movups	(%rsi), %xmm0
-	movups	16(%rsi), %xmm1
-	movaps	%xmm0, 464(%rsp)
-	andb	$-8, 464(%rsp)
-	movaps	%xmm1, 480(%rsp)
-	movzbl	495(%rsp), %eax
+	subq	$776, %rsp                      # imm = 0x308
+	movq	%rdi, 512(%rsp)                 # 8-byte Spill
+	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
+	movdqu	(%rsi), %xmm0
+	movdqu	16(%rsi), %xmm1
+	movdqa	%xmm0, 544(%rsp)
+	movdqa	%xmm1, 560(%rsp)
+	andb	$-8, 544(%rsp)
+	movzbl	575(%rsp), %eax
 	andb	$63, %al
 	orb	$64, %al
-	movb	%al, 495(%rsp)
-	movups	(%rdx), %xmm0
-	movups	16(%rdx), %xmm1
-	movaps	%xmm1, 432(%rsp)
-	movaps	%xmm0, 416(%rsp)
-	andb	$127, 447(%rsp)
-	leaq	656(%rsp), %rdi
-	leaq	416(%rsp), %rsi
-	callq	fe_frombytes_strict
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 136(%rsp)
-	movups	%xmm0, 152(%rsp)
-	movq	$1, 128(%rsp)
-	movaps	%xmm0, (%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movq	$0, 32(%rsp)
-	movups	656(%rsp), %xmm1
-	movups	672(%rsp), %xmm2
-	movaps	%xmm1, 192(%rsp)
-	movaps	%xmm2, 208(%rsp)
-	movq	688(%rsp), %rax
-	movq	%rax, 224(%rsp)
-	movups	%xmm0, 88(%rsp)
-	movups	%xmm0, 104(%rsp)
-	movq	$1, 80(%rsp)
-	movl	$254, %ecx
-	xorl	%r12d, %r12d
-	.p2align	4, 0x90
-.LBB110_1:                              # =>This Inner Loop Header: Depth=1
-                                        # kill: def $r12d killed $r12d killed $r12 def $r12
-	movl	%ecx, %eax
-	shrq	$3, %rax
-	movzbl	464(%rsp,%rax), %eax
-	movl	%ecx, 188(%rsp)                 # 4-byte Spill
-	andl	$7, %ecx
+	movb	%al, 575(%rsp)
+	movl	(%rdx), %r9d
+	movl	16(%rdx), %eax
+	movzbl	4(%rdx), %r10d
+	movzbl	5(%rdx), %ebx
+	movzbl	6(%rdx), %ecx
+	movzbl	7(%rdx), %esi
+	movzbl	8(%rdx), %edi
+	movzbl	9(%rdx), %r8d
+	movzbl	10(%rdx), %r14d
+	movzbl	27(%rdx), %r15d
+	movl	28(%rdx), %r11d
+	andl	$2147483647, %r11d              # imm = 0x7FFFFFFF
+	shlq	$20, %r11
+	shlq	$12, %r15
+	orq	%r11, %r15
+	movzbl	26(%rdx), %r11d
+	shlq	$4, %r11
+	orq	%r15, %r11
+	shlq	$40, %rbx
+	movl	%ecx, %r15d
+	andl	$7, %r15d
+	shlq	$48, %r15
+	orq	%rbx, %r15
+	movzbl	11(%rdx), %r12d
+	orq	%r9, %r15
+	movzbl	12(%rdx), %r9d
+	shlq	$37, %r12
+	shlq	$32, %r10
+	orq	%r10, %r15
+	movl	%r9d, %ebx
+	andl	$63, %ebx
+	shlq	$45, %rbx
+	orq	%r12, %rbx
+	movzbl	13(%rdx), %r10d
+	shlq	$29, %r14
+	orq	%r14, %rbx
+	movzbl	14(%rdx), %r14d
+	shlq	$21, %r8
+	orq	%r8, %rbx
+	movzbl	15(%rdx), %r8d
+	shlq	$13, %rdi
+	orq	%rdi, %rbx
+	movzbl	20(%rdx), %edi
+	shlq	$5, %rsi
+	orq	%rsi, %rbx
+	movq	%rax, %rsi
+	shlq	$26, %rsi
+	shrq	$3, %rcx
+	orq	%rcx, %rbx
+	leaq	-67108863(%r13), %rcx
+	andq	%rsi, %rcx
+	movzbl	21(%rdx), %esi
+	movl	22(%rdx), %ebp
+	shlq	$18, %r8
+	orq	%r8, %rcx
+	movq	%rbp, %rdx
+	shlq	$23, %rdx
+	shlq	$15, %rsi
+	shlq	$7, %rdi
+	shlq	$10, %r14
+	shrq	$6, %r9
+	orq	%r14, %rcx
+	leaq	(%rcx,%r10,4), %r12
+	orq	%r9, %r12
+	shrq	$25, %rax
+	leaq	-8388607(%r13), %r14
+	andq	%rdx, %r14
+	orq	%rsi, %r14
+	orq	%rdi, %r14
+	orq	%rax, %r14
+	shrq	$28, %rbp
+	orq	%r11, %rbp
+	movq	%r15, 696(%rsp)
+	movq	%rbx, 704(%rsp)
+	movq	%r12, 712(%rsp)
+	movq	%r14, 720(%rsp)
+	movq	%rbp, 728(%rsp)
+	pxor	%xmm0, %xmm0
+	movdqu	%xmm0, 304(%rsp)
+	movdqu	%xmm0, 320(%rsp)
+	movq	$1, 296(%rsp)
+	movdqa	%xmm0, 192(%rsp)
+	movdqa	%xmm0, 208(%rsp)
+	movq	$0, 224(%rsp)
+	movdqu	%xmm0, 264(%rsp)
+	movdqu	%xmm0, 280(%rsp)
+	movq	$1, 256(%rsp)
+	movl	$254, %eax
 	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB105_1:                              # =>This Inner Loop Header: Depth=1
+	movq	%rbp, 144(%rsp)                 # 8-byte Spill
+	movl	%eax, 252(%rsp)                 # 4-byte Spill
+                                        # kill: def $edx killed $edx killed $rdx def $rdx
+	movl	%eax, %eax
+	shrq	$3, %rax
+	movzbl	544(%rsp,%rax), %eax
+	movl	252(%rsp), %ecx                 # 4-byte Reload
+	andl	$7, %ecx
 	btl	%ecx, %eax
-	setb	%dl
-	movq	%rdx, 392(%rsp)                 # 8-byte Spill
-	xorl	%edx, %r12d
-	negq	%r12
-	movq	128(%rsp), %rdi
-	movq	136(%rsp), %rsi
+	movl	$0, %eax
+	setb	%al
+	movq	%rax, 536(%rsp)                 # 8-byte Spill
+	xorl	%eax, %edx
+	movq	296(%rsp), %rcx
+	movq	304(%rsp), %rsi
+	negq	%rdx
+	movq	%rcx, %rax
+	xorq	%r15, %rax
+	andq	%rdx, %rax
+	xorq	%rax, %rcx
+	movq	%rcx, %r10
+	movq	%rcx, 168(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rcx
+	xorq	%rbx, %rcx
+	andq	%rdx, %rcx
+	xorq	%r15, %rax
+	movq	%rax, %rdi
+	movq	%rax, 160(%rsp)                 # 8-byte Spill
+	xorq	%rcx, %rsi
+	movq	%rsi, %r9
+	movq	%rsi, 176(%rsp)                 # 8-byte Spill
+	movq	192(%rsp), %rsi
+	movq	200(%rsp), %r11
+	xorq	%rbx, %rcx
+	movq	%rcx, %r15
+	movq	%rcx, 184(%rsp)                 # 8-byte Spill
+	movq	256(%rsp), %rax
+	movq	264(%rsp), %rcx
+	movq	%rax, %r8
+	movq	%r10, 296(%rsp)
+	xorq	%rsi, %r8
+	andq	%rdx, %r8
+	xorq	%r8, %rsi
+	movq	%rsi, 32(%rsp)                  # 8-byte Spill
+	movq	%r9, 304(%rsp)
+	xorq	%rax, %r8
+	movq	%rcx, %r9
+	movq	%r11, %rax
+	xorq	%r11, %r9
+	movq	312(%rsp), %rbx
+	andq	%rdx, %r9
+	xorq	%r9, %rax
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	xorq	%rcx, %r9
+	movq	%rbx, %r11
+	xorq	%r12, %r11
+	andq	%rdx, %r11
+	movq	%rsi, 192(%rsp)
+	xorq	%r11, %rbx
+	movq	%r8, 256(%rsp)
+	movq	%rax, 200(%rsp)
+	movq	%r9, 264(%rsp)
+	xorq	%r12, %r11
+	movq	208(%rsp), %rcx
+	movq	272(%rsp), %rax
+	movq	%rax, %r10
+	xorq	%rcx, %r10
+	andq	%rdx, %r10
+	xorq	%r10, %rcx
+	movq	%rcx, %rsi
+	movq	%rcx, 24(%rsp)                  # 8-byte Spill
+	xorq	%rax, %r10
+	movabsq	$4503599627370494, %r13         # imm = 0xFFFFFFFFFFFFE
+	leaq	(%rdi,%r13), %rax
+	addq	$-36, %rax
+	subq	%r8, %rax
+	movq	%rax, 432(%rsp)
+	leaq	(%r15,%r13), %rax
+	subq	%r9, %rax
+	movq	%rax, 440(%rsp)
+	movq	%rbx, 312(%rsp)
+	movq	320(%rsp), %r12
+	movq	%r12, %rax
+	xorq	%r14, %rax
+	andq	%rdx, %rax
+	xorq	%rax, %r12
+	xorq	%r14, %rax
+	leaq	(%r11,%r13), %rcx
+	subq	%r10, %rcx
+	movq	%rcx, 448(%rsp)
+	movq	%rsi, 208(%rsp)
+	movq	%r10, 272(%rsp)
+	movq	216(%rsp), %rdi
+	movq	280(%rsp), %rcx
+	movq	%rcx, %rsi
+	xorq	%rdi, %rsi
+	andq	%rdx, %rsi
+	xorq	%rsi, %rdi
+	movq	%rdi, 40(%rsp)                  # 8-byte Spill
+	xorq	%rcx, %rsi
+	movq	%r12, 320(%rsp)
+	movq	328(%rsp), %rcx
+	movq	%rcx, %r14
+	xorq	%rbp, %r14
+	andq	%rdx, %r14
+	movq	%rdi, 216(%rsp)
+	movq	%rsi, 280(%rsp)
+	movq	224(%rsp), %rdi
+	movq	%rdi, 8(%rsp)                   # 8-byte Spill
+	movq	288(%rsp), %r15
+	movq	%r15, 152(%rsp)                 # 8-byte Spill
+	xorq	%rdi, %r15
+	andq	%rdx, %r15
+	leaq	(%rax,%r13), %rdx
+	subq	%rsi, %rdx
+	movq	%rdx, 456(%rsp)
+	movq	%r13, %rdx
+	movq	168(%rsp), %rdi                 # 8-byte Reload
+	leaq	(%rdi,%r13), %rbp
+	addq	$-36, %rbp
+	movq	32(%rsp), %r13                  # 8-byte Reload
+	subq	%r13, %rbp
+	movq	%rbp, 56(%rsp)                  # 8-byte Spill
+	addq	%rdi, %r13
+	movq	%r13, 32(%rsp)                  # 8-byte Spill
+	xorq	%r14, %rcx
+	xorq	144(%rsp), %r14                 # 8-byte Folded Reload
+	movq	176(%rsp), %rdi                 # 8-byte Reload
+	leaq	(%rdi,%rdx), %rbp
+	movq	16(%rsp), %r13                  # 8-byte Reload
+	subq	%r13, %rbp
+	movq	%rbp, 48(%rsp)                  # 8-byte Spill
+	addq	%rdi, %r13
+	movq	%r13, 16(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rdx), %r13
+	movq	24(%rsp), %rdi                  # 8-byte Reload
+	subq	%rdi, %r13
+	addq	%rbx, %rdi
+	movq	%rdi, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r12,%rdx), %rbx
+	movq	40(%rsp), %rbp                  # 8-byte Reload
+	subq	%rbp, %rbx
+	addq	%r12, %rbp
+	movq	%rbp, 40(%rsp)                  # 8-byte Spill
+	addq	160(%rsp), %r8                  # 8-byte Folded Reload
+	movq	8(%rsp), %r12                   # 8-byte Reload
+	xorq	%r15, %r12
+	xorq	152(%rsp), %r15                 # 8-byte Folded Reload
+	addq	184(%rsp), %r9                  # 8-byte Folded Reload
+	addq	%r11, %r10
+	addq	%rax, %rsi
+	movq	%rcx, 328(%rsp)
+	movq	%r12, 224(%rsp)
+	leaq	(%rcx,%rdx), %rbp
+	subq	%r12, %rbp
+	addq	%rcx, %r12
+	movq	%r12, 8(%rsp)                   # 8-byte Spill
+	movq	%r15, 288(%rsp)
+	leaq	(%r14,%rdx), %rax
+	subq	%r15, %rax
+	addq	%r14, %r15
+	movq	%r8, 472(%rsp)
+	movq	%r9, 480(%rsp)
+	movq	%r10, 488(%rsp)
+	movq	%rax, 464(%rsp)
+	movq	%rsi, 496(%rsp)
+	movq	%r15, 504(%rsp)
+	movq	56(%rsp), %r14                  # 8-byte Reload
+	movq	%r14, 392(%rsp)
+	movq	48(%rsp), %r15                  # 8-byte Reload
+	movq	%r15, 400(%rsp)
+	movq	%r13, 408(%rsp)
+	movq	%rbx, 416(%rsp)
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 576(%rsp)
+	movq	%rbp, 424(%rsp)
+	movq	16(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 584(%rsp)
+	movq	%rdi, 592(%rsp)
+	movq	40(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 600(%rsp)
+	movq	%r12, 608(%rsp)
+	leaq	256(%rsp), %rdi
+	leaq	432(%rsp), %rsi
+	leaq	576(%rsp), %rdx
+	callq	fe_mul_impl
+	leaq	192(%rsp), %rdi
+	leaq	472(%rsp), %rsi
+	leaq	392(%rsp), %rdx
+	callq	fe_mul_impl
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rax
+	addq	%rbp, %rax
+	imulq	$38, %rbp, %rsi
+	leaq	(%rbx,%rbx,8), %rcx
+	leaq	(%rbx,%rcx,2), %rdi
+	mulq	%rbp
+	movq	%rdx, 176(%rsp)                 # 8-byte Spill
+	movq	%rax, 168(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rbx
+	movq	%rax, 184(%rsp)                 # 8-byte Spill
+	movq	%rdx, 160(%rsp)                 # 8-byte Spill
+	imulq	$38, %rbx, %r8
+	leaq	(%rbx,%rbx), %rcx
+	movq	%rdi, %rax
+	mulq	%rbx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r13
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %r9
+	addq	%r13, %r9
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%r15
+	movq	%rdx, %r13
+	movq	%rax, %r10
+	movq	%rcx, %rax
+	mulq	%r15
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	addq	%rbp, %rbp
+	movq	%r9, %rax
+	mulq	%r15
+	movq	%rdx, 152(%rsp)                 # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r15
+	movq	%r15, %rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	movq	%r14, %rbp
+	mulq	%r14
+	movq	%rax, %rsi
+	movq	%rdx, %r11
+	leaq	(%r15,%r15), %rbx
+	movq	%rcx, %rax
+	mulq	%r14
+	movq	%rdx, %r15
+	movq	%rax, %r12
+	movq	%r9, %rax
+	mulq	%r14
+	movq	%rdx, %rcx
+	movq	%rax, %r9
+	movq	%rbx, %rax
+	mulq	%r14
+	movq	%rdx, %rbx
+	movq	%rax, %r14
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	64(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	72(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	%r10, %rax
+	adcq	%r13, %rdx
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r10         # imm = 0x7FFFFFFFFFFFF
+	andq	%r10, %rax
+	addq	80(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	88(%rsp), %rdi                  # 8-byte Folded Reload
+	addq	%rsi, %r8
+	adcq	%r11, %rdi
+	addq	120(%rsp), %r14                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	112(%rsp), %r14                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	%rdx, %r14
+	adcq	$0, %rbx
+	shldq	$13, %r14, %rbx
+	andq	%r10, %r14
+	addq	96(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	104(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	184(%rsp), %r9                  # 8-byte Folded Reload
+	adcq	160(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %r9
+	adcq	$0, %rcx
+	shldq	$13, %r9, %rcx
+	andq	%r10, %r9
+	addq	144(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	152(%rsp), %r15                 # 8-byte Folded Reload
+	addq	168(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	176(%rsp), %r15                 # 8-byte Folded Reload
+	addq	%rcx, %r12
+	adcq	$0, %r15
+	shldq	$13, %r12, %r15
+	andq	%r10, %r12
+	movq	%r12, 160(%rsp)                 # 8-byte Spill
+	addq	%r8, %r15
+	adcq	$0, %rdi
+	shldq	$13, %r15, %rdi
+	andq	%r10, %r15
+	movq	%r15, 176(%rsp)                 # 8-byte Spill
+	leaq	(%rdi,%rdi,8), %rcx
+	leaq	(%rdi,%rcx,2), %rcx
+	addq	%rax, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	addq	%r14, %rax
+	andq	%r10, %rcx
+	movq	%rcx, 184(%rsp)                 # 8-byte Spill
+	movq	%rax, %rcx
+	movq	%rax, %r13
+	shrq	$51, %rcx
+	addq	%r9, %rcx
+	movq	%rcx, 168(%rsp)                 # 8-byte Spill
+	movq	8(%rsp), %r14                   # 8-byte Reload
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %rax
+	imulq	$38, %r14, %rcx
+	movq	40(%rsp), %r9                   # 8-byte Reload
+	leaq	(%r9,%r9,8), %rdx
+	leaq	(%r9,%rdx,2), %rdi
+	mulq	%r14
+	movq	%rdx, 152(%rsp)                 # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r9
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	imulq	$38, %r9, %r8
+	leaq	(%r9,%r9), %rsi
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	movq	24(%rsp), %rdi                  # 8-byte Reload
+	mulq	%rdi
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%rdi
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r12
+	leaq	(%rdi,%rdi), %r9
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	movq	16(%rsp), %rcx                  # 8-byte Reload
+	mulq	%rcx
+	movq	%rdx, 240(%rsp)                 # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	addq	%r14, %r14
+	movq	%r9, %rax
+	mulq	%rcx
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%rcx
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	movq	32(%rsp), %rbp                  # 8-byte Reload
+	mulq	%rbp
+	movq	%rax, %r14
+	movq	%rdx, %r11
+	leaq	(%rcx,%rcx), %r10
+	movq	%rsi, %rax
+	mulq	%rbp
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%rbp
+	movq	%rdx, %rsi
+	movq	%rax, %r9
+	movq	%r10, %rax
+	mulq	%rbp
+	movq	%rax, %r15
+	movq	%rdx, %r10
+	movabsq	$2251799813685247, %rcx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rcx, %r13
+	movq	%r13, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	%rdx, %r12
+	addq	%rbx, %rax
+	adcq	240(%rsp), %r12                 # 8-byte Folded Reload
+	shldq	$13, %rax, %r12
+	andq	%rcx, %rax
+	addq	56(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	addq	%r14, %r8
+	adcq	%r11, %rdi
+	addq	96(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	112(%rsp), %r10                 # 8-byte Folded Reload
+	addq	88(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	%r12, %r15
+	adcq	$0, %r10
+	shldq	$13, %r15, %r10
+	andq	%rcx, %r15
+	addq	72(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	80(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	128(%rsp), %r9                  # 8-byte Folded Reload
+	adcq	136(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	%r10, %r9
+	adcq	$0, %rsi
+	shldq	$13, %r9, %rsi
+	andq	%rcx, %r9
+	movq	%rcx, %r10
+	movq	16(%rsp), %rcx                  # 8-byte Reload
+	addq	120(%rsp), %rcx                 # 8-byte Folded Reload
+	movq	8(%rsp), %rdx                   # 8-byte Reload
+	adcq	24(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	144(%rsp), %rcx                 # 8-byte Folded Reload
+	adcq	152(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	%rsi, %rcx
+	adcq	$0, %rdx
+	shldq	$13, %rcx, %rdx
+	andq	%r10, %rcx
+	movq	%rcx, %r11
+	movq	%rcx, 16(%rsp)                  # 8-byte Spill
+	addq	%r8, %rdx
+	adcq	$0, %rdi
+	shldq	$13, %rdx, %rdi
+	movq	%rdx, %r8
+	leaq	(%rdi,%rdi,8), %rcx
+	leaq	(%rdi,%rcx,2), %rbx
+	addq	%rax, %rbx
+	movq	%rbx, %r10
+	shrq	$51, %r10
+	addq	%r15, %r10
+	movq	%r10, %rcx
+	shrq	$51, %rcx
+	addq	%r9, %rcx
+	movq	%rcx, %r9
+	movq	%rcx, 24(%rsp)                  # 8-byte Spill
+	movq	256(%rsp), %rax
+	movq	264(%rsp), %rbp
 	movq	192(%rsp), %rcx
 	movq	200(%rsp), %rdx
-	movq	%rcx, %rax
-	xorq	%rdi, %rax
-	andq	%r12, %rax
-	xorq	%rax, %rdi
-	movq	%rdi, 56(%rsp)                  # 8-byte Spill
-	movq	%rdi, 128(%rsp)
-	xorq	%rcx, %rax
-	movq	%rax, 192(%rsp)
-	movq	%rdx, %rcx
-	xorq	%rsi, %rcx
-	andq	%r12, %rcx
-	xorq	%rcx, %rsi
-	movq	%rsi, 64(%rsp)                  # 8-byte Spill
-	movq	%rsi, 136(%rsp)
-	xorq	%rdx, %rcx
-	movq	%rcx, 200(%rsp)
-	movq	144(%rsp), %rsi
-	movq	208(%rsp), %rdx
-	movq	%rdx, %rdi
-	xorq	%rsi, %rdi
-	andq	%r12, %rdi
-	xorq	%rdi, %rsi
-	movq	%rsi, 48(%rsp)                  # 8-byte Spill
-	movq	%rsi, 144(%rsp)
-	xorq	%rdx, %rdi
-	movq	%rdi, 208(%rsp)
-	movq	152(%rsp), %r14
-	movq	216(%rsp), %rdx
-	movq	%rdx, %r8
-	xorq	%r14, %r8
-	andq	%r12, %r8
-	xorq	%r8, %r14
-	movq	%r14, 152(%rsp)
-	xorq	%rdx, %r8
-	movq	%r8, 216(%rsp)
-	movq	160(%rsp), %rsi
-	movq	224(%rsp), %rdx
-	movq	%rdx, %r10
-	xorq	%rsi, %r10
-	andq	%r12, %r10
-	xorq	%r10, %rsi
-	movq	%rsi, 72(%rsp)                  # 8-byte Spill
-	xorq	%rdx, %r10
-	movq	(%rsp), %r9
-	movq	80(%rsp), %rdx
-	movq	%rdx, %rbx
-	xorq	%r9, %rbx
-	andq	%r12, %rbx
-	xorq	%rbx, %r9
-	movq	%r9, 176(%rsp)                  # 8-byte Spill
-	movq	%r9, (%rsp)
-	xorq	%rdx, %rbx
-	movq	%rbx, 80(%rsp)
-	movq	8(%rsp), %r9
-	movq	88(%rsp), %rdx
-	movq	%rdx, %r15
-	xorq	%r9, %r15
-	andq	%r12, %r15
-	xorq	%r15, %r9
-	xorq	%rdx, %r15
-	movq	%r9, 256(%rsp)                  # 8-byte Spill
-	movq	%r9, 8(%rsp)
-	movq	%r15, 88(%rsp)
-	movq	16(%rsp), %rsi
-	movq	96(%rsp), %rdx
-	movq	%rdx, %r13
-	xorq	%rsi, %r13
-	andq	%r12, %r13
-	xorq	%r13, %rsi
-	xorq	%rdx, %r13
-	movq	%rsi, 248(%rsp)                 # 8-byte Spill
-	movq	%rsi, 16(%rsp)
-	movq	%r13, 96(%rsp)
-	movq	24(%rsp), %rsi
-	movq	104(%rsp), %r9
-	movq	%r9, %rdx
-	xorq	%rsi, %rdx
-	andq	%r12, %rdx
-	xorq	%rdx, %rsi
-	xorq	%r9, %rdx
-	movq	%rsi, 240(%rsp)                 # 8-byte Spill
-	movq	%rsi, 24(%rsp)
-	movq	%rdx, 104(%rsp)
-	movq	32(%rsp), %r11
-	movq	112(%rsp), %rbp
-	movq	%rbp, %r9
-	xorq	%r11, %r9
-	andq	%r12, %r9
-	xorq	%r9, %r11
-	xorq	%rbp, %r9
-	movq	72(%rsp), %rsi                  # 8-byte Reload
-	movq	%rsi, 160(%rsp)
-	movq	%r10, 224(%rsp)
-	movq	%r11, 32(%rsp)
-	movq	%r9, 112(%rsp)
-	movabsq	$2476979795053773, %r12         # imm = 0x8CCCCCCCCCCCD
-	cmpq	%r12, %rax
-	jae	.LBB110_46
-# %bb.2:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %rcx
-	jae	.LBB110_46
-# %bb.3:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %rdi
-	jae	.LBB110_46
-# %bb.4:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r8
-	jae	.LBB110_46
-# %bb.5:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r10
-	jae	.LBB110_46
-# %bb.6:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %rbx
-	movabsq	$4503599627370494, %rbp         # imm = 0xFFFFFFFFFFFFE
-	jae	.LBB110_43
-# %bb.7:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r15
-	jae	.LBB110_43
-# %bb.8:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r13
-	jae	.LBB110_43
-# %bb.9:                                #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %rdx
-	jae	.LBB110_43
-# %bb.10:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r9
-	jae	.LBB110_43
-# %bb.11:                               #   in Loop: Header=BB110_1 Depth=1
-	leaq	(%rax,%rbp), %r12
-	subq	%rbx, %r12
-	addq	$-36, %r12
-	movq	%r12, 304(%rsp)
-	leaq	(%rcx,%rbp), %r12
-	subq	%r15, %r12
-	movq	%r12, 312(%rsp)
-	leaq	(%rdi,%rbp), %r12
-	subq	%r13, %r12
-	movq	%r12, 320(%rsp)
-	leaq	(%r8,%rbp), %r12
-	subq	%rdx, %r12
-	movq	%r12, 328(%rsp)
-	leaq	(%r10,%rbp), %r12
-	subq	%r9, %r12
-	movq	%r12, 336(%rsp)
-	movabsq	$2476979795053773, %r12         # imm = 0x8CCCCCCCCCCCD
-	cmpq	%r12, 56(%rsp)                  # 8-byte Folded Reload
-	movq	48(%rsp), %rsi                  # 8-byte Reload
-	jae	.LBB110_46
-# %bb.12:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, 64(%rsp)                  # 8-byte Folded Reload
-	jae	.LBB110_46
-# %bb.13:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %rsi
-	jae	.LBB110_46
-# %bb.14:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r14
-	jae	.LBB110_46
-# %bb.15:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, 72(%rsp)                  # 8-byte Folded Reload
-	jae	.LBB110_46
-# %bb.16:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	%rcx, 400(%rsp)                 # 8-byte Spill
-	movq	%rax, 408(%rsp)                 # 8-byte Spill
-	movq	%r14, 232(%rsp)                 # 8-byte Spill
-	cmpq	%r12, 176(%rsp)                 # 8-byte Folded Reload
-	jae	.LBB110_43
-# %bb.17:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, 256(%rsp)                 # 8-byte Folded Reload
-	jae	.LBB110_43
-# %bb.18:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, 248(%rsp)                 # 8-byte Folded Reload
-	jae	.LBB110_43
-# %bb.19:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, 240(%rsp)                 # 8-byte Folded Reload
-	jae	.LBB110_43
-# %bb.20:                               #   in Loop: Header=BB110_1 Depth=1
-	cmpq	%r12, %r11
-	jae	.LBB110_43
-# %bb.21:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	56(%rsp), %rax                  # 8-byte Reload
-	leaq	(%rax,%rbp), %r12
-	subq	176(%rsp), %r12                 # 8-byte Folded Reload
-	addq	$-36, %r12
-	movq	%r12, 264(%rsp)
-	movq	64(%rsp), %rax                  # 8-byte Reload
-	leaq	(%rax,%rbp), %r12
-	movq	256(%rsp), %r14                 # 8-byte Reload
-	subq	%r14, %r12
-	movq	%r12, 272(%rsp)
-	movq	48(%rsp), %rax                  # 8-byte Reload
-	leaq	(%rax,%rbp), %r12
-	movq	248(%rsp), %rsi                 # 8-byte Reload
-	subq	%rsi, %r12
-	movq	%r12, 280(%rsp)
-	movq	232(%rsp), %rax                 # 8-byte Reload
-	leaq	(%rax,%rbp), %r12
-	movq	%r11, %rax
-	movq	240(%rsp), %r11                 # 8-byte Reload
-	subq	%r11, %r12
-	movq	%r12, 288(%rsp)
-	movq	72(%rsp), %rcx                  # 8-byte Reload
-	leaq	(%rcx,%rbp), %r12
-	subq	%rax, %r12
-	movq	%r12, 296(%rsp)
-	movabsq	$2476979795053773, %r12         # imm = 0x8CCCCCCCCCCCD
-	movq	176(%rsp), %rbp                 # 8-byte Reload
-	addq	56(%rsp), %rbp                  # 8-byte Folded Reload
-	addq	64(%rsp), %r14                  # 8-byte Folded Reload
-	addq	48(%rsp), %rsi                  # 8-byte Folded Reload
-	addq	232(%rsp), %r11                 # 8-byte Folded Reload
-	addq	%rcx, %rax
-	movq	%rbp, 616(%rsp)
-	movq	%r14, 624(%rsp)
-	movq	%rsi, 632(%rsp)
-	movq	%r11, 640(%rsp)
-	movq	%rax, 648(%rsp)
-	addq	408(%rsp), %rbx                 # 8-byte Folded Reload
-	addq	400(%rsp), %r15                 # 8-byte Folded Reload
-	addq	%rdi, %r13
-	addq	%r8, %rdx
-	addq	%r10, %r9
-	movq	%rbx, 344(%rsp)
-	movq	%r15, 352(%rsp)
-	movq	%r13, 360(%rsp)
-	movq	%rdx, 368(%rsp)
-	movq	%r9, 376(%rsp)
-	leaq	80(%rsp), %rdi
-	leaq	304(%rsp), %rsi
-	leaq	616(%rsp), %rbx
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
-	movq	%rsp, %rdi
-	leaq	344(%rsp), %rsi
-	leaq	264(%rsp), %r14
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	536(%rsp), %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tl
-	leaq	496(%rsp), %rdi
-	movq	%rbx, %rsi
-	callq	fe_sq_tl
-	movq	80(%rsp), %rax
-	cmpq	%r12, %rax
-	jae	.LBB110_44
-# %bb.22:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	88(%rsp), %rcx
-	cmpq	%r12, %rcx
-	jae	.LBB110_44
-# %bb.23:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	96(%rsp), %rdx
-	cmpq	%r12, %rdx
-	jae	.LBB110_44
-# %bb.24:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	104(%rsp), %rsi
-	cmpq	%r12, %rsi
-	jae	.LBB110_44
-# %bb.25:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	112(%rsp), %rdi
-	cmpq	%r12, %rdi
-	jae	.LBB110_44
-# %bb.26:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	(%rsp), %r9
-	cmpq	%r12, %r9
-	jae	.LBB110_45
-# %bb.27:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	8(%rsp), %r8
-	cmpq	%r12, %r8
-	jae	.LBB110_45
-# %bb.28:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	16(%rsp), %r10
-	cmpq	%r12, %r10
-	jae	.LBB110_45
-# %bb.29:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	24(%rsp), %r11
-	cmpq	%r12, %r11
-	jae	.LBB110_45
-# %bb.30:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	32(%rsp), %rbx
-	cmpq	%r12, %rbx
-	jae	.LBB110_45
-# %bb.31:                               #   in Loop: Header=BB110_1 Depth=1
-	leaq	(%r9,%rax), %r14
-	movq	%r14, 576(%rsp)
-	leaq	(%r8,%rcx), %r14
-	movq	%r14, 584(%rsp)
-	leaq	(%r10,%rdx), %r14
-	movq	%r14, 592(%rsp)
-	leaq	(%r11,%rsi), %r14
-	movq	%r14, 600(%rsp)
-	leaq	(%rbx,%rdi), %r14
-	movq	%r14, 608(%rsp)
-	movabsq	$4503599627370494, %r14         # imm = 0xFFFFFFFFFFFFE
-	addq	%r14, %rax
-	subq	%r9, %rax
-	addq	%r14, %rcx
-	subq	%r8, %rcx
-	addq	%r14, %rdx
-	subq	%r10, %rdx
-	addq	%r14, %rsi
-	subq	%r11, %rsi
-	addq	%r14, %rdi
-	subq	%rbx, %rdi
+	leaq	(%rcx,%rax), %rsi
+	movq	%rsi, 152(%rsp)                 # 8-byte Spill
+	movabsq	$4503599627370494, %rsi         # imm = 0xFFFFFFFFFFFFE
+	addq	%rsi, %rax
 	addq	$-36, %rax
-	movq	%rax, 344(%rsp)
-	movq	%rcx, 352(%rsp)
-	movq	%rdx, 360(%rsp)
-	movq	%rsi, 368(%rsp)
-	movq	%rdi, 376(%rsp)
-	leaq	128(%rsp), %rdi
-	leaq	496(%rsp), %rsi
-	leaq	536(%rsp), %rdx
-	callq	fe_mul_impl
-	movq	496(%rsp), %r13
-	cmpq	%r12, %r13
-	jae	.LBB110_46
-# %bb.32:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	%r12, %rax
-	movq	504(%rsp), %r15
-	cmpq	%r12, %r15
-	jae	.LBB110_46
-# %bb.33:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	512(%rsp), %r12
-	cmpq	%rax, %r12
-	jae	.LBB110_46
-# %bb.34:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	520(%rsp), %rbx
-	cmpq	%rax, %rbx
-	jae	.LBB110_46
-# %bb.35:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	528(%rsp), %r14
-	cmpq	%rax, %r14
-	jae	.LBB110_46
-# %bb.36:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	536(%rsp), %rcx
-	cmpq	%rax, %rcx
-	jae	.LBB110_43
-# %bb.37:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	544(%rsp), %rdx
-	cmpq	%rax, %rdx
-	jae	.LBB110_43
-# %bb.38:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	552(%rsp), %rsi
-	cmpq	%rax, %rsi
-	jae	.LBB110_43
-# %bb.39:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	560(%rsp), %rdi
-	cmpq	%rax, %rdi
-	jae	.LBB110_43
-# %bb.40:                               #   in Loop: Header=BB110_1 Depth=1
-	movq	568(%rsp), %rbp
-	cmpq	%rax, %rbp
-	jae	.LBB110_43
-# %bb.41:                               #   in Loop: Header=BB110_1 Depth=1
-	movabsq	$4503599627370494, %rax         # imm = 0xFFFFFFFFFFFFE
-	addq	%rax, %r13
-	subq	%rcx, %r13
-	addq	$-36, %r13
-	addq	%rax, %r15
-	subq	%rdx, %r15
-	addq	%rax, %r12
-	subq	%rsi, %r12
-	addq	%rax, %rbx
-	subq	%rdi, %rbx
-	addq	%rax, %r14
-	subq	%rbp, %r14
-	movq	%r13, 264(%rsp)
-	movq	%r15, 272(%rsp)
-	movq	%r12, 280(%rsp)
-	movq	%rbx, 288(%rsp)
-	movq	%r14, 296(%rsp)
-	movq	%rsp, %rax
-	movq	%rdi, 72(%rsp)                  # 8-byte Spill
+	subq	%rcx, %rax
 	movq	%rax, %rdi
-	movq	%rsi, 64(%rsp)                  # 8-byte Spill
-	leaq	344(%rsp), %rsi
-	movq	%rcx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	leaq	(%rdx,%rbp), %rax
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	addq	%rsi, %rbp
+	subq	%rdx, %rbp
+	movq	272(%rsp), %r14
+	movq	208(%rsp), %rax
+	leaq	(%rax,%r14), %rcx
+	movq	%rcx, 136(%rsp)                 # 8-byte Spill
+	addq	%rsi, %r14
+	subq	%rax, %r14
+	movq	280(%rsp), %r12
+	movq	216(%rsp), %rax
+	leaq	(%rax,%r12), %rcx
+	movq	%rcx, 128(%rsp)                 # 8-byte Spill
+	addq	%rsi, %r12
+	subq	%rax, %r12
+	movq	288(%rsp), %r15
+	movq	224(%rsp), %rax
+	leaq	(%rax,%r15), %rcx
+	movq	%rcx, 120(%rsp)                 # 8-byte Spill
+	addq	%rsi, %r15
+	subq	%rax, %r15
+	movq	184(%rsp), %r13                 # 8-byte Reload
+	movq	%r13, 656(%rsp)
+	movq	40(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 664(%rsp)
+	movq	168(%rsp), %rax                 # 8-byte Reload
+	movq	%rax, 672(%rsp)
+	movq	160(%rsp), %rax                 # 8-byte Reload
+	movq	%rax, 680(%rsp)
+	movq	176(%rsp), %rax                 # 8-byte Reload
+	movq	%rax, 688(%rsp)
+	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
+	andq	%rax, %r8
+	movq	%r8, 8(%rsp)                    # 8-byte Spill
+	andq	%rax, %rbx
+	andq	%rax, %r10
+	movq	%r10, 32(%rsp)                  # 8-byte Spill
+	movq	%rbx, 616(%rsp)
+	movq	%r10, 624(%rsp)
+	movq	%r9, 632(%rsp)
+	movq	%r11, 640(%rsp)
+	movq	%r8, 648(%rsp)
+	movq	%rdi, 472(%rsp)
+	movq	%rbp, 480(%rsp)
+	movq	%r14, 488(%rsp)
+	movq	%r12, 496(%rsp)
+	movq	%r15, 504(%rsp)
+	leaq	296(%rsp), %rdi
+	leaq	616(%rsp), %rsi
+	leaq	656(%rsp), %rdx
+	callq	fe_mul_impl
+	movabsq	$4503599627370494, %rdx         # imm = 0xFFFFFFFFFFFFE
+	leaq	(%rbx,%rdx), %rax
+	addq	$-36, %rax
+	subq	%r13, %rax
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	%rdx, %rax
+	subq	40(%rsp), %rax                  # 8-byte Folded Reload
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	24(%rsp), %rax                  # 8-byte Reload
+	addq	%rdx, %rax
+	subq	168(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	16(%rsp), %rcx                  # 8-byte Reload
+	addq	%rdx, %rcx
+	subq	160(%rsp), %rcx                 # 8-byte Folded Reload
+	movq	%rcx, 16(%rsp)                  # 8-byte Spill
+	movq	8(%rsp), %r13                   # 8-byte Reload
+	addq	%rdx, %r13
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %rax
+	mulq	%r15
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	leaq	(%r12,%r12,8), %rax
+	leaq	(%r12,%rax,2), %rcx
+	imulq	$38, %r15, %rdi
+	movq	%rdi, %rax
+	mulq	%r12
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	imulq	$38, %r12, %r8
+	leaq	(%r12,%r12), %rsi
+	movq	%rcx, %rax
+	mulq	%r12
 	movq	%rdx, 56(%rsp)                  # 8-byte Spill
-	callq	fe_sq_tl
+	movq	%rax, 240(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 384(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r14
+	movq	%rax, 336(%rsp)                 # 8-byte Spill
+	movq	%rdx, 344(%rsp)                 # 8-byte Spill
+	leaq	(%r14,%r14), %r8
 	movq	%r14, %rax
-	movl	$121666, %edi                   # imm = 0x1DB42
-	mulq	%rdi
-	movq	%rdx, %rsi
-	movq	%rax, %r14
-	movq	%rbx, %rax
-	mulq	%rdi
-	movq	%rdx, %rbx
-	movq	%rax, %r8
-	movq	%r12, %rax
-	mulq	%rdi
-	movq	%rdx, %r12
-	movq	%rax, %r9
+	mulq	%r14
+	movq	%rdx, 360(%rsp)                 # 8-byte Spill
+	movq	%rax, 352(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rbp
+	movq	%rdx, 528(%rsp)                 # 8-byte Spill
+	movq	%rax, 520(%rsp)                 # 8-byte Spill
+	movq	%rsi, %rax
+	mulq	%rbp
+	movq	%rax, %r12
+	movq	%rdx, %r9
+	addq	%r15, %r15
+	movq	%r8, %rax
+	mulq	%rbp
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rdx, 376(%rsp)                 # 8-byte Spill
+	movq	%rax, 368(%rsp)                 # 8-byte Spill
 	movq	%r15, %rax
-	mulq	%rdi
-	movq	%rdx, %rcx
-	movq	%rax, %r10
-	movq	%r13, %rax
-	mulq	%rdi
+	movq	64(%rsp), %rcx                  # 8-byte Reload
+	mulq	%rcx
+	movq	%rax, %rdi
+	movq	%rdx, %rbx
+	movq	%rbp, %r11
+	addq	%rbp, %r11
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, %rsi
+	movq	%rax, %r15
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rdx, %r14
+	movq	%rax, %r8
+	movq	%r11, %rax
+	mulq	%rcx
+	movq	%rax, %rbp
+	movq	%rdx, %r11
+	subq	176(%rsp), %r13                 # 8-byte Folded Reload
+	movq	%rcx, %rax
+	mulq	%rcx
+	addq	336(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	344(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	520(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	528(%rsp), %rdx                 # 8-byte Folded Reload
 	shldq	$13, %rax, %rdx
-	movabsq	$2251799813685247, %rdi         # imm = 0x7FFFFFFFFFFFF
-	leaq	-1(%rdi), %r11
-	andq	%rax, %r11
-	addq	%r10, %rdx
-	adcq	$0, %rcx
-	shldq	$13, %rdx, %rcx
-	andq	%rdi, %rdx
-	addq	%r9, %rcx
-	adcq	$0, %r12
-	shldq	$13, %rcx, %r12
-	andq	%rdi, %rcx
-	addq	%r8, %r12
-	adcq	$0, %rbx
-	shldq	$13, %r12, %rbx
-	andq	%rdi, %r12
-	addq	%r14, %rbx
+	movabsq	$2251799813685247, %r10         # imm = 0x7FFFFFFFFFFFF
+	andq	%r10, %rax
+	addq	352(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	360(%rsp), %r9                  # 8-byte Folded Reload
+	addq	%rdi, %r12
+	adcq	%rbx, %r9
+	addq	240(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	56(%rsp), %r11                  # 8-byte Folded Reload
+	addq	384(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	48(%rsp), %r11                  # 8-byte Folded Reload
+	addq	%rdx, %rbp
+	adcq	$0, %r11
+	shldq	$13, %rbp, %r11
+	andq	%r10, %rbp
+	addq	368(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	376(%rsp), %r14                 # 8-byte Folded Reload
+	addq	88(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	96(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%r11, %r8
+	adcq	$0, %r14
+	shldq	$13, %r8, %r14
+	andq	%r10, %r8
+	addq	72(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	80(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	104(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	8(%rsp), %rsi                   # 8-byte Folded Reload
+	addq	%r14, %r15
 	adcq	$0, %rsi
-	shldq	$13, %rbx, %rsi
-	andq	%rdi, %rbx
-	leaq	(%rsi,%rsi,8), %rax
-	leaq	(%rsi,%rax,2), %r14
-	addq	%r11, %r14
-	movq	%r14, %r15
-	shrq	$51, %r15
-	addq	%rdx, %r15
-	andq	%rdi, %r14
-	movq	%r15, %r13
-	shrq	$51, %r13
-	addq	%rcx, %r13
-	andq	%rdi, %r15
-	movq	%r14, 80(%rsp)
-	movq	%r15, 88(%rsp)
-	movq	%r13, 96(%rsp)
-	movq	%r12, 104(%rsp)
-	movq	%rbx, 112(%rsp)
-	leaq	192(%rsp), %rdi
-	leaq	576(%rsp), %rsi
-	callq	fe_sq_tl
-	addq	48(%rsp), %r14                  # 8-byte Folded Reload
-	addq	56(%rsp), %r15                  # 8-byte Folded Reload
-	addq	64(%rsp), %r13                  # 8-byte Folded Reload
-	addq	72(%rsp), %r12                  # 8-byte Folded Reload
-	addq	%rbp, %rbx
-	movq	%r14, 304(%rsp)
-	movq	%r15, 312(%rsp)
-	movq	%r13, 320(%rsp)
-	movq	%r12, 328(%rsp)
-	movq	%rbx, 336(%rsp)
-	leaq	80(%rsp), %rdi
-	leaq	656(%rsp), %rsi
-	movq	%rsp, %rbx
-	movq	%rbx, %rdx
-	callq	fe_mul_impl
+	shldq	$13, %r15, %rsi
+	addq	%r12, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	movq	%rsi, %xmm0
+	movq	%r15, %xmm1
+	leaq	(%r9,%r9,8), %rcx
+	leaq	(%r9,%rcx,2), %rcx
+	addq	%rax, %rcx
+	movq	%rcx, %rdi
+	shrq	$51, %rdi
+	addq	%rbp, %rdi
+	movq	112(%rsp), %r15                 # 8-byte Reload
+	movq	%r15, 392(%rsp)
+	movq	32(%rsp), %rbp                  # 8-byte Reload
+	movq	%rbp, 400(%rsp)
+	movq	24(%rsp), %r11                  # 8-byte Reload
+	movq	%r11, 408(%rsp)
+	movq	16(%rsp), %r10                  # 8-byte Reload
+	movq	%r10, 416(%rsp)
+	movq	%r13, 424(%rsp)
+	movq	%rdi, %rsi
+	shrq	$51, %rsi
+	movq	%r13, %rax
+	movl	$121666, %r14d                  # imm = 0x1DB42
+	mulq	%r14
+	movq	%rdx, %r9
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%r10, %rax
+	mulq	%r14
+	movq	%rdx, %r13
+	movq	%rax, %r10
+	movq	%r11, %rax
+	mulq	%r14
+	movq	%rax, %r11
+	movq	%rdx, %r12
+	addq	%r8, %rsi
+	movq	%rsi, 104(%rsp)                 # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r14
+	movq	%rdx, %r8
+	movq	%rax, %rbx
+	movq	%r15, %rax
+	mulq	%r14
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r15         # imm = 0x7FFFFFFFFFFFF
+	leaq	-1(%r15), %r14
+	andq	%rax, %r14
+	andq	%r15, %rcx
+	andq	%r15, %rdi
+	movq	%rdi, 112(%rsp)                 # 8-byte Spill
+	addq	%rbx, %rdx
+	adcq	$0, %r8
+	shldq	$13, %rdx, %r8
+	andq	%r15, %rdx
+	addq	%r11, %r8
+	adcq	$0, %r12
+	shldq	$13, %r8, %r12
+	andq	%r15, %r8
+	addq	%r10, %r12
+	adcq	$0, %r13
+	shldq	$13, %r12, %r13
+	andq	%r15, %r12
+	movq	%r12, 16(%rsp)                  # 8-byte Spill
+	addq	8(%rsp), %r13                   # 8-byte Folded Reload
+	adcq	$0, %r9
+	movq	%rcx, 192(%rsp)
+	shldq	$13, %r13, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %rax
+	addq	%r14, %rax
+	movq	%rax, %rsi
+	movq	%rax, %rdi
+	shrq	$51, %rsi
+	addq	%rdx, %rsi
+	movq	%rsi, %rax
+	shrq	$51, %rax
+	addq	%r8, %rax
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%r15, %rbx
+	andq	%r15, %r13
+	movq	%r13, 32(%rsp)                  # 8-byte Spill
+	andq	%r15, %rdi
+	movq	%rdi, 8(%rsp)                   # 8-byte Spill
+	movq	120(%rsp), %r15                 # 8-byte Reload
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %rax
+	mulq	%r15
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	128(%rsp), %rcx                 # 8-byte Reload
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	imulq	$38, %r15, %r9
+	movq	%r9, %rax
+	mulq	%rcx
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	imulq	$38, %rcx, %r10
+	leaq	(%rcx,%rcx), %r8
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	movq	136(%rsp), %rcx                 # 8-byte Reload
+	mulq	%rcx
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 240(%rsp)                 # 8-byte Spill
+	movq	%r10, %rax
+	mulq	%rcx
+	movq	%rax, 352(%rsp)                 # 8-byte Spill
+	movq	%rdx, 360(%rsp)                 # 8-byte Spill
+	leaq	(%rcx,%rcx), %r11
+	movq	%rcx, %rax
+	mulq	%rcx
+	movq	%rdx, 376(%rsp)                 # 8-byte Spill
+	movq	%rax, 368(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	movq	144(%rsp), %rcx                 # 8-byte Reload
+	mulq	%rcx
+	movq	%rdx, 344(%rsp)                 # 8-byte Spill
+	movq	%rax, 336(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rax, %r10
+	movq	%rdx, %r9
+	addq	%r15, %r15
+	movq	%r11, %rax
+	mulq	%rcx
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 128(%rsp)                 # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%rcx
+	movq	%rcx, %r14
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 384(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	movq	152(%rsp), %rcx                 # 8-byte Reload
+	mulq	%rcx
+	movq	%rax, %r15
+	movq	%rdx, %rdi
+	leaq	(%r14,%r14), %r13
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rdx, %rbp
+	movq	%rax, %r14
+	movq	%r11, %rax
+	mulq	%rcx
+	movq	%rdx, %r12
+	movq	%rax, %r11
+	movq	%r13, %rax
+	mulq	%rcx
+	movq	%rax, %r13
+	movq	%rdx, %r8
+	andq	%rbx, %rsi
+	movq	%rcx, %rax
+	mulq	%rcx
+	addq	352(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	360(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	336(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	344(%rsp), %rdx                 # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	andq	%rbx, %rax
+	addq	368(%rsp), %r10                 # 8-byte Folded Reload
+	adcq	376(%rsp), %r9                  # 8-byte Folded Reload
+	movq	112(%rsp), %rcx                 # 8-byte Reload
+	movq	%rcx, 200(%rsp)
+	addq	%r15, %r10
+	adcq	%rdi, %r9
+	movq	104(%rsp), %rcx                 # 8-byte Reload
+	movq	%rcx, 208(%rsp)
+	addq	48(%rsp), %r13                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r8                   # 8-byte Folded Reload
+	addq	240(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	56(%rsp), %r8                   # 8-byte Folded Reload
+	addq	%rdx, %r13
+	adcq	$0, %r8
+	shldq	$13, %r13, %r8
+	andq	%rbx, %r13
+	addq	384(%rsp), %r11                 # 8-byte Folded Reload
+	adcq	120(%rsp), %r12                 # 8-byte Folded Reload
+	addq	72(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%r8, %r11
+	adcq	$0, %r12
+	shldq	$13, %r11, %r12
+	andq	%rbx, %r11
+	addq	128(%rsp), %r14                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	88(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	96(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	%r12, %r14
+	adcq	$0, %rbp
+	shldq	$13, %r14, %rbp
+	andq	%rbx, %r14
 	movq	%rbx, %rdi
-	leaq	264(%rsp), %rsi
-	leaq	304(%rsp), %rdx
+	addq	%r10, %rbp
+	adcq	$0, %r9
+	shldq	$13, %rbp, %r9
+	leaq	(%r9,%r9,8), %rdx
+	leaq	(%r9,%rdx,2), %r15
+	addq	%rax, %r15
+	movq	%r15, %rbx
+	shrq	$51, %rbx
+	addq	%r13, %rbx
+	movq	%rbx, %r12
+	shrq	$51, %r12
+	addq	%r11, %r12
+	movq	8(%rsp), %rax                   # 8-byte Reload
+	movq	%rax, 256(%rsp)
+	addq	184(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, %rdx
+	movq	%rsi, 264(%rsp)
+	addq	40(%rsp), %rsi                  # 8-byte Folded Reload
+	movq	24(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 272(%rsp)
+	addq	168(%rsp), %rax                 # 8-byte Folded Reload
+	movq	%rax, %r8
+	movq	16(%rsp), %rax                  # 8-byte Reload
+	movq	%rax, 280(%rsp)
+	addq	160(%rsp), %rax                 # 8-byte Folded Reload
+	movq	32(%rsp), %rcx                  # 8-byte Reload
+	movq	%rcx, 288(%rsp)
+	addq	176(%rsp), %rcx                 # 8-byte Folded Reload
+	movq	%rdx, 432(%rsp)
+	movq	%rsi, 440(%rsp)
+	movq	%r8, 448(%rsp)
+	movq	%rax, 456(%rsp)
+	movq	%rcx, 464(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI105_0(%rip), %xmm1
+	movdqu	%xmm1, 216(%rsp)
+	andq	%rdi, %rbp
+	andq	%rdi, %r15
+	andq	%rdi, %rbx
+	leaq	256(%rsp), %rdi
+	leaq	696(%rsp), %rsi
+	leaq	192(%rsp), %r13
+	movq	%r13, %rdx
 	callq	fe_mul_impl
-	movl	188(%rsp), %ecx                 # 4-byte Reload
-	addl	$-1, %ecx
-	movq	392(%rsp), %r12                 # 8-byte Reload
-	jb	.LBB110_1
-# %bb.42:
-	negq	%r12
-	movq	%r12, %xmm0
+	movq	%r13, %rdi
+	leaq	392(%rsp), %rsi
+	leaq	432(%rsp), %rdx
+	callq	fe_mul_impl
+	movl	252(%rsp), %eax                 # 4-byte Reload
+	movq	536(%rsp), %rdx                 # 8-byte Reload
+	addl	$-1, %eax
+	jb	.LBB105_1
+# %bb.2:
+	negq	%rdx
+	movq	296(%rsp), %rax
+	movq	304(%rsp), %rcx
+	xorq	%rax, %r15
+	andq	%rdx, %r15
+	xorq	%rax, %r15
+	movq	%r15, 296(%rsp)
+	xorq	%rcx, %rbx
+	andq	%rdx, %rbx
+	xorq	%rcx, %rbx
+	movq	%rbx, 304(%rsp)
+	movq	312(%rsp), %rax
+	xorq	%rax, %r12
+	andq	%rdx, %r12
+	xorq	%rax, %r12
+	movq	%r12, 312(%rsp)
+	movq	320(%rsp), %rax
+	xorq	%rax, %r14
+	andq	%rdx, %r14
+	xorq	%rax, %r14
+	movq	%r14, 320(%rsp)
+	movq	328(%rsp), %rax
+	xorq	%rax, %rbp
+	andq	%rdx, %rbp
+	movq	%rdx, %xmm0
 	pshufd	$68, %xmm0, %xmm0               # xmm0 = xmm0[0,1,0,1]
 	movdqa	%xmm0, %xmm1
-	pandn	128(%rsp), %xmm1
-	movdqa	192(%rsp), %xmm2
+	pandn	192(%rsp), %xmm1
+	xorq	%rax, %rbp
+	movdqa	256(%rsp), %xmm2
 	pand	%xmm0, %xmm2
 	por	%xmm1, %xmm2
-	movdqa	%xmm2, 128(%rsp)
+	movdqa	%xmm2, 192(%rsp)
 	movdqa	%xmm0, %xmm1
-	pandn	144(%rsp), %xmm1
-	movdqa	208(%rsp), %xmm2
-	pand	%xmm0, %xmm2
-	por	%xmm1, %xmm2
-	movdqa	%xmm2, 144(%rsp)
-	movq	160(%rsp), %rax
-	movq	224(%rsp), %rcx
-	xorq	%rax, %rcx
-	andq	%r12, %rcx
-	movdqa	%xmm0, %xmm1
-	pandn	(%rsp), %xmm1
-	xorq	%rax, %rcx
-	movdqa	80(%rsp), %xmm2
-	pand	%xmm0, %xmm2
-	por	%xmm1, %xmm2
-	movdqa	%xmm2, (%rsp)
-	movdqa	%xmm0, %xmm1
-	pandn	16(%rsp), %xmm1
-	movq	%rcx, 160(%rsp)
-	pand	96(%rsp), %xmm0
+	pandn	208(%rsp), %xmm1
+	movq	%rbp, 328(%rsp)
+	pand	272(%rsp), %xmm0
 	por	%xmm1, %xmm0
-	movdqa	%xmm0, 16(%rsp)
-	movq	32(%rsp), %rax
-	movq	112(%rsp), %rcx
+	movdqa	%xmm0, 208(%rsp)
+	movq	224(%rsp), %rax
+	movq	288(%rsp), %rcx
 	xorq	%rax, %rcx
-	andq	%r12, %rcx
+	andq	%rdx, %rcx
 	xorq	%rax, %rcx
-	movq	%rcx, 32(%rsp)
-	movq	%rcx, 448(%rsp)
-	movaps	16(%rsp), %xmm0
-	movaps	%xmm0, 432(%rsp)
-	movaps	(%rsp), %xmm0
-	movaps	%xmm0, 416(%rsp)
-	movq	%rsp, %rbx
-	leaq	416(%rsp), %rsi
+	movq	%rcx, 224(%rsp)
+	movq	%rcx, 768(%rsp)
+	movaps	208(%rsp), %xmm0
+	movaps	%xmm0, 752(%rsp)
+	movaps	192(%rsp), %xmm0
+	movaps	%xmm0, 736(%rsp)
+	leaq	192(%rsp), %rbx
+	leaq	736(%rsp), %rsi
 	movq	%rbx, %rdi
 	callq	fe_loose_invert
-	leaq	128(%rsp), %r14
+	leaq	296(%rsp), %r14
 	movq	%r14, %rdi
 	movq	%r14, %rsi
 	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	movq	384(%rsp), %rbx                 # 8-byte Reload
+	movq	512(%rsp), %rbx                 # 8-byte Reload
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
 	callq	fe_tobytes
@@ -14512,7 +17449,7 @@ X25519:                                 # @X25519
 	xorl	%eax, %eax
 	testl	%ecx, %ecx
 	setne	%al
-	addq	$696, %rsp                      # imm = 0x2B8
+	addq	$776, %rsp                      # imm = 0x308
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -14520,32 +17457,8 @@ X25519:                                 # @X25519
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB110_46:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$203, %edx
-	callq	__assert_fail@PLT
-.LBB110_43:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sub(%rip), %rcx
-	movl	$204, %edx
-	callq	__assert_fail@PLT
-.LBB110_44:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB110_45:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end110:
-	.size	X25519, .Lfunc_end110-X25519
+.Lfunc_end105:
+	.size	X25519, .Lfunc_end105-X25519
                                         # -- End function
 	.globl	X25519_public_from_private      # -- Begin function X25519_public_from_private
 	.p2align	4, 0x90
@@ -14559,8 +17472,7 @@ X25519_public_from_private:             # @X25519_public_from_private
 	pushq	%r12
 	pushq	%rbx
 	subq	$328, %rsp                      # imm = 0x148
-	movq	%rdi, %rbx
-	movabsq	$2476979795053773, %r14         # imm = 0x8CCCCCCCCCCCD
+	movq	%rdi, 8(%rsp)                   # 8-byte Spill
 	movups	(%rsi), %xmm0
 	movups	16(%rsi), %xmm1
 	movaps	%xmm0, 16(%rsp)
@@ -14574,68 +17486,37 @@ X25519_public_from_private:             # @X25519_public_from_private
 	leaq	16(%rsp), %rsi
 	callq	x25519_ge_scalarmult_base
 	movq	208(%rsp), %rax
-	cmpq	%r14, %rax
-	jae	.LBB111_11
-# %bb.1:
-	movq	216(%rsp), %rcx
-	cmpq	%r14, %rcx
-	jae	.LBB111_11
-# %bb.2:
-	movq	224(%rsp), %rdx
-	cmpq	%r14, %rdx
-	jae	.LBB111_11
-# %bb.3:
-	movq	232(%rsp), %rsi
-	cmpq	%r14, %rsi
-	jae	.LBB111_11
-# %bb.4:
-	movq	240(%rsp), %rdi
-	cmpq	%r14, %rdi
-	jae	.LBB111_11
-# %bb.5:
-	movq	%rbx, 8(%rsp)                   # 8-byte Spill
 	movq	168(%rsp), %r9
-	cmpq	%r14, %r9
-	jae	.LBB111_12
-# %bb.6:
-	movq	176(%rsp), %r8
-	cmpq	%r14, %r8
-	jae	.LBB111_12
-# %bb.7:
-	movq	184(%rsp), %r10
-	cmpq	%r14, %r10
-	jae	.LBB111_12
-# %bb.8:
-	movq	192(%rsp), %r11
-	cmpq	%r14, %r11
-	jae	.LBB111_12
-# %bb.9:
-	movq	200(%rsp), %r15
-	cmpq	%r14, %r15
-	jae	.LBB111_12
-# %bb.10:
-	leaq	(%r9,%rax), %r14
-	leaq	(%r8,%rcx), %r12
-	leaq	(%r10,%rdx), %r13
-	leaq	(%r11,%rsi), %rbp
-	leaq	(%r15,%rdi), %rbx
-	movq	%r14, 88(%rsp)
-	movq	%r12, 96(%rsp)
-	movq	%r13, 104(%rsp)
-	movq	%rbp, 112(%rsp)
-	movq	%rbx, 120(%rsp)
-	movabsq	$4503599627370494, %rbx         # imm = 0xFFFFFFFFFFFFE
-	addq	%rbx, %rax
+	movq	176(%rsp), %r10
+	leaq	(%r9,%rax), %rbx
+	movq	216(%rsp), %rcx
+	leaq	(%r10,%rcx), %r11
+	movq	224(%rsp), %rdx
+	movq	184(%rsp), %r14
+	leaq	(%r14,%rdx), %r15
+	movq	232(%rsp), %rsi
+	movq	192(%rsp), %r12
+	leaq	(%r12,%rsi), %r13
+	movq	240(%rsp), %rdi
+	movq	200(%rsp), %rbp
+	leaq	(%rbp,%rdi), %r8
+	movq	%rbx, 88(%rsp)
+	movq	%r11, 96(%rsp)
+	movq	%r15, 104(%rsp)
+	movq	%r13, 112(%rsp)
+	movq	%r8, 120(%rsp)
+	movabsq	$4503599627370494, %r8          # imm = 0xFFFFFFFFFFFFE
+	addq	%r8, %rax
 	subq	%r9, %rax
 	addq	$-36, %rax
-	addq	%rbx, %rcx
-	subq	%r8, %rcx
-	addq	%rbx, %rdx
-	subq	%r10, %rdx
-	addq	%rbx, %rsi
-	subq	%r11, %rsi
-	addq	%rbx, %rdi
-	subq	%r15, %rdi
+	addq	%r8, %rcx
+	subq	%r10, %rcx
+	addq	%r8, %rdx
+	subq	%r14, %rdx
+	addq	%r8, %rsi
+	subq	%r12, %rsi
+	addq	%r8, %rdi
+	subq	%rbp, %rdi
 	movq	%rax, 48(%rsp)
 	movq	%rcx, 56(%rsp)
 	movq	%rdx, 64(%rsp)
@@ -14660,565 +17541,3471 @@ X25519_public_from_private:             # @X25519_public_from_private
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB111_11:
-	leaq	.L.str.63(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$190, %edx
-	callq	__assert_fail@PLT
-.LBB111_12:
-	leaq	.L.str.66(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_add(%rip), %rcx
-	movl	$191, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end111:
-	.size	X25519_public_from_private, .Lfunc_end111-X25519_public_from_private
+.Lfunc_end106:
+	.size	X25519_public_from_private, .Lfunc_end106-X25519_public_from_private
                                         # -- End function
-	.p2align	4, 0x90                         # -- Begin function fe_loose_invert
+	.section	.rodata.cst16,"aM",@progbits,16
+	.p2align	4, 0x0                          # -- Begin function fe_loose_invert
+.LCPI107_0:
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.quad	2251799813685247                # 0x7ffffffffffff
+	.text
+	.p2align	4, 0x90
 	.type	fe_loose_invert,@function
 fe_loose_invert:                        # @fe_loose_invert
 # %bb.0:
 	pushq	%rbp
 	pushq	%r15
 	pushq	%r14
+	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$160, %rsp
-	movq	%rsi, %r15
-	movq	%rdi, %rbx
-	leaq	120(%rsp), %r12
-	movq	%r12, %rdi
-	callq	fe_sq_tl
-	leaq	80(%rsp), %r14
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%rsp, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r12, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movl	$99, %ebp
-	.p2align	4, 0x90
-.LBB112_1:                              # =>This Inner Loop Header: Depth=1
-	movq	%r12, %rdi
-	movq	%r12, %rsi
-	callq	fe_sq_tt
-	decl	%ebp
-	jne	.LBB112_1
-# %bb.2:
-	movq	%rsp, %rsi
-	leaq	40(%rsp), %r14
-	movq	%r14, %rdi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	movq	%r14, %rdi
-	movq	%r14, %rsi
-	callq	fe_sq_tt
-	leaq	80(%rsp), %r15
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	fe_mul_impl
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	movq	%r15, %rdi
-	movq	%r15, %rsi
-	callq	fe_sq_tt
-	leaq	120(%rsp), %rdx
+	subq	$360, %rsp                      # imm = 0x168
+	movq	%rsi, %r12
+	movq	32(%rsi), %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %rax
+	imulq	$38, %r15, %r10
+	movq	24(%rsi), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%r15
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	16(%r12), %r8
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rdx, %rbx
+	movq	%rax, %r9
+	movq	%r8, %rax
+	mulq	%r11
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	addq	%rcx, %rcx
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	8(%r12), %r14
+	movq	%r12, 136(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r13
+	addq	%r8, %r8
+	movq	%r14, %rax
+	mulq	%rcx
+	movq	%rdx, %rsi
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, %r11
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%r15,%r15), %rdx
+	movq	(%r12), %r15
+	movq	%r15, %rax
+	mulq	%rdx
+	movq	%rdx, 144(%rsp)                 # 8-byte Spill
+	movq	%rax, 240(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%rcx
+	movq	%rax, 192(%rsp)                 # 8-byte Spill
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	leaq	(%r14,%r14), %rcx
+	movq	%r15, %rax
+	mulq	%r8
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%rcx
+	movq	%rdx, %r14
+	movq	%rax, %r12
+	movq	%r15, %rax
+	mulq	%r15
+	addq	32(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	40(%rsp), %r13                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r13
+	shldq	$13, %r10, %r13
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	andq	%r8, %r10
+	movq	16(%rsp), %rdx                  # 8-byte Reload
+	addq	56(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	240(%rsp), %rdx                 # 8-byte Folded Reload
+	adcq	144(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	72(%rsp), %r11                  # 8-byte Folded Reload
+	movq	120(%rsp), %rax                 # 8-byte Reload
+	adcq	80(%rsp), %rax                  # 8-byte Folded Reload
+	addq	192(%rsp), %r11                 # 8-byte Folded Reload
+	adcq	8(%rsp), %rax                   # 8-byte Folded Reload
+	addq	88(%rsp), %rbp                  # 8-byte Folded Reload
+	movq	128(%rsp), %rcx                 # 8-byte Reload
+	adcq	96(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	24(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	104(%rsp), %r9                  # 8-byte Folded Reload
+	adcq	112(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	%r12, %r9
+	adcq	%r14, %rbx
+	addq	%r13, %r9
+	adcq	$0, %rbx
+	shldq	$13, %r9, %rbx
+	andq	%r8, %r9
+	addq	%rbp, %rbx
+	adcq	$0, %rcx
+	shldq	$13, %rbx, %rcx
+	andq	%r8, %rbx
+	addq	%r11, %rcx
+	adcq	$0, %rax
+	shldq	$13, %rcx, %rax
+	andq	%r8, %rcx
+	movq	%rcx, %r11
+	addq	%rdx, %rax
+	adcq	$0, %rsi
+	shldq	$13, %rax, %rsi
+	andq	%r8, %rax
+	movq	%rax, %rcx
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %r15
+	addq	%r10, %r15
+	movq	%r15, %r10
+	shrq	$51, %r10
+	addq	%r9, %r10
+	movq	%r10, %r9
+	shrq	$51, %r9
+	addq	%rbx, %r9
+	movq	%rcx, %rsi
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdx
+	imulq	$38, %rcx, %rcx
+	movq	%rsi, %rax
+	leaq	(%r11,%r11,8), %rsi
+	movq	%rax, %r14
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	mulq	%rdx
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	leaq	(%r11,%rsi,2), %rsi
+	movq	%r11, %rax
+	mulq	%rcx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, 192(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%rsi
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%rcx
+	movq	%rax, %r12
+	movq	%rdx, %rbx
+	imulq	$38, %r11, %rdx
+	movq	%r11, 128(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%rdx
+	movq	%rdx, 144(%rsp)                 # 8-byte Spill
+	movq	%rax, 240(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%r9, 112(%rsp)                  # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	andq	%r8, %r10
+	movq	%r10, %rax
+	mulq	%rcx
+	movq	%rax, 264(%rsp)                 # 8-byte Spill
+	movq	%rdx, 272(%rsp)                 # 8-byte Spill
+	leaq	(%r11,%r11), %r13
+	movq	%r10, %rax
+	mulq	%r13
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%r9,%r9), %r11
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r10, %rax
+	mulq	%r10
+	movq	%r10, %rcx
+	movq	%r10, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%rdx, %r9
+	andq	%r8, %r15
+	movq	%r15, 96(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %rdx
+	movq	%r15, %rax
+	mulq	%rdx
+	movq	%rdx, %rbp
+	movq	%rax, %r14
+	movq	%r15, %rax
+	mulq	%r13
+	movq	%rdx, %r13
+	movq	%rax, %r10
+	movq	%r11, %rax
+	mulq	%r15
+	movq	%rax, %r11
+	movq	%rdx, 248(%rsp)                 # 8-byte Spill
+	leaq	(%rcx,%rcx), %rax
+	mulq	%r15
+	movq	%rdx, %rcx
+	movq	%rax, 256(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r15
+	addq	264(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	272(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	240(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	144(%rsp), %rdx                 # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	andq	%r8, %rax
+	addq	192(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	addq	%r11, %rsi
+	adcq	248(%rsp), %r9                  # 8-byte Folded Reload
+	addq	16(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	256(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	%rcx, %rbx
+	addq	%rdx, %r12
+	adcq	$0, %rbx
+	movq	%rbx, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r12, %rbx
+	andq	%r8, %r12
+	addq	%rsi, %rbx
+	adcq	%r9, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rbx, %rcx
+	andq	%r8, %rbx
+	addq	64(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	72(%rsp), %r13                  # 8-byte Folded Reload
+	addq	32(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	40(%rsp), %r13                  # 8-byte Folded Reload
+	addq	%rcx, %r10
+	adcq	%rdx, %r13
+	movq	%r13, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r10, %r13
+	andq	%r8, %r10
+	addq	48(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	80(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	88(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	%r13, %r14
+	adcq	%rcx, %rbp
+	shldq	$13, %r14, %rbp
+	andq	%r8, %r14
+	leaq	(,%rbp,8), %rcx
+	addq	%rbp, %rcx
+	leaq	(%rbp,%rcx,2), %rbp
+	addq	%rax, %rbp
+	movq	%rbp, %r13
+	shrq	$51, %r13
+	addq	%r12, %r13
+	andq	%r8, %rbp
+	movq	%r13, %rsi
+	shrq	$51, %rsi
+	addq	%rbx, %rsi
+	andq	%r8, %r13
+	leaq	(%r14,%r14,8), %rax
+	leaq	(%r14,%rax,2), %rcx
+	movq	%r14, %rax
+	mulq	%rcx
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %rcx
+	imulq	$38, %r14, %r8
+	movq	%r10, %rax
+	mulq	%r8
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%r10, %rax
+	mulq	%rcx
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r15
+	movq	%rsi, %rax
+	mulq	%r8
+	movq	%rax, %r12
+	movq	%rdx, %r14
+	imulq	$38, %r10, %rcx
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%rdx, 192(%rsp)                 # 8-byte Spill
+	leaq	(%r10,%r10), %rbx
+	movq	%rsi, %rax
+	mulq	%rsi
+	movq	%rdx, %r10
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r8
+	movq	%rdx, 240(%rsp)                 # 8-byte Spill
+	movq	%rax, 272(%rsp)                 # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%rbx
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	leaq	(%rsi,%rsi), %rcx
+	movq	%rcx, %rax
+	mulq	%r13
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rdx, %r9
+	movq	%rax, %r11
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, %r15
+	movq	%rdx, %rsi
+	movq	%r13, %r8
+	addq	%r13, %r8
+	movq	%rbp, %rax
+	mulq	%rbx
+	movq	%rdx, %r13
+	movq	%rax, %rbx
+	movq	%rcx, %rax
+	mulq	%rbp
+	movq	%rdx, 248(%rsp)                 # 8-byte Spill
+	movq	%rax, %rcx
+	movq	%r8, %rax
+	mulq	%rbp
+	movq	%rdx, 264(%rsp)                 # 8-byte Spill
+	movq	%rax, 256(%rsp)                 # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	272(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	240(%rsp), %rdx                 # 8-byte Folded Reload
+	addq	144(%rsp), %rax                 # 8-byte Folded Reload
+	adcq	192(%rsp), %rdx                 # 8-byte Folded Reload
+	shldq	$13, %rax, %rdx
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	andq	%r8, %rax
+	addq	8(%rsp), %r11                   # 8-byte Folded Reload
+	adcq	16(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rcx, %r11
+	adcq	248(%rsp), %r9                  # 8-byte Folded Reload
+	movq	%rdi, 192(%rsp)                 # 8-byte Spill
+	addq	24(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r14                  # 8-byte Folded Reload
+	movq	96(%rsp), %rcx                  # 8-byte Reload
+	movq	%rcx, 320(%rsp)
+	addq	256(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	264(%rsp), %r14                 # 8-byte Folded Reload
+	movq	104(%rsp), %rcx                 # 8-byte Reload
+	movq	%rcx, 328(%rsp)
+	addq	%rdx, %r12
+	adcq	$0, %r14
+	movq	%r14, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %r12, %r14
+	andq	%r8, %r12
+	addq	%r11, %r14
+	adcq	%r9, %rcx
+	movq	%rcx, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %r14, %rcx
+	andq	%r8, %r14
+	addq	80(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r13                  # 8-byte Folded Reload
+	movq	112(%rsp), %rdi                 # 8-byte Reload
+	movq	%rdi, 336(%rsp)
+	addq	40(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	48(%rsp), %r13                  # 8-byte Folded Reload
+	movq	128(%rsp), %rdi                 # 8-byte Reload
+	movq	%rdi, 344(%rsp)
+	addq	56(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rsi                  # 8-byte Folded Reload
+	movq	120(%rsp), %rdi                 # 8-byte Reload
+	movq	%rdi, 352(%rsp)
+	addq	72(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	%r10, %rsi
+	addq	%rcx, %rbx
+	adcq	%rdx, %r13
+	movq	%r13, %rcx
+	shrq	$51, %rcx
+	shldq	$13, %rbx, %r13
+	addq	%r15, %r13
+	adcq	%rsi, %rcx
+	shldq	$13, %r13, %rcx
+	movq	%r13, %xmm0
+	movq	%rbx, %xmm1
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rcx
+	addq	%rax, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	addq	%r12, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%r14, %rdx
+	andq	%r8, %rcx
+	movq	%rcx, 200(%rsp)
+	andq	%r8, %rax
+	movq	%rax, 208(%rsp)
+	movq	%rdx, 216(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI107_0(%rip), %xmm1
+	movdqu	%xmm1, 224(%rsp)
+	leaq	200(%rsp), %rbx
 	movq	%rbx, %rdi
-	movq	%r15, %rsi
+	movq	136(%rsp), %rsi                 # 8-byte Reload
+	movq	%rbx, %rdx
 	callq	fe_mul_impl
-	addq	$160, %rsp
+	leaq	320(%rsp), %rdi
+	movq	%rdi, %rsi
+	movq	%rbx, %rdx
+	callq	fe_mul_impl
+	movq	352(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	344(%rsp), %rdi
+	leaq	(%rdi,%rdi,8), %rcx
+	leaq	(%rdi,%rcx,2), %rcx
+	imulq	$38, %rdi, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	336(%rsp), %r8
+	movq	%rcx, %rax
+	mulq	%rdi
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r12
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	328(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rax, %rdi
+	movq	%rdx, %r15
+	leaq	(%r8,%r8), %r10
+	movq	%rbp, %rax
+	mulq	%r12
+	movq	%rdx, %r8
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r10
+	movq	%rdx, %r9
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rax, %r13
+	movq	%rdx, %r11
+	leaq	(%rbx,%rbx), %rdx
+	movq	320(%rsp), %r14
+	movq	%r14, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rbp, %r12
+	addq	%rbp, %r12
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %rbp
+	movq	%r14, %rax
+	mulq	%r14
+	addq	48(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r15
+	shldq	$13, %rdi, %r15
+	movabsq	$2251799813685247, %r10         # imm = 0x7FFFFFFFFFFFF
+	andq	%r10, %rdi
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r8                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r8                    # 8-byte Folded Reload
+	movq	72(%rsp), %rdx                  # 8-byte Reload
+	addq	96(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r9                  # 8-byte Folded Reload
+	addq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r9                   # 8-byte Folded Reload
+	addq	112(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	136(%rsp), %r11                 # 8-byte Folded Reload
+	addq	40(%rsp), %r13                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r11                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbp, %rsi
+	adcq	%r12, %rcx
+	addq	%r15, %rsi
+	adcq	$0, %rcx
+	shldq	$13, %rsi, %rcx
+	andq	%r10, %rsi
+	addq	%r13, %rcx
+	adcq	$0, %r11
+	shldq	$13, %rcx, %r11
+	andq	%r10, %rcx
+	addq	%rdx, %r11
+	adcq	$0, %r9
+	shldq	$13, %r11, %r9
+	addq	%rax, %r9
+	adcq	$0, %r8
+	shldq	$13, %r9, %r8
+	movq	%r9, %xmm0
+	movq	%r11, %xmm1
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rax
+	addq	%rdi, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%rsi, %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	addq	%rcx, %rsi
+	andq	%r10, %rax
+	movq	%rax, 152(%rsp)
+	andq	%r10, %rdx
+	movq	%rdx, 160(%rsp)
+	movq	%rsi, 168(%rsp)
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI107_0(%rip), %xmm1
+	movdqu	%xmm1, 176(%rsp)
+	leaq	152(%rsp), %rdx
+	leaq	200(%rsp), %rdi
+	movq	%rdi, %rsi
+	callq	fe_mul_impl
+	movq	232(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	224(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	216(%rsp), %rdi
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rsi
+	movq	%rax, %r8
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r13
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	208(%rsp), %r15
+	movq	%r15, %rax
+	mulq	%r9
+	movq	%rax, %r9
+	movq	%rdx, %r12
+	leaq	(%rdi,%rdi), %r11
+	movq	%r15, %rax
+	mulq	%r13
+	movq	%rdx, %r10
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r11
+	movq	%rdx, %rcx
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r15
+	movq	%rax, %rbp
+	movq	%rdx, %rdi
+	leaq	(%rbx,%rbx), %rdx
+	movq	200(%rsp), %r14
+	movq	%r14, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	addq	%r15, %r15
+	movq	%r14, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%r14, %rax
+	mulq	%r14
+	addq	48(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	56(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r9
+	adcq	%rdx, %r12
+	shldq	$13, %r9, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r9
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r10                  # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r10                   # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	112(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	40(%rsp), %rbp                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rsi
+	addq	%r12, %r8
+	adcq	$0, %rsi
+	shldq	$13, %r8, %rsi
+	andq	%rdx, %r8
+	addq	%rbp, %rsi
+	adcq	$0, %rdi
+	shldq	$13, %rsi, %rdi
+	andq	%rdx, %rsi
+	addq	%r11, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rax, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %r12
+	addq	%r9, %r12
+	movq	%r12, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r12
+	movq	%r14, %r8
+	shrq	$51, %r8
+	addq	%rsi, %r8
+	andq	%rdx, %r14
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdx
+	imulq	$38, %rcx, %r10
+	leaq	(%rdi,%rdi,8), %rax
+	leaq	(%rdi,%rax,2), %rsi
+	imulq	$38, %rdi, %r11
+	movq	%rcx, %rax
+	mulq	%rdx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%rdi,%rdi), %rbx
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rdx, %rsi
+	movq	%rax, %rdi
+	movq	%r8, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%r8,%r8), %r9
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rdx, %r13
+	movq	%rax, %r8
+	movq	%r14, %rax
+	mulq	%rbx
+	movq	%rbx, %r10
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rax, %rbx
+	movq	%rdx, %r11
+	leaq	(%rcx,%rcx), %rbp
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rdx, %rcx
+	movq	%rax, %r15
+	movq	%r12, %rax
+	mulq	%rbp
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%r10
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %rbp
+	movq	%r12, %rax
+	mulq	%r9
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, %r14
+	movq	%r12, %rax
+	mulq	%rbp
+	movq	%rdx, %rbp
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%r12
+	addq	40(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	64(%rsp), %r13                  # 8-byte Folded Reload
+	addq	%rax, %r8
+	adcq	%rdx, %r13
+	shldq	$13, %r8, %r13
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r8
+	movq	144(%rsp), %r10                 # 8-byte Reload
+	addq	80(%rsp), %r10                  # 8-byte Folded Reload
+	movq	48(%rsp), %r9                   # 8-byte Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	8(%rsp), %r10                   # 8-byte Folded Reload
+	adcq	16(%rsp), %r9                   # 8-byte Folded Reload
+	addq	96(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r11                 # 8-byte Folded Reload
+	addq	24(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r11                  # 8-byte Folded Reload
+	addq	112(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %r15
+	adcq	56(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	72(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	%rbp, %rsi
+	addq	%r13, %rdi
+	adcq	$0, %rsi
+	movq	%rsi, %r12
+	shrq	$51, %r12
+	shldq	$13, %rdi, %rsi
+	andq	%rdx, %rdi
+	addq	%r15, %rsi
+	adcq	%rcx, %r12
+	movq	%r12, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rsi, %r12
+	andq	%rdx, %rsi
+	addq	%rbx, %r12
+	adcq	%r11, %rbp
+	movq	%rbp, %rax
+	shrq	$51, %rax
+	shldq	$13, %r12, %rbp
+	andq	%rdx, %r12
+	addq	%r10, %rbp
+	adcq	%r9, %rax
+	shldq	$13, %rbp, %rax
+	andq	%rdx, %rbp
+	leaq	(%rax,%rax,8), %rcx
+	leaq	(%rax,%rcx,2), %rbx
+	addq	%r8, %rbx
+	movq	%rbx, %r14
+	shrq	$51, %r14
+	addq	%rdi, %r14
+	andq	%rdx, %rbx
+	movq	%r14, %rdi
+	shrq	$51, %rdi
+	addq	%rsi, %rdi
+	andq	%rdx, %r14
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rcx
+	addq	%rbp, %rcx
+	imulq	$38, %rbp, %r9
+	leaq	(%r12,%r12,8), %rax
+	leaq	(%r12,%rax,2), %rsi
+	imulq	$38, %r12, %r10
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%r9
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%r12,%r12), %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r8
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rdx, %r12
+	movq	%rax, %rdi
+	movq	%r14, %rax
+	mulq	%r11
+	movq	%r11, %r9
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rax, %r11
+	movq	%rdx, %r10
+	movq	%rbp, %r13
+	addq	%rbp, %r13
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rdx, %rbp
+	movq	%rax, %r15
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r13
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, %r14
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, %r13
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	addq	40(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r12
+	shldq	$13, %rdi, %r12
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	andq	%r8, %rdi
+	movq	144(%rsp), %r9                  # 8-byte Reload
+	addq	80(%rsp), %r9                   # 8-byte Folded Reload
+	movq	48(%rsp), %rdx                  # 8-byte Reload
+	adcq	88(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	8(%rsp), %r9                    # 8-byte Folded Reload
+	adcq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	24(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r10                  # 8-byte Folded Reload
+	addq	112(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	%r14, %r15
+	adcq	56(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	%r13, %rcx
+	addq	%r12, %rsi
+	adcq	$0, %rcx
+	movq	%rcx, %r12
+	shrq	$51, %r12
+	shldq	$13, %rsi, %rcx
+	andq	%r8, %rsi
+	addq	%r15, %rcx
+	adcq	%rbp, %r12
+	movq	%r12, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rcx, %r12
+	andq	%r8, %rcx
+	addq	%r11, %r12
+	adcq	%r10, %rbp
+	movq	%rbp, %rax
+	shrq	$51, %rax
+	shldq	$13, %r12, %rbp
+	andq	%r8, %r12
+	addq	%r9, %rbp
+	adcq	%rdx, %rax
+	shldq	$13, %rbp, %rax
+	andq	%r8, %rbp
+	leaq	(%rax,%rax,8), %rdx
+	leaq	(%rax,%rdx,2), %rbx
+	addq	%rdi, %rbx
+	movq	%rbx, %r14
+	shrq	$51, %r14
+	addq	%rsi, %r14
+	andq	%r8, %rbx
+	movq	%r14, %rdi
+	shrq	$51, %rdi
+	addq	%rcx, %rdi
+	andq	%r8, %r14
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rcx
+	addq	%rbp, %rcx
+	imulq	$38, %rbp, %r9
+	leaq	(%r12,%r12,8), %rax
+	leaq	(%r12,%rax,2), %rsi
+	imulq	$38, %r12, %r10
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%r9
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%r12,%r12), %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r8
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rdx, %r12
+	movq	%rax, %rdi
+	movq	%r14, %rax
+	mulq	%r11
+	movq	%r11, %r9
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rax, %r11
+	movq	%rdx, %r10
+	movq	%rbp, %r13
+	addq	%rbp, %r13
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rdx, %rbp
+	movq	%rax, %r15
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r13
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, %r14
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, %r13
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	addq	40(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r12
+	shldq	$13, %rdi, %r12
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	andq	%r8, %rdi
+	movq	144(%rsp), %r9                  # 8-byte Reload
+	addq	80(%rsp), %r9                   # 8-byte Folded Reload
+	movq	48(%rsp), %rdx                  # 8-byte Reload
+	adcq	88(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	8(%rsp), %r9                    # 8-byte Folded Reload
+	adcq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	24(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r10                  # 8-byte Folded Reload
+	addq	112(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	%r14, %r15
+	adcq	56(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	%r13, %rcx
+	addq	%r12, %rsi
+	adcq	$0, %rcx
+	movq	%rcx, %r12
+	shrq	$51, %r12
+	shldq	$13, %rsi, %rcx
+	andq	%r8, %rsi
+	addq	%r15, %rcx
+	adcq	%rbp, %r12
+	movq	%r12, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rcx, %r12
+	andq	%r8, %rcx
+	addq	%r11, %r12
+	adcq	%r10, %rbp
+	movq	%rbp, %rax
+	shrq	$51, %rax
+	shldq	$13, %r12, %rbp
+	andq	%r8, %r12
+	addq	%r9, %rbp
+	adcq	%rdx, %rax
+	shldq	$13, %rbp, %rax
+	andq	%r8, %rbp
+	leaq	(%rax,%rax,8), %rdx
+	leaq	(%rax,%rdx,2), %rbx
+	addq	%rdi, %rbx
+	movq	%rbx, %r14
+	shrq	$51, %r14
+	addq	%rsi, %r14
+	andq	%r8, %rbx
+	movq	%r14, %rdi
+	shrq	$51, %rdi
+	addq	%rcx, %rdi
+	andq	%r8, %r14
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rcx
+	addq	%rbp, %rcx
+	imulq	$38, %rbp, %r9
+	leaq	(%r12,%r12,8), %rax
+	leaq	(%r12,%rax,2), %rsi
+	imulq	$38, %r12, %r10
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%r9
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r12, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%r12,%r12), %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r8
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rdx, %r12
+	movq	%rax, %rdi
+	movq	%r14, %rax
+	mulq	%r11
+	movq	%r11, %r9
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rax, %r11
+	movq	%rdx, %r10
+	movq	%rbp, %r13
+	addq	%rbp, %r13
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rdx, %rbp
+	movq	%rax, %r15
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r13
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, %r14
+	movq	%rbx, %rax
+	mulq	%r13
+	movq	%rdx, %r8
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%rbx
+	addq	40(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r12
+	shldq	$13, %rdi, %r12
+	movabsq	$2251799813685247, %rbx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rbx, %rdi
+	movq	144(%rsp), %r9                  # 8-byte Reload
+	addq	80(%rsp), %r9                   # 8-byte Folded Reload
+	movq	48(%rsp), %r13                  # 8-byte Reload
+	adcq	88(%rsp), %r13                  # 8-byte Folded Reload
+	addq	8(%rsp), %r9                    # 8-byte Folded Reload
+	adcq	16(%rsp), %r13                  # 8-byte Folded Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	24(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r10                  # 8-byte Folded Reload
+	addq	112(%rsp), %r15                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	%r14, %r15
+	adcq	56(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	%r8, %rcx
+	addq	%r12, %rsi
+	adcq	$0, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	shldq	$13, %rsi, %rcx
+	andq	%rbx, %rsi
+	addq	%r15, %rcx
+	adcq	%rbp, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rcx, %rax
+	andq	%rbx, %rcx
+	addq	%r11, %rax
+	adcq	%r10, %rdx
+	movq	%rdx, %r8
+	shrq	$51, %r8
+	shldq	$13, %rax, %rdx
+	addq	%r9, %rdx
+	adcq	%r13, %r8
+	shldq	$13, %rdx, %r8
+	movq	%rdx, %xmm0
+	movq	%rax, %xmm1
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rax
+	addq	%rdi, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%rsi, %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	addq	%rcx, %rsi
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI107_0(%rip), %xmm1
+	movdqu	%xmm1, 176(%rsp)
+	movq	%rsi, 168(%rsp)
+	andq	%rbx, %rdx
+	movq	%rdx, 160(%rsp)
+	andq	%rbx, %rax
+	movq	%rax, 152(%rsp)
+	leaq	200(%rsp), %rdi
+	leaq	152(%rsp), %rsi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	232(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	224(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	216(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	208(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	200(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
+	andq	%rax, %r10
+	movq	32(%rsp), %r11                  # 8-byte Reload
+	addq	80(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %r11
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	movq	72(%rsp), %rdx                  # 8-byte Reload
+	addq	96(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rax, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rax, %rdi
+	addq	%rdx, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rax, %rcx
+	movq	%rax, %rdx
+	addq	%r11, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r9
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %r14
+	movl	$9, %eax
+	.p2align	4, 0x90
+.LBB107_1:                              # =>This Inner Loop Header: Depth=1
+	movl	%eax, 128(%rsp)                 # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	leaq	(%r11,%r11), %r13
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r15
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r12
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %rbx
+	shldq	$13, %r11, %rbx
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	136(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r12, %rdi
+	addq	%rbx, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r15
+	shldq	$13, %r10, %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %r9
+	movl	128(%rsp), %eax                 # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %r14
+	decl	%eax
+	jne	.LBB107_1
+# %bb.2:
+	movq	%rsi, 184(%rsp)
+	movq	%rcx, 176(%rsp)
+	movq	%r11, 168(%rsp)
+	movq	%r14, 160(%rsp)
+	movq	%r9, 152(%rsp)
+	leaq	152(%rsp), %rdi
+	leaq	200(%rsp), %rdx
+	movq	%rdi, %rsi
+	callq	fe_mul_impl
+	movq	184(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	176(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	168(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	160(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	152(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r9
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %r14
+	movl	$19, %eax
+	.p2align	4, 0x90
+.LBB107_3:                              # =>This Inner Loop Header: Depth=1
+	movl	%eax, 128(%rsp)                 # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	leaq	(%r11,%r11), %r13
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r15
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r12
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %rbx
+	shldq	$13, %r11, %rbx
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	136(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r12, %rdi
+	addq	%rbx, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r15
+	shldq	$13, %r10, %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %r9
+	movl	128(%rsp), %eax                 # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %r14
+	decl	%eax
+	jne	.LBB107_3
+# %bb.4:
+	movq	%rsi, 312(%rsp)
+	movq	%rcx, 304(%rsp)
+	movq	%r11, 296(%rsp)
+	movq	%r14, 288(%rsp)
+	movq	%r9, 280(%rsp)
+	leaq	280(%rsp), %rsi
+	leaq	152(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	184(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	176(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	168(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	160(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	152(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r9
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %r14
+	movl	$9, %eax
+	.p2align	4, 0x90
+.LBB107_5:                              # =>This Inner Loop Header: Depth=1
+	movl	%eax, 128(%rsp)                 # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	leaq	(%r11,%r11), %r13
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r15
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r12
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %rbx
+	shldq	$13, %r11, %rbx
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	136(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r12, %rdi
+	addq	%rbx, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r15
+	shldq	$13, %r10, %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %r9
+	movl	128(%rsp), %eax                 # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %r14
+	decl	%eax
+	jne	.LBB107_5
+# %bb.6:
+	movq	%rsi, 184(%rsp)
+	movq	%rcx, 176(%rsp)
+	movq	%r11, 168(%rsp)
+	movq	%r14, 160(%rsp)
+	movq	%r9, 152(%rsp)
+	leaq	152(%rsp), %rsi
+	leaq	200(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	232(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	224(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	216(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	208(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	200(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r9
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %r14
+	movl	$49, %eax
+	.p2align	4, 0x90
+.LBB107_7:                              # =>This Inner Loop Header: Depth=1
+	movl	%eax, 128(%rsp)                 # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	leaq	(%r11,%r11), %r13
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r15
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r12
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %rbx
+	shldq	$13, %r11, %rbx
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	136(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r12, %rdi
+	addq	%rbx, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r15
+	shldq	$13, %r10, %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %r9
+	movl	128(%rsp), %eax                 # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %r14
+	decl	%eax
+	jne	.LBB107_7
+# %bb.8:
+	movq	%rsi, 184(%rsp)
+	movq	%rcx, 176(%rsp)
+	movq	%r11, 168(%rsp)
+	movq	%r14, 160(%rsp)
+	movq	%r9, 152(%rsp)
+	leaq	152(%rsp), %rdi
+	leaq	200(%rsp), %rdx
+	movq	%rdi, %rsi
+	callq	fe_mul_impl
+	movq	184(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	176(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	168(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	160(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	152(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r9
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %r14
+	movl	$99, %eax
+	.p2align	4, 0x90
+.LBB107_9:                              # =>This Inner Loop Header: Depth=1
+	movl	%eax, 128(%rsp)                 # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	leaq	(%r11,%r11), %r13
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r15
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r12
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %rbx
+	shldq	$13, %r11, %rbx
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	136(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r12, %rdi
+	addq	%rbx, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r15
+	shldq	$13, %r10, %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %r9
+	movl	128(%rsp), %eax                 # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %r14
+	decl	%eax
+	jne	.LBB107_9
+# %bb.10:
+	movq	%rsi, 312(%rsp)
+	movq	%rcx, 304(%rsp)
+	movq	%r11, 296(%rsp)
+	movq	%r14, 288(%rsp)
+	movq	%r9, 280(%rsp)
+	leaq	280(%rsp), %rsi
+	leaq	152(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	184(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r10
+	movq	176(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r11
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	168(%rsp), %r9
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r10
+	movq	%rdx, %rdi
+	movq	%rax, %r8
+	movq	%r9, %rax
+	mulq	%r11
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r15
+	movq	%r9, %rax
+	mulq	%r9
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	160(%rsp), %r13
+	movq	%r13, %rax
+	mulq	%r10
+	movq	%rax, %r10
+	movq	%rdx, %r14
+	leaq	(%r9,%r9), %r11
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rdx, %r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r11
+	movq	%rdx, %rsi
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r13
+	movq	%rax, %r12
+	movq	%rdx, %rcx
+	leaq	(%rbx,%rbx), %rdx
+	movq	152(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r13, %r15
+	addq	%r13, %r15
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r15
+	movq	%rdx, %r15
+	movq	%rax, %r13
+	movq	%rbp, %rax
+	mulq	%rbp
+	addq	48(%rsp), %r10                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r14                  # 8-byte Folded Reload
+	addq	%rax, %r10
+	adcq	%rdx, %r14
+	shldq	$13, %r10, %r14
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r10
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	80(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	%rbx, %rax
+	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
+	movq	72(%rsp), %r11                  # 8-byte Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	16(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rsi                  # 8-byte Folded Reload
+	addq	112(%rsp), %r12                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	40(%rsp), %r12                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r15, %rdi
+	addq	%r14, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%r12, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %rsi
+	shldq	$13, %rcx, %rsi
+	andq	%rdx, %rcx
+	addq	%rax, %rsi
+	adcq	$0, %r9
+	shldq	$13, %rsi, %r9
+	leaq	(%r9,%r9,8), %rax
+	leaq	(%r9,%rax,2), %r9
+	andq	%rdx, %rsi
+	addq	%r10, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	andq	%rdx, %r9
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	andq	%rdx, %r14
+	movl	$49, %eax
+	.p2align	4, 0x90
+.LBB107_11:                             # =>This Inner Loop Header: Depth=1
+	movl	%eax, 128(%rsp)                 # 4-byte Spill
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	imulq	$38, %rsi, %r10
+	mulq	%rsi
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdi
+	movq	%rcx, %rax
+	mulq	%r10
+	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rdx, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rcx
+	movq	%rdx, 120(%rsp)                 # 8-byte Spill
+	movq	%rax, 136(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r10
+	movq	%rax, %r8
+	movq	%rdx, %rdi
+	imulq	$38, %rcx, %rdx
+	movq	%r11, %rax
+	mulq	%rdx
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%r11, %rax
+	mulq	%r11
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rdx, 80(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	leaq	(%r11,%r11), %r13
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, %r11
+	movq	%rdx, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r15
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rax, 64(%rsp)                  # 8-byte Spill
+	movq	%rdx, %r10
+	addq	%rsi, %rsi
+	movq	%r14, %rax
+	mulq	%r14
+	movq	%rax, %rbp
+	movq	%rdx, %rcx
+	movq	%r9, %rax
+	mulq	%rsi
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rsi
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	leaq	(%r14,%r14), %r12
+	movq	%r9, %rax
+	mulq	%r13
+	movq	%rax, %r14
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%r9, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %r13
+	movq	%r9, %rax
+	mulq	%r9
+	addq	40(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	56(%rsp), %rbx                  # 8-byte Folded Reload
+	addq	%rax, %r11
+	adcq	%rdx, %rbx
+	shldq	$13, %r11, %rbx
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r11
+	movq	32(%rsp), %rax                  # 8-byte Reload
+	addq	72(%rsp), %rax                  # 8-byte Folded Reload
+	adcq	80(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rsi, %rax
+	adcq	8(%rsp), %r15                   # 8-byte Folded Reload
+	movq	64(%rsp), %rsi                  # 8-byte Reload
+	addq	88(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	16(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	24(%rsp), %r10                  # 8-byte Folded Reload
+	addq	104(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r14, %rbp
+	adcq	48(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	136(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	%r13, %r8
+	adcq	%r12, %rdi
+	addq	%rbx, %r8
+	adcq	$0, %rdi
+	shldq	$13, %r8, %rdi
+	andq	%rdx, %r8
+	addq	%rbp, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rdx, %rdi
+	addq	%rsi, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rdx, %rcx
+	addq	%rax, %r10
+	adcq	$0, %r15
+	shldq	$13, %r10, %r15
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %r9
+	movl	128(%rsp), %eax                 # 4-byte Reload
+	addq	%r11, %r9
+	movq	%r9, %r14
+	shrq	$51, %r14
+	addq	%r8, %r14
+	movq	%r14, %r11
+	shrq	$51, %r11
+	addq	%rdi, %r11
+	movq	%r10, %rsi
+	andq	%rdx, %rsi
+	andq	%rdx, %r9
+	andq	%rdx, %r14
+	decl	%eax
+	jne	.LBB107_11
+# %bb.12:
+	movq	%rsi, 184(%rsp)
+	movq	%rcx, 176(%rsp)
+	movq	%r11, 168(%rsp)
+	movq	%r14, 160(%rsp)
+	movq	%r9, 152(%rsp)
+	leaq	152(%rsp), %rsi
+	leaq	200(%rsp), %rdi
+	movq	%rdi, %rdx
+	callq	fe_mul_impl
+	movq	232(%rsp), %rbx
+	leaq	(%rbx,%rbx,8), %rax
+	leaq	(%rbx,%rax,2), %rax
+	imulq	$38, %rbx, %r9
+	movq	224(%rsp), %rcx
+	leaq	(%rcx,%rcx,8), %rdx
+	leaq	(%rcx,%rdx,2), %rsi
+	imulq	$38, %rcx, %r10
+	mulq	%rbx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rcx, %rax
+	mulq	%r9
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	216(%rsp), %rdi
+	movq	%rsi, %rax
+	mulq	%rcx
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rsi
+	movq	%rax, %r8
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	leaq	(%rcx,%rcx), %r12
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	movq	208(%rsp), %rbp
+	movq	%rbp, %rax
+	mulq	%r9
+	movq	%rax, %r9
+	movq	%rdx, %r15
+	leaq	(%rdi,%rdi), %r11
+	movq	%rbp, %rax
+	mulq	%r12
+	movq	%rdx, %r10
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%r11
+	movq	%rdx, %rcx
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%rbp, %rax
+	mulq	%rbp
+	movq	%rax, %r13
+	movq	%rdx, %rdi
+	leaq	(%rbx,%rbx), %rdx
+	movq	200(%rsp), %r14
+	movq	%r14, %rax
+	mulq	%rdx
+	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rbp, %r12
+	addq	%rbp, %r12
+	movq	%r14, %rax
+	mulq	%r11
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, %rbp
+	movq	%r14, %rax
+	mulq	%r14
+	addq	48(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	56(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rax, %r9
+	adcq	%rdx, %r15
+	shldq	$13, %r9, %r15
+	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
+	andq	%rax, %r9
+	movq	32(%rsp), %r11                  # 8-byte Reload
+	addq	80(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	88(%rsp), %r10                  # 8-byte Folded Reload
+	addq	%rbx, %r11
+	adcq	8(%rsp), %r10                   # 8-byte Folded Reload
+	movq	72(%rsp), %rbx                  # 8-byte Reload
+	addq	96(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	16(%rsp), %rbx                  # 8-byte Folded Reload
+	adcq	24(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	112(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rdi                 # 8-byte Folded Reload
+	addq	40(%rsp), %r13                  # 8-byte Folded Reload
+	adcq	64(%rsp), %rdi                  # 8-byte Folded Reload
+	addq	120(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	128(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	%rbp, %r8
+	adcq	%r12, %rsi
+	addq	%r15, %r8
+	adcq	$0, %rsi
+	shldq	$13, %r8, %rsi
+	movq	%rax, %rdx
+	andq	%rax, %r8
+	addq	%r13, %rsi
+	adcq	$0, %rdi
+	shldq	$13, %rsi, %rdi
+	andq	%rax, %rsi
+	addq	%rbx, %rdi
+	adcq	$0, %rcx
+	shldq	$13, %rdi, %rcx
+	andq	%rax, %rdi
+	addq	%r11, %rcx
+	adcq	$0, %r10
+	shldq	$13, %rcx, %r10
+	andq	%rax, %rcx
+	leaq	(%r10,%r10,8), %rax
+	leaq	(%r10,%rax,2), %r14
+	addq	%r9, %r14
+	movq	%r14, %rbx
+	shrq	$51, %rbx
+	addq	%r8, %rbx
+	andq	%rdx, %r14
+	movq	%rbx, %r8
+	shrq	$51, %r8
+	addq	%rsi, %r8
+	andq	%rdx, %rbx
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rdx
+	imulq	$38, %rcx, %r10
+	leaq	(%rdi,%rdi,8), %rax
+	leaq	(%rdi,%rax,2), %rsi
+	imulq	$38, %rdi, %r11
+	movq	%rcx, %rax
+	mulq	%rdx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%rdi,%rdi), %r15
+	movq	%r8, %rax
+	mulq	%r10
+	movq	%rdx, %rsi
+	movq	%rax, %rdi
+	movq	%r8, %rax
+	mulq	%r11
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r8
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%r8,%r8), %r9
+	movq	%rbx, %rax
+	mulq	%r10
+	movq	%rdx, %r12
+	movq	%rax, %r8
+	movq	%rbx, %rax
+	mulq	%r15
+	movq	%r15, %r10
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rax, %r15
+	movq	%rdx, %r11
+	leaq	(%rcx,%rcx), %r13
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rdx, %rcx
+	movq	%rax, %rbp
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r10
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r13
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r13
+	movq	%rdx, %r13
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r14
+	addq	40(%rsp), %r8                   # 8-byte Folded Reload
+	adcq	48(%rsp), %r12                  # 8-byte Folded Reload
+	addq	%rax, %r8
+	adcq	%rdx, %r12
+	movq	%r12, %rax
+	shrq	$51, %rax
+	shldq	$13, %r8, %r12
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %r8
+	movq	144(%rsp), %r10                 # 8-byte Reload
+	addq	80(%rsp), %r10                  # 8-byte Folded Reload
+	movq	56(%rsp), %r9                   # 8-byte Reload
+	adcq	88(%rsp), %r9                   # 8-byte Folded Reload
+	addq	8(%rsp), %r10                   # 8-byte Folded Reload
+	adcq	16(%rsp), %r9                   # 8-byte Folded Reload
+	addq	96(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r11                 # 8-byte Folded Reload
+	addq	24(%rsp), %r15                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r11                  # 8-byte Folded Reload
+	addq	112(%rsp), %rbp                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%rbx, %rbp
+	adcq	64(%rsp), %rcx                  # 8-byte Folded Reload
+	addq	120(%rsp), %rdi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rsi                 # 8-byte Folded Reload
+	addq	72(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	%r13, %rsi
+	addq	%r12, %rdi
+	adcq	%rax, %rsi
+	movq	%rsi, %r13
+	shrq	$51, %r13
+	shldq	$13, %rdi, %rsi
+	andq	%rdx, %rdi
+	addq	%rbp, %rsi
+	adcq	%rcx, %r13
+	movq	%r13, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rsi, %r13
+	andq	%rdx, %rsi
+	addq	%r15, %r13
+	adcq	%r11, %rbp
+	movq	%rbp, %rax
+	shrq	$51, %rax
+	shldq	$13, %r13, %rbp
+	andq	%rdx, %r13
+	addq	%r10, %rbp
+	adcq	%r9, %rax
+	shldq	$13, %rbp, %rax
+	andq	%rdx, %rbp
+	leaq	(%rax,%rax,8), %rcx
+	leaq	(%rax,%rcx,2), %r14
+	addq	%r8, %r14
+	movq	%r14, %rbx
+	shrq	$51, %rbx
+	addq	%rdi, %rbx
+	andq	%rdx, %r14
+	movq	%rbx, %rdi
+	shrq	$51, %rdi
+	addq	%rsi, %rdi
+	andq	%rdx, %rbx
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rcx
+	addq	%rbp, %rcx
+	imulq	$38, %rbp, %r9
+	leaq	(,%r13,8), %rax
+	addq	%r13, %rax
+	leaq	(,%rax,2), %rsi
+	addq	%r13, %rsi
+	imulq	$38, %r13, %r10
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r9
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	%r13, %r11
+	addq	%r13, %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r8
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rdx, %r15
+	movq	%rax, %rdi
+	movq	%rbx, %rax
+	mulq	%r11
+	movq	%r11, %r9
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rax, %r11
+	movq	%rdx, %r10
+	movq	%rbp, %r12
+	addq	%rbp, %r12
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rdx, %rbp
+	movq	%rax, %r13
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r12
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r14
+	addq	40(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	48(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r15
+	movq	%r15, %rax
+	shrq	$51, %rax
+	shldq	$13, %rdi, %r15
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	andq	%r8, %rdi
+	movq	144(%rsp), %r9                  # 8-byte Reload
+	addq	80(%rsp), %r9                   # 8-byte Folded Reload
+	movq	56(%rsp), %rdx                  # 8-byte Reload
+	adcq	88(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	8(%rsp), %r9                    # 8-byte Folded Reload
+	adcq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	24(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r10                  # 8-byte Folded Reload
+	addq	112(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	%rbx, %r13
+	adcq	64(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	%r12, %rcx
+	addq	%r15, %rsi
+	adcq	%rax, %rcx
+	movq	%rcx, %r15
+	shrq	$51, %r15
+	shldq	$13, %rsi, %rcx
+	andq	%r8, %rsi
+	addq	%r13, %rcx
+	adcq	%rbp, %r15
+	movq	%r15, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rcx, %r15
+	andq	%r8, %rcx
+	addq	%r11, %r15
+	adcq	%r10, %rbp
+	movq	%rbp, %rax
+	shrq	$51, %rax
+	shldq	$13, %r15, %rbp
+	andq	%r8, %r15
+	addq	%r9, %rbp
+	adcq	%rdx, %rax
+	shldq	$13, %rbp, %rax
+	andq	%r8, %rbp
+	leaq	(%rax,%rax,8), %rdx
+	leaq	(%rax,%rdx,2), %r14
+	addq	%rdi, %r14
+	movq	%r14, %rbx
+	shrq	$51, %rbx
+	addq	%rsi, %rbx
+	andq	%r8, %r14
+	movq	%rbx, %rdi
+	shrq	$51, %rdi
+	addq	%rcx, %rdi
+	andq	%r8, %rbx
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rcx
+	addq	%rbp, %rcx
+	imulq	$38, %rbp, %r9
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %rsi
+	imulq	$38, %r15, %r10
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r9
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%r15,%r15), %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 48(%rsp)                  # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r8
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rdx, %r15
+	movq	%rax, %rdi
+	movq	%rbx, %rax
+	mulq	%r11
+	movq	%r11, %r9
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rax, %r11
+	movq	%rdx, %r10
+	movq	%rbp, %r12
+	addq	%rbp, %r12
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rdx, %rbp
+	movq	%rax, %r13
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rax, 24(%rsp)                  # 8-byte Spill
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r12
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r12
+	movq	%rax, 72(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r14
+	addq	40(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	48(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r15
+	movq	%r15, %rax
+	shrq	$51, %rax
+	shldq	$13, %rdi, %r15
+	movabsq	$2251799813685247, %r8          # imm = 0x7FFFFFFFFFFFF
+	andq	%r8, %rdi
+	movq	144(%rsp), %r9                  # 8-byte Reload
+	addq	80(%rsp), %r9                   # 8-byte Folded Reload
+	movq	56(%rsp), %rdx                  # 8-byte Reload
+	adcq	88(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	8(%rsp), %r9                    # 8-byte Folded Reload
+	adcq	16(%rsp), %rdx                  # 8-byte Folded Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	24(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	32(%rsp), %r10                  # 8-byte Folded Reload
+	addq	112(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	%rbx, %r13
+	adcq	64(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	72(%rsp), %rsi                  # 8-byte Folded Reload
+	adcq	%r12, %rcx
+	addq	%r15, %rsi
+	adcq	%rax, %rcx
+	movq	%rcx, %r15
+	shrq	$51, %r15
+	shldq	$13, %rsi, %rcx
+	andq	%r8, %rsi
+	addq	%r13, %rcx
+	adcq	%rbp, %r15
+	movq	%r15, %rbp
+	shrq	$51, %rbp
+	shldq	$13, %rcx, %r15
+	andq	%r8, %rcx
+	addq	%r11, %r15
+	adcq	%r10, %rbp
+	movq	%rbp, %rax
+	shrq	$51, %rax
+	shldq	$13, %r15, %rbp
+	andq	%r8, %r15
+	addq	%r9, %rbp
+	adcq	%rdx, %rax
+	shldq	$13, %rbp, %rax
+	andq	%r8, %rbp
+	leaq	(%rax,%rax,8), %rdx
+	leaq	(%rax,%rdx,2), %r14
+	addq	%rdi, %r14
+	movq	%r14, %rbx
+	shrq	$51, %rbx
+	addq	%rsi, %rbx
+	andq	%r8, %r14
+	movq	%rbx, %rdi
+	shrq	$51, %rdi
+	addq	%rcx, %rdi
+	andq	%r8, %rbx
+	leaq	(,%rbp,8), %rax
+	addq	%rbp, %rax
+	leaq	(,%rax,2), %rcx
+	addq	%rbp, %rcx
+	imulq	$38, %rbp, %r9
+	leaq	(%r15,%r15,8), %rax
+	leaq	(%r15,%rax,2), %rsi
+	imulq	$38, %r15, %r10
+	movq	%rbp, %rax
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 96(%rsp)                  # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%r9
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%r15, %rax
+	mulq	%rsi
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	leaq	(%r15,%r15), %r11
+	movq	%rdi, %rax
+	mulq	%r9
+	movq	%rdx, %rcx
+	movq	%rax, %rsi
+	movq	%rdi, %rax
+	mulq	%r10
+	movq	%rdx, 56(%rsp)                  # 8-byte Spill
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%rdi, %rax
+	mulq	%rdi
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%rdx, 88(%rsp)                  # 8-byte Spill
+	leaq	(%rdi,%rdi), %r8
+	movq	%rbx, %rax
+	mulq	%r9
+	movq	%rdx, %r15
+	movq	%rax, %rdi
+	movq	%rbx, %rax
+	mulq	%r11
+	movq	%r11, %r9
+	movq	%rdx, 64(%rsp)                  # 8-byte Spill
+	movq	%rax, 8(%rsp)                   # 8-byte Spill
+	movq	%rbx, %rax
+	mulq	%r8
+	movq	%rax, %r11
+	movq	%rdx, %r10
+	movq	%rbp, %r12
+	addq	%rbp, %r12
+	movq	%rbx, %rax
+	mulq	%rbx
+	movq	%rdx, %rbp
+	movq	%rax, %r13
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r9
+	movq	%rax, 32(%rsp)                  # 8-byte Spill
+	movq	%rdx, 40(%rsp)                  # 8-byte Spill
+	leaq	(%rbx,%rbx), %r12
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, %rbx
+	movq	%r14, %rax
+	mulq	%r12
+	movq	%rdx, %r8
+	movq	%rax, %r12
+	movq	%r14, %rax
+	mulq	%r14
+	addq	48(%rsp), %rdi                  # 8-byte Folded Reload
+	adcq	56(%rsp), %r15                  # 8-byte Folded Reload
+	addq	%rax, %rdi
+	adcq	%rdx, %r15
+	movq	%r15, %rax
+	shrq	$51, %rax
+	shldq	$13, %rdi, %r15
+	movabsq	$2251799813685247, %rdx         # imm = 0x7FFFFFFFFFFFF
+	andq	%rdx, %rdi
+	movq	8(%rsp), %r9                    # 8-byte Reload
+	addq	80(%rsp), %r9                   # 8-byte Folded Reload
+	movq	64(%rsp), %r14                  # 8-byte Reload
+	adcq	88(%rsp), %r14                  # 8-byte Folded Reload
+	addq	16(%rsp), %r9                   # 8-byte Folded Reload
+	adcq	24(%rsp), %r14                  # 8-byte Folded Reload
+	addq	96(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	104(%rsp), %r10                 # 8-byte Folded Reload
+	addq	32(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	40(%rsp), %r10                  # 8-byte Folded Reload
+	addq	112(%rsp), %r13                 # 8-byte Folded Reload
+	adcq	136(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	%rbx, %r13
+	adcq	72(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	120(%rsp), %rsi                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rcx                 # 8-byte Folded Reload
+	addq	%r12, %rsi
+	adcq	%r8, %rcx
+	addq	%r15, %rsi
+	adcq	%rax, %rcx
+	movq	%rcx, %rax
+	shrq	$51, %rax
+	shldq	$13, %rsi, %rcx
+	movq	%rdx, %rbx
+	andq	%rdx, %rsi
+	addq	%r13, %rcx
+	adcq	%rbp, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	shldq	$13, %rcx, %rax
+	andq	%rbx, %rcx
+	addq	%r11, %rax
+	adcq	%r10, %rdx
+	movq	%rdx, %r8
+	shrq	$51, %r8
+	shldq	$13, %rax, %rdx
+	addq	%r9, %rdx
+	adcq	%r14, %r8
+	shldq	$13, %rdx, %r8
+	movq	%rdx, %xmm0
+	movq	%rax, %xmm1
+	leaq	(%r8,%r8,8), %rax
+	leaq	(%r8,%rax,2), %rax
+	addq	%rdi, %rax
+	movq	%rax, %rdx
+	shrq	$51, %rdx
+	addq	%rsi, %rdx
+	movq	%rdx, %rsi
+	shrq	$51, %rsi
+	addq	%rcx, %rsi
+	andq	%rbx, %rax
+	andq	%rbx, %rdx
+	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
+	pand	.LCPI107_0(%rip), %xmm1
+	movdqu	%xmm1, 224(%rsp)
+	movq	%rsi, 216(%rsp)
+	movq	%rdx, 208(%rsp)
+	movq	%rax, 200(%rsp)
+	leaq	320(%rsp), %rdx
+	movq	192(%rsp), %rdi                 # 8-byte Reload
+	leaq	200(%rsp), %rsi
+	callq	fe_mul_impl
+	addq	$360, %rsp                      # imm = 0x168
 	popq	%rbx
 	popq	%r12
+	popq	%r13
 	popq	%r14
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end112:
-	.size	fe_loose_invert, .Lfunc_end112-fe_loose_invert
+.Lfunc_end107:
+	.size	fe_loose_invert, .Lfunc_end107-fe_loose_invert
                                         # -- End function
 	.globl	SHA384_Init                     # -- Begin function SHA384_Init
 	.p2align	4, 0x90
@@ -15247,8 +21034,8 @@ SHA384_Init:                            # @SHA384_Init
 	movups	%xmm0, 64(%rdi)
 	movl	$1, %eax
 	retq
-.Lfunc_end113:
-	.size	SHA384_Init, .Lfunc_end113-SHA384_Init
+.Lfunc_end108:
+	.size	SHA384_Init, .Lfunc_end108-SHA384_Init
                                         # -- End function
 	.globl	SHA512_256_Init                 # -- Begin function SHA512_256_Init
 	.p2align	4, 0x90
@@ -15277,8 +21064,8 @@ SHA512_256_Init:                        # @SHA512_256_Init
 	movups	%xmm0, 64(%rdi)
 	movl	$1, %eax
 	retq
-.Lfunc_end114:
-	.size	SHA512_256_Init, .Lfunc_end114-SHA512_256_Init
+.Lfunc_end109:
+	.size	SHA512_256_Init, .Lfunc_end109-SHA512_256_Init
                                         # -- End function
 	.globl	SHA384                          # -- Begin function SHA384
 	.p2align	4, 0x90
@@ -15287,9 +21074,10 @@ SHA384:                                 # @SHA384
 # %bb.0:
 	pushq	%r15
 	pushq	%r14
+	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$216, %rsp
+	subq	$224, %rsp
 	movq	%rdx, %rbx
 	movabsq	$-3766243637369397544, %rax     # imm = 0xCBBB9D5DC1059ED8
 	movq	%rax, (%rsp)
@@ -15311,70 +21099,139 @@ SHA384:                                 # @SHA384
 	movq	%rax, 208(%rsp)
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rsp)
+	leaq	80(%rsp), %r14
 	testq	%rsi, %rsi
-	je	.LBB115_6
-# %bb.1:
-	movq	%rsi, %r15
-	movq	%rdi, %r14
+	je	.LBB110_1
+# %bb.2:
+	movq	%rsi, %r12
+	movq	%rdi, %r15
 	leaq	(,%rsi,8), %rax
 	movq	%rsi, %rcx
 	shrq	$61, %rcx
 	movq	%rcx, 72(%rsp)
 	movq	%rax, 64(%rsp)
 	cmpq	$128, %rsi
-	jb	.LBB115_2
-# %bb.3:
-	movq	%r15, %rdx
+	jb	.LBB110_3
+# %bb.4:
+	movq	%r12, %rdx
 	shrq	$7, %rdx
 	movq	%rsp, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	movl	%r12d, %r13d
+	andl	$127, %r13d
+	je	.LBB110_16
+# %bb.5:
+	addq	%r12, %r15
+	subq	%r13, %r15
+	jmp	.LBB110_6
+.LBB110_1:
+	movb	$-128, 80(%rsp)
+	movl	$1, %edi
+	jmp	.LBB110_12
+.LBB110_3:
+	movq	%r12, %r13
+.LBB110_6:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+	movl	%r13d, 208(%rsp)
+	jmp	.LBB110_7
+.LBB110_16:
+	movl	208(%rsp), %r13d
+.LBB110_7:
+	movl	%r13d, %eax
+	movb	$-128, 80(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r13d
+	jb	.LBB110_11
+# %bb.8:
+	cmpl	$127, %eax
+	je	.LBB110_10
+# %bb.9:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB110_10:
+	movq	%rsp, %rdi
+	movl	$1, %edx
 	movq	%r14, %rsi
 	callq	sha512_block_data_order
-	movl	%r15d, %r12d
-	andl	$127, %r12d
-	je	.LBB115_6
-# %bb.4:
-	addq	%r15, %r14
-	subq	%r12, %r14
-	jmp	.LBB115_5
-.LBB115_2:
-	movq	%r15, %r12
-.LBB115_5:
-	leaq	80(%rsp), %rdi
+	xorl	%edi, %edi
+	jmp	.LBB110_12
+.LBB110_11:
+	cmpq	$112, %rdi
+	je	.LBB110_13
+.LBB110_12:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB110_13:
+	movq	64(%rsp), %rax
+	movq	72(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%rsp)
+	bswapq	%rax
+	movq	%rax, 200(%rsp)
+	movq	%rsp, %r15
+	movl	$1, %edx
+	movq	%r15, %rdi
 	movq	%r14, %rsi
-	movq	%r12, %rdx
-	callq	memcpy@PLT
-	movl	%r12d, 208(%rsp)
-.LBB115_6:
-	movq	%rsp, %r14
-	movq	%rbx, %rdi
-	movq	%r14, %rsi
-	callq	SHA384_Final
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB110_15
+# %bb.14:
+	movq	(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, (%rbx)
+	movq	8(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 8(%rbx)
+	movq	16(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 16(%rbx)
+	movq	24(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 24(%rbx)
+	movq	32(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 32(%rbx)
+	movq	40(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 40(%rbx)
+.LBB110_15:
 	xorps	%xmm0, %xmm0
-	movaps	%xmm0, (%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 176(%rsp)
 	movaps	%xmm0, 192(%rsp)
+	movaps	%xmm0, 176(%rsp)
+	movaps	%xmm0, 160(%rsp)
+	movaps	%xmm0, 144(%rsp)
+	movaps	%xmm0, 128(%rsp)
+	movaps	%xmm0, 112(%rsp)
+	movaps	%xmm0, 96(%rsp)
+	movaps	%xmm0, 80(%rsp)
+	movaps	%xmm0, 64(%rsp)
+	movaps	%xmm0, 48(%rsp)
+	movaps	%xmm0, 32(%rsp)
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm0, (%rsp)
 	movq	$0, 208(%rsp)
 	#APP
 	#NO_APP
 	movq	%rbx, %rax
-	addq	$216, %rsp
+	addq	$224, %rsp
 	popq	%rbx
 	popq	%r12
+	popq	%r13
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end115:
-	.size	SHA384, .Lfunc_end115-SHA384
+.Lfunc_end110:
+	.size	SHA384, .Lfunc_end110-SHA384
                                         # -- End function
 	.globl	SHA384_Update                   # -- Begin function SHA384_Update
 	.p2align	4, 0x90
@@ -15387,7 +21244,7 @@ SHA384_Update:                          # @SHA384_Update
 	pushq	%r12
 	pushq	%rbx
 	testq	%rdx, %rdx
-	je	.LBB116_12
+	je	.LBB111_12
 # %bb.1:
 	movq	%rdx, %rbx
 	movq	%rsi, %r15
@@ -15400,12 +21257,12 @@ SHA384_Update:                          # @SHA384_Update
 	leaq	80(%rdi), %r12
 	movl	208(%rdi), %edi
 	testq	%rdi, %rdi
-	je	.LBB116_7
+	je	.LBB111_7
 # %bb.2:
 	movl	$128, %r13d
 	subq	%rdi, %r13
 	cmpq	%rbx, %r13
-	jbe	.LBB116_4
+	jbe	.LBB111_4
 # %bb.3:
 	addq	%rdi, %r12
 	movq	%r12, %rdi
@@ -15413,16 +21270,16 @@ SHA384_Update:                          # @SHA384_Update
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
 	addl	208(%r14), %ebx
-	jmp	.LBB116_11
-.LBB116_4:
+	jmp	.LBB111_11
+.LBB111_4:
 	cmpl	$128, %edi
-	je	.LBB116_6
+	je	.LBB111_6
 # %bb.5:
 	addq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%r13, %rdx
 	callq	memcpy@PLT
-.LBB116_6:
+.LBB111_6:
 	movl	$0, 208(%r14)
 	subq	%r13, %rbx
 	addq	%r13, %r15
@@ -15430,9 +21287,9 @@ SHA384_Update:                          # @SHA384_Update
 	movq	%r14, %rdi
 	movq	%r12, %rsi
 	callq	sha512_block_data_order
-.LBB116_7:
+.LBB111_7:
 	cmpq	$128, %rbx
-	jb	.LBB116_9
+	jb	.LBB111_9
 # %bb.8:
 	movq	%rbx, %rdx
 	shrq	$7, %rdx
@@ -15442,17 +21299,17 @@ SHA384_Update:                          # @SHA384_Update
 	addq	%rbx, %r15
 	andl	$127, %ebx
 	subq	%rbx, %r15
-.LBB116_9:
+.LBB111_9:
 	testq	%rbx, %rbx
-	je	.LBB116_12
+	je	.LBB111_12
 # %bb.10:
 	movq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
-.LBB116_11:
+.LBB111_11:
 	movl	%ebx, 208(%r14)
-.LBB116_12:
+.LBB111_12:
 	movl	$1, %eax
 	popq	%rbx
 	popq	%r12
@@ -15460,8 +21317,8 @@ SHA384_Update:                          # @SHA384_Update
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end116:
-	.size	SHA384_Update, .Lfunc_end116-SHA384_Update
+.Lfunc_end111:
+	.size	SHA384_Update, .Lfunc_end111-SHA384_Update
                                         # -- End function
 	.globl	SHA384_Final                    # -- Begin function SHA384_Final
 	.p2align	4, 0x90
@@ -15471,9 +21328,6 @@ SHA384_Final:                           # @SHA384_Final
 	pushq	%r15
 	pushq	%r14
 	pushq	%rbx
-	cmpl	$48, 212(%rsi)
-	jne	.LBB117_11
-# %bb.1:
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
 	leaq	80(%rsi), %r15
@@ -15481,33 +21335,33 @@ SHA384_Final:                           # @SHA384_Final
 	leaq	1(%rax), %rdi
 	movb	$-128, 80(%rsi,%rax)
 	cmpq	$112, %rax
-	jb	.LBB117_5
-# %bb.2:
+	jb	.LBB112_4
+# %bb.1:
 	cmpl	$127, %eax
-	je	.LBB117_4
-# %bb.3:
+	je	.LBB112_3
+# %bb.2:
 	movl	$127, %edx
 	subq	%rax, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB117_4:
+.LBB112_3:
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	xorl	%edi, %edi
-	jmp	.LBB117_6
-.LBB117_5:
+	jmp	.LBB112_5
+.LBB112_4:
 	cmpq	$112, %rdi
-	je	.LBB117_7
-.LBB117_6:
+	je	.LBB112_6
+.LBB112_5:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB117_7:
+.LBB112_6:
 	movq	64(%r14), %rax
 	movq	72(%r14), %rcx
 	bswapq	%rcx
@@ -15519,8 +21373,8 @@ SHA384_Final:                           # @SHA384_Final
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	testq	%rbx, %rbx
-	je	.LBB117_8
-# %bb.9:
+	je	.LBB112_7
+# %bb.8:
 	movq	(%r14), %rax
 	bswapq	%rax
 	movq	%rax, (%rbx)
@@ -15540,22 +21394,16 @@ SHA384_Final:                           # @SHA384_Final
 	bswapq	%rax
 	movq	%rax, 40(%rbx)
 	movl	$1, %eax
-	jmp	.LBB117_10
-.LBB117_8:
+	jmp	.LBB112_9
+.LBB112_7:
 	xorl	%eax, %eax
-.LBB117_10:
+.LBB112_9:
 	popq	%rbx
 	popq	%r14
 	popq	%r15
 	retq
-.LBB117_11:
-	leaq	.L.str.14(%rip), %rdi
-	leaq	.L.str.15(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.SHA384_Final(%rip), %rcx
-	movl	$162, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end117:
-	.size	SHA384_Final, .Lfunc_end117-SHA384_Final
+.Lfunc_end112:
+	.size	SHA384_Final, .Lfunc_end112-SHA384_Final
                                         # -- End function
 	.globl	SHA512_256                      # -- Begin function SHA512_256
 	.p2align	4, 0x90
@@ -15564,9 +21412,10 @@ SHA512_256:                             # @SHA512_256
 # %bb.0:
 	pushq	%r15
 	pushq	%r14
+	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$216, %rsp
+	subq	$224, %rsp
 	movq	%rdx, %rbx
 	movabsq	$2463787394917988140, %rax      # imm = 0x22312194FC2BF72C
 	movq	%rax, (%rsp)
@@ -15588,70 +21437,133 @@ SHA512_256:                             # @SHA512_256
 	movq	%rax, 208(%rsp)
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rsp)
+	leaq	80(%rsp), %r14
 	testq	%rsi, %rsi
-	je	.LBB118_6
-# %bb.1:
-	movq	%rsi, %r15
-	movq	%rdi, %r14
+	je	.LBB113_1
+# %bb.2:
+	movq	%rsi, %r12
+	movq	%rdi, %r15
 	leaq	(,%rsi,8), %rax
 	movq	%rsi, %rcx
 	shrq	$61, %rcx
 	movq	%rcx, 72(%rsp)
 	movq	%rax, 64(%rsp)
 	cmpq	$128, %rsi
-	jb	.LBB118_2
-# %bb.3:
-	movq	%r15, %rdx
+	jb	.LBB113_3
+# %bb.4:
+	movq	%r12, %rdx
 	shrq	$7, %rdx
 	movq	%rsp, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	movl	%r12d, %r13d
+	andl	$127, %r13d
+	je	.LBB113_16
+# %bb.5:
+	addq	%r12, %r15
+	subq	%r13, %r15
+	jmp	.LBB113_6
+.LBB113_1:
+	movb	$-128, 80(%rsp)
+	movl	$1, %edi
+	jmp	.LBB113_12
+.LBB113_3:
+	movq	%r12, %r13
+.LBB113_6:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+	movl	%r13d, 208(%rsp)
+	jmp	.LBB113_7
+.LBB113_16:
+	movl	208(%rsp), %r13d
+.LBB113_7:
+	movl	%r13d, %eax
+	movb	$-128, 80(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r13d
+	jb	.LBB113_11
+# %bb.8:
+	cmpl	$127, %eax
+	je	.LBB113_10
+# %bb.9:
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB113_10:
+	movq	%rsp, %rdi
+	movl	$1, %edx
 	movq	%r14, %rsi
 	callq	sha512_block_data_order
-	movl	%r15d, %r12d
-	andl	$127, %r12d
-	je	.LBB118_6
-# %bb.4:
-	addq	%r15, %r14
-	subq	%r12, %r14
-	jmp	.LBB118_5
-.LBB118_2:
-	movq	%r15, %r12
-.LBB118_5:
-	leaq	80(%rsp), %rdi
+	xorl	%edi, %edi
+	jmp	.LBB113_12
+.LBB113_11:
+	cmpq	$112, %rdi
+	je	.LBB113_13
+.LBB113_12:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB113_13:
+	movq	64(%rsp), %rax
+	movq	72(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%rsp)
+	bswapq	%rax
+	movq	%rax, 200(%rsp)
+	movq	%rsp, %r15
+	movl	$1, %edx
+	movq	%r15, %rdi
 	movq	%r14, %rsi
-	movq	%r12, %rdx
-	callq	memcpy@PLT
-	movl	%r12d, 208(%rsp)
-.LBB118_6:
-	movq	%rsp, %r14
-	movq	%rbx, %rdi
-	movq	%r14, %rsi
-	callq	SHA512_256_Final
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB113_15
+# %bb.14:
+	movq	(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, (%rbx)
+	movq	8(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 8(%rbx)
+	movq	16(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 16(%rbx)
+	movq	24(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 24(%rbx)
+.LBB113_15:
 	xorps	%xmm0, %xmm0
-	movaps	%xmm0, (%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 176(%rsp)
 	movaps	%xmm0, 192(%rsp)
+	movaps	%xmm0, 176(%rsp)
+	movaps	%xmm0, 160(%rsp)
+	movaps	%xmm0, 144(%rsp)
+	movaps	%xmm0, 128(%rsp)
+	movaps	%xmm0, 112(%rsp)
+	movaps	%xmm0, 96(%rsp)
+	movaps	%xmm0, 80(%rsp)
+	movaps	%xmm0, 64(%rsp)
+	movaps	%xmm0, 48(%rsp)
+	movaps	%xmm0, 32(%rsp)
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm0, (%rsp)
 	movq	$0, 208(%rsp)
 	#APP
 	#NO_APP
 	movq	%rbx, %rax
-	addq	$216, %rsp
+	addq	$224, %rsp
 	popq	%rbx
 	popq	%r12
+	popq	%r13
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end118:
-	.size	SHA512_256, .Lfunc_end118-SHA512_256
+.Lfunc_end113:
+	.size	SHA512_256, .Lfunc_end113-SHA512_256
                                         # -- End function
 	.globl	SHA512_256_Update               # -- Begin function SHA512_256_Update
 	.p2align	4, 0x90
@@ -15664,7 +21576,7 @@ SHA512_256_Update:                      # @SHA512_256_Update
 	pushq	%r12
 	pushq	%rbx
 	testq	%rdx, %rdx
-	je	.LBB119_12
+	je	.LBB114_12
 # %bb.1:
 	movq	%rdx, %rbx
 	movq	%rsi, %r15
@@ -15677,12 +21589,12 @@ SHA512_256_Update:                      # @SHA512_256_Update
 	leaq	80(%rdi), %r12
 	movl	208(%rdi), %edi
 	testq	%rdi, %rdi
-	je	.LBB119_7
+	je	.LBB114_7
 # %bb.2:
 	movl	$128, %r13d
 	subq	%rdi, %r13
 	cmpq	%rbx, %r13
-	jbe	.LBB119_4
+	jbe	.LBB114_4
 # %bb.3:
 	addq	%rdi, %r12
 	movq	%r12, %rdi
@@ -15690,16 +21602,16 @@ SHA512_256_Update:                      # @SHA512_256_Update
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
 	addl	208(%r14), %ebx
-	jmp	.LBB119_11
-.LBB119_4:
+	jmp	.LBB114_11
+.LBB114_4:
 	cmpl	$128, %edi
-	je	.LBB119_6
+	je	.LBB114_6
 # %bb.5:
 	addq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%r13, %rdx
 	callq	memcpy@PLT
-.LBB119_6:
+.LBB114_6:
 	movl	$0, 208(%r14)
 	subq	%r13, %rbx
 	addq	%r13, %r15
@@ -15707,9 +21619,9 @@ SHA512_256_Update:                      # @SHA512_256_Update
 	movq	%r14, %rdi
 	movq	%r12, %rsi
 	callq	sha512_block_data_order
-.LBB119_7:
+.LBB114_7:
 	cmpq	$128, %rbx
-	jb	.LBB119_9
+	jb	.LBB114_9
 # %bb.8:
 	movq	%rbx, %rdx
 	shrq	$7, %rdx
@@ -15719,17 +21631,17 @@ SHA512_256_Update:                      # @SHA512_256_Update
 	addq	%rbx, %r15
 	andl	$127, %ebx
 	subq	%rbx, %r15
-.LBB119_9:
+.LBB114_9:
 	testq	%rbx, %rbx
-	je	.LBB119_12
+	je	.LBB114_12
 # %bb.10:
 	movq	%r12, %rdi
 	movq	%r15, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
-.LBB119_11:
+.LBB114_11:
 	movl	%ebx, 208(%r14)
-.LBB119_12:
+.LBB114_12:
 	movl	$1, %eax
 	popq	%rbx
 	popq	%r12
@@ -15737,8 +21649,8 @@ SHA512_256_Update:                      # @SHA512_256_Update
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end119:
-	.size	SHA512_256_Update, .Lfunc_end119-SHA512_256_Update
+.Lfunc_end114:
+	.size	SHA512_256_Update, .Lfunc_end114-SHA512_256_Update
                                         # -- End function
 	.globl	SHA512_256_Final                # -- Begin function SHA512_256_Final
 	.p2align	4, 0x90
@@ -15748,9 +21660,6 @@ SHA512_256_Final:                       # @SHA512_256_Final
 	pushq	%r15
 	pushq	%r14
 	pushq	%rbx
-	cmpl	$32, 212(%rsi)
-	jne	.LBB120_11
-# %bb.1:
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
 	leaq	80(%rsi), %r15
@@ -15758,33 +21667,33 @@ SHA512_256_Final:                       # @SHA512_256_Final
 	leaq	1(%rax), %rdi
 	movb	$-128, 80(%rsi,%rax)
 	cmpq	$112, %rax
-	jb	.LBB120_5
-# %bb.2:
+	jb	.LBB115_4
+# %bb.1:
 	cmpl	$127, %eax
-	je	.LBB120_4
-# %bb.3:
+	je	.LBB115_3
+# %bb.2:
 	movl	$127, %edx
 	subq	%rax, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB120_4:
+.LBB115_3:
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	xorl	%edi, %edi
-	jmp	.LBB120_6
-.LBB120_5:
+	jmp	.LBB115_5
+.LBB115_4:
 	cmpq	$112, %rdi
-	je	.LBB120_7
-.LBB120_6:
+	je	.LBB115_6
+.LBB115_5:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB120_7:
+.LBB115_6:
 	movq	64(%r14), %rax
 	movq	72(%r14), %rcx
 	bswapq	%rcx
@@ -15796,8 +21705,8 @@ SHA512_256_Final:                       # @SHA512_256_Final
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	testq	%rbx, %rbx
-	je	.LBB120_8
-# %bb.9:
+	je	.LBB115_7
+# %bb.8:
 	movq	(%r14), %rax
 	bswapq	%rax
 	movq	%rax, (%rbx)
@@ -15811,149 +21720,16 @@ SHA512_256_Final:                       # @SHA512_256_Final
 	bswapq	%rax
 	movq	%rax, 24(%rbx)
 	movl	$1, %eax
-	jmp	.LBB120_10
-.LBB120_8:
+	jmp	.LBB115_9
+.LBB115_7:
 	xorl	%eax, %eax
-.LBB120_10:
+.LBB115_9:
 	popq	%rbx
 	popq	%r14
 	popq	%r15
 	retq
-.LBB120_11:
-	leaq	.L.str.16(%rip), %rdi
-	leaq	.L.str.15(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.SHA512_256_Final(%rip), %rcx
-	movl	$177, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end120:
-	.size	SHA512_256_Final, .Lfunc_end120-SHA512_256_Final
-                                        # -- End function
-	.p2align	4, 0x90                         # -- Begin function sha512_final_impl
-	.type	sha512_final_impl,@function
-sha512_final_impl:                      # @sha512_final_impl
-# %bb.0:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movq	%rdx, %r14
-	movq	%rsi, %r15
-	movq	%rdi, %rbx
-	leaq	80(%rdx), %r12
-	movl	208(%rdx), %eax
-	leaq	1(%rax), %rdi
-	movb	$-128, 80(%rdx,%rax)
-	cmpq	$112, %rax
-	jb	.LBB121_4
-# %bb.1:
-	cmpl	$127, %eax
-	je	.LBB121_3
-# %bb.2:
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r12, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB121_3:
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB121_5
-.LBB121_4:
-	cmpq	$112, %rdi
-	je	.LBB121_6
-.LBB121_5:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r12, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB121_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
-	bswapq	%rax
-	movq	%rax, 200(%r14)
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB121_7
-# %bb.8:
-	testb	$7, %r15b
-	jne	.LBB121_18
-# %bb.9:
-	movl	$1, %eax
-	cmpq	$8, %r15
-	jb	.LBB121_17
-# %bb.10:
-	shrq	$3, %r15
-	leaq	-1(%r15), %rdx
-	movl	%r15d, %ecx
-	andl	$3, %ecx
-	cmpq	$3, %rdx
-	jae	.LBB121_12
-# %bb.11:
-	xorl	%edx, %edx
-	jmp	.LBB121_14
-.LBB121_7:
-	xorl	%eax, %eax
-	jmp	.LBB121_17
-.LBB121_12:
-	andq	$-4, %r15
-	xorl	%edx, %edx
-	.p2align	4, 0x90
-.LBB121_13:                             # =>This Inner Loop Header: Depth=1
-	movq	(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, (%rbx)
-	movq	8(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 8(%rbx)
-	movq	16(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 16(%rbx)
-	movq	24(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 24(%rbx)
-	addq	$32, %rbx
-	addq	$4, %rdx
-	cmpq	%rdx, %r15
-	jne	.LBB121_13
-.LBB121_14:
-	testq	%rcx, %rcx
-	je	.LBB121_17
-# %bb.15:                               # %.preheader
-	leaq	(%r14,%rdx,8), %rdx
-	xorl	%esi, %esi
-	.p2align	4, 0x90
-.LBB121_16:                             # =>This Inner Loop Header: Depth=1
-	movq	(%rdx,%rsi,8), %rdi
-	bswapq	%rdi
-	movq	%rdi, (%rbx,%rsi,8)
-	incq	%rsi
-	cmpq	%rsi, %rcx
-	jne	.LBB121_16
-.LBB121_17:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	retq
-.LBB121_18:
-	leaq	.L.str.71(%rip), %rdi
-	leaq	.L.str.15(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.sha512_final_impl(%rip), %rcx
-	movl	$269, %edx                      # imm = 0x10D
-	callq	__assert_fail@PLT
-.Lfunc_end121:
-	.size	sha512_final_impl, .Lfunc_end121-sha512_final_impl
+.Lfunc_end115:
+	.size	SHA512_256_Final, .Lfunc_end115-SHA512_256_Final
                                         # -- End function
 	.globl	SHA512_Transform                # -- Begin function SHA512_Transform
 	.p2align	4, 0x90
@@ -15965,8 +21741,8 @@ SHA512_Transform:                       # @SHA512_Transform
 	callq	sha512_block_data_order
 	popq	%rax
 	retq
-.Lfunc_end122:
-	.size	SHA512_Transform, .Lfunc_end122-SHA512_Transform
+.Lfunc_end116:
+	.size	SHA512_Transform, .Lfunc_end116-SHA512_Transform
                                         # -- End function
 	.p2align	4, 0x90                         # -- Begin function sha512_block_data_order
 	.type	sha512_block_data_order,@function
@@ -15981,7 +21757,7 @@ sha512_block_data_order:                # @sha512_block_data_order
 	subq	$192, %rsp
 	movq	%rdi, 64(%rsp)                  # 8-byte Spill
 	testq	%rdx, %rdx
-	je	.LBB123_5
+	je	.LBB117_5
 # %bb.1:
 	movq	64(%rsp), %rax                  # 8-byte Reload
 	movq	(%rax), %r15
@@ -15993,8 +21769,8 @@ sha512_block_data_order:                # @sha512_block_data_order
 	movq	48(%rax), %r8
 	movq	56(%rax), %r9
 	.p2align	4, 0x90
-.LBB123_2:                              # =>This Loop Header: Depth=1
-                                        #     Child Loop BB123_3 Depth 2
+.LBB117_2:                              # =>This Loop Header: Depth=1
+                                        #     Child Loop BB117_3 Depth 2
 	movq	%rdx, 168(%rsp)                 # 8-byte Spill
 	movq	(%rsi), %rdx
 	bswapq	%rdx
@@ -16637,7 +22413,7 @@ sha512_block_data_order:                # @sha512_block_data_order
 	movq	%rdx, %rbx
 	xorl	%edi, %edi
 	.p2align	4, 0x90
-.LBB123_3:                              #   Parent Loop BB123_2 Depth=1
+.LBB117_3:                              #   Parent Loop BB117_2 Depth=1
                                         # =>  This Inner Loop Header: Depth=2
 	movq	%r15, -48(%rsp)                 # 8-byte Spill
 	movq	56(%rsp), %r11                  # 8-byte Reload
@@ -17672,8 +23448,8 @@ sha512_block_data_order:                # @sha512_block_data_order
 	movq	%r13, -96(%rsp)                 # 8-byte Spill
 	movq	%rsi, %rdi
 	cmpq	$64, %rsi
-	jb	.LBB123_3
-# %bb.4:                                #   in Loop: Header=BB123_2 Depth=1
+	jb	.LBB117_3
+# %bb.4:                                #   in Loop: Header=BB117_2 Depth=1
 	movq	152(%rsp), %r15                 # 8-byte Reload
 	addq	%rbx, %r15
 	movq	144(%rsp), %rbx                 # 8-byte Reload
@@ -17704,8 +23480,8 @@ sha512_block_data_order:                # @sha512_block_data_order
 	movq	%r9, 56(%rax)
 	movq	168(%rsp), %rdx                 # 8-byte Reload
 	decq	%rdx
-	jne	.LBB123_2
-.LBB123_5:
+	jne	.LBB117_2
+.LBB117_5:
 	addq	$192, %rsp
 	popq	%rbx
 	popq	%r12
@@ -17714,8 +23490,8 @@ sha512_block_data_order:                # @sha512_block_data_order
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end123:
-	.size	sha512_block_data_order, .Lfunc_end123-sha512_block_data_order
+.Lfunc_end117:
+	.size	sha512_block_data_order, .Lfunc_end117-sha512_block_data_order
                                         # -- End function
 	.globl	main                            # -- Begin function main
 	.p2align	4, 0x90
@@ -17731,12 +23507,12 @@ main:                                   # @main
 	xorl	%eax, %eax
 	popq	%rcx
 	retq
-.Lfunc_end124:
-	.size	main, .Lfunc_end124-main
+.Lfunc_end118:
+	.size	main, .Lfunc_end118-main
                                         # -- End function
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function fe_mul_impl
-.LCPI125_0:
+.LCPI119_0:
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.text
@@ -17750,450 +23526,212 @@ fe_mul_impl:                            # @fe_mul_impl
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$328, %rsp                      # imm = 0x148
-	movabsq	$7430939385161317, %rax         # imm = 0x1A666666666665
-	movq	(%rsi), %rcx
-	cmpq	%rax, %rcx
-	jae	.LBB125_11
-# %bb.1:
-	movq	8(%rsi), %r8
-	cmpq	%rax, %r8
-	jae	.LBB125_11
-# %bb.2:
-	movq	16(%rsi), %r13
-	cmpq	%rax, %r13
-	jae	.LBB125_11
-# %bb.3:
-	movq	24(%rsi), %r11
-	cmpq	%rax, %r11
-	jae	.LBB125_11
-# %bb.4:
-	movq	32(%rsi), %r12
-	cmpq	%rax, %r12
-	jae	.LBB125_11
-# %bb.5:
-	movq	%r8, 32(%rsp)                   # 8-byte Spill
-	movq	%rcx, 312(%rsp)                 # 8-byte Spill
-	movq	%rdi, 320(%rsp)                 # 8-byte Spill
-	movq	(%rdx), %rsi
-	cmpq	%rax, %rsi
-	jae	.LBB125_12
-# %bb.6:
-	movq	8(%rdx), %rdi
-	cmpq	%rax, %rdi
-	jae	.LBB125_12
-# %bb.7:
-	movq	%rsi, %rcx
-	movq	16(%rdx), %rsi
-	cmpq	%rax, %rsi
-	jae	.LBB125_12
-# %bb.8:
-	movq	24(%rdx), %r8
-	cmpq	%rax, %r8
-	jae	.LBB125_12
-# %bb.9:
-	movq	32(%rdx), %rdx
-	cmpq	%rax, %rdx
-	jae	.LBB125_12
-# %bb.10:
-	leaq	(%rdx,%rdx,8), %rax
-	leaq	(%rdx,%rax,2), %r14
-	movq	%r14, %rax
-	movq	%rdx, 24(%rsp)                  # 8-byte Spill
-	mulq	%r12
-	movq	%rax, 296(%rsp)                 # 8-byte Spill
-	movq	%rdx, 304(%rsp)                 # 8-byte Spill
-	leaq	(%r8,%r8,8), %rax
-	leaq	(%r8,%rax,2), %r15
-	movq	%r15, %rax
-	mulq	%r12
-	movq	%rax, 208(%rsp)                 # 8-byte Spill
-	movq	%rdx, 216(%rsp)                 # 8-byte Spill
-	leaq	(%rsi,%rsi,8), %rax
-	movq	%r8, 16(%rsp)                   # 8-byte Spill
-	leaq	(%rsi,%rax,2), %r8
-	movq	%r8, %rax
-	mulq	%r12
-	movq	%rax, 192(%rsp)                 # 8-byte Spill
-	movq	%rdx, 200(%rsp)                 # 8-byte Spill
-	leaq	(%rdi,%rdi,8), %rax
-	leaq	(%rdi,%rax,2), %rax
-	mulq	%r12
-	movq	%rdx, 128(%rsp)                 # 8-byte Spill
-	movq	%rax, 120(%rsp)                 # 8-byte Spill
-	movq	%r11, %rax
-	mulq	%r14
-	movq	%rdx, %r9
-	movq	%rax, %rbx
-	movq	%r11, %rax
+	subq	$192, %rsp
+	movq	%rdx, %r11
+	movq	32(%rsi), %r15
+	movq	%rsi, %r9
+	movq	32(%rdx), %rcx
+	movq	%rcx, -104(%rsp)                # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %rbx
+	movq	%rbx, %rax
 	mulq	%r15
-	movq	%rdx, %rbp
-	movq	%rsi, 8(%rsp)                   # 8-byte Spill
-	movq	%rax, %rsi
-	movq	%r11, %rax
-	mulq	%r8
-	movq	%rdx, %r10
-	movq	%rax, 96(%rsp)                  # 8-byte Spill
-	movq	%r13, %rax
-	mulq	%r14
-	movq	%rdx, 168(%rsp)                 # 8-byte Spill
-	movq	%rax, 160(%rsp)                 # 8-byte Spill
-	movq	%r13, %rax
-	mulq	%r15
-	movq	%rdx, 88(%rsp)                  # 8-byte Spill
-	movq	%rax, 64(%rsp)                  # 8-byte Spill
-	movq	%rdi, %r8
-	movq	32(%rsp), %rdi                  # 8-byte Reload
-	movq	%rdi, %rax
-	mulq	%r14
-	movq	%rdx, 80(%rsp)                  # 8-byte Spill
-	movq	%rax, 56(%rsp)                  # 8-byte Spill
-	movq	%rcx, %rax
-	mulq	%r12
-	movq	%rdx, 288(%rsp)                 # 8-byte Spill
-	movq	%rax, 280(%rsp)                 # 8-byte Spill
-	movq	%r11, %rax
-	mulq	%r8
-	movq	%rdx, 272(%rsp)                 # 8-byte Spill
-	movq	%rax, 264(%rsp)                 # 8-byte Spill
-	movq	%rcx, %rax
-	mulq	%r11
-	movq	%rdx, 256(%rsp)                 # 8-byte Spill
-	movq	%rax, 248(%rsp)                 # 8-byte Spill
-	movq	%r13, %rax
-	movq	8(%rsp), %r11                   # 8-byte Reload
-	mulq	%r11
-	movq	%rdx, 224(%rsp)                 # 8-byte Spill
-	movq	%rax, %r12
-	movq	%r13, %rax
-	mulq	%r8
-	movq	%rdx, %r15
-	movq	%rax, %r14
-	movq	%rcx, %rax
-	mulq	%r13
-	movq	%rdx, 144(%rsp)                 # 8-byte Spill
-	movq	%rax, 136(%rsp)                 # 8-byte Spill
-	movq	%rdi, %rax
-	movq	16(%rsp), %r13                  # 8-byte Reload
-	mulq	%r13
-	movq	%rdx, 240(%rsp)                 # 8-byte Spill
-	movq	%rax, 232(%rsp)                 # 8-byte Spill
-	movq	%rdi, %rax
-	mulq	%r11
-	movq	%rdx, 184(%rsp)                 # 8-byte Spill
 	movq	%rax, 176(%rsp)                 # 8-byte Spill
-	movq	%rdi, %rax
-	mulq	%r8
-	movq	%rdx, 112(%rsp)                 # 8-byte Spill
-	movq	%rax, 104(%rsp)                 # 8-byte Spill
-	movq	%rcx, %rax
-	mulq	%rdi
-	movq	%rdx, 48(%rsp)                  # 8-byte Spill
-	movq	%rax, 40(%rsp)                  # 8-byte Spill
-	movq	312(%rsp), %r11                 # 8-byte Reload
-	movq	%r11, %rax
-	mulq	24(%rsp)                        # 8-byte Folded Reload
-	movq	%rdx, 32(%rsp)                  # 8-byte Spill
-	movq	%rax, 24(%rsp)                  # 8-byte Spill
-	movq	%r11, %rax
-	mulq	%r13
-	movq	%rdx, 16(%rsp)                  # 8-byte Spill
-	movq	%rax, 152(%rsp)                 # 8-byte Spill
-	movq	%r11, %rax
-	mulq	8(%rsp)                         # 8-byte Folded Reload
-	movq	%rdx, 8(%rsp)                   # 8-byte Spill
-	movq	%rax, 72(%rsp)                  # 8-byte Spill
-	movq	%r11, %rax
-	mulq	%r8
-	movq	%rdx, %r13
-	movq	%rax, %rdi
-	movq	%r11, %rax
-	mulq	%rcx
-	movq	96(%rsp), %r8                   # 8-byte Reload
-	addq	120(%rsp), %r8                  # 8-byte Folded Reload
-	adcq	128(%rsp), %r10                 # 8-byte Folded Reload
-	addq	64(%rsp), %r8                   # 8-byte Folded Reload
-	adcq	88(%rsp), %r10                  # 8-byte Folded Reload
-	addq	56(%rsp), %r8                   # 8-byte Folded Reload
-	adcq	80(%rsp), %r10                  # 8-byte Folded Reload
-	addq	%rax, %r8
-	adcq	%rdx, %r10
-	movq	%r10, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %r8, %r10
-	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
-	andq	%rax, %r8
-	addq	208(%rsp), %rbx                 # 8-byte Folded Reload
-	adcq	216(%rsp), %r9                  # 8-byte Folded Reload
-	addq	192(%rsp), %rsi                 # 8-byte Folded Reload
-	adcq	200(%rsp), %rbp                 # 8-byte Folded Reload
-	addq	160(%rsp), %rsi                 # 8-byte Folded Reload
-	adcq	168(%rsp), %rbp                 # 8-byte Folded Reload
-	addq	40(%rsp), %rsi                  # 8-byte Folded Reload
-	adcq	48(%rsp), %rbp                  # 8-byte Folded Reload
-	addq	%rdi, %rsi
-	adcq	%r13, %rbp
-	addq	%r10, %rsi
-	adcq	%rdx, %rbp
-	movq	%rbp, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %rsi, %rbp
-	andq	%rax, %rsi
-	addq	104(%rsp), %rbx                 # 8-byte Folded Reload
-	adcq	112(%rsp), %r9                  # 8-byte Folded Reload
-	addq	136(%rsp), %rbx                 # 8-byte Folded Reload
-	adcq	144(%rsp), %r9                  # 8-byte Folded Reload
-	addq	72(%rsp), %rbx                  # 8-byte Folded Reload
-	adcq	8(%rsp), %r9                    # 8-byte Folded Reload
-	addq	%rbp, %rbx
-	adcq	%rdx, %r9
-	movq	%r9, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %rbx, %r9
-	andq	%rax, %rbx
-	addq	296(%rsp), %r14                 # 8-byte Folded Reload
-	adcq	304(%rsp), %r15                 # 8-byte Folded Reload
-	addq	176(%rsp), %r14                 # 8-byte Folded Reload
-	adcq	184(%rsp), %r15                 # 8-byte Folded Reload
-	addq	248(%rsp), %r14                 # 8-byte Folded Reload
-	adcq	256(%rsp), %r15                 # 8-byte Folded Reload
-	addq	152(%rsp), %r14                 # 8-byte Folded Reload
-	adcq	16(%rsp), %r15                  # 8-byte Folded Reload
-	addq	264(%rsp), %r12                 # 8-byte Folded Reload
-	movq	224(%rsp), %rcx                 # 8-byte Reload
-	adcq	272(%rsp), %rcx                 # 8-byte Folded Reload
-	addq	232(%rsp), %r12                 # 8-byte Folded Reload
-	adcq	240(%rsp), %rcx                 # 8-byte Folded Reload
-	addq	280(%rsp), %r12                 # 8-byte Folded Reload
-	adcq	288(%rsp), %rcx                 # 8-byte Folded Reload
-	addq	24(%rsp), %r12                  # 8-byte Folded Reload
-	adcq	32(%rsp), %rcx                  # 8-byte Folded Reload
-	addq	%r9, %r14
-	adcq	%rdx, %r15
-	movq	%r15, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %r14, %r15
-	addq	%r12, %r15
-	adcq	%rcx, %rdx
-	shldq	$13, %r15, %rdx
-	movq	%r15, %xmm0
-	movq	%r14, %xmm1
-	leaq	(%rdx,%rdx,8), %rdi
-	leaq	(%rdx,%rdi,2), %rdx
-	addq	%r8, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	addq	%rsi, %rdi
-	movq	%rdi, %rsi
-	shrq	$51, %rsi
-	addq	%rbx, %rsi
-	andq	%rax, %rdx
-	andq	%rax, %rdi
-	movq	320(%rsp), %rax                 # 8-byte Reload
-	movq	%rdx, (%rax)
-	movq	%rdi, 8(%rax)
-	movq	%rsi, 16(%rax)
-	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
-	pand	.LCPI125_0(%rip), %xmm1
-	movdqu	%xmm1, 24(%rax)
-	addq	$328, %rsp                      # imm = 0x148
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.LBB125_11:
-	leaq	.L.str.59(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_mul_impl(%rip), %rcx
-	movl	$222, %edx
-	callq	__assert_fail@PLT
-.LBB125_12:
-	leaq	.L.str.61(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_mul_impl(%rip), %rcx
-	movl	$223, %edx
-	callq	__assert_fail@PLT
-.Lfunc_end125:
-	.size	fe_mul_impl, .Lfunc_end125-fe_mul_impl
-                                        # -- End function
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function fe_sq_tl
-.LCPI126_0:
-	.quad	2251799813685247                # 0x7ffffffffffff
-	.quad	2251799813685247                # 0x7ffffffffffff
-	.text
-	.p2align	4, 0x90
-	.type	fe_sq_tl,@function
-fe_sq_tl:                               # @fe_sq_tl
-# %bb.0:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$152, %rsp
-	movq	%rdi, 144(%rsp)                 # 8-byte Spill
-	movabsq	$7430939385161317, %rax         # imm = 0x1A666666666665
-	movq	(%rsi), %r14
-	cmpq	%rax, %r14
-	jae	.LBB126_6
-# %bb.1:
-	movq	8(%rsi), %rbp
-	cmpq	%rax, %rbp
-	jae	.LBB126_6
-# %bb.2:
-	movq	16(%rsi), %r9
-	cmpq	%rax, %r9
-	jae	.LBB126_6
-# %bb.3:
-	movq	24(%rsi), %rdi
-	cmpq	%rax, %rdi
-	jae	.LBB126_6
-# %bb.4:
-	movq	32(%rsi), %r10
-	cmpq	%rax, %r10
-	jae	.LBB126_6
-# %bb.5:
-	leaq	(%r10,%r10,8), %rax
-	leaq	(%r10,%rax,2), %rax
-	imulq	$38, %r10, %r8
-	leaq	(%rdi,%rdi,8), %rcx
-	mulq	%r10
-	movq	%rdx, 112(%rsp)                 # 8-byte Spill
-	movq	%rax, 96(%rsp)                  # 8-byte Spill
-	movq	%rdi, %rax
-	mulq	%r8
-	movq	%rax, 104(%rsp)                 # 8-byte Spill
-	movq	%rdx, 120(%rsp)                 # 8-byte Spill
-	leaq	(%rdi,%rcx,2), %rax
-	mulq	%rdi
-	movq	%rdx, 136(%rsp)                 # 8-byte Spill
-	movq	%rax, 128(%rsp)                 # 8-byte Spill
-	movq	%r9, %rax
-	mulq	%r8
-	movq	%rax, %rsi
-	movq	%rdx, %rcx
-	imulq	$38, %rdi, %rdx
-	leaq	(%rdi,%rdi), %r11
-	movq	%r9, %rax
-	mulq	%rdx
-	movq	%rdx, 32(%rsp)                  # 8-byte Spill
-	movq	%rax, 16(%rsp)                  # 8-byte Spill
-	movq	%r9, %rax
-	mulq	%r9
-	movq	%rdx, 88(%rsp)                  # 8-byte Spill
-	movq	%rax, 80(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rax
-	mulq	%r8
-	movq	%rax, %r8
-	movq	%rdx, %r13
-	leaq	(%r9,%r9), %rdi
-	movq	%rbp, %rax
-	mulq	%r11
-	movq	%rdx, 56(%rsp)                  # 8-byte Spill
-	movq	%rax, 40(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rax
-	mulq	%rdi
-	movq	%rdx, %r9
-	movq	%rax, %rbx
-	movq	%rbp, %rax
-	mulq	%rbp
-	movq	%rax, %r12
-	movq	%rdx, %r15
-	addq	%r10, %r10
-	movq	%r14, %rax
-	mulq	%r10
-	movq	%rdx, (%rsp)                    # 8-byte Spill
-	movq	%rax, %r10
-	movq	%r14, %rax
-	mulq	%r11
+	movq	%rdx, 184(%rsp)                 # 8-byte Spill
+	movq	24(%r11), %rcx
+	movq	%rcx, -120(%rsp)                # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %r13
+	movq	%r13, %rax
+	mulq	%r15
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
+	movq	%rdx, 128(%rsp)                 # 8-byte Spill
+	movq	16(%r11), %rcx
+	movq	%rcx, -128(%rsp)                # 8-byte Spill
+	leaq	(%rcx,%rcx,8), %rax
+	leaq	(%rcx,%rax,2), %r8
+	movq	%r8, %rax
+	mulq	%r15
+	movq	%rax, 88(%rsp)                  # 8-byte Spill
+	movq	%rdx, 96(%rsp)                  # 8-byte Spill
+	movq	8(%r11), %rsi
+	leaq	(%rsi,%rsi,8), %rax
+	leaq	(%rsi,%rax,2), %rax
+	mulq	%r15
+	movq	%rax, (%rsp)                    # 8-byte Spill
 	movq	%rdx, 24(%rsp)                  # 8-byte Spill
+	movq	%r9, -112(%rsp)                 # 8-byte Spill
+	movq	24(%r9), %r14
+	movq	%r14, %rax
+	mulq	%rbx
+	movq	%rdx, %rbp
 	movq	%rax, 8(%rsp)                   # 8-byte Spill
 	movq	%r14, %rax
-	mulq	%rdi
-	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	mulq	%r13
+	movq	%rdx, %r10
+	movq	%rax, -96(%rsp)                 # 8-byte Spill
+	movq	%r14, %rax
+	mulq	%r8
+	movq	%rax, -24(%rsp)                 # 8-byte Spill
+	movq	%rdx, %r12
+	movq	16(%r9), %r8
+	movq	%r8, %rax
+	mulq	%rbx
 	movq	%rdx, 64(%rsp)                  # 8-byte Spill
-	movq	%rbp, %rdx
-	addq	%rbp, %rdx
+	movq	%rax, 48(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r13
+	movq	%rax, -48(%rsp)                 # 8-byte Spill
+	movq	%rdx, -40(%rsp)                 # 8-byte Spill
+	movq	8(%r9), %r13
+	movq	%r13, %rax
+	mulq	%rbx
+	movq	%rax, -64(%rsp)                 # 8-byte Spill
+	movq	%rdx, -56(%rsp)                 # 8-byte Spill
+	movq	(%r11), %r11
+	movq	%r11, %rax
+	mulq	%r15
+	movq	%rdx, 168(%rsp)                 # 8-byte Spill
+	movq	%rax, 160(%rsp)                 # 8-byte Spill
 	movq	%r14, %rax
-	mulq	%rdx
-	movq	%rdx, 72(%rsp)                  # 8-byte Spill
-	movq	%rax, %rbp
-	movq	%r14, %rax
+	mulq	%rsi
+	movq	%rdx, 152(%rsp)                 # 8-byte Spill
+	movq	%rax, 144(%rsp)                 # 8-byte Spill
+	movq	%r11, %rax
 	mulq	%r14
-	addq	16(%rsp), %r8                   # 8-byte Folded Reload
-	adcq	32(%rsp), %r13                  # 8-byte Folded Reload
+	movq	%rdx, 136(%rsp)                 # 8-byte Spill
+	movq	%rax, 120(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	movq	-128(%rsp), %r9                 # 8-byte Reload
+	mulq	%r9
+	movq	%rdx, %rbx
+	movq	%rax, -8(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%rsi
+	movq	%rdx, %r15
+	movq	%rax, %r14
+	movq	%r11, %rax
+	mulq	%r8
+	movq	%rdx, 32(%rsp)                  # 8-byte Spill
+	movq	%rax, 16(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	movq	-120(%rsp), %rcx                # 8-byte Reload
+	mulq	%rcx
+	movq	%rdx, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 80(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%r9
+	movq	%rdx, 72(%rsp)                  # 8-byte Spill
+	movq	%rax, 56(%rsp)                  # 8-byte Spill
+	movq	%r13, %rax
+	mulq	%rsi
+	movq	%rax, -32(%rsp)                 # 8-byte Spill
+	movq	%rdx, -16(%rsp)                 # 8-byte Spill
+	movq	-112(%rsp), %rax                # 8-byte Reload
+	movq	(%rax), %r8
+	movq	%r11, %rax
+	mulq	%r13
+	movq	%rdx, -72(%rsp)                 # 8-byte Spill
+	movq	%rax, -80(%rsp)                 # 8-byte Spill
+	movq	%r8, %rax
+	mulq	-104(%rsp)                      # 8-byte Folded Reload
+	movq	%rdx, -104(%rsp)                # 8-byte Spill
+	movq	%rax, -112(%rsp)                # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%rcx
+	movq	%rdx, -120(%rsp)                # 8-byte Spill
+	movq	%rax, 40(%rsp)                  # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%r9
+	movq	%rdx, %r9
+	movq	%rax, -128(%rsp)                # 8-byte Spill
+	movq	%r8, %rax
+	mulq	%rsi
+	movq	%rdx, -88(%rsp)                 # 8-byte Spill
+	movq	%rax, %r13
+	movq	%r8, %rax
+	mulq	%r11
+	movq	-24(%rsp), %r8                  # 8-byte Reload
+	addq	(%rsp), %r8                     # 8-byte Folded Reload
+	adcq	24(%rsp), %r12                  # 8-byte Folded Reload
+	addq	-48(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	-40(%rsp), %r12                 # 8-byte Folded Reload
+	addq	-64(%rsp), %r8                  # 8-byte Folded Reload
+	adcq	-56(%rsp), %r12                 # 8-byte Folded Reload
 	addq	%rax, %r8
-	adcq	%rdx, %r13
-	movq	%r13, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %r8, %r13
+	adcq	%rdx, %r12
+	shldq	$13, %r8, %r12
 	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
 	andq	%rax, %r8
-	movq	40(%rsp), %r11                  # 8-byte Reload
-	addq	80(%rsp), %r11                  # 8-byte Folded Reload
-	movq	56(%rsp), %rdi                  # 8-byte Reload
-	adcq	88(%rsp), %rdi                  # 8-byte Folded Reload
-	addq	%r10, %r11
-	adcq	(%rsp), %rdi                    # 8-byte Folded Reload
-	movq	%rdi, %r10
-	addq	96(%rsp), %rbx                  # 8-byte Folded Reload
-	adcq	112(%rsp), %r9                  # 8-byte Folded Reload
-	addq	8(%rsp), %rbx                   # 8-byte Folded Reload
-	adcq	24(%rsp), %r9                   # 8-byte Folded Reload
-	addq	104(%rsp), %r12                 # 8-byte Folded Reload
-	adcq	120(%rsp), %r15                 # 8-byte Folded Reload
-	addq	48(%rsp), %r12                  # 8-byte Folded Reload
-	adcq	64(%rsp), %r15                  # 8-byte Folded Reload
-	addq	128(%rsp), %rsi                 # 8-byte Folded Reload
-	adcq	136(%rsp), %rcx                 # 8-byte Folded Reload
-	addq	%rbp, %rsi
-	adcq	72(%rsp), %rcx                  # 8-byte Folded Reload
-	addq	%r13, %rsi
-	adcq	%rdx, %rcx
-	movq	%rcx, %rdx
-	shrq	$51, %rdx
-	shldq	$13, %rsi, %rcx
-	andq	%rax, %rsi
-	addq	%r12, %rcx
-	adcq	%r15, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	shldq	$13, %rcx, %rdx
+	movq	8(%rsp), %rcx                   # 8-byte Reload
+	addq	112(%rsp), %rcx                 # 8-byte Folded Reload
+	adcq	128(%rsp), %rbp                 # 8-byte Folded Reload
+	movq	-96(%rsp), %r11                 # 8-byte Reload
+	addq	88(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	96(%rsp), %r10                  # 8-byte Folded Reload
+	addq	48(%rsp), %r11                  # 8-byte Folded Reload
+	adcq	64(%rsp), %r10                  # 8-byte Folded Reload
+	addq	-80(%rsp), %r11                 # 8-byte Folded Reload
+	adcq	-72(%rsp), %r10                 # 8-byte Folded Reload
+	addq	%r13, %r11
+	adcq	-88(%rsp), %r10                 # 8-byte Folded Reload
+	addq	%r12, %r11
+	adcq	$0, %r10
+	shldq	$13, %r11, %r10
+	andq	%rax, %r11
+	addq	-32(%rsp), %rcx                 # 8-byte Folded Reload
+	adcq	-16(%rsp), %rbp                 # 8-byte Folded Reload
+	addq	16(%rsp), %rcx                  # 8-byte Folded Reload
+	adcq	32(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	-128(%rsp), %rcx                # 8-byte Folded Reload
+	adcq	%r9, %rbp
+	addq	%r10, %rcx
+	adcq	$0, %rbp
+	shldq	$13, %rcx, %rbp
 	andq	%rax, %rcx
-	addq	%rbx, %rdx
-	adcq	%r9, %rdi
-	movq	%rdi, %r9
-	shrq	$51, %r9
-	shldq	$13, %rdx, %rdi
-	addq	%r11, %rdi
-	adcq	%r10, %r9
-	shldq	$13, %rdi, %r9
-	movq	%rdi, %xmm0
-	movq	%rdx, %xmm1
-	leaq	(%r9,%r9,8), %rdx
-	leaq	(%r9,%rdx,2), %rdx
+	addq	176(%rsp), %r14                 # 8-byte Folded Reload
+	adcq	184(%rsp), %r15                 # 8-byte Folded Reload
+	addq	56(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	72(%rsp), %r15                  # 8-byte Folded Reload
+	addq	120(%rsp), %r14                 # 8-byte Folded Reload
+	adcq	136(%rsp), %r15                 # 8-byte Folded Reload
+	addq	40(%rsp), %r14                  # 8-byte Folded Reload
+	adcq	-120(%rsp), %r15                # 8-byte Folded Reload
+	movq	-8(%rsp), %rdx                  # 8-byte Reload
+	addq	144(%rsp), %rdx                 # 8-byte Folded Reload
+	adcq	152(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	80(%rsp), %rdx                  # 8-byte Folded Reload
+	adcq	104(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	160(%rsp), %rdx                 # 8-byte Folded Reload
+	adcq	168(%rsp), %rbx                 # 8-byte Folded Reload
+	addq	-112(%rsp), %rdx                # 8-byte Folded Reload
+	adcq	-104(%rsp), %rbx                # 8-byte Folded Reload
+	addq	%rbp, %r14
+	adcq	$0, %r15
+	shldq	$13, %r14, %r15
+	addq	%rdx, %r15
+	adcq	$0, %rbx
+	shldq	$13, %r15, %rbx
+	movq	%r15, %xmm0
+	movq	%r14, %xmm1
+	leaq	(%rbx,%rbx,8), %rdx
+	leaq	(%rbx,%rdx,2), %rdx
 	addq	%r8, %rdx
-	movq	%rdx, %rdi
-	shrq	$51, %rdi
-	addq	%rsi, %rdi
-	movq	%rdi, %rsi
+	movq	%rdx, %rsi
 	shrq	$51, %rsi
-	addq	%rcx, %rsi
+	addq	%r11, %rsi
+	movq	%rsi, %r8
+	shrq	$51, %r8
+	addq	%rcx, %r8
 	andq	%rax, %rdx
-	andq	%rax, %rdi
-	movq	144(%rsp), %rax                 # 8-byte Reload
-	movq	%rdx, (%rax)
-	movq	%rdi, 8(%rax)
-	movq	%rsi, 16(%rax)
+	andq	%rax, %rsi
+	movq	%rdx, (%rdi)
+	movq	%rsi, 8(%rdi)
+	movq	%r8, 16(%rdi)
 	punpcklqdq	%xmm0, %xmm1            # xmm1 = xmm1[0],xmm0[0]
-	pand	.LCPI126_0(%rip), %xmm1
-	movdqu	%xmm1, 24(%rax)
-	addq	$152, %rsp
+	pand	.LCPI119_0(%rip), %xmm1
+	movdqu	%xmm1, 24(%rdi)
+	addq	$192, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -18201,31 +23739,9 @@ fe_sq_tl:                               # @fe_sq_tl
 	popq	%r15
 	popq	%rbp
 	retq
-.LBB126_6:
-	leaq	.L.str.64(%rip), %rdi
-	leaq	.L.str.60(%rip), %rsi
-	leaq	.L__PRETTY_FUNCTION__.fe_sq_tl(%rip), %rcx
-	movl	$256, %edx                      # imm = 0x100
-	callq	__assert_fail@PLT
-.Lfunc_end126:
-	.size	fe_sq_tl, .Lfunc_end126-fe_sq_tl
+.Lfunc_end119:
+	.size	fe_mul_impl, .Lfunc_end119-fe_mul_impl
                                         # -- End function
-	.type	.L.str,@object                  # @.str
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str:
-	.asciz	"0"
-	.size	.L.str, 2
-
-	.type	.L.str.1,@object                # @.str.1
-.L.str.1:
-	.asciz	"src/crypto/err/err.c"
-	.size	.L.str.1, 21
-
-	.type	.L__PRETTY_FUNCTION__.ERR_remove_thread_state,@object # @__PRETTY_FUNCTION__.ERR_remove_thread_state
-.L__PRETTY_FUNCTION__.ERR_remove_thread_state:
-	.asciz	"void ERR_remove_thread_state(const CRYPTO_THREADID *)"
-	.size	.L__PRETTY_FUNCTION__.ERR_remove_thread_state, 54
-
 	.type	global_next_library,@object     # @global_next_library
 	.data
 	.p2align	2, 0x0
@@ -18233,64 +23749,49 @@ global_next_library:
 	.long	34                              # 0x22
 	.size	global_next_library, 4
 
-	.type	.L.str.2,@object                # @.str.2
+	.type	.L.str,@object                  # @.str
 	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.2:
+.L.str:
 	.asciz	"unknown library"
-	.size	.L.str.2, 16
+	.size	.L.str, 16
 
-	.type	.L.str.3,@object                # @.str.3
-.L.str.3:
+	.type	.L.str.1,@object                # @.str.1
+.L.str.1:
 	.asciz	"OPENSSL_internal"
-	.size	.L.str.3, 17
+	.size	.L.str.1, 17
 
-	.type	.L.str.4,@object                # @.str.4
-.L.str.4:
+	.type	.L.str.2,@object                # @.str.2
+.L.str.2:
 	.asciz	"unknown error"
-	.size	.L.str.4, 14
+	.size	.L.str.2, 14
 
 	.type	ERR_error_string.buf,@object    # @ERR_error_string.buf
 	.local	ERR_error_string.buf
 	.comm	ERR_error_string.buf,120,16
+	.type	.L.str.3,@object                # @.str.3
+.L.str.3:
+	.asciz	"lib(%u)"
+	.size	.L.str.3, 8
+
+	.type	.L.str.4,@object                # @.str.4
+.L.str.4:
+	.asciz	"reason(%u)"
+	.size	.L.str.4, 11
+
 	.type	.L.str.5,@object                # @.str.5
 .L.str.5:
-	.asciz	"lib(%u)"
-	.size	.L.str.5, 8
+	.asciz	"error:%08x:%s:OPENSSL_internal:%s"
+	.size	.L.str.5, 34
 
 	.type	.L.str.6,@object                # @.str.6
 .L.str.6:
-	.asciz	"reason(%u)"
-	.size	.L.str.6, 11
+	.asciz	"%lu:%s:%s:%d:%s\n"
+	.size	.L.str.6, 17
 
 	.type	.L.str.7,@object                # @.str.7
 .L.str.7:
-	.asciz	"error:%08x:%s:OPENSSL_internal:%s"
-	.size	.L.str.7, 34
-
-	.type	.L.str.8,@object                # @.str.8
-.L.str.8:
-	.asciz	"%lu:%s:%s:%d:%s\n"
-	.size	.L.str.8, 17
-
-	.type	.L.str.9,@object                # @.str.9
-.L.str.9:
 	.zero	1
-	.size	.L.str.9, 1
-
-	.type	.L__PRETTY_FUNCTION__.ERR_set_error_data,@object # @__PRETTY_FUNCTION__.ERR_set_error_data
-.L__PRETTY_FUNCTION__.ERR_set_error_data:
-	.asciz	"void ERR_set_error_data(char *, int)"
-	.size	.L__PRETTY_FUNCTION__.ERR_set_error_data, 37
-
-	.type	.L.str.10,@object               # @.str.10
-.L.str.10:
-	.asciz	"num_errors < ERR_NUM_ERRORS"
-	.size	.L.str.10, 28
-
-	.type	.L__PRETTY_FUNCTION__.ERR_save_state,@object # @__PRETTY_FUNCTION__.ERR_save_state
-.L__PRETTY_FUNCTION__.ERR_save_state:
-	.asciz	"ERR_SAVE_STATE *ERR_save_state(void)"
-	.size	.L__PRETTY_FUNCTION__.ERR_save_state, 37
+	.size	.L.str.7, 1
 
 	.type	kOpenSSLReasonValues,@object    # @kOpenSSLReasonValues
 	.section	.rodata,"a",@progbits
@@ -19068,38 +24569,23 @@ kOpenSSLReasonStringData:
 	.asciz	"ASN1_LENGTH_MISMATCH\000AUX_ERROR\000BAD_GET_ASN1_OBJECT_CALL\000BAD_OBJECT_HEADER\000BAD_TEMPLATE\000BMPSTRING_IS_WRONG_LENGTH\000BN_LIB\000BOOLEAN_IS_WRONG_LENGTH\000BUFFER_TOO_SMALL\000CONTEXT_NOT_INITIALISED\000DECODE_ERROR\000DEPTH_EXCEEDED\000DIGEST_AND_KEY_TYPE_NOT_SUPPORTED\000ENCODE_ERROR\000ERROR_GETTING_TIME\000EXPECTING_AN_ASN1_SEQUENCE\000EXPECTING_AN_INTEGER\000EXPECTING_AN_OBJECT\000EXPECTING_A_BOOLEAN\000EXPECTING_A_TIME\000EXPLICIT_LENGTH_MISMATCH\000EXPLICIT_TAG_NOT_CONSTRUCTED\000FIELD_MISSING\000FIRST_NUM_TOO_LARGE\000HEADER_TOO_LONG\000ILLEGAL_BITSTRING_FORMAT\000ILLEGAL_BOOLEAN\000ILLEGAL_CHARACTERS\000ILLEGAL_FORMAT\000ILLEGAL_HEX\000ILLEGAL_IMPLICIT_TAG\000ILLEGAL_INTEGER\000ILLEGAL_NESTED_TAGGING\000ILLEGAL_NULL\000ILLEGAL_NULL_VALUE\000ILLEGAL_OBJECT\000ILLEGAL_OPTIONAL_ANY\000ILLEGAL_OPTIONS_ON_ITEM_TEMPLATE\000ILLEGAL_TAGGED_ANY\000ILLEGAL_TIME_VALUE\000INTEGER_NOT_ASCII_FORMAT\000INTEGER_TOO_LARGE_FOR_LONG\000INVALID_BIT_STRING_BITS_LEFT\000INVALID_BIT_STRING_PADDING\000INVALID_BMPSTRING\000INVALID_DIGIT\000INVALID_INTEGER\000INVALID_MODIFIER\000INVALID_NUMBER\000INVALID_OBJECT_ENCODING\000INVALID_SEPARATOR\000INVALID_TIME_FORMAT\000INVALID_UNIVERSALSTRING\000INVALID_UTF8STRING\000LIST_ERROR\000MISSING_ASN1_EOS\000MISSING_EOC\000MISSING_SECOND_NUMBER\000MISSING_VALUE\000MSTRING_NOT_UNIVERSAL\000MSTRING_WRONG_TAG\000NESTED_ASN1_ERROR\000NESTED_ASN1_STRING\000NESTED_TOO_DEEP\000NON_HEX_CHARACTERS\000NOT_ASCII_FORMAT\000NOT_ENOUGH_DATA\000NO_MATCHING_CHOICE_TYPE\000NULL_IS_WRONG_LENGTH\000OBJECT_NOT_ASCII_FORMAT\000ODD_NUMBER_OF_CHARS\000SECOND_NUMBER_TOO_LARGE\000SEQUENCE_LENGTH_MISMATCH\000SEQUENCE_NOT_CONSTRUCTED\000SEQUENCE_OR_SET_NEEDS_CONFIG\000SHORT_LINE\000STREAMING_NOT_SUPPORTED\000STRING_TOO_LONG\000STRING_TOO_SHORT\000TAG_VALUE_TOO_HIGH\000TIME_NOT_ASCII_FORMAT\000TOO_LONG\000TYPE_NOT_CONSTRUCTED\000TYPE_NOT_PRIMITIVE\000UNEXPECTED_EOC\000UNIVERSALSTRING_IS_WRONG_LENGTH\000UNKNOWN_FORMAT\000UNKNOWN_MESSAGE_DIGEST_ALGORITHM\000UNKNOWN_SIGNATURE_ALGORITHM\000UNKNOWN_TAG\000UNSUPPORTED_ANY_DEFINED_BY_TYPE\000UNSUPPORTED_PUBLIC_KEY_TYPE\000UNSUPPORTED_TYPE\000WRONG_INTEGER_TYPE\000WRONG_PUBLIC_KEY_TYPE\000WRONG_TAG\000WRONG_TYPE\000BAD_FOPEN_MODE\000BROKEN_PIPE\000CONNECT_ERROR\000ERROR_SETTING_NBIO\000INVALID_ARGUMENT\000IN_USE\000KEEPALIVE\000NBIO_CONNECT_ERROR\000NO_HOSTNAME_SPECIFIED\000NO_PORT_SPECIFIED\000NO_SUCH_FILE\000NULL_PARAMETER\000SYS_LIB\000UNABLE_TO_CREATE_SOCKET\000UNINITIALIZED\000UNSUPPORTED_METHOD\000WRITE_TO_READ_ONLY_BIO\000ARG2_LT_ARG3\000BAD_ENCODING\000BAD_RECIPROCAL\000BIGNUM_TOO_LONG\000BITS_TOO_SMALL\000CALLED_WITH_EVEN_MODULUS\000DIV_BY_ZERO\000EXPAND_ON_STATIC_BIGNUM_DATA\000INPUT_NOT_REDUCED\000INVALID_INPUT\000INVALID_RANGE\000NEGATIVE_NUMBER\000NOT_A_SQUARE\000NOT_INITIALIZED\000NO_INVERSE\000PRIVATE_KEY_TOO_LARGE\000P_IS_NOT_PRIME\000TOO_MANY_ITERATIONS\000TOO_MANY_TEMPORARY_VARIABLES\000AES_KEY_SETUP_FAILED\000BAD_DECRYPT\000BAD_KEY_LENGTH\000CTRL_NOT_IMPLEMENTED\000CTRL_OPERATION_NOT_IMPLEMENTED\000DATA_NOT_MULTIPLE_OF_BLOCK_LENGTH\000INITIALIZATION_ERROR\000INPUT_NOT_INITIALIZED\000INVALID_AD_SIZE\000INVALID_KEY_LENGTH\000INVALID_NONCE\000INVALID_NONCE_SIZE\000INVALID_OPERATION\000IV_TOO_LARGE\000NO_CIPHER_SET\000NO_DIRECTION_SET\000OUTPUT_ALIASES_INPUT\000TAG_TOO_LARGE\000TOO_LARGE\000UNSUPPORTED_AD_SIZE\000UNSUPPORTED_INPUT_SIZE\000UNSUPPORTED_KEY_SIZE\000UNSUPPORTED_NONCE_SIZE\000UNSUPPORTED_TAG_SIZE\000WRONG_FINAL_BLOCK_LENGTH\000LIST_CANNOT_BE_NULL\000MISSING_CLOSE_SQUARE_BRACKET\000MISSING_EQUAL_SIGN\000NO_CLOSE_BRACE\000UNABLE_TO_CREATE_NEW_SECTION\000VARIABLE_EXPANSION_NOT_SUPPORTED\000VARIABLE_EXPANSION_TOO_LONG\000VARIABLE_HAS_NO_VALUE\000BAD_GENERATOR\000INVALID_PUBKEY\000MODULUS_TOO_LARGE\000NO_PRIVATE_VALUE\000UNKNOWN_HASH\000BAD_Q_VALUE\000BAD_VERSION\000INVALID_PARAMETERS\000MISSING_PARAMETERS\000NEED_NEW_SETUP_VALUES\000BIGNUM_OUT_OF_RANGE\000COORDINATES_OUT_OF_RANGE\000D2I_ECPKPARAMETERS_FAILURE\000EC_GROUP_NEW_BY_NAME_FAILURE\000GROUP2PKPARAMETERS_FAILURE\000GROUP_MISMATCH\000I2D_ECPKPARAMETERS_FAILURE\000INCOMPATIBLE_OBJECTS\000INVALID_COFACTOR\000INVALID_COMPRESSED_POINT\000INVALID_COMPRESSION_BIT\000INVALID_ENCODING\000INVALID_FIELD\000INVALID_FORM\000INVALID_GROUP_ORDER\000INVALID_PRIVATE_KEY\000INVALID_SCALAR\000MISSING_PRIVATE_KEY\000NON_NAMED_CURVE\000PKPARAMETERS2GROUP_FAILURE\000POINT_AT_INFINITY\000POINT_IS_NOT_ON_CURVE\000PUBLIC_KEY_VALIDATION_FAILED\000SLOT_FULL\000UNDEFINED_GENERATOR\000UNKNOWN_GROUP\000UNKNOWN_ORDER\000WRONG_CURVE_PARAMETERS\000WRONG_ORDER\000KDF_FAILED\000POINT_ARITHMETIC_FAILURE\000UNKNOWN_DIGEST_LENGTH\000BAD_SIGNATURE\000NOT_IMPLEMENTED\000RANDOM_NUMBER_GENERATION_FAILED\000OPERATION_NOT_SUPPORTED\000COMMAND_NOT_SUPPORTED\000DIFFERENT_KEY_TYPES\000DIFFERENT_PARAMETERS\000EMPTY_PSK\000EXPECTING_AN_EC_KEY_KEY\000EXPECTING_AN_RSA_KEY\000EXPECTING_A_DSA_KEY\000ILLEGAL_OR_UNSUPPORTED_PADDING_MODE\000INVALID_BUFFER_SIZE\000INVALID_DIGEST_LENGTH\000INVALID_DIGEST_TYPE\000INVALID_KEYBITS\000INVALID_MGF1_MD\000INVALID_PADDING_MODE\000INVALID_PEER_KEY\000INVALID_PSS_SALTLEN\000INVALID_SIGNATURE\000KEYS_NOT_SET\000MEMORY_LIMIT_EXCEEDED\000NOT_A_PRIVATE_KEY\000NOT_XOF_OR_INVALID_LENGTH\000NO_DEFAULT_DIGEST\000NO_KEY_SET\000NO_MDC2_SUPPORT\000NO_NID_FOR_CURVE\000NO_OPERATION_SET\000NO_PARAMETERS_SET\000OPERATION_NOT_SUPPORTED_FOR_THIS_KEYTYPE\000OPERATON_NOT_INITIALIZED\000UNKNOWN_PUBLIC_KEY_TYPE\000UNSUPPORTED_ALGORITHM\000OUTPUT_TOO_LARGE\000INVALID_OID_STRING\000UNKNOWN_NID\000BAD_BASE64_DECODE\000BAD_END_LINE\000BAD_IV_CHARS\000BAD_PASSWORD_READ\000CIPHER_IS_NULL\000ERROR_CONVERTING_PRIVATE_KEY\000NOT_DEK_INFO\000NOT_ENCRYPTED\000NOT_PROC_TYPE\000NO_START_LINE\000READ_KEY\000SHORT_HEADER\000UNSUPPORTED_CIPHER\000UNSUPPORTED_ENCRYPTION\000BAD_PKCS7_VERSION\000NOT_PKCS7_SIGNED_DATA\000NO_CERTIFICATES_INCLUDED\000NO_CRLS_INCLUDED\000AMBIGUOUS_FRIENDLY_NAME\000BAD_ITERATION_COUNT\000BAD_PKCS12_DATA\000BAD_PKCS12_VERSION\000CIPHER_HAS_NO_OBJECT_IDENTIFIER\000CRYPT_ERROR\000ENCRYPT_ERROR\000ERROR_SETTING_CIPHER_PARAMS\000INCORRECT_PASSWORD\000INVALID_CHARACTERS\000KEYGEN_FAILURE\000KEY_GEN_ERROR\000METHOD_NOT_SUPPORTED\000MISSING_MAC\000MULTIPLE_PRIVATE_KEYS_IN_PKCS12\000PKCS12_PUBLIC_KEY_INTEGRITY_NOT_SUPPORTED\000PKCS12_TOO_DEEPLY_NESTED\000PRIVATE_KEY_DECODE_ERROR\000PRIVATE_KEY_ENCODE_ERROR\000UNKNOWN_ALGORITHM\000UNKNOWN_CIPHER\000UNKNOWN_CIPHER_ALGORITHM\000UNKNOWN_DIGEST\000UNSUPPORTED_KEYLENGTH\000UNSUPPORTED_KEY_DERIVATION_FUNCTION\000UNSUPPORTED_OPTIONS\000UNSUPPORTED_PRF\000UNSUPPORTED_PRIVATE_KEY_ALGORITHM\000UNSUPPORTED_SALT_TYPE\000BAD_E_VALUE\000BAD_FIXED_HEADER_DECRYPT\000BAD_PAD_BYTE_COUNT\000BAD_RSA_PARAMETERS\000BLOCK_TYPE_IS_NOT_01\000BLOCK_TYPE_IS_NOT_02\000BN_NOT_INITIALIZED\000CANNOT_RECOVER_MULTI_PRIME_KEY\000CRT_PARAMS_ALREADY_GIVEN\000CRT_VALUES_INCORRECT\000DATA_LEN_NOT_EQUAL_TO_MOD_LEN\000DATA_TOO_LARGE\000DATA_TOO_LARGE_FOR_KEY_SIZE\000DATA_TOO_LARGE_FOR_MODULUS\000DATA_TOO_SMALL\000DATA_TOO_SMALL_FOR_KEY_SIZE\000DIGEST_TOO_BIG_FOR_RSA_KEY\000D_E_NOT_CONGRUENT_TO_1\000D_OUT_OF_RANGE\000EMPTY_PUBLIC_KEY\000FIRST_OCTET_INVALID\000INCONSISTENT_SET_OF_CRT_VALUES\000INTERNAL_ERROR\000INVALID_MESSAGE_LENGTH\000KEY_SIZE_TOO_SMALL\000LAST_OCTET_INVALID\000MUST_HAVE_AT_LEAST_TWO_PRIMES\000NO_PUBLIC_EXPONENT\000NULL_BEFORE_BLOCK_MISSING\000N_NOT_EQUAL_P_Q\000OAEP_DECODING_ERROR\000ONLY_ONE_OF_P_Q_GIVEN\000OUTPUT_BUFFER_TOO_SMALL\000PADDING_CHECK_FAILED\000PKCS_DECODING_ERROR\000SLEN_CHECK_FAILED\000SLEN_RECOVERY_FAILED\000UNKNOWN_ALGORITHM_TYPE\000UNKNOWN_PADDING_TYPE\000VALUE_MISSING\000WRONG_SIGNATURE_LENGTH\000ALPN_MISMATCH_ON_EARLY_DATA\000ALPS_MISMATCH_ON_EARLY_DATA\000APPLICATION_DATA_INSTEAD_OF_HANDSHAKE\000APPLICATION_DATA_ON_SHUTDOWN\000APP_DATA_IN_HANDSHAKE\000ATTEMPT_TO_REUSE_SESSION_IN_DIFFERENT_CONTEXT\000BAD_ALERT\000BAD_CHANGE_CIPHER_SPEC\000BAD_DATA_RETURNED_BY_CALLBACK\000BAD_DH_P_LENGTH\000BAD_DIGEST_LENGTH\000BAD_ECC_CERT\000BAD_ECPOINT\000BAD_HANDSHAKE_RECORD\000BAD_HELLO_REQUEST\000BAD_LENGTH\000BAD_PACKET_LENGTH\000BAD_RSA_ENCRYPT\000BAD_SRTP_MKI_VALUE\000BAD_SRTP_PROTECTION_PROFILE_LIST\000BAD_SSL_FILETYPE\000BAD_WRITE_RETRY\000BIO_NOT_SET\000BLOCK_CIPHER_PAD_IS_WRONG\000CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD\000CANNOT_PARSE_LEAF_CERT\000CA_DN_LENGTH_MISMATCH\000CA_DN_TOO_LONG\000CCS_RECEIVED_EARLY\000CERTIFICATE_AND_PRIVATE_KEY_MISMATCH\000CERTIFICATE_VERIFY_FAILED\000CERT_CB_ERROR\000CERT_DECOMPRESSION_FAILED\000CERT_LENGTH_MISMATCH\000CHANNEL_ID_NOT_P256\000CHANNEL_ID_SIGNATURE_INVALID\000CIPHER_MISMATCH_ON_EARLY_DATA\000CIPHER_OR_HASH_UNAVAILABLE\000CLIENTHELLO_PARSE_FAILED\000CLIENTHELLO_TLSEXT\000CONNECTION_REJECTED\000CONNECTION_TYPE_NOT_SET\000COULD_NOT_PARSE_HINTS\000CUSTOM_EXTENSION_ERROR\000DATA_LENGTH_TOO_LONG\000DECRYPTION_FAILED\000DECRYPTION_FAILED_OR_BAD_RECORD_MAC\000DH_PUBLIC_VALUE_LENGTH_IS_WRONG\000DH_P_TOO_LONG\000DIGEST_CHECK_FAILED\000DOWNGRADE_DETECTED\000DTLS_MESSAGE_TOO_BIG\000DUPLICATE_EXTENSION\000DUPLICATE_KEY_SHARE\000DUPLICATE_SIGNATURE_ALGORITHM\000EARLY_DATA_NOT_IN_USE\000ECC_CERT_NOT_FOR_SIGNING\000ECH_REJECTED\000ECH_SERVER_CONFIG_AND_PRIVATE_KEY_MISMATCH\000ECH_SERVER_CONFIG_UNSUPPORTED_EXTENSION\000ECH_SERVER_WOULD_HAVE_NO_RETRY_CONFIGS\000EMPTY_HELLO_RETRY_REQUEST\000EMS_STATE_INCONSISTENT\000ENCRYPTED_LENGTH_TOO_LONG\000ERROR_ADDING_EXTENSION\000ERROR_IN_RECEIVED_CIPHER_LIST\000ERROR_PARSING_EXTENSION\000EXCESSIVE_MESSAGE_SIZE\000EXCESS_HANDSHAKE_DATA\000EXTRA_DATA_IN_MESSAGE\000FRAGMENT_MISMATCH\000GOT_NEXT_PROTO_WITHOUT_EXTENSION\000HANDSHAKE_FAILURE_ON_CLIENT_HELLO\000HANDSHAKE_NOT_COMPLETE\000HTTPS_PROXY_REQUEST\000HTTP_REQUEST\000INAPPROPRIATE_FALLBACK\000INCONSISTENT_CLIENT_HELLO\000INCONSISTENT_ECH_NEGOTIATION\000INVALID_ALPN_PROTOCOL\000INVALID_ALPN_PROTOCOL_LIST\000INVALID_CLIENT_HELLO_INNER\000INVALID_COMMAND\000INVALID_COMPRESSION_LIST\000INVALID_DELEGATED_CREDENTIAL\000INVALID_ECH_CONFIG_LIST\000INVALID_ECH_PUBLIC_NAME\000INVALID_MESSAGE\000INVALID_OUTER_EXTENSION\000INVALID_OUTER_RECORD_TYPE\000INVALID_SCT_LIST\000INVALID_SIGNATURE_ALGORITHM\000INVALID_SSL_SESSION\000INVALID_TICKET_KEYS_LENGTH\000KEY_USAGE_BIT_INCORRECT\000LENGTH_MISMATCH\000MISSING_EXTENSION\000MISSING_KEY_SHARE\000MISSING_RSA_CERTIFICATE\000MISSING_TMP_DH_KEY\000MISSING_TMP_ECDH_KEY\000MIXED_SPECIAL_OPERATOR_WITH_GROUPS\000MTU_TOO_SMALL\000NEGOTIATED_ALPS_WITHOUT_ALPN\000NEGOTIATED_BOTH_NPN_AND_ALPN\000NEGOTIATED_TB_WITHOUT_EMS_OR_RI\000NESTED_GROUP\000NO_APPLICATION_PROTOCOL\000NO_CERTIFICATES_RETURNED\000NO_CERTIFICATE_ASSIGNED\000NO_CERTIFICATE_SET\000NO_CIPHERS_AVAILABLE\000NO_CIPHERS_PASSED\000NO_CIPHERS_SPECIFIED\000NO_CIPHER_MATCH\000NO_COMMON_SIGNATURE_ALGORITHMS\000NO_COMPRESSION_SPECIFIED\000NO_GROUPS_SPECIFIED\000NO_METHOD_SPECIFIED\000NO_P256_SUPPORT\000NO_PRIVATE_KEY_ASSIGNED\000NO_RENEGOTIATION\000NO_REQUIRED_DIGEST\000NO_SHARED_CIPHER\000NO_SHARED_GROUP\000NO_SUPPORTED_VERSIONS_ENABLED\000NULL_SSL_CTX\000NULL_SSL_METHOD_PASSED\000OCSP_CB_ERROR\000OLD_SESSION_CIPHER_NOT_RETURNED\000OLD_SESSION_PRF_HASH_MISMATCH\000OLD_SESSION_VERSION_NOT_RETURNED\000PARSE_TLSEXT\000PATH_TOO_LONG\000PEER_DID_NOT_RETURN_A_CERTIFICATE\000PEER_ERROR_UNSUPPORTED_CERTIFICATE_TYPE\000PRE_SHARED_KEY_MUST_BE_LAST\000PRIVATE_KEY_OPERATION_FAILED\000PROTOCOL_IS_SHUTDOWN\000PSK_IDENTITY_BINDER_COUNT_MISMATCH\000PSK_IDENTITY_NOT_FOUND\000PSK_NO_CLIENT_CB\000PSK_NO_SERVER_CB\000QUIC_INTERNAL_ERROR\000QUIC_TRANSPORT_PARAMETERS_MISCONFIGURED\000READ_TIMEOUT_EXPIRED\000RECORD_LENGTH_MISMATCH\000RECORD_TOO_LARGE\000RENEGOTIATION_EMS_MISMATCH\000RENEGOTIATION_ENCODING_ERR\000RENEGOTIATION_MISMATCH\000REQUIRED_CIPHER_MISSING\000RESUMED_EMS_SESSION_WITHOUT_EMS_EXTENSION\000RESUMED_NON_EMS_SESSION_WITH_EMS_EXTENSION\000SCSV_RECEIVED_WHEN_RENEGOTIATING\000SECOND_SERVERHELLO_VERSION_MISMATCH\000SERVERHELLO_TLSEXT\000SERVER_CERT_CHANGED\000SERVER_ECHOED_INVALID_SESSION_ID\000SESSION_ID_CONTEXT_UNINITIALIZED\000SESSION_MAY_NOT_BE_CREATED\000SHUTDOWN_WHILE_IN_INIT\000SIGNATURE_ALGORITHMS_EXTENSION_SENT_BY_SERVER\000SRTP_COULD_NOT_ALLOCATE_PROFILES\000SRTP_UNKNOWN_PROTECTION_PROFILE\000SSL3_EXT_INVALID_SERVERNAME\000SSLV3_ALERT_BAD_CERTIFICATE\000SSLV3_ALERT_BAD_RECORD_MAC\000SSLV3_ALERT_CERTIFICATE_EXPIRED\000SSLV3_ALERT_CERTIFICATE_REVOKED\000SSLV3_ALERT_CERTIFICATE_UNKNOWN\000SSLV3_ALERT_CLOSE_NOTIFY\000SSLV3_ALERT_DECOMPRESSION_FAILURE\000SSLV3_ALERT_HANDSHAKE_FAILURE\000SSLV3_ALERT_ILLEGAL_PARAMETER\000SSLV3_ALERT_NO_CERTIFICATE\000SSLV3_ALERT_UNEXPECTED_MESSAGE\000SSLV3_ALERT_UNSUPPORTED_CERTIFICATE\000SSL_CTX_HAS_NO_DEFAULT_SSL_VERSION\000SSL_HANDSHAKE_FAILURE\000SSL_SESSION_ID_CONTEXT_TOO_LONG\000SSL_SESSION_ID_TOO_LONG\000TICKET_ENCRYPTION_FAILED\000TLS13_DOWNGRADE\000TLSV1_ALERT_ACCESS_DENIED\000TLSV1_ALERT_BAD_CERTIFICATE_HASH_VALUE\000TLSV1_ALERT_BAD_CERTIFICATE_STATUS_RESPONSE\000TLSV1_ALERT_CERTIFICATE_REQUIRED\000TLSV1_ALERT_CERTIFICATE_UNOBTAINABLE\000TLSV1_ALERT_DECODE_ERROR\000TLSV1_ALERT_DECRYPTION_FAILED\000TLSV1_ALERT_DECRYPT_ERROR\000TLSV1_ALERT_ECH_REQUIRED\000TLSV1_ALERT_EXPORT_RESTRICTION\000TLSV1_ALERT_INAPPROPRIATE_FALLBACK\000TLSV1_ALERT_INSUFFICIENT_SECURITY\000TLSV1_ALERT_INTERNAL_ERROR\000TLSV1_ALERT_NO_APPLICATION_PROTOCOL\000TLSV1_ALERT_NO_RENEGOTIATION\000TLSV1_ALERT_PROTOCOL_VERSION\000TLSV1_ALERT_RECORD_OVERFLOW\000TLSV1_ALERT_UNKNOWN_CA\000TLSV1_ALERT_UNKNOWN_PSK_IDENTITY\000TLSV1_ALERT_UNRECOGNIZED_NAME\000TLSV1_ALERT_UNSUPPORTED_EXTENSION\000TLSV1_ALERT_USER_CANCELLED\000TLS_PEER_DID_NOT_RESPOND_WITH_CERTIFICATE_LIST\000TLS_RSA_ENCRYPTED_VALUE_LENGTH_IS_WRONG\000TOO_MANY_EMPTY_FRAGMENTS\000TOO_MANY_KEY_UPDATES\000TOO_MANY_WARNING_ALERTS\000TOO_MUCH_READ_EARLY_DATA\000TOO_MUCH_SKIPPED_EARLY_DATA\000UNABLE_TO_FIND_ECDH_PARAMETERS\000UNCOMPRESSED_CERT_TOO_LARGE\000UNEXPECTED_COMPATIBILITY_MODE\000UNEXPECTED_EXTENSION\000UNEXPECTED_EXTENSION_ON_EARLY_DATA\000UNEXPECTED_MESSAGE\000UNEXPECTED_OPERATOR_IN_GROUP\000UNEXPECTED_RECORD\000UNKNOWN_ALERT_TYPE\000UNKNOWN_CERTIFICATE_TYPE\000UNKNOWN_CERT_COMPRESSION_ALG\000UNKNOWN_CIPHER_RETURNED\000UNKNOWN_CIPHER_TYPE\000UNKNOWN_KEY_EXCHANGE_TYPE\000UNKNOWN_PROTOCOL\000UNKNOWN_SSL_VERSION\000UNKNOWN_STATE\000UNSAFE_LEGACY_RENEGOTIATION_DISABLED\000UNSUPPORTED_COMPRESSION_ALGORITHM\000UNSUPPORTED_ECH_SERVER_CONFIG\000UNSUPPORTED_ELLIPTIC_CURVE\000UNSUPPORTED_PROTOCOL\000UNSUPPORTED_PROTOCOL_FOR_CUSTOM_KEY\000WRONG_CERTIFICATE_TYPE\000WRONG_CIPHER_RETURNED\000WRONG_CURVE\000WRONG_ENCRYPTION_LEVEL_RECEIVED\000WRONG_MESSAGE_TYPE\000WRONG_SIGNATURE_TYPE\000WRONG_SSL_VERSION\000WRONG_VERSION_NUMBER\000WRONG_VERSION_ON_EARLY_DATA\000X509_LIB\000X509_VERIFICATION_SETUP_PROBLEMS\000BAD_VALIDITY_CHECK\000DECODE_FAILURE\000INVALID_KEY_ID\000INVALID_METADATA\000INVALID_METADATA_KEY\000INVALID_PROOF\000INVALID_TOKEN\000NO_KEYS_CONFIGURED\000NO_SRR_KEY_CONFIGURED\000OVER_BATCHSIZE\000SRR_SIGNATURE_ERROR\000TOO_MANY_KEYS\000AKID_MISMATCH\000BAD_X509_FILETYPE\000BASE64_DECODE_ERROR\000CANT_CHECK_DH_KEY\000CERT_ALREADY_IN_HASH_TABLE\000CRL_ALREADY_DELTA\000CRL_VERIFY_FAILURE\000DELTA_CRL_WITHOUT_CRL_NUMBER\000IDP_MISMATCH\000INVALID_DIRECTORY\000INVALID_FIELD_FOR_VERSION\000INVALID_FIELD_NAME\000INVALID_PARAMETER\000INVALID_POLICY_EXTENSION\000INVALID_PSS_PARAMETERS\000INVALID_TRUST\000INVALID_VERSION\000ISSUER_MISMATCH\000KEY_TYPE_MISMATCH\000KEY_VALUES_MISMATCH\000LOADING_CERT_DIR\000LOADING_DEFAULTS\000NAME_TOO_LONG\000NEWER_CRL_NOT_NEWER\000NO_CERTIFICATE_FOUND\000NO_CERTIFICATE_OR_CRL_FOUND\000NO_CERT_SET_FOR_US_TO_VERIFY\000NO_CRL_FOUND\000NO_CRL_NUMBER\000PUBLIC_KEY_DECODE_ERROR\000PUBLIC_KEY_ENCODE_ERROR\000SHOULD_RETRY\000SIGNATURE_ALGORITHM_MISMATCH\000UNKNOWN_KEY_TYPE\000UNKNOWN_PURPOSE_ID\000UNKNOWN_TRUST_ID\000WRONG_LOOKUP_TYPE\000BAD_IP_ADDRESS\000BAD_OBJECT\000BN_DEC2BN_ERROR\000BN_TO_ASN1_INTEGER_ERROR\000CANNOT_FIND_FREE_FUNCTION\000DIRNAME_ERROR\000DISTPOINT_ALREADY_SET\000DUPLICATE_ZONE_ID\000ERROR_CONVERTING_ZONE\000ERROR_CREATING_EXTENSION\000ERROR_IN_EXTENSION\000EXPECTED_A_SECTION_NAME\000EXTENSION_EXISTS\000EXTENSION_NAME_ERROR\000EXTENSION_NOT_FOUND\000EXTENSION_SETTING_NOT_SUPPORTED\000EXTENSION_VALUE_ERROR\000ILLEGAL_EMPTY_EXTENSION\000ILLEGAL_HEX_DIGIT\000INCORRECT_POLICY_SYNTAX_TAG\000INVALID_BOOLEAN_STRING\000INVALID_EXTENSION_STRING\000INVALID_MULTIPLE_RDNS\000INVALID_NAME\000INVALID_NULL_ARGUMENT\000INVALID_NULL_NAME\000INVALID_NULL_VALUE\000INVALID_NUMBERS\000INVALID_OBJECT_IDENTIFIER\000INVALID_OPTION\000INVALID_POLICY_IDENTIFIER\000INVALID_PROXY_POLICY_SETTING\000INVALID_PURPOSE\000INVALID_SECTION\000INVALID_SYNTAX\000INVALID_VALUE\000ISSUER_DECODE_ERROR\000NEED_ORGANIZATION_AND_NUMBERS\000NO_CONFIG_DATABASE\000NO_ISSUER_CERTIFICATE\000NO_ISSUER_DETAILS\000NO_POLICY_IDENTIFIER\000NO_PROXY_CERT_POLICY_LANGUAGE_DEFINED\000NO_PUBLIC_KEY\000NO_SUBJECT_DETAILS\000ODD_NUMBER_OF_DIGITS\000OPERATION_NOT_DEFINED\000OTHERNAME_ERROR\000POLICY_LANGUAGE_ALREADY_DEFINED\000POLICY_PATH_LENGTH\000POLICY_PATH_LENGTH_ALREADY_DEFINED\000POLICY_WHEN_PROXY_LANGUAGE_REQUIRES_NO_POLICY\000SECTION_NOT_FOUND\000TRAILING_DATA_IN_EXTENSION\000UNABLE_TO_GET_ISSUER_DETAILS\000UNABLE_TO_GET_ISSUER_KEYID\000UNKNOWN_BIT_STRING_ARGUMENT\000UNKNOWN_EXTENSION\000UNKNOWN_EXTENSION_NAME\000UNKNOWN_OPTION\000UNSUPPORTED_OPTION\000USER_TOO_LONG\000"
 	.size	kOpenSSLReasonStringData, 15092
 
-	.type	.L.str.11,@object               # @.str.11
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.11:
-	.asciz	"OPENSSL_memory_free != NULL"
-	.size	.L.str.11, 28
-
-	.type	.L.str.12,@object               # @.str.12
-.L.str.12:
-	.asciz	"src/crypto/mem.c"
-	.size	.L.str.12, 17
-
-	.type	.L__PRETTY_FUNCTION__.OPENSSL_malloc,@object # @__PRETTY_FUNCTION__.OPENSSL_malloc
-.L__PRETTY_FUNCTION__.OPENSSL_malloc:
-	.asciz	"void *OPENSSL_malloc(size_t)"
-	.size	.L__PRETTY_FUNCTION__.OPENSSL_malloc, 29
-
-	.type	.L.str.13,@object               # @.str.13
-.L.str.13:
-	.asciz	"OPENSSL_memory_get_size != NULL"
-	.size	.L.str.13, 32
-
 	.type	kBoringSSLBinaryTag,@object     # @kBoringSSLBinaryTag
-	.section	.rodata,"a",@progbits
 	.p2align	4, 0x0
 kBoringSSLBinaryTag:
 	.asciz	"\214b \013\322\240rXD\250\226i\255U~\354\003"
 	.size	kBoringSSLBinaryTag, 18
 
+	.type	.L.str.8,@object                # @.str.8
+	.section	.rodata.str1.1,"aMS",@progbits,1
+.L.str.8:
+	.asciz	"src/crypto/mem.c"
+	.size	.L.str.8, 17
+
 	.type	g_thread_locals,@object         # @g_thread_locals
 	.local	g_thread_locals
 	.comm	g_thread_locals,40,16
 	.type	k25519Precomp,@object           # @k25519Precomp
+	.section	.rodata,"a",@progbits
 	.globl	k25519Precomp
 	.p2align	4, 0x0
 k25519Precomp:
@@ -19903,32 +25389,6 @@ d2:
 	.quad	633789495995903                 # 0x2406d9dc56dff
 	.size	d2, 40
 
-	.type	.L.str.14,@object               # @.str.14
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.14:
-	.asciz	"sha->md_len == SHA384_DIGEST_LENGTH"
-	.size	.L.str.14, 36
-
-	.type	.L.str.15,@object               # @.str.15
-.L.str.15:
-	.asciz	"src/sha512/sha512.c"
-	.size	.L.str.15, 20
-
-	.type	.L__PRETTY_FUNCTION__.SHA384_Final,@object # @__PRETTY_FUNCTION__.SHA384_Final
-.L__PRETTY_FUNCTION__.SHA384_Final:
-	.asciz	"int SHA384_Final(uint8_t *, SHA512_CTX *)"
-	.size	.L__PRETTY_FUNCTION__.SHA384_Final, 42
-
-	.type	.L.str.16,@object               # @.str.16
-.L.str.16:
-	.asciz	"sha->md_len == SHA512_256_DIGEST_LENGTH"
-	.size	.L.str.16, 40
-
-	.type	.L__PRETTY_FUNCTION__.SHA512_256_Final,@object # @__PRETTY_FUNCTION__.SHA512_256_Final
-.L__PRETTY_FUNCTION__.SHA512_256_Final:
-	.asciz	"int SHA512_256_Final(uint8_t *, SHA512_CTX *)"
-	.size	.L__PRETTY_FUNCTION__.SHA512_256_Final, 46
-
 	.type	message,@object                 # @message
 	.section	secret,"aw",@progbits
 	.globl	message
@@ -19961,33 +25421,28 @@ private_key:
 	.ascii	"\006\343\024\201\017\353`\233\361\276\342\0253)\360\206^\002c\252\005\264\364\341x+`\255D\326`\027\331\021\372X\376m\347H\364\356\330|\005\030\375\351\211\022\240\023\340\353\2703<\b\035\267\370\255\235\253"
 	.size	private_key, 64
 
-	.type	.L.str.17,@object               # @.str.17
+	.type	.L.str.9,@object                # @.str.9
 	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.17:
-	.asciz	"!inc"
-	.size	.L.str.17, 5
-
-	.type	.L__PRETTY_FUNCTION__.get_error_values,@object # @__PRETTY_FUNCTION__.get_error_values
-.L__PRETTY_FUNCTION__.get_error_values:
-	.asciz	"uint32_t get_error_values(int, int, const char **, int *, const char **, int *)"
-	.size	.L__PRETTY_FUNCTION__.get_error_values, 80
-
-	.type	.L.str.18,@object               # @.str.18
-.L.str.18:
+.L.str.9:
 	.asciz	"NA"
-	.size	.L.str.18, 3
-
-	.type	.L.str.19,@object               # @.str.19
-.L.str.19:
-	.asciz	"!top"
-	.size	.L.str.19, 5
+	.size	.L.str.9, 3
 
 	.type	kLibraryNames,@object           # @kLibraryNames
 	.section	.data.rel.ro,"aw",@progbits
 	.p2align	4, 0x0
 kLibraryNames:
+	.quad	.L.str.10
+	.quad	.L.str
+	.quad	.L.str.11
+	.quad	.L.str.12
+	.quad	.L.str.13
+	.quad	.L.str.14
+	.quad	.L.str.15
+	.quad	.L.str.16
+	.quad	.L.str.17
+	.quad	.L.str.18
+	.quad	.L.str.19
 	.quad	.L.str.20
-	.quad	.L.str.2
 	.quad	.L.str.21
 	.quad	.L.str.22
 	.quad	.L.str.23
@@ -20010,318 +25465,198 @@ kLibraryNames:
 	.quad	.L.str.40
 	.quad	.L.str.41
 	.quad	.L.str.42
-	.quad	.L.str.43
-	.quad	.L.str.44
-	.quad	.L.str.45
-	.quad	.L.str.46
-	.quad	.L.str.47
-	.quad	.L.str.48
-	.quad	.L.str.49
-	.quad	.L.str.50
-	.quad	.L.str.51
-	.quad	.L.str.52
 	.size	kLibraryNames, 272
 
-	.type	.L.str.20,@object               # @.str.20
+	.type	.L.str.10,@object               # @.str.10
 	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.20:
+.L.str.10:
 	.asciz	"invalid library (0)"
-	.size	.L.str.20, 20
+	.size	.L.str.10, 20
+
+	.type	.L.str.11,@object               # @.str.11
+.L.str.11:
+	.asciz	"system library"
+	.size	.L.str.11, 15
+
+	.type	.L.str.12,@object               # @.str.12
+.L.str.12:
+	.asciz	"bignum routines"
+	.size	.L.str.12, 16
+
+	.type	.L.str.13,@object               # @.str.13
+.L.str.13:
+	.asciz	"RSA routines"
+	.size	.L.str.13, 13
+
+	.type	.L.str.14,@object               # @.str.14
+.L.str.14:
+	.asciz	"Diffie-Hellman routines"
+	.size	.L.str.14, 24
+
+	.type	.L.str.15,@object               # @.str.15
+.L.str.15:
+	.asciz	"public key routines"
+	.size	.L.str.15, 20
+
+	.type	.L.str.16,@object               # @.str.16
+.L.str.16:
+	.asciz	"memory buffer routines"
+	.size	.L.str.16, 23
+
+	.type	.L.str.17,@object               # @.str.17
+.L.str.17:
+	.asciz	"object identifier routines"
+	.size	.L.str.17, 27
+
+	.type	.L.str.18,@object               # @.str.18
+.L.str.18:
+	.asciz	"PEM routines"
+	.size	.L.str.18, 13
+
+	.type	.L.str.19,@object               # @.str.19
+.L.str.19:
+	.asciz	"DSA routines"
+	.size	.L.str.19, 13
+
+	.type	.L.str.20,@object               # @.str.20
+.L.str.20:
+	.asciz	"X.509 certificate routines"
+	.size	.L.str.20, 27
 
 	.type	.L.str.21,@object               # @.str.21
 .L.str.21:
-	.asciz	"system library"
-	.size	.L.str.21, 15
+	.asciz	"ASN.1 encoding routines"
+	.size	.L.str.21, 24
 
 	.type	.L.str.22,@object               # @.str.22
 .L.str.22:
-	.asciz	"bignum routines"
-	.size	.L.str.22, 16
+	.asciz	"configuration file routines"
+	.size	.L.str.22, 28
 
 	.type	.L.str.23,@object               # @.str.23
 .L.str.23:
-	.asciz	"RSA routines"
-	.size	.L.str.23, 13
+	.asciz	"common libcrypto routines"
+	.size	.L.str.23, 26
 
 	.type	.L.str.24,@object               # @.str.24
 .L.str.24:
-	.asciz	"Diffie-Hellman routines"
+	.asciz	"elliptic curve routines"
 	.size	.L.str.24, 24
 
 	.type	.L.str.25,@object               # @.str.25
 .L.str.25:
-	.asciz	"public key routines"
-	.size	.L.str.25, 20
+	.asciz	"SSL routines"
+	.size	.L.str.25, 13
 
 	.type	.L.str.26,@object               # @.str.26
 .L.str.26:
-	.asciz	"memory buffer routines"
-	.size	.L.str.26, 23
+	.asciz	"BIO routines"
+	.size	.L.str.26, 13
 
 	.type	.L.str.27,@object               # @.str.27
 .L.str.27:
-	.asciz	"object identifier routines"
-	.size	.L.str.27, 27
+	.asciz	"PKCS7 routines"
+	.size	.L.str.27, 15
 
 	.type	.L.str.28,@object               # @.str.28
 .L.str.28:
-	.asciz	"PEM routines"
-	.size	.L.str.28, 13
+	.asciz	"PKCS8 routines"
+	.size	.L.str.28, 15
 
 	.type	.L.str.29,@object               # @.str.29
 .L.str.29:
-	.asciz	"DSA routines"
-	.size	.L.str.29, 13
+	.asciz	"X509 V3 routines"
+	.size	.L.str.29, 17
 
 	.type	.L.str.30,@object               # @.str.30
 .L.str.30:
-	.asciz	"X.509 certificate routines"
-	.size	.L.str.30, 27
+	.asciz	"random number generator"
+	.size	.L.str.30, 24
 
 	.type	.L.str.31,@object               # @.str.31
 .L.str.31:
-	.asciz	"ASN.1 encoding routines"
-	.size	.L.str.31, 24
+	.asciz	"ENGINE routines"
+	.size	.L.str.31, 16
 
 	.type	.L.str.32,@object               # @.str.32
 .L.str.32:
-	.asciz	"configuration file routines"
-	.size	.L.str.32, 28
+	.asciz	"OCSP routines"
+	.size	.L.str.32, 14
 
 	.type	.L.str.33,@object               # @.str.33
 .L.str.33:
-	.asciz	"common libcrypto routines"
-	.size	.L.str.33, 26
+	.asciz	"UI routines"
+	.size	.L.str.33, 12
 
 	.type	.L.str.34,@object               # @.str.34
 .L.str.34:
-	.asciz	"elliptic curve routines"
-	.size	.L.str.34, 24
+	.asciz	"COMP routines"
+	.size	.L.str.34, 14
 
 	.type	.L.str.35,@object               # @.str.35
 .L.str.35:
-	.asciz	"SSL routines"
-	.size	.L.str.35, 13
+	.asciz	"ECDSA routines"
+	.size	.L.str.35, 15
 
 	.type	.L.str.36,@object               # @.str.36
 .L.str.36:
-	.asciz	"BIO routines"
-	.size	.L.str.36, 13
+	.asciz	"ECDH routines"
+	.size	.L.str.36, 14
 
 	.type	.L.str.37,@object               # @.str.37
 .L.str.37:
-	.asciz	"PKCS7 routines"
-	.size	.L.str.37, 15
+	.asciz	"HMAC routines"
+	.size	.L.str.37, 14
 
 	.type	.L.str.38,@object               # @.str.38
 .L.str.38:
-	.asciz	"PKCS8 routines"
-	.size	.L.str.38, 15
+	.asciz	"Digest functions"
+	.size	.L.str.38, 17
 
 	.type	.L.str.39,@object               # @.str.39
 .L.str.39:
-	.asciz	"X509 V3 routines"
+	.asciz	"Cipher functions"
 	.size	.L.str.39, 17
 
 	.type	.L.str.40,@object               # @.str.40
 .L.str.40:
-	.asciz	"random number generator"
-	.size	.L.str.40, 24
+	.asciz	"HKDF functions"
+	.size	.L.str.40, 15
 
 	.type	.L.str.41,@object               # @.str.41
 .L.str.41:
-	.asciz	"ENGINE routines"
-	.size	.L.str.41, 16
+	.asciz	"Trust Token functions"
+	.size	.L.str.41, 22
 
 	.type	.L.str.42,@object               # @.str.42
 .L.str.42:
-	.asciz	"OCSP routines"
-	.size	.L.str.42, 14
+	.asciz	"User defined functions"
+	.size	.L.str.42, 23
 
 	.type	.L.str.43,@object               # @.str.43
 .L.str.43:
-	.asciz	"UI routines"
-	.size	.L.str.43, 12
+	.asciz	"malloc failure"
+	.size	.L.str.43, 15
 
 	.type	.L.str.44,@object               # @.str.44
 .L.str.44:
-	.asciz	"COMP routines"
-	.size	.L.str.44, 14
+	.asciz	"function should not have been called"
+	.size	.L.str.44, 37
 
 	.type	.L.str.45,@object               # @.str.45
 .L.str.45:
-	.asciz	"ECDSA routines"
-	.size	.L.str.45, 15
+	.asciz	"passed a null parameter"
+	.size	.L.str.45, 24
 
 	.type	.L.str.46,@object               # @.str.46
 .L.str.46:
-	.asciz	"ECDH routines"
-	.size	.L.str.46, 14
+	.asciz	"internal error"
+	.size	.L.str.46, 15
 
 	.type	.L.str.47,@object               # @.str.47
 .L.str.47:
-	.asciz	"HMAC routines"
-	.size	.L.str.47, 14
-
-	.type	.L.str.48,@object               # @.str.48
-.L.str.48:
-	.asciz	"Digest functions"
-	.size	.L.str.48, 17
-
-	.type	.L.str.49,@object               # @.str.49
-.L.str.49:
-	.asciz	"Cipher functions"
-	.size	.L.str.49, 17
-
-	.type	.L.str.50,@object               # @.str.50
-.L.str.50:
-	.asciz	"HKDF functions"
-	.size	.L.str.50, 15
-
-	.type	.L.str.51,@object               # @.str.51
-.L.str.51:
-	.asciz	"Trust Token functions"
-	.size	.L.str.51, 22
-
-	.type	.L.str.52,@object               # @.str.52
-.L.str.52:
-	.asciz	"User defined functions"
-	.size	.L.str.52, 23
-
-	.type	.L.str.53,@object               # @.str.53
-.L.str.53:
-	.asciz	"malloc failure"
-	.size	.L.str.53, 15
-
-	.type	.L.str.54,@object               # @.str.54
-.L.str.54:
-	.asciz	"function should not have been called"
-	.size	.L.str.54, 37
-
-	.type	.L.str.55,@object               # @.str.55
-.L.str.55:
-	.asciz	"passed a null parameter"
-	.size	.L.str.55, 24
-
-	.type	.L.str.56,@object               # @.str.56
-.L.str.56:
-	.asciz	"internal error"
-	.size	.L.str.56, 15
-
-	.type	.L.str.57,@object               # @.str.57
-.L.str.57:
 	.asciz	"overflow"
-	.size	.L.str.57, 9
-
-	.type	.L.str.58,@object               # @.str.58
-.L.str.58:
-	.asciz	"msg[msg_len] == '\\0'"
-	.size	.L.str.58, 21
-
-	.type	.L__PRETTY_FUNCTION__.print_errors_to_file,@object # @__PRETTY_FUNCTION__.print_errors_to_file
-.L__PRETTY_FUNCTION__.print_errors_to_file:
-	.asciz	"int print_errors_to_file(const char *, size_t, void *)"
-	.size	.L__PRETTY_FUNCTION__.print_errors_to_file, 55
-
-	.type	.L__PRETTY_FUNCTION__.err_add_error_vdata,@object # @__PRETTY_FUNCTION__.err_add_error_vdata
-.L__PRETTY_FUNCTION__.err_add_error_vdata:
-	.asciz	"void err_add_error_vdata(unsigned int, struct __va_list_tag *)"
-	.size	.L__PRETTY_FUNCTION__.err_add_error_vdata, 63
-
-	.type	.L.str.59,@object               # @.str.59
-.L.str.59:
-	.asciz	"in1[_assert_fe_i] <= UINT64_C(0x1a666666666664)"
-	.size	.L.str.59, 48
-
-	.type	.L.str.60,@object               # @.str.60
-.L.str.60:
-	.asciz	"src/curve25519/curve25519.c"
-	.size	.L.str.60, 28
-
-	.type	.L__PRETTY_FUNCTION__.fe_mul_impl,@object # @__PRETTY_FUNCTION__.fe_mul_impl
-.L__PRETTY_FUNCTION__.fe_mul_impl:
-	.asciz	"void fe_mul_impl(fe_limb_t *, const fe_limb_t *, const fe_limb_t *)"
-	.size	.L__PRETTY_FUNCTION__.fe_mul_impl, 68
-
-	.type	.L.str.61,@object               # @.str.61
-.L.str.61:
-	.asciz	"in2[_assert_fe_i] <= UINT64_C(0x1a666666666664)"
-	.size	.L.str.61, 48
-
-	.type	.L.str.63,@object               # @.str.63
-.L.str.63:
-	.asciz	"f->v[_assert_fe_i] <= UINT64_C(0x8cccccccccccc)"
-	.size	.L.str.63, 48
-
-	.type	.L__PRETTY_FUNCTION__.fe_tobytes,@object # @__PRETTY_FUNCTION__.fe_tobytes
-.L__PRETTY_FUNCTION__.fe_tobytes:
-	.asciz	"void fe_tobytes(uint8_t *, const fe *)"
-	.size	.L__PRETTY_FUNCTION__.fe_tobytes, 39
-
-	.type	.L.str.64,@object               # @.str.64
-.L.str.64:
-	.asciz	"f->v[_assert_fe_i] <= UINT64_C(0x1a666666666664)"
-	.size	.L.str.64, 49
-
-	.type	.L__PRETTY_FUNCTION__.fe_sq_tt,@object # @__PRETTY_FUNCTION__.fe_sq_tt
-.L__PRETTY_FUNCTION__.fe_sq_tt:
-	.asciz	"void fe_sq_tt(fe *, const fe *)"
-	.size	.L__PRETTY_FUNCTION__.fe_sq_tt, 32
-
-	.type	.L__PRETTY_FUNCTION__.fe_sub,@object # @__PRETTY_FUNCTION__.fe_sub
-.L__PRETTY_FUNCTION__.fe_sub:
-	.asciz	"void fe_sub(fe_loose *, const fe *, const fe *)"
-	.size	.L__PRETTY_FUNCTION__.fe_sub, 48
-
-	.type	.L.str.66,@object               # @.str.66
-.L.str.66:
-	.asciz	"g->v[_assert_fe_i] <= UINT64_C(0x8cccccccccccc)"
-	.size	.L.str.66, 48
-
-	.type	.L__PRETTY_FUNCTION__.fe_carry,@object # @__PRETTY_FUNCTION__.fe_carry
-.L__PRETTY_FUNCTION__.fe_carry:
-	.asciz	"void fe_carry(fe *, const fe_loose *)"
-	.size	.L__PRETTY_FUNCTION__.fe_carry, 38
-
-	.type	.L__PRETTY_FUNCTION__.fe_add,@object # @__PRETTY_FUNCTION__.fe_add
-.L__PRETTY_FUNCTION__.fe_add:
-	.asciz	"void fe_add(fe_loose *, const fe *, const fe *)"
-	.size	.L__PRETTY_FUNCTION__.fe_add, 48
-
-	.type	.L__PRETTY_FUNCTION__.fe_neg,@object # @__PRETTY_FUNCTION__.fe_neg
-.L__PRETTY_FUNCTION__.fe_neg:
-	.asciz	"void fe_neg(fe_loose *, const fe *)"
-	.size	.L__PRETTY_FUNCTION__.fe_neg, 36
-
-	.type	.L.str.68,@object               # @.str.68
-.L.str.68:
-	.asciz	"(s[31] & 0x80) == 0"
-	.size	.L.str.68, 20
-
-	.type	.L__PRETTY_FUNCTION__.fe_frombytes_strict,@object # @__PRETTY_FUNCTION__.fe_frombytes_strict
-.L__PRETTY_FUNCTION__.fe_frombytes_strict:
-	.asciz	"void fe_frombytes_strict(fe *, const uint8_t *)"
-	.size	.L__PRETTY_FUNCTION__.fe_frombytes_strict, 48
-
-	.type	.L.str.69,@object               # @.str.69
-.L.str.69:
-	.asciz	"!buffers_alias(dst, n, src, n)"
-	.size	.L.str.69, 31
-
-	.type	.L.str.70,@object               # @.str.70
-.L.str.70:
-	.asciz	"src/crypto/internal.h"
-	.size	.L.str.70, 22
-
-	.type	.L__PRETTY_FUNCTION__.constant_time_conditional_memxor,@object # @__PRETTY_FUNCTION__.constant_time_conditional_memxor
-.L__PRETTY_FUNCTION__.constant_time_conditional_memxor:
-	.asciz	"void constant_time_conditional_memxor(void *, const void *, const size_t, const crypto_word_t)"
-	.size	.L__PRETTY_FUNCTION__.constant_time_conditional_memxor, 95
-
-	.type	.L__PRETTY_FUNCTION__.fe_sq_tl,@object # @__PRETTY_FUNCTION__.fe_sq_tl
-.L__PRETTY_FUNCTION__.fe_sq_tl:
-	.asciz	"void fe_sq_tl(fe *, const fe_loose *)"
-	.size	.L__PRETTY_FUNCTION__.fe_sq_tl, 38
+	.size	.L.str.47, 9
 
 	.type	Bi,@object                      # @Bi
 	.section	.rodata,"a",@progbits
@@ -20449,19 +25784,7 @@ Bi:
 	.quad	1426986007309901                # 0x511d61210ae4d
 	.size	Bi, 960
 
-	.type	.L.str.71,@object               # @.str.71
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.71:
-	.asciz	"md_len % 8 == 0"
-	.size	.L.str.71, 16
-
-	.type	.L__PRETTY_FUNCTION__.sha512_final_impl,@object # @__PRETTY_FUNCTION__.sha512_final_impl
-.L__PRETTY_FUNCTION__.sha512_final_impl:
-	.asciz	"int sha512_final_impl(uint8_t *, size_t, SHA512_CTX *)"
-	.size	.L__PRETTY_FUNCTION__.sha512_final_impl, 55
-
 	.type	K512,@object                    # @K512
-	.section	.rodata,"a",@progbits
 	.p2align	4, 0x0
 K512:
 	.quad	4794697086780616226             # 0x428a2f98d728ae22
@@ -20550,16 +25873,16 @@ K512:
 	.section	.data.rel.ro,"aw",@progbits
 	.p2align	3, 0x0
 .Lswitch.table.ERR_error_string_n:
-	.quad	.L.str.53
-	.quad	.L.str.54
-	.quad	.L.str.55
-	.quad	.L.str.56
-	.quad	.L.str.57
+	.quad	.L.str.43
+	.quad	.L.str.44
+	.quad	.L.str.45
+	.quad	.L.str.46
+	.quad	.L.str.47
 	.size	.Lswitch.table.ERR_error_string_n, 40
 
 	.weak	OPENSSL_memory_alloc
 	.weak	OPENSSL_memory_free
-	.weak	OPENSSL_memory_get_size
 	.weak	sdallocx
+	.weak	OPENSSL_memory_get_size
 	.ident	"Ubuntu clang version 16.0.6 (23ubuntu4)"
 	.section	".note.GNU-stack","",@progbits

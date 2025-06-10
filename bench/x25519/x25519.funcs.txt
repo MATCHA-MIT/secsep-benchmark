@@ -1,8 +1,5 @@
 X25519
-fe_frombytes_strict
 fe_loose_invert
 fe_mul_impl
-fe_sq_tl
-fe_sq_tt
 fe_tobytes
 main

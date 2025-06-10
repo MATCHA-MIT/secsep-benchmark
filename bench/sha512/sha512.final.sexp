@@ -1,4 +1,4 @@
-(((func_name sha512_final_impl)
+(((func_name SHA512)
   (reg_type (
     ((SingleVar 0)  false)
     ((SingleVar 1)  false)
@@ -34,7 +34,15 @@
     ((SingleVar 31) false)))
   (mem_type (
     ((4 (() true true))
-     ((((SingleConst -32)
+     ((((SingleConst -264)
+        (SingleConst -48))
+       (RangeConst ())
+       (SingleTop false))
+      (((SingleConst -40)
+        (SingleConst -32))
+       (RangeConst ())
+       (SingleTop true))
+      (((SingleConst -32)
         (SingleConst -24))
        (RangeConst ())
        (SingleTop true))
@@ -54,63 +62,24 @@
         (SingleConst 8))
        (RangeConst ())
        (SingleTop false))))
-    ((7 (() true true))
+    ((7 (() true false))
      ((
        ((SingleBExp SingleAdd
           (SingleVar   7)
           (SingleConst 0))
         (SingleBExp SingleAdd
           (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleVar   6))))
+          (SingleBExp SingleMul (SingleConst 1) (SingleConst 1))))
        (RangeConst ())
        (SingleTop true))))
     ((2 (() true true))
-     ((((SingleBExp SingleAdd
+     ((
+       ((SingleBExp SingleAdd
           (SingleVar   2)
           (SingleConst 0))
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 64) (SingleConst 1))))
-       (RangeConst ())
-       (SingleTop true))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 64))
-        (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 64))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 1))))
-       (RangeConst ())
-       (SingleTop true))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 72))
-        (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 72))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 1))))
-       (RangeConst ())
-       (SingleTop true))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 80))
-        (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2)   (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 128) (SingleConst 1))))
-       (RangeConst ())
-       (SingleTop true))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 208))
-        (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 208))
-          (SingleBExp SingleMul (SingleConst 4) (SingleConst 1))))
-       (RangeConst ())
-       (SingleTop true))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 212))
-        (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 212))
-          (SingleBExp SingleMul (SingleConst 4) (SingleConst 1))))
+          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 0))
+          (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))
        (RangeConst ())
        (SingleTop true)))))))
  ((func_name sha512_block_data_order)
@@ -417,15 +386,8 @@
     ((SingleVar 31) false)))
   (mem_type ((
     (4 (() true true))
-    ((((SingleConst -232)
-       (SingleConst -16))
-      (RangeConst ())
-      (SingleTop false))
-     (((SingleConst -8)
-       (SingleConst 0))
-      (RangeConst ())
-      (SingleTop true))
-     (((SingleConst 0)
+    ((
+      ((SingleConst 0)
        (SingleConst 8))
       (RangeConst ())
       (SingleTop false))))))))

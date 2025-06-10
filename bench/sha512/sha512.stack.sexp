@@ -1,8 +1,10 @@
-(((func_name sha512_final_impl)
+(((func_name SHA512)
 	(reg_type ())
 	(mem_type (
 		((4 (() true true)) 
-			((((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop true))
+			((((SingleConst -264) (SingleConst -48)) (RangeConst ()) (SingleTop false))
+			(((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop true))
+			(((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop true))
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop true))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop true))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop true))
@@ -62,6 +64,4 @@
 	(reg_type ())
 	(mem_type (
 		((4 (() true true)) 
-			((((SingleConst -232) (SingleConst -16)) (RangeConst ()) (SingleTop false))
-			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop true))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop false))))))))
+			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop false))))))))
