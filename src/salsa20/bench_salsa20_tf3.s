@@ -17,7 +17,7 @@ salsa20_words:
 	movl	12(%rsi), %eax
 
 #   movq	%rax, -88(%rsp)
-	movq	%rax, -1048664(%rsp)
+	movq	%rax, -8388696(%rsp)
 
 	movl	16(%rsi), %eax
 	movl	20(%rsi), %r15d
@@ -25,7 +25,7 @@ salsa20_words:
 	movl	28(%rsi), %ecx
 
 #   movq	%rcx, -96(%rsp)
-	movq	%rcx, -1048672(%rsp)
+	movq	%rcx, -8388704(%rsp)
 
 	movl	32(%rsi), %edi
 	movl	36(%rsi), %edx
@@ -44,7 +44,7 @@ salsa20_words:
 	xorl	%eax, %esi
 
 #   movq	%rsi, -32(%rsp)
-	movq	%rsi, -1048608(%rsp)
+	movq	%rsi, -8388640(%rsp)
 
 	leal	(%rsi,%r12), %eax
 	roll	$9, %eax
@@ -52,14 +52,14 @@ salsa20_words:
 	movq	%rax, %rdi
 
 #   movq	%rax, -16(%rsp)
-	movq	%rax, -1048592(%rsp)
+	movq	%rax, -8388624(%rsp)
 
 	addl	%esi, %eax
 	roll	$13, %eax
 	xorl	%ecx, %eax
 
 #   movq	%rax, -8(%rsp)
-	movq	%rax, -1048584(%rsp)
+	movq	%rax, -8388616(%rsp)
 
 	addl	%edi, %eax
 	roll	$18, %eax
@@ -69,14 +69,14 @@ salsa20_words:
 	xorl	%edx, %ecx
 
 #   movq	%rcx, -40(%rsp)
-	movq	%rcx, -1048616(%rsp)
+	movq	%rcx, -8388648(%rsp)
 
 	leal	(%rcx,%r15), %edx
 	roll	$9, %edx
 	xorl	%r13d, %edx
 
 #   movq	%rdx, -24(%rsp)
-	movq	%rdx, -1048600(%rsp)
+	movq	%rdx, -8388632(%rsp)
 
 	leal	(%rdx,%rcx), %esi
 	roll	$13, %esi
@@ -89,7 +89,7 @@ salsa20_words:
 	xorl	%ebp, %edx
 
 #   movq	%rdx, -48(%rsp)
-	movq	%rdx, -1048624(%rsp)
+	movq	%rdx, -8388656(%rsp)
 
 	leal	(%rdx,%r14), %r15d
 	roll	$9, %r15d
@@ -104,13 +104,13 @@ salsa20_words:
 	roll	$7, %r10d
 
 #   xorl	-88(%rsp), %r10d
-	xorl	-1048664(%rsp), %r10d
+	xorl	-8388696(%rsp), %r10d
 
 	leal	(%r10,%rbx), %ebp
 	roll	$9, %ebp
 
 #   xorl	-96(%rsp), %ebp
-	xorl	-1048672(%rsp), %ebp
+	xorl	-8388704(%rsp), %ebp
 
 	leal	(%r10,%rbp), %r14d
 	roll	$13, %r14d
@@ -120,7 +120,7 @@ salsa20_words:
 	xorl	%ebx, %edx
 
 #   movq	%rdx, -56(%rsp)
-	movq	%rdx, -1048632(%rsp)
+	movq	%rdx, -8388664(%rsp)
 
 	leal	(%r10,%rax), %r11d
 	roll	$7, %r11d
@@ -133,14 +133,14 @@ salsa20_words:
 	xorl	%r10d, %edx
 
 #   movq	%rdx, -88(%rsp)
-	movq	%rdx, -1048664(%rsp)
+	movq	%rdx, -8388696(%rsp)
 
 	leal	(%rdx,%r9), %r12d
 	roll	$18, %r12d
 	xorl	%eax, %r12d
 
 #   movq	-32(%rsp), %r8
-	movq	-1048608(%rsp), %r8
+	movq	-8388640(%rsp), %r8
 
 	leal	(%rcx,%r8), %r10d
 	roll	$7, %r10d
@@ -153,14 +153,14 @@ salsa20_words:
 	xorl	%r8d, %eax
 
 #   movq	%rdx, -96(%rsp)
-	movq	%rdx, -1048672(%rsp)
+	movq	%rdx, -8388704(%rsp)
 
 	leal	(%rax,%rdx), %r15d
 	roll	$18, %r15d
 	xorl	%ecx, %r15d
 
 #   movq	-40(%rsp), %rcx
-	movq	-1048616(%rsp), %rcx
+	movq	-8388648(%rsp), %rcx
 
 	leal	(%rcx,%r13), %r8d
 	roll	$7, %r8d
@@ -169,7 +169,7 @@ salsa20_words:
 	roll	$9, %edi
 
 #   xorl	-16(%rsp), %edi
-	xorl	-1048592(%rsp), %edi
+	xorl	-8388624(%rsp), %edi
 
 	leal	(%rdi,%r8), %edx
 	roll	$13, %edx
@@ -179,22 +179,22 @@ salsa20_words:
 	xorl	%r13d, %r14d
 
 #   movq	-48(%rsp), %rbx
-	movq	-1048624(%rsp), %rbx
+	movq	-8388656(%rsp), %rbx
 
 #   movq	-56(%rsp), %rsi
-	movq	-1048632(%rsp), %rsi
+	movq	-8388664(%rsp), %rsi
 
 	leal	(%rsi,%rbx), %ecx
 	roll	$7, %ecx
 
 #   xorl	-8(%rsp), %ecx
-	xorl	-1048584(%rsp), %ecx
+	xorl	-8388616(%rsp), %ecx
 
 	leal	(%rcx,%rsi), %r13d
 	roll	$9, %r13d
 
 #   xorl	-24(%rsp), %r13d
-	xorl	-1048600(%rsp), %r13d
+	xorl	-8388632(%rsp), %r13d
 
 	leal	(%rcx,%r13), %ebp
 	roll	$13, %ebp
@@ -216,7 +216,7 @@ salsa20_words:
 	movl	%r9d, 8(%r12)
 
 #   movq	-88(%rsp), %r9
-	movq	-1048664(%rsp), %r9
+	movq	-8388696(%rsp), %r9
 
 	addl	12(%rsi), %r9d
 	movl	%r9d, 12(%r12)
@@ -228,7 +228,7 @@ salsa20_words:
 	movl	%r10d, 24(%r12)
 
 #   movq	-96(%rsp), %rax
-	movq	-1048672(%rsp), %rax
+	movq	-8388704(%rsp), %rax
 
 	addl	28(%rsi), %eax
 	movl	%eax, 28(%r12)
@@ -320,16 +320,16 @@ salsa20:
 	xorps	%xmm0, %xmm0
 
 #   movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, -1048464(%rsp)
+	movaps	%xmm0, -8388496(%rsp)
 
 #   movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, -1048480(%rsp)
+	movaps	%xmm0, -8388512(%rsp)
 
 #   movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, -1048496(%rsp)
+	movaps	%xmm0, -8388528(%rsp)
 
 #   movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, -1048512(%rsp)
+	movaps	%xmm0, -8388544(%rsp)
 
 	testq	%rsi, %rsi
 	je	.LBB2_6
@@ -347,7 +347,7 @@ salsa20:
 	andl	$63, %eax
 
 #   movzbl	64(%rsp,%rax), %eax
-	movzbl	-1048512(%rsp, %rax, ), %eax
+	movzbl	-8388544(%rsp, %rax, ), %eax
 
 	xorb	%al, (%r12,%rbp)
 	incq	%rbp
@@ -360,44 +360,44 @@ salsa20:
 	shrl	$6, %eax
 
 #   movl	$1634760805, (%rsp)
-	movl	$1634760805, -1048576(%rsp)
+	movl	$1634760805, -8388608(%rsp)
 
 	movups	(%r14), %xmm0
 
 #   movups	%xmm0, 4(%rsp)
-	movups	%xmm0, -1048572(%rsp)
+	movups	%xmm0, -8388604(%rsp)
 
 #   movl	$857760878, 20(%rsp)
-	movl	$857760878, -1048556(%rsp)
+	movl	$857760878, -8388588(%rsp)
 
 #   movl	%r13d, 24(%rsp)
-	movl	%r13d, -1048552(%rsp)
+	movl	%r13d, -8388584(%rsp)
 
 #   movl	%ebx, 28(%rsp)
-	movl	%ebx, -1048548(%rsp)
+	movl	%ebx, -8388580(%rsp)
 
 #   movl	%eax, 32(%rsp)
-	movl	%eax, -1048544(%rsp)
+	movl	%eax, -8388576(%rsp)
 
 	movabsq	$8746603119078539264, %rax
 
 #   movq	%rax, 36(%rsp)
-	movq	%rax, -1048540(%rsp)
+	movq	%rax, -8388572(%rsp)
 
 	movups	16(%r14), %xmm0
 
 #   movups	%xmm0, 44(%rsp)
-	movups	%xmm0, -1048532(%rsp)
+	movups	%xmm0, -8388564(%rsp)
 
 #   movl	$1797285236, 60(%rsp)
-	movl	$1797285236, -1048516(%rsp)
+	movl	$1797285236, -8388548(%rsp)
 
 	leaq	128(%rsp), %rdi
 	movq	%rsp, %rsi
 
 #   callq	salsa20_words
-	add		$-1048576, %rdi
-	add		$-1048576, %rsi
+	add		$-8388608, %rdi
+	add		$-8388608, %rsi
 	callq	salsa20_words
 
 	movl	$8, %eax
@@ -408,7 +408,7 @@ salsa20:
 	andl	$-4, %ecx
 
 #   movl	128(%rsp,%rcx), %esi
-	movl	-1048448(%rsp, %rcx, ), %esi
+	movl	-8388480(%rsp, %rcx, ), %esi
 
 	leal	-8(%rax), %ecx
 	andb	$16, %cl
@@ -416,14 +416,14 @@ salsa20:
 	shrl	%cl, %edi
 
 #   movb	%dil, 64(%rsp,%rdx)
-	movb	%dil, -1048512(%rsp, %rdx, )
+	movb	%dil, -8388544(%rsp, %rdx, )
 
 	movl	%eax, %ecx
 	andb	$24, %cl
 	shrl	%cl, %esi
 
 #   movb	%sil, 65(%rsp,%rdx)
-	movb	%sil, -1048511(%rsp, %rdx, )
+	movb	%sil, -8388543(%rsp, %rdx, )
 
 	addq	$2, %rdx
 	addl	$16, %eax

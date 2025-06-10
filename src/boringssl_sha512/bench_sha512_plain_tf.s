@@ -230,22 +230,22 @@ SHA512_Update:
 	.type	sha512_block_data_order,@function
 sha512_block_data_order:
 #   pushq	%rbp
-	mov		%rbp, -1048584(%rsp)
+	mov		%rbp, -8388616(%rsp)
 
 #   pushq	%r15
-	mov		%r15, -1048592(%rsp)
+	mov		%r15, -8388624(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048600(%rsp)
+	mov		%r14, -8388632(%rsp)
 
 #   pushq	%r13
-	mov		%r13, -1048608(%rsp)
+	mov		%r13, -8388640(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048616(%rsp)
+	mov		%r12, -8388648(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048624(%rsp)
+	mov		%rbx, -8388656(%rsp)
 	add		$-48, %rsp
 
 	subq	$192, %rsp
@@ -282,7 +282,7 @@ sha512_block_data_order:
 	andq	%r8, %rcx
 
 #   movq	%r9, 96(%rsp)
-	movq	%r9, -1048480(%rsp)
+	movq	%r9, -8388512(%rsp)
 
 	addq	%r9, %r12
 	addq	%rcx, %r12
@@ -295,7 +295,7 @@ sha512_block_data_order:
 	rolq	$30, %rcx
 
 #   movq	%rdx, 16(%rsp)
-	movq	%rdx, -1048560(%rsp)
+	movq	%rdx, -8388592(%rsp)
 
 	addq	%rdx, %r12
 	movq	%r15, %rdx
@@ -313,7 +313,7 @@ sha512_block_data_order:
 	bswapq	%rbp
 
 #   movq	%rdi, 128(%rsp)
-	movq	%rdi, -1048448(%rsp)
+	movq	%rdi, -8388480(%rsp)
 
 	addq	%rdi, %r12
 	movq	%r12, %rcx
@@ -333,10 +333,10 @@ sha512_block_data_order:
 	andq	%r14, %rcx
 
 #   movq	%r8, 104(%rsp)
-	movq	%r8, -1048472(%rsp)
+	movq	%r8, -8388504(%rsp)
 
 #   movq	%rbp, 56(%rsp)
-	movq	%rbp, -1048520(%rsp)
+	movq	%rbp, -8388552(%rsp)
 
 	addq	%r8, %r11
 	addq	%rbp, %r11
@@ -362,7 +362,7 @@ sha512_block_data_order:
 	bswapq	%rbp
 
 #   movq	%r10, 136(%rsp)
-	movq	%r10, -1048440(%rsp)
+	movq	%r10, -8388472(%rsp)
 
 	addq	%r10, %r11
 	movq	%r11, %rcx
@@ -382,10 +382,10 @@ sha512_block_data_order:
 	andq	%r13, %rcx
 
 #   movq	%r14, 112(%rsp)
-	movq	%r14, -1048464(%rsp)
+	movq	%r14, -8388496(%rsp)
 
 #   movq	%rbp, 48(%rsp)
-	movq	%rbp, -1048528(%rsp)
+	movq	%rbp, -8388560(%rsp)
 
 	addq	%r14, %r10
 	addq	%rbp, %r10
@@ -411,7 +411,7 @@ sha512_block_data_order:
 	bswapq	%r14
 
 #   movq	%rbx, 144(%rsp)
-	movq	%rbx, -1048432(%rsp)
+	movq	%rbx, -8388464(%rsp)
 
 	addq	%rbx, %r10
 	movq	%r10, %rax
@@ -431,10 +431,10 @@ sha512_block_data_order:
 	andq	%r12, %rax
 
 #   movq	%r13, 120(%rsp)
-	movq	%r13, -1048456(%rsp)
+	movq	%r13, -8388488(%rsp)
 
 #   movq	%r14, 8(%rsp)
-	movq	%r14, -1048568(%rsp)
+	movq	%r14, -8388600(%rsp)
 
 	addq	%r13, %r14
 	addq	%r14, %rcx
@@ -460,7 +460,7 @@ sha512_block_data_order:
 	bswapq	%r14
 
 #   movq	%r15, 152(%rsp)
-	movq	%r15, -1048424(%rsp)
+	movq	%r15, -8388456(%rsp)
 
 	addq	%r15, %rcx
 	movq	%rcx, %rdx
@@ -475,7 +475,7 @@ sha512_block_data_order:
 	andq	%r10, %rbx
 
 #   movq	%r14, -24(%rsp)
-	movq	%r14, -1048600(%rsp)
+	movq	%r14, -8388632(%rsp)
 
 	addq	%r14, %r12
 	addq	%rbx, %r12
@@ -517,7 +517,7 @@ sha512_block_data_order:
 	andq	%rcx, %r14
 
 #   movq	%r15, (%rsp)
-	movq	%r15, -1048576(%rsp)
+	movq	%r15, -8388608(%rsp)
 
 	addq	%r15, %r11
 	addq	%r14, %r11
@@ -559,7 +559,7 @@ sha512_block_data_order:
 	andq	%r9, %r11
 
 #   movq	%r14, 40(%rsp)
-	movq	%r14, -1048536(%rsp)
+	movq	%r14, -8388568(%rsp)
 
 	addq	%r14, %r10
 	addq	%r11, %r10
@@ -590,7 +590,7 @@ sha512_block_data_order:
 	bswapq	%rbx
 
 #   movq	%rbx, -16(%rsp)
-	movq	%rbx, -1048592(%rsp)
+	movq	%rbx, -8388624(%rsp)
 
 	addq	%r10, %r8
 	movq	%r8, %r11
@@ -644,7 +644,7 @@ sha512_block_data_order:
 	andq	%r8, %rcx
 
 #   movq	%r11, -8(%rsp)
-	movq	%r11, -1048584(%rsp)
+	movq	%r11, -8388616(%rsp)
 
 	addq	%r11, %r9
 	addq	%rcx, %r9
@@ -674,7 +674,7 @@ sha512_block_data_order:
 	bswapq	%r10
 
 #   movq	%r10, -72(%rsp)
-	movq	%r10, -1048648(%rsp)
+	movq	%r10, -8388680(%rsp)
 
 	addq	%r9, %rdx
 	movq	%rdx, %rcx
@@ -718,7 +718,7 @@ sha512_block_data_order:
 	movq	%rcx, %r9
 
 #   movq	%rcx, -80(%rsp)
-	movq	%rcx, -1048656(%rsp)
+	movq	%rcx, -8388688(%rsp)
 
 	addq	%rdi, %r13
 	movq	%r13, %rcx
@@ -772,7 +772,7 @@ sha512_block_data_order:
 	andq	%r13, %r8
 
 #   movq	%rdi, -128(%rsp)
-	movq	%rdi, -1048704(%rsp)
+	movq	%rdi, -8388736(%rsp)
 
 	addq	%rdi, %rax
 	addq	%r8, %rax
@@ -814,7 +814,7 @@ sha512_block_data_order:
 	andq	%rsi, %rax
 
 #   movq	%rdi, -112(%rsp)
-	movq	%rdi, -1048688(%rsp)
+	movq	%rdi, -8388720(%rsp)
 
 	addq	%rdi, %rdx
 	addq	%rax, %rdx
@@ -856,7 +856,7 @@ sha512_block_data_order:
 	andq	%rbx, %rcx
 
 #   movq	%rdi, -120(%rsp)
-	movq	%rdi, -1048696(%rsp)
+	movq	%rdi, -8388728(%rsp)
 
 	addq	%rdi, %r13
 	addq	%rcx, %r13
@@ -937,7 +937,7 @@ sha512_block_data_order:
 	andq	%rbp, %rcx
 
 #   movq	%rdx, -96(%rsp)
-	movq	%rdx, -1048672(%rsp)
+	movq	%rdx, -8388704(%rsp)
 
 	addq	%rdx, %rbx
 	addq	%rcx, %rbx
@@ -945,7 +945,7 @@ sha512_block_data_order:
 	notq	%rcx
 
 #   movq	%r12, -88(%rsp)
-	movq	%r12, -1048664(%rsp)
+	movq	%r12, -8388696(%rsp)
 
 	andq	%r12, %rcx
 	addq	%rcx, %rbx
@@ -964,13 +964,13 @@ sha512_block_data_order:
 	andq	%r8, %rcx
 
 #   movq	%r11, -104(%rsp)
-	movq	%r11, -1048680(%rsp)
+	movq	%r11, -8388712(%rsp)
 
 	movq	%r11, %rdx
 	xorq	%r8, %rdx
 
 #   movq	%rdi, -64(%rsp)
-	movq	%rdi, -1048640(%rsp)
+	movq	%rdi, -8388672(%rsp)
 
 	andq	%rdi, %rdx
 	xorq	%rcx, %rdx
@@ -982,10 +982,10 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 .LBB4_3:
 #   movq	%r15, -48(%rsp)
-	movq	%r15, -1048624(%rsp)
+	movq	%r15, -8388656(%rsp)
 
 #   movq	56(%rsp), %r11
-	movq	-1048520(%rsp), %r11
+	movq	-8388552(%rsp), %r11
 
 	movq	%r11, %rax
 	rorq	%rax
@@ -1007,7 +1007,7 @@ sha512_block_data_order:
 	andq	%r9, %rdx
 
 #   addq	-88(%rsp), %rdx
-	addq	-1048664(%rsp), %rdx
+	addq	-8388696(%rsp), %rdx
 
 	movq	%r9, %rcx
 	notq	%rcx
@@ -1032,18 +1032,18 @@ sha512_block_data_order:
 	xorq	%r10, %rsi
 
 #   movq	-104(%rsp), %r12
-	movq	-1048680(%rsp), %r12
+	movq	-8388712(%rsp), %r12
 
 	movq	%r12, %r10
 
 #   movq	-64(%rsp), %r13
-	movq	-1048640(%rsp), %r13
+	movq	-8388672(%rsp), %r13
 
 	xorq	%r13, %r10
 	movq	%rbx, %r15
 
 #   movq	%rbx, -32(%rsp)
-	movq	%rbx, -1048608(%rsp)
+	movq	%rbx, -8388640(%rsp)
 
 	movq	%r12, %rbx
 	andq	%r13, %rbx
@@ -1052,15 +1052,15 @@ sha512_block_data_order:
 	addq	%rsi, %rbx
 
 #   movq	16(%rsp), %r15
-	movq	-1048560(%rsp), %r15
+	movq	-8388592(%rsp), %r15
 
 #   addq	-72(%rsp), %r15
-	addq	-1048648(%rsp), %r15
+	addq	-8388680(%rsp), %r15
 
 	addq	%rdx, %r15
 
 #   movq	48(%rsp), %r10
-	movq	-1048528(%rsp), %r10
+	movq	-8388560(%rsp), %r10
 
 	movq	%r10, %rdx
 	rorq	%rdx
@@ -1079,7 +1079,7 @@ sha512_block_data_order:
 	addq	%rcx, %rbx
 
 #   movq	-96(%rsp), %rsi
-	movq	-1048672(%rsp), %rsi
+	movq	-8388704(%rsp), %rsi
 
 	movq	%rsi, %rcx
 	rolq	$45, %rcx
@@ -1091,7 +1091,7 @@ sha512_block_data_order:
 	xorq	%rdx, %rcx
 
 #   addq	-80(%rsp), %r11
-	addq	-1048656(%rsp), %r11
+	addq	-8388688(%rsp), %r11
 
 	addq	%rcx, %r11
 	movq	%r8, %rcx
@@ -1111,18 +1111,18 @@ sha512_block_data_order:
 	movq	%rbx, %rcx
 
 #   movq	%rbx, -88(%rsp)
-	movq	%rbx, -1048664(%rsp)
+	movq	%rbx, -8388696(%rsp)
 
 	rolq	$25, %rcx
 	xorq	%rdx, %rcx
 
 #   movq	%r13, -64(%rsp)
-	movq	%r13, -1048640(%rsp)
+	movq	%r13, -8388672(%rsp)
 
 	movq	%r13, %rdx
 
 #   movq	-32(%rsp), %rdi
-	movq	-1048608(%rsp), %rdi
+	movq	-8388640(%rsp), %rdi
 
 	andq	%rdi, %rdx
 	xorq	%rdi, %r13
@@ -1143,7 +1143,7 @@ sha512_block_data_order:
 	addq	%rcx, %rbp
 
 #   movq	8(%rsp), %r13
-	movq	-1048568(%rsp), %r13
+	movq	-8388600(%rsp), %r13
 
 	movq	%r13, %rcx
 	rorq	%rcx
@@ -1153,7 +1153,7 @@ sha512_block_data_order:
 	addq	%rax, %rbp
 
 #   movq	%r15, 16(%rsp)
-	movq	%r15, -1048560(%rsp)
+	movq	%r15, -8388592(%rsp)
 
 	movq	%r15, %rax
 	rolq	$45, %rax
@@ -1169,7 +1169,7 @@ sha512_block_data_order:
 	xorq	%rsi, %r15
 
 #   addq	-128(%rsp), %r10
-	addq	-1048704(%rsp), %r10
+	addq	-8388736(%rsp), %r10
 
 	addq	%rcx, %r10
 	movq	%r12, %rbx
@@ -1192,18 +1192,18 @@ sha512_block_data_order:
 	addq	%rcx, %r14
 
 #   movq	-88(%rsp), %r12
-	movq	-1048664(%rsp), %r12
+	movq	-8388696(%rsp), %r12
 
 	movq	%r12, %rcx
 
 #   movq	-32(%rsp), %rdx
-	movq	-1048608(%rsp), %rdx
+	movq	-8388640(%rsp), %rdx
 
 	andq	%rdx, %rcx
 	xorq	%rdx, %r12
 
 #   movq	%rdi, 88(%rsp)
-	movq	%rdi, -1048488(%rsp)
+	movq	%rdi, -8388520(%rsp)
 
 	andq	%rdi, %r12
 	xorq	%rcx, %r12
@@ -1220,7 +1220,7 @@ sha512_block_data_order:
 	xorq	%rdx, %rax
 
 #   movq	-24(%rsp), %rdi
-	movq	-1048600(%rsp), %rdi
+	movq	-8388632(%rsp), %rdi
 
 	movq	%rdi, %rdx
 	rorq	%rdx
@@ -1234,7 +1234,7 @@ sha512_block_data_order:
 	addq	%rax, %r12
 
 #   movq	%r11, 56(%rsp)
-	movq	%r11, -1048520(%rsp)
+	movq	%r11, -8388552(%rsp)
 
 	movq	%r11, %rax
 	rolq	$45, %rax
@@ -1245,19 +1245,19 @@ sha512_block_data_order:
 	xorq	%rdx, %r11
 
 #   movq	-64(%rsp), %rdx
-	movq	-1048640(%rsp), %rdx
+	movq	-8388672(%rsp), %rdx
 
 	addq	%r14, %rdx
 	addq	%r14, %r12
 
 #   addq	-112(%rsp), %r13
-	addq	-1048688(%rsp), %r13
+	addq	-8388720(%rsp), %r13
 
 	addq	%rcx, %r13
 	addq	%r11, %r13
 
 #   movq	%r13, 8(%rsp)
-	movq	%r13, -1048568(%rsp)
+	movq	%r13, -8388600(%rsp)
 
 	addq	%r13, %r9
 	addq	152(%r15,%rbp,8), %r9
@@ -1266,7 +1266,7 @@ sha512_block_data_order:
 	movq	%rbx, %rdi
 
 #   movq	%rbx, -104(%rsp)
-	movq	%rbx, -1048680(%rsp)
+	movq	%rbx, -8388712(%rsp)
 
 	andq	%rbx, %rax
 	addq	%rax, %r9
@@ -1281,19 +1281,19 @@ sha512_block_data_order:
 	addq	%rcx, %r9
 
 #   movq	88(%rsp), %r13
-	movq	-1048488(%rsp), %r13
+	movq	-8388520(%rsp), %r13
 
 	movq	%r13, %rcx
 
 #   movq	-88(%rsp), %rbp
-	movq	-1048664(%rsp), %rbp
+	movq	-8388696(%rsp), %rbp
 
 	andq	%rbp, %rcx
 	movq	%r13, %r11
 	xorq	%rbp, %r11
 
 #   movq	(%rsp), %r14
-	movq	-1048576(%rsp), %r14
+	movq	-8388608(%rsp), %r14
 
 	movq	%r14, %rdx
 	rorq	%rdx
@@ -1310,7 +1310,7 @@ sha512_block_data_order:
 	movq	%r15, %rdx
 
 #   movq	%r15, -64(%rsp)
-	movq	%r15, -1048640(%rsp)
+	movq	%r15, -8388672(%rsp)
 
 	rolq	$23, %rdx
 	xorq	%rax, %rdx
@@ -1323,7 +1323,7 @@ sha512_block_data_order:
 	addq	%rdx, %r9
 
 #   movq	%r10, 48(%rsp)
-	movq	%r10, -1048528(%rsp)
+	movq	%r10, -8388560(%rsp)
 
 	movq	%r10, %rcx
 	rolq	$45, %rcx
@@ -1335,20 +1335,20 @@ sha512_block_data_order:
 	xorq	%rdx, %r10
 
 #   movq	-24(%rsp), %rcx
-	movq	-1048600(%rsp), %rcx
+	movq	-8388632(%rsp), %rcx
 
 #   addq	-120(%rsp), %rcx
-	addq	-1048696(%rsp), %rcx
+	addq	-8388728(%rsp), %rcx
 
 	addq	%rsi, %rcx
 	addq	%r10, %rcx
 	movq	%rcx, %rdx
 
 #   movq	%rcx, -24(%rsp)
-	movq	%rcx, -1048600(%rsp)
+	movq	%rcx, -8388632(%rsp)
 
 #   movq	-32(%rsp), %rbx
-	movq	-1048608(%rsp), %rbx
+	movq	-8388640(%rsp), %rbx
 
 	addq	%r9, %rbx
 	addq	%r9, %r11
@@ -1372,13 +1372,13 @@ sha512_block_data_order:
 	movq	%r12, %rbx
 
 #   movq	%r12, 32(%rsp)
-	movq	%r12, -1048544(%rsp)
+	movq	%r12, -8388576(%rsp)
 
 	movq	%r12, %rcx
 	andq	%r13, %rcx
 
 #   movq	40(%rsp), %r10
-	movq	-1048536(%rsp), %r10
+	movq	-8388568(%rsp), %r10
 
 	movq	%r10, %rdx
 	rorq	%rdx
@@ -1398,7 +1398,7 @@ sha512_block_data_order:
 	xorq	%rdx, %rsi
 
 #   movq	%r15, -32(%rsp)
-	movq	%r15, -1048608(%rsp)
+	movq	%r15, -8388640(%rsp)
 
 	movq	%r15, %rdx
 	rolq	$23, %rdx
@@ -1408,7 +1408,7 @@ sha512_block_data_order:
 	xorq	%rsi, %rax
 
 #   movq	8(%rsp), %r10
-	movq	-1048568(%rsp), %r10
+	movq	-8388600(%rsp), %r10
 
 	movq	%r10, %rsi
 	rolq	$45, %rsi
@@ -1422,7 +1422,7 @@ sha512_block_data_order:
 	addq	%rax, %rbx
 
 #   addq	-48(%rsp), %r14
-	addq	-1048624(%rsp), %r14
+	addq	-8388656(%rsp), %r14
 
 	addq	%rcx, %r14
 	addq	%r8, %rbp
@@ -1431,14 +1431,14 @@ sha512_block_data_order:
 	movq	%r14, %rdx
 
 #   movq	%r14, (%rsp)
-	movq	%r14, -1048576(%rsp)
+	movq	%r14, -8388608(%rsp)
 
 	movq	%rbp, %rcx
 	rolq	$50, %rcx
 	movq	%rbp, %rax
 
 #   movq	%rbp, -88(%rsp)
-	movq	%rbp, -1048664(%rsp)
+	movq	%rbp, -8388696(%rsp)
 
 	rolq	$46, %rax
 	xorq	%rcx, %rax
@@ -1447,7 +1447,7 @@ sha512_block_data_order:
 	addq	%r14, %rsi
 
 #   addq	-104(%rsp), %rsi
-	addq	-1048680(%rsp), %rsi
+	addq	-8388712(%rsp), %rsi
 
 	movq	%rbp, %rcx
 	andq	%r15, %rcx
@@ -1457,70 +1457,70 @@ sha512_block_data_order:
 	notq	%rcx
 
 #   movq	-16(%rsp), %r8
-	movq	-1048592(%rsp), %r8
+	movq	-8388624(%rsp), %r8
 
 	movq	%r8, %rsi
 	rolq	$56, %rsi
 
 #   movq	%rsi, -104(%rsp)
-	movq	%rsi, -1048680(%rsp)
+	movq	%rsi, -8388712(%rsp)
 
 #   andq	-64(%rsp), %rcx
-	andq	-1048640(%rsp), %rcx
+	andq	-8388672(%rsp), %rcx
 
 	addq	%rcx, %rdi
 	movq	%rdi, %r14
 
 #   movq	-8(%rsp), %rcx
-	movq	-1048584(%rsp), %rcx
+	movq	-8388616(%rsp), %rcx
 
 	rolq	$56, %rcx
 
 #   movq	%rcx, -40(%rsp)
-	movq	%rcx, -1048616(%rsp)
+	movq	%rcx, -8388648(%rsp)
 
 #   movq	%r8, -16(%rsp)
-	movq	%r8, -1048592(%rsp)
+	movq	%r8, -8388624(%rsp)
 
 #   movq	-72(%rsp), %rcx
-	movq	-1048648(%rsp), %rcx
+	movq	-8388680(%rsp), %rcx
 
 	rolq	$56, %rcx
 
 #   movq	%rcx, 80(%rsp)
-	movq	%rcx, -1048496(%rsp)
+	movq	%rcx, -8388528(%rsp)
 
 #   movq	-80(%rsp), %r15
-	movq	-1048656(%rsp), %r15
+	movq	-8388688(%rsp), %r15
 
 	movq	%r15, %rbp
 	rolq	$56, %rbp
 
 #   movq	%r11, 72(%rsp)
-	movq	%r11, -1048504(%rsp)
+	movq	%r11, -8388536(%rsp)
 
 	movq	%r11, %rsi
 
 #   movq	32(%rsp), %rdi
-	movq	-1048544(%rsp), %rdi
+	movq	-8388576(%rsp), %rdi
 
 	andq	%rdi, %rsi
 
 #   movq	-128(%rsp), %rdx
-	movq	-1048704(%rsp), %rdx
+	movq	-8388736(%rsp), %rdx
 
 	movq	%rdx, %r13
 	rolq	$56, %r13
 
 #   movq	-112(%rsp), %r10
-	movq	-1048688(%rsp), %r10
+	movq	-8388720(%rsp), %r10
 
 	movq	%r10, %r9
 	rolq	$56, %r9
 	xorq	%rdi, %r11
 
 #   movq	-120(%rsp), %r12
-	movq	-1048696(%rsp), %r12
+	movq	-8388728(%rsp), %r12
 
 	movq	%r12, %rdi
 	rolq	$56, %rdi
@@ -1529,25 +1529,25 @@ sha512_block_data_order:
 	rorq	%r8
 
 #   xorq	%r8, -104(%rsp)
-	xorq	%r8, -1048680(%rsp)
+	xorq	%r8, -8388712(%rsp)
 
 #   movq	-8(%rsp), %rcx
-	movq	-1048584(%rsp), %rcx
+	movq	-8388616(%rsp), %rcx
 
 	rorq	%rcx
 
 #   movq	-40(%rsp), %r8
-	movq	-1048616(%rsp), %r8
+	movq	-8388648(%rsp), %r8
 
 	xorq	%rcx, %r8
 
 #   movq	-72(%rsp), %rcx
-	movq	-1048648(%rsp), %rcx
+	movq	-8388680(%rsp), %rcx
 
 	rorq	%rcx
 
 #   xorq	%rcx, 80(%rsp)
-	xorq	%rcx, -1048496(%rsp)
+	xorq	%rcx, -8388528(%rsp)
 
 	movq	%r15, %rcx
 	rorq	%rcx
@@ -1563,7 +1563,7 @@ sha512_block_data_order:
 	xorq	%rcx, %rdi
 
 #   movq	%rbx, 24(%rsp)
-	movq	%rbx, -1048552(%rsp)
+	movq	%rbx, -8388584(%rsp)
 
 	movq	%rbx, %rcx
 	rolq	$36, %rcx
@@ -1572,7 +1572,7 @@ sha512_block_data_order:
 	xorq	%rcx, %r10
 
 #   movq	-88(%rsp), %r12
-	movq	-1048664(%rsp), %r12
+	movq	-8388696(%rsp), %r12
 
 	movq	%r12, %rsi
 	rolq	$23, %rsi
@@ -1582,7 +1582,7 @@ sha512_block_data_order:
 	xorq	%r10, %rcx
 
 #   movq	-48(%rsp), %rbx
-	movq	-1048624(%rsp), %rbx
+	movq	-8388656(%rsp), %rbx
 
 	movq	%rbx, %r10
 	rorq	%r10
@@ -1593,10 +1593,10 @@ sha512_block_data_order:
 	addq	%rsi, %r14
 
 #   movq	%r14, 176(%rsp)
-	movq	%r14, -1048400(%rsp)
+	movq	%r14, -8388432(%rsp)
 
 #   movq	-96(%rsp), %rax
-	movq	-1048672(%rsp), %rax
+	movq	-8388704(%rsp), %rax
 
 	movq	%rax, %r10
 	rorq	%r10
@@ -1606,7 +1606,7 @@ sha512_block_data_order:
 	addq	%rcx, %r11
 
 #   movq	16(%rsp), %rbx
-	movq	-1048560(%rsp), %rbx
+	movq	-8388592(%rsp), %rbx
 
 	movq	%rbx, %rcx
 	rorq	%rcx
@@ -1618,103 +1618,103 @@ sha512_block_data_order:
 	xorq	%r10, %rcx
 
 #   movq	40(%rsp), %r14
-	movq	-1048536(%rsp), %r14
+	movq	-8388568(%rsp), %r14
 
 	addq	%rax, %r14
 	addq	%rax, %rcx
 
 #   movq	%rcx, 184(%rsp)
-	movq	%rcx, -1048392(%rsp)
+	movq	%rcx, -8388424(%rsp)
 
 	shrq	$7, %rax
 	xorq	%rsi, %rax
 	addq	%r15, %rax
 
 #   movq	%rax, -40(%rsp)
-	movq	%rax, -1048616(%rsp)
+	movq	%rax, -8388648(%rsp)
 
 	shrq	$7, %r15
 	xorq	%rdx, %r15
 
 #   movq	-120(%rsp), %rax
-	movq	-1048696(%rsp), %rax
+	movq	-8388728(%rsp), %rax
 
 	addq	%rax, %r15
 
 #   movq	%r15, -96(%rsp)
-	movq	%r15, -1048672(%rsp)
+	movq	%r15, -8388704(%rsp)
 
 	movq	%rax, %rcx
 	shrq	$7, %rcx
 	xorq	%rdi, %rcx
 
 #   movq	-112(%rsp), %rax
-	movq	-1048688(%rsp), %rax
+	movq	-8388720(%rsp), %rax
 
 	addq	%rax, %rcx
 
 #   movq	%rcx, -120(%rsp)
-	movq	%rcx, -1048696(%rsp)
+	movq	%rcx, -8388728(%rsp)
 
 	movq	%rax, %rcx
 	shrq	$7, %rcx
 	xorq	%r9, %rcx
 
 #   movq	-128(%rsp), %rax
-	movq	-1048704(%rsp), %rax
+	movq	-8388736(%rsp), %rax
 
 	addq	%rax, %rcx
 
 #   movq	%rcx, -48(%rsp)
-	movq	%rcx, -1048624(%rsp)
+	movq	%rcx, -8388656(%rsp)
 
 	shrq	$7, %rax
 	xorq	%r13, %rax
 
 #   movq	-80(%rsp), %r10
-	movq	-1048656(%rsp), %r10
+	movq	-8388688(%rsp), %r10
 
 	addq	%r10, %rax
 
 #   movq	%rax, -112(%rsp)
-	movq	%rax, -1048688(%rsp)
+	movq	%rax, -8388720(%rsp)
 
 	shrq	$7, %r10
 	xorq	%rbp, %r10
 
 #   movq	-72(%rsp), %rsi
-	movq	-1048648(%rsp), %rsi
+	movq	-8388680(%rsp), %rsi
 
 	addq	%rsi, %r10
 
 #   movq	%r10, -80(%rsp)
-	movq	%r10, -1048656(%rsp)
+	movq	%r10, -8388688(%rsp)
 
 	movq	%rsi, %rax
 	shrq	$7, %rax
 
 #   xorq	80(%rsp), %rax
-	xorq	-1048496(%rsp), %rax
+	xorq	-8388528(%rsp), %rax
 
 #   movq	-8(%rsp), %rsi
-	movq	-1048584(%rsp), %rsi
+	movq	-8388616(%rsp), %rsi
 
 	addq	%rsi, %rax
 
 #   movq	%rax, -128(%rsp)
-	movq	%rax, -1048704(%rsp)
+	movq	%rax, -8388736(%rsp)
 
 	shrq	$7, %rsi
 	xorq	%r8, %rsi
 
 #   movq	-16(%rsp), %rcx
-	movq	-1048592(%rsp), %rcx
+	movq	-8388624(%rsp), %rcx
 
 	addq	%rcx, %rsi
 	movq	%rsi, %r10
 
 #   movq	-24(%rsp), %rax
-	movq	-1048600(%rsp), %rax
+	movq	-8388632(%rsp), %rax
 
 	movq	%rax, %rdi
 	rolq	$45, %rdi
@@ -1723,7 +1723,7 @@ sha512_block_data_order:
 	rolq	$3, %r8
 
 #   xorq	-104(%rsp), %rcx
-	xorq	-1048680(%rsp), %rcx
+	xorq	-8388712(%rsp), %rcx
 
 	xorq	%rdi, %r8
 	movq	%rax, %rdi
@@ -1732,10 +1732,10 @@ sha512_block_data_order:
 	addq	%rcx, %r14
 
 #   movq	88(%rsp), %rsi
-	movq	-1048488(%rsp), %rsi
+	movq	-8388520(%rsp), %rsi
 
 #   movq	176(%rsp), %rax
-	movq	-1048400(%rsp), %rax
+	movq	-8388432(%rsp), %rax
 
 	addq	%rax, %rsi
 	addq	%rax, %r11
@@ -1754,7 +1754,7 @@ sha512_block_data_order:
 	addq	%r14, %rdi
 
 #   addq	-64(%rsp), %rdi
-	addq	-1048640(%rsp), %rdi
+	addq	-8388672(%rsp), %rdi
 
 	movq	%rsi, %rcx
 	movq	%r12, %r13
@@ -1766,7 +1766,7 @@ sha512_block_data_order:
 	rolq	$36, %r9
 
 #   movq	-32(%rsp), %rbp
-	movq	-1048608(%rsp), %rbp
+	movq	-8388640(%rsp), %rbp
 
 	andq	%rbp, %rcx
 	addq	%rcx, %rdi
@@ -1778,12 +1778,12 @@ sha512_block_data_order:
 	xorq	%rcx, %r9
 
 #   movq	24(%rsp), %rdx
-	movq	-1048552(%rsp), %rdx
+	movq	-8388584(%rsp), %rdx
 
 	movq	%rdx, %r15
 
 #   movq	72(%rsp), %rbx
-	movq	-1048504(%rsp), %rbx
+	movq	-8388536(%rsp), %rbx
 
 	andq	%rbx, %r15
 	movq	%rdx, %rcx
@@ -1794,7 +1794,7 @@ sha512_block_data_order:
 	addq	%r9, %rcx
 
 #   movq	(%rsp), %r15
-	movq	-1048576(%rsp), %r15
+	movq	-8388608(%rsp), %r15
 
 	movq	%r15, %r8
 	rolq	$45, %r8
@@ -1802,7 +1802,7 @@ sha512_block_data_order:
 	rolq	$3, %r9
 
 #   movq	32(%rsp), %rbx
-	movq	-1048544(%rsp), %rbx
+	movq	-8388576(%rsp), %rbx
 
 	addq	%rdi, %rbx
 	addq	%rdi, %rcx
@@ -1812,12 +1812,12 @@ sha512_block_data_order:
 	xorq	%r9, %rdi
 
 #   addq	16(%rsp), %r10
-	addq	-1048560(%rsp), %r10
+	addq	-8388592(%rsp), %r10
 
 	addq	%rdi, %r10
 
 #   movq	%r10, -72(%rsp)
-	movq	%r10, -1048648(%rsp)
+	movq	%r10, -8388680(%rsp)
 
 	leaq	K512(%rip), %rdi
 	movq	184(%rdi,%rax,8), %rdi
@@ -1838,7 +1838,7 @@ sha512_block_data_order:
 	movq	%rbx, %r8
 
 #   movq	%rbx, 32(%rsp)
-	movq	%rbx, -1048544(%rsp)
+	movq	%rbx, -8388576(%rsp)
 
 	rolq	$23, %r8
 	xorq	%r9, %r8
@@ -1863,14 +1863,14 @@ sha512_block_data_order:
 	movq	%r14, %r8
 
 #   movq	%r14, 40(%rsp)
-	movq	%r14, -1048536(%rsp)
+	movq	%r14, -8388568(%rsp)
 
 	rolq	$3, %r8
 	addq	%r9, %r15
 	xorq	%r12, %r8
 
 #   movq	72(%rsp), %rax
-	movq	-1048504(%rsp), %rax
+	movq	-8388536(%rsp), %rax
 
 	addq	%rdi, %rax
 	addq	%rdi, %r15
@@ -1878,15 +1878,15 @@ sha512_block_data_order:
 	xorq	%r8, %r14
 
 #   movq	-128(%rsp), %rdx
-	movq	-1048704(%rsp), %rdx
+	movq	-8388736(%rsp), %rdx
 
 #   addq	56(%rsp), %rdx
-	addq	-1048520(%rsp), %rdx
+	addq	-8388552(%rsp), %rdx
 
 	addq	%r14, %rdx
 
 #   movq	%rdx, -128(%rsp)
-	movq	%rdx, -1048704(%rsp)
+	movq	%rdx, -8388736(%rsp)
 
 	movq	%rax, %rdi
 	rolq	$50, %rdi
@@ -1927,7 +1927,7 @@ sha512_block_data_order:
 	addq	%r12, %rdx
 
 #   movq	-72(%rsp), %rbx
-	movq	-1048648(%rsp), %rbx
+	movq	-8388680(%rsp), %rbx
 
 	movq	%rbx, %rdi
 	rolq	$45, %rdi
@@ -1935,12 +1935,12 @@ sha512_block_data_order:
 	rolq	$3, %r9
 
 #   movq	24(%rsp), %rax
-	movq	-1048552(%rsp), %rax
+	movq	-8388584(%rsp), %rax
 
 	addq	%r8, %rax
 
 #   movq	%rax, 24(%rsp)
-	movq	%rax, -1048552(%rsp)
+	movq	%rax, -8388584(%rsp)
 
 	addq	%r8, %rdx
 	xorq	%rdi, %r9
@@ -1949,10 +1949,10 @@ sha512_block_data_order:
 	xorq	%r9, %rdi
 
 #   movq	-80(%rsp), %r14
-	movq	-1048656(%rsp), %r14
+	movq	-8388688(%rsp), %r14
 
 #   addq	48(%rsp), %r14
-	addq	-1048528(%rsp), %r14
+	addq	-8388560(%rsp), %r14
 
 	addq	%rdi, %r14
 	movq	%r10, %rbx
@@ -1972,7 +1972,7 @@ sha512_block_data_order:
 	notq	%r8
 
 #   movq	32(%rsp), %r14
-	movq	-1048544(%rsp), %r14
+	movq	-8388576(%rsp), %r14
 
 	andq	%r14, %r8
 	addq	%r8, %rdi
@@ -1994,7 +1994,7 @@ sha512_block_data_order:
 	xorq	%rcx, %rbp
 
 #   movq	-128(%rsp), %rsi
-	movq	-1048704(%rsp), %rsi
+	movq	-8388736(%rsp), %rsi
 
 	movq	%rsi, %rax
 	rolq	$45, %rax
@@ -2011,15 +2011,15 @@ sha512_block_data_order:
 	xorq	%r8, %rax
 
 #   movq	-112(%rsp), %rsi
-	movq	-1048688(%rsp), %rsi
+	movq	-8388720(%rsp), %rsi
 
 #   addq	8(%rsp), %rsi
-	addq	-1048568(%rsp), %rsi
+	addq	-8388600(%rsp), %rsi
 
 	addq	%rax, %rsi
 
 #   movq	%rsi, -112(%rsp)
-	movq	%rsi, -1048688(%rsp)
+	movq	%rsi, -8388720(%rsp)
 
 	movq	%r11, %rax
 	rolq	$50, %rax
@@ -2037,7 +2037,7 @@ sha512_block_data_order:
 	movq	%r11, %rdi
 
 #   movq	24(%rsp), %rsi
-	movq	-1048552(%rsp), %rsi
+	movq	-8388584(%rsp), %rsi
 
 	andq	%rsi, %rdi
 	addq	%rdi, %r8
@@ -2064,7 +2064,7 @@ sha512_block_data_order:
 	movq	%r10, %rdi
 
 #   movq	%r10, -80(%rsp)
-	movq	%r10, -1048656(%rsp)
+	movq	%r10, -8388688(%rsp)
 
 	movq	%r10, %rax
 	rolq	$45, %rax
@@ -2078,10 +2078,10 @@ sha512_block_data_order:
 	xorq	%r9, %rax
 
 #   movq	-48(%rsp), %rdi
-	movq	-1048624(%rsp), %rdi
+	movq	-8388656(%rsp), %rdi
 
 #   addq	-24(%rsp), %rdi
-	addq	-1048600(%rsp), %rdi
+	addq	-8388632(%rsp), %rdi
 
 	addq	%rax, %rdi
 	leaq	K512(%rip), %rax
@@ -2119,7 +2119,7 @@ sha512_block_data_order:
 	xorq	%rdx, %r12
 
 #   movq	-112(%rsp), %r9
-	movq	-1048688(%rsp), %r9
+	movq	-8388720(%rsp), %r9
 
 	movq	%r9, %rbx
 	rolq	$45, %rbx
@@ -2136,15 +2136,15 @@ sha512_block_data_order:
 	xorq	%r8, %rax
 
 #   movq	-120(%rsp), %r8
-	movq	-1048696(%rsp), %r8
+	movq	-8388728(%rsp), %r8
 
 #   addq	(%rsp), %r8
-	addq	-1048576(%rsp), %r8
+	addq	-8388608(%rsp), %r8
 
 	addq	%rax, %r8
 
 #   movq	%r8, -120(%rsp)
-	movq	%r8, -1048696(%rsp)
+	movq	%r8, -8388728(%rsp)
 
 	movq	%r15, %rax
 	rolq	$50, %rax
@@ -2185,7 +2185,7 @@ sha512_block_data_order:
 	movq	%r10, %r13
 
 #   movq	%r10, -48(%rsp)
-	movq	%r10, -1048624(%rsp)
+	movq	%r10, -8388656(%rsp)
 
 	movq	%r10, %rax
 	rolq	$45, %rax
@@ -2199,15 +2199,15 @@ sha512_block_data_order:
 	xorq	%rbx, %rax
 
 #   movq	-96(%rsp), %rsi
-	movq	-1048672(%rsp), %rsi
+	movq	-8388704(%rsp), %rsi
 
 #   addq	40(%rsp), %rsi
-	addq	-1048536(%rsp), %rsi
+	addq	-8388568(%rsp), %rsi
 
 	addq	%rax, %rsi
 
 #   movq	%rsi, -96(%rsp)
-	movq	%rsi, -1048672(%rsp)
+	movq	%rsi, -8388704(%rsp)
 
 	leaq	K512(%rip), %rax
 	movq	232(%rax,%r9,8), %rax
@@ -2243,7 +2243,7 @@ sha512_block_data_order:
 	xorq	%r14, %r9
 
 #   movq	-120(%rsp), %rsi
-	movq	-1048696(%rsp), %rsi
+	movq	-8388728(%rsp), %rsi
 
 	movq	%rsi, %rbx
 	rolq	$45, %rbx
@@ -2261,16 +2261,16 @@ sha512_block_data_order:
 	xorq	%rdi, %rax
 
 #   movq	-40(%rsp), %r11
-	movq	-1048616(%rsp), %r11
+	movq	-8388648(%rsp), %r11
 
 #   movq	-72(%rsp), %r10
-	movq	-1048648(%rsp), %r10
+	movq	-8388680(%rsp), %r10
 
 	addq	%r10, %r11
 	addq	%rax, %r11
 
 #   movq	%r11, -40(%rsp)
-	movq	%r11, -1048616(%rsp)
+	movq	%r11, -8388648(%rsp)
 
 	movq	%rbp, %rax
 	rolq	$50, %rax
@@ -2309,7 +2309,7 @@ sha512_block_data_order:
 	addq	%r11, %rbx
 
 #   movq	-96(%rsp), %r11
-	movq	-1048672(%rsp), %r11
+	movq	-8388704(%rsp), %r11
 
 	movq	%r11, %rax
 	rolq	$45, %rax
@@ -2323,10 +2323,10 @@ sha512_block_data_order:
 	xorq	%rcx, %rax
 
 #   movq	184(%rsp), %r13
-	movq	-1048392(%rsp), %r13
+	movq	-8388424(%rsp), %r13
 
 #   addq	-128(%rsp), %r13
-	addq	-1048704(%rsp), %r13
+	addq	-8388736(%rsp), %r13
 
 	addq	%rax, %r13
 	leaq	K512(%rip), %rax
@@ -2345,7 +2345,7 @@ sha512_block_data_order:
 	notq	%rcx
 
 #   movq	%rdx, -88(%rsp)
-	movq	%rdx, -1048664(%rsp)
+	movq	%rdx, -8388696(%rsp)
 
 	andq	%rdx, %rcx
 	addq	%rcx, %rax
@@ -2365,14 +2365,14 @@ sha512_block_data_order:
 	andq	%r8, %rcx
 
 #   movq	%r9, -104(%rsp)
-	movq	%r9, -1048680(%rsp)
+	movq	%r9, -8388712(%rsp)
 
 	movq	%r9, %r15
 	movq	%r12, %r9
 	xorq	%r8, %r15
 
 #   movq	%rbx, -64(%rsp)
-	movq	%rbx, -1048640(%rsp)
+	movq	%rbx, -8388672(%rsp)
 
 	andq	%rbx, %r15
 	movq	%r15, %rbx
@@ -2382,99 +2382,99 @@ sha512_block_data_order:
 	addq	%rax, %rbx
 
 #   movq	%r10, -16(%rsp)
-	movq	%r10, -1048592(%rsp)
+	movq	%r10, -8388624(%rsp)
 
 #   movq	-128(%rsp), %rax
-	movq	-1048704(%rsp), %rax
+	movq	-8388736(%rsp), %rax
 
 #   movq	%rax, -8(%rsp)
-	movq	%rax, -1048584(%rsp)
+	movq	%rax, -8388616(%rsp)
 
 #   movq	-80(%rsp), %rax
-	movq	-1048656(%rsp), %rax
+	movq	-8388688(%rsp), %rax
 
 #   movq	%rax, -72(%rsp)
-	movq	%rax, -1048648(%rsp)
+	movq	%rax, -8388680(%rsp)
 
 #   movq	-112(%rsp), %rax
-	movq	-1048688(%rsp), %rax
+	movq	-8388720(%rsp), %rax
 
 #   movq	%rax, -80(%rsp)
-	movq	%rax, -1048656(%rsp)
+	movq	%rax, -8388688(%rsp)
 
 #   movq	-48(%rsp), %rax
-	movq	-1048624(%rsp), %rax
+	movq	-8388656(%rsp), %rax
 
 #   movq	%rax, -128(%rsp)
-	movq	%rax, -1048704(%rsp)
+	movq	%rax, -8388736(%rsp)
 
 #   movq	-120(%rsp), %rax
-	movq	-1048696(%rsp), %rax
+	movq	-8388728(%rsp), %rax
 
 #   movq	%rax, -112(%rsp)
-	movq	%rax, -1048688(%rsp)
+	movq	%rax, -8388720(%rsp)
 
 #   movq	-96(%rsp), %rax
-	movq	-1048672(%rsp), %rax
+	movq	-8388704(%rsp), %rax
 
 #   movq	%rax, -120(%rsp)
-	movq	%rax, -1048696(%rsp)
+	movq	%rax, -8388728(%rsp)
 
 	addq	$16, %rsi
 
 #   movq	-40(%rsp), %r15
-	movq	-1048616(%rsp), %r15
+	movq	-8388648(%rsp), %r15
 
 #   movq	%r13, -96(%rsp)
-	movq	%r13, -1048672(%rsp)
+	movq	%r13, -8388704(%rsp)
 
 	movq	%rsi, %rdi
 	cmpq	$64, %rsi
 	jb	.LBB4_3
 
 #   movq	152(%rsp), %r15
-	movq	-1048424(%rsp), %r15
+	movq	-8388456(%rsp), %r15
 
 	addq	%rbx, %r15
 
 #   movq	144(%rsp), %rbx
-	movq	-1048432(%rsp), %rbx
+	movq	-8388464(%rsp), %rbx
 
 #   addq	-64(%rsp), %rbx
-	addq	-1048640(%rsp), %rbx
+	addq	-8388672(%rsp), %rbx
 
 #   movq	136(%rsp), %r10
-	movq	-1048440(%rsp), %r10
+	movq	-8388472(%rsp), %r10
 
 #   addq	-104(%rsp), %r10
-	addq	-1048680(%rsp), %r10
+	addq	-8388712(%rsp), %r10
 
 #   movq	128(%rsp), %rdi
-	movq	-1048448(%rsp), %rdi
+	movq	-8388480(%rsp), %rdi
 
 	addq	%r8, %rdi
 
 #   movq	120(%rsp), %r13
-	movq	-1048456(%rsp), %r13
+	movq	-8388488(%rsp), %r13
 
 	addq	%r9, %r13
 
 #   movq	112(%rsp), %rax
-	movq	-1048464(%rsp), %rax
+	movq	-8388496(%rsp), %rax
 
 	addq	%r14, %rax
 	movq	%rax, %r14
 
 #   movq	104(%rsp), %r8
-	movq	-1048472(%rsp), %r8
+	movq	-8388504(%rsp), %r8
 
 	addq	%rbp, %r8
 
 #   movq	96(%rsp), %r9
-	movq	-1048480(%rsp), %r9
+	movq	-8388512(%rsp), %r9
 
 #   addq	-88(%rsp), %r9
-	addq	-1048664(%rsp), %r9
+	addq	-8388696(%rsp), %r9
 
 	movq	160(%rsp), %rsi
 	subq	$-128, %rsi
@@ -2494,22 +2494,22 @@ sha512_block_data_order:
 	addq	$192, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048560(%rsp), %r13
+	mov		-8388592(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048552(%rsp), %r14
+	mov		-8388584(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048544(%rsp), %r15
+	mov		-8388576(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048536(%rsp), %rbp
+	mov		-8388568(%rsp), %rbp
 	add		$48, %rsp
 
 	retq
@@ -2631,19 +2631,19 @@ SHA512_Final:
 	.type	SHA512,@function
 SHA512:
 #   pushq	%r15
-	mov		%r15, -1048584(%rsp)
+	mov		%r15, -8388616(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048592(%rsp)
+	mov		%r14, -8388624(%rsp)
 
 #   pushq	%r13
-	mov		%r13, -1048600(%rsp)
+	mov		%r13, -8388632(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048608(%rsp)
+	mov		%r12, -8388640(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048616(%rsp)
+	mov		%rbx, -8388648(%rsp)
 	add		$-40, %rsp
 
 	subq	$224, %rsp
@@ -2651,42 +2651,42 @@ SHA512:
 	movabsq	$7640891576956012808, %rax
 
 #   movq	%rax, (%rsp)
-	movq	%rax, -1048576(%rsp)
+	movq	%rax, -8388608(%rsp)
 
 	movabsq	$-4942790177534073029, %rax
 
 #   movq	%rax, 8(%rsp)
-	movq	%rax, -1048568(%rsp)
+	movq	%rax, -8388600(%rsp)
 
 	movabsq	$4354685564936845355, %rax
 
 #   movq	%rax, 16(%rsp)
-	movq	%rax, -1048560(%rsp)
+	movq	%rax, -8388592(%rsp)
 
 	movabsq	$-6534734903238641935, %rax
 
 #   movq	%rax, 24(%rsp)
-	movq	%rax, -1048552(%rsp)
+	movq	%rax, -8388584(%rsp)
 
 	movabsq	$5840696475078001361, %rax
 
 #   movq	%rax, 32(%rsp)
-	movq	%rax, -1048544(%rsp)
+	movq	%rax, -8388576(%rsp)
 
 	movabsq	$-7276294671716946913, %rax
 
 #   movq	%rax, 40(%rsp)
-	movq	%rax, -1048536(%rsp)
+	movq	%rax, -8388568(%rsp)
 
 	movabsq	$2270897969802886507, %rax
 
 #   movq	%rax, 48(%rsp)
-	movq	%rax, -1048528(%rsp)
+	movq	%rax, -8388560(%rsp)
 
 	movabsq	$6620516959819538809, %rax
 
 #   movq	%rax, 56(%rsp)
-	movq	%rax, -1048520(%rsp)
+	movq	%rax, -8388552(%rsp)
 
 	movabsq	$274877906944, %rax
 	movq	%rax, 208(%rsp)
@@ -2695,28 +2695,28 @@ SHA512:
 	leaq	80(%rsp), %r14
 
 #   movups	%xmm0, 80(%rsp)
-	movups	%xmm0, -1048496(%rsp)
+	movups	%xmm0, -8388528(%rsp)
 
 #   movups	%xmm0, 96(%rsp)
-	movups	%xmm0, -1048480(%rsp)
+	movups	%xmm0, -8388512(%rsp)
 
 #   movups	%xmm0, 112(%rsp)
-	movups	%xmm0, -1048464(%rsp)
+	movups	%xmm0, -8388496(%rsp)
 
 #   movups	%xmm0, 128(%rsp)
-	movups	%xmm0, -1048448(%rsp)
+	movups	%xmm0, -8388480(%rsp)
 
 #   movups	%xmm0, 144(%rsp)
-	movups	%xmm0, -1048432(%rsp)
+	movups	%xmm0, -8388464(%rsp)
 
 #   movups	%xmm0, 160(%rsp)
-	movups	%xmm0, -1048416(%rsp)
+	movups	%xmm0, -8388448(%rsp)
 
 #   movups	%xmm0, 176(%rsp)
-	movups	%xmm0, -1048400(%rsp)
+	movups	%xmm0, -8388432(%rsp)
 
 #   movups	%xmm0, 192(%rsp)
-	movups	%xmm0, -1048384(%rsp)
+	movups	%xmm0, -8388416(%rsp)
 
 	testq	%rsi, %rsi
 	je	.LBB6_1
@@ -2739,7 +2739,7 @@ SHA512:
 	mov		%r12, 232(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
-	add		$-1048576, %rdi
+	add		$-8388608, %rdi
 	callq	sha512_block_data_order
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
@@ -2756,7 +2756,7 @@ SHA512:
 	movl	212(%rsp), %r12d
 
 #   movb	$-128, 80(%rsp)
-	movb	$-128, -1048496(%rsp)
+	movb	$-128, -8388528(%rsp)
 
 	movl	$1, %edi
 	jmp	.LBB6_12
@@ -2773,7 +2773,7 @@ SHA512:
 	mov		%r13, 240(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
-	add		$-1048576, %rdi
+	add		$-8388608, %rdi
 	callq	memcpy@PLT
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
@@ -2790,7 +2790,7 @@ SHA512:
 	movl	%r13d, %eax
 
 #   movb	$-128, 80(%rsp,%rax)
-	movb	$-128, -1048496(%rsp, %rax, )
+	movb	$-128, -8388528(%rsp, %rax, )
 
 	leaq	1(%rax), %rdi
 	cmpl	$112, %r13d
@@ -2808,7 +2808,7 @@ SHA512:
 	mov		%r13, 240(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
-	add		$-1048576, %rdi
+	add		$-8388608, %rdi
 	callq	memset@PLT
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
@@ -2827,8 +2827,8 @@ SHA512:
 	mov		%r13, 240(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
-	add		$-1048576, %rdi
-	add		$-1048576, %rsi
+	add		$-8388608, %rdi
+	add		$-8388608, %rsi
 	callq	sha512_block_data_order
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
@@ -2851,7 +2851,7 @@ SHA512:
 	mov		%rbx, 224(%rsp)
 	mov		%r12, 232(%rsp)
 	mov		%r14, 248(%rsp)
-	add		$-1048576, %rdi
+	add		$-8388608, %rdi
 	callq	memset@PLT
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
@@ -2863,12 +2863,12 @@ SHA512:
 	bswapq	%rcx
 
 #   movq	%rcx, 192(%rsp)
-	movq	%rcx, -1048384(%rsp)
+	movq	%rcx, -8388416(%rsp)
 
 	bswapq	%rax
 
 #   movq	%rax, 200(%rsp)
-	movq	%rax, -1048376(%rsp)
+	movq	%rax, -8388408(%rsp)
 
 	movq	%rsp, %r15
 	movl	$1, %edx
@@ -2880,8 +2880,8 @@ SHA512:
 	mov		%r12, 232(%rsp)
 	mov		%r14, 248(%rsp)
 	mov		%r15, 256(%rsp)
-	add		$-1048576, %rdi
-	add		$-1048576, %rsi
+	add		$-8388608, %rdi
+	add		$-8388608, %rsi
 	callq	sha512_block_data_order
 	mov		224(%rsp), %rbx
 	mov		232(%rsp), %r12
@@ -2905,25 +2905,25 @@ SHA512:
 	.p2align	4, 0x90
 .LBB6_18:
 #   movq	(%rsp,%rdx,8), %rsi
-	movq	-1048576(%rsp, %rdx, 8), %rsi
+	movq	-8388608(%rsp, %rdx, 8), %rsi
 
 	bswapq	%rsi
 	movq	%rsi, (%rcx)
 
 #   movq	8(%rsp,%rdx,8), %rsi
-	movq	-1048568(%rsp, %rdx, 8), %rsi
+	movq	-8388600(%rsp, %rdx, 8), %rsi
 
 	bswapq	%rsi
 	movq	%rsi, 8(%rcx)
 
 #   movq	16(%rsp,%rdx,8), %rsi
-	movq	-1048560(%rsp, %rdx, 8), %rsi
+	movq	-8388592(%rsp, %rdx, 8), %rsi
 
 	bswapq	%rsi
 	movq	%rsi, 16(%rcx)
 
 #   movq	24(%rsp,%rdx,8), %rsi
-	movq	-1048552(%rsp, %rdx, 8), %rsi
+	movq	-8388584(%rsp, %rdx, 8), %rsi
 
 	bswapq	%rsi
 	movq	%rsi, 24(%rcx)
@@ -2948,61 +2948,61 @@ SHA512:
 	xorps	%xmm0, %xmm0
 
 #   movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, -1048384(%rsp)
+	movaps	%xmm0, -8388416(%rsp)
 
 #   movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, -1048400(%rsp)
+	movaps	%xmm0, -8388432(%rsp)
 
 #   movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, -1048416(%rsp)
+	movaps	%xmm0, -8388448(%rsp)
 
 #   movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, -1048432(%rsp)
+	movaps	%xmm0, -8388464(%rsp)
 
 #   movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, -1048448(%rsp)
+	movaps	%xmm0, -8388480(%rsp)
 
 #   movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, -1048464(%rsp)
+	movaps	%xmm0, -8388496(%rsp)
 
 #   movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, -1048480(%rsp)
+	movaps	%xmm0, -8388512(%rsp)
 
 #   movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, -1048496(%rsp)
+	movaps	%xmm0, -8388528(%rsp)
 
 	movaps	%xmm0, 64(%rsp)
 
 #   movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, -1048528(%rsp)
+	movaps	%xmm0, -8388560(%rsp)
 
 #   movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, -1048544(%rsp)
+	movaps	%xmm0, -8388576(%rsp)
 
 #   movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, -1048560(%rsp)
+	movaps	%xmm0, -8388592(%rsp)
 
 #   movaps	%xmm0, (%rsp)
-	movaps	%xmm0, -1048576(%rsp)
+	movaps	%xmm0, -8388608(%rsp)
 
 	movq	$0, 208(%rsp)
 	movq	%rbx, %rax
 	addq	$224, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048560(%rsp), %r13
+	mov		-8388592(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048552(%rsp), %r14
+	mov		-8388584(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048544(%rsp), %r15
+	mov		-8388576(%rsp), %r15
 	add		$40, %rsp
 
 	retq
@@ -3013,13 +3013,13 @@ SHA512:
 	.type	main,@function
 main:
 #   pushq	%rbp
-	mov		%rbp, -1048584(%rsp)
+	mov		%rbp, -8388616(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048592(%rsp)
+	mov		%r14, -8388624(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048600(%rsp)
+	mov		%rbx, -8388632(%rsp)
 	add		$-24, %rsp
 
 	subq	$16, %rsp
@@ -3052,13 +3052,13 @@ main:
 	addq	$16, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r14
-	mov		-1048568(%rsp), %r14
+	mov		-8388600(%rsp), %r14
 
 #   popq	%rbp
-	mov		-1048560(%rsp), %rbp
+	mov		-8388592(%rsp), %rbp
 	add		$24, %rsp
 
 	retq
