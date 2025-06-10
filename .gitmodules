@@ -6,4 +6,4 @@
 	url = git@github.mit.edu:shixins/sechw-const-time-x64asm.git
 [submodule "third_party/scale"]
 	path = third_party/scale
-	url = git@github.mit.edu:kosinw/scale.git
+	url = git@github.mit.edu:arch-sec/sechw-const-time-scale.git
