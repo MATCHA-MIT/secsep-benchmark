@@ -1,5 +1,8 @@
 #include <stdint.h>
 
+#define SECRET __attribute__((section("secret")))
+#define PUBLIC __attribute__((section("public")))
+
 #define R(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
 
 #define quarter(a, b, c, d)                                                    \
@@ -81,10 +84,10 @@ void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
   }
 }
 
-uint8_t key[32] = {8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8,
+SECRET uint8_t key[32] = {8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8,
                    8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8};
-uint64_t nonce = 0;
-uint8_t msg[128] = {
+SECRET uint64_t nonce = 0;
+SECRET uint8_t msg[128] = {
     8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8, 8, 1, 2, 3, 4, 5,
     6, 7, 7, 6, 5, 4, 3, 2, 1, 8, 8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4,
     3, 2, 1, 8, 8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8, 8, 1,
