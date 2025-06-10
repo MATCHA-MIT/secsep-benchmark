@@ -9,6 +9,8 @@
 #include <assert.h>
 
 #include "ed25519_noinline.h"
+#pragma clang diangostics push
+#pragma clang diagnostic ignored "-Wexcess-initializers"
 #include "curve25519/curve25519_tables.h"
 // #include "valgrind/memcheck.h"
 

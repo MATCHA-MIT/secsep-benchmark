@@ -1,0 +1,4 @@
+CRYPTO_poly1305_finish
+CRYPTO_poly1305_update
+main
+poly1305_update

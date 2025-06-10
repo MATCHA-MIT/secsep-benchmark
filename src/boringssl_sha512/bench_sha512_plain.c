@@ -15,12 +15,19 @@
 // #include "valgrind/memcheck.h"
 
 
+/**
+ * @scale ptr : @size(u64, 1);
+ */
 static inline uint64_t CRYPTO_load_u64_be(const void *ptr) {
     uint64_t ret;
     OPENSSL_memcpy(&ret, ptr, sizeof(ret));
     return CRYPTO_bswap8(ret);
 }
 
+/**
+ * @scale in_a : @size(u8, len);
+ * @scale in_b : @size(u8, len);
+ */
 int CRYPTO_memcmp(const void *in_a, const void *in_b, size_t len) {
     const uint8_t *a = in_a;
     const uint8_t *b = in_b;
@@ -40,6 +47,10 @@ int CRYPTO_memcmp(const void *in_a, const void *in_b, size_t len) {
 
 #else
 
+/**
+ * @scale state : @size(u64, 8);
+ * @scale in : @size(u8, num * 128);
+ */
 static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
                                     size_t num) {
     uint64_t a, b, c, d, e, f, g, h, s0, s1, T1;
@@ -146,6 +157,9 @@ int SHA512_Init(SHA512_CTX *sha) {
     return 1;
 }
 
+/**
+ * @scale in_data : @size(u8, len);
+ */
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
     uint64_t l;
     uint8_t *p = c->p;
@@ -194,6 +208,9 @@ int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
     return 1;
 }
 
+/**
+ * @scale out : @size(u8, md_len);
+ */
 static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
     uint8_t *p = sha->p;
     size_t n = sha->num;
@@ -238,6 +255,9 @@ int SHA512_Final(uint8_t out[SHA512_DIGEST_LENGTH], SHA512_CTX *sha) {
     return sha512_final_impl(out, sha->md_len, sha);
 }
 
+/**
+ * @scale data : @size(u8, len);
+ */
 NOINLINE
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {

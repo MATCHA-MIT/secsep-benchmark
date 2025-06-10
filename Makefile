@@ -1,0 +1,35 @@
+LIB := third_party
+SRC := src
+OUT := bench
+BENCH := $(SRC)/bench
+CC := @python3 scripts/compile_benchmark.py
+
+INCLUDES := -I $(LIB)/valgrind/include/ \
+			-I $(LIB)/boringssl/src/include/ \
+			-I $(SRC)/
+
+all: clean ed25519_sign ed25519_verify poly1305 sha512 x25519 chacha20 salsa20
+
+chacha20: $(BENCH)/bench_chacha20.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+x25519: $(BENCH)/bench_x25519.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+ed25519_sign: $(BENCH)/bench_ed25519_sign.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+ed25519_verify: $(BENCH)/bench_ed25519_verify.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+sha512: $(BENCH)/bench_sha512.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+salsa20: $(BENCH)/bench_salsa20.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+poly1305: $(BENCH)/bench_poly1305.c
+	$(CC) -O 3 $(INCLUDES) -o $(OUT)/$@/ $@ $^
+
+clean:
+	rm -rf $(OUT) | true

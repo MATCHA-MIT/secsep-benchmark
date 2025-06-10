@@ -1,0 +1,357 @@
+remark: <unknown>:0:0: 
+Function: fe_tobytes
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-116], Type: Spill, Align: 4, Size: 4
+Offset: [SP-120], Type: Spill, Align: 4, Size: 4
+remark: <unknown>:0:0: 
+Function: x25519_ge_frombytes_vartime
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Variable, Align: 8, Size: 40
+Offset: [SP-136], Type: Variable, Align: 16, Size: 40
+Offset: [SP-176], Type: Variable, Align: 8, Size: 40
+Offset: [SP-216], Type: Variable, Align: 8, Size: 40
+Offset: [SP-224], Type: Spill, Align: 8, Size: 8
+Offset: [SP-232], Type: Spill, Align: 8, Size: 8
+Offset: [SP-240], Type: Spill, Align: 8, Size: 8
+Offset: [SP-248], Type: Spill, Align: 8, Size: 8
+Offset: [SP-256], Type: Spill, Align: 8, Size: 8
+Offset: [SP-264], Type: Spill, Align: 8, Size: 8
+Offset: [SP-304], Type: Variable, Align: 8, Size: 40
+Offset: [SP-344], Type: Variable, Align: 8, Size: 40
+Offset: [SP-392], Type: Variable, Align: 16, Size: 40
+Offset: [SP-400], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: fe_sq_tt
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Spill, Align: 8, Size: 8
+Offset: [SP-128], Type: Spill, Align: 8, Size: 8
+Offset: [SP-136], Type: Spill, Align: 8, Size: 8
+Offset: [SP-144], Type: Spill, Align: 8, Size: 8
+Offset: [SP-152], Type: Spill, Align: 8, Size: 8
+Offset: [SP-160], Type: Spill, Align: 8, Size: 8
+Offset: [SP-168], Type: Spill, Align: 8, Size: 8
+Offset: [SP-176], Type: Spill, Align: 8, Size: 8
+Offset: [SP-184], Type: Spill, Align: 8, Size: 8
+Offset: [SP-192], Type: Spill, Align: 8, Size: 8
+Offset: [SP-200], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: fe_sub
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+remark: <unknown>:0:0: 
+Function: fe_add
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+remark: <unknown>:0:0: 
+Function: fe_isnonzero
+Offset: [SP-40], Type: Variable, Align: 16, Size: 32
+Offset: [SP-80], Type: Variable, Align: 8, Size: 40
+remark: <unknown>:0:0: 
+Function: x25519_ge_add
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Variable, Align: 8, Size: 40
+Offset: [SP-128], Type: Variable, Align: 8, Size: 40
+Offset: [SP-168], Type: Variable, Align: 8, Size: 40
+Offset: [SP-208], Type: Variable, Align: 8, Size: 40
+Offset: [SP-216], Type: Spill, Align: 8, Size: 8
+Offset: [SP-224], Type: Spill, Align: 8, Size: 8
+Offset: [SP-232], Type: Spill, Align: 8, Size: 8
+Offset: [SP-240], Type: Spill, Align: 8, Size: 8
+Offset: [SP-248], Type: Spill, Align: 8, Size: 8
+Offset: [SP-256], Type: Spill, Align: 8, Size: 8
+Offset: [SP-264], Type: Spill, Align: 8, Size: 8
+Offset: [SP-272], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: x25519_ge_sub
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Variable, Align: 8, Size: 40
+Offset: [SP-128], Type: Variable, Align: 8, Size: 40
+Offset: [SP-168], Type: Variable, Align: 8, Size: 40
+Offset: [SP-208], Type: Variable, Align: 8, Size: 40
+Offset: [SP-216], Type: Spill, Align: 8, Size: 8
+Offset: [SP-224], Type: Spill, Align: 8, Size: 8
+Offset: [SP-232], Type: Spill, Align: 8, Size: 8
+Offset: [SP-240], Type: Spill, Align: 8, Size: 8
+Offset: [SP-248], Type: Spill, Align: 8, Size: 8
+Offset: [SP-256], Type: Spill, Align: 8, Size: 8
+Offset: [SP-264], Type: Spill, Align: 8, Size: 8
+Offset: [SP-272], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: fe_frombytes_strict
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+remark: <unknown>:0:0: 
+Function: ge_madd
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Variable, Align: 8, Size: 40
+Offset: [SP-128], Type: Variable, Align: 8, Size: 40
+Offset: [SP-168], Type: Variable, Align: 8, Size: 40
+remark: <unknown>:0:0: 
+Function: ge_p2_dbl
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Variable, Align: 8, Size: 40
+Offset: [SP-128], Type: Variable, Align: 8, Size: 40
+Offset: [SP-168], Type: Variable, Align: 8, Size: 40
+Offset: [SP-208], Type: Variable, Align: 8, Size: 40
+Offset: [SP-216], Type: Spill, Align: 8, Size: 8
+Offset: [SP-224], Type: Spill, Align: 8, Size: 8
+Offset: [SP-232], Type: Spill, Align: 8, Size: 8
+Offset: [SP-240], Type: Spill, Align: 8, Size: 8
+Offset: [SP-248], Type: Spill, Align: 8, Size: 8
+Offset: [SP-256], Type: Spill, Align: 8, Size: 8
+Offset: [SP-264], Type: Spill, Align: 8, Size: 8
+Offset: [SP-272], Type: Spill, Align: 8, Size: 8
+Offset: [SP-280], Type: Spill, Align: 8, Size: 8
+Offset: [SP-288], Type: Spill, Align: 8, Size: 8
+Offset: [SP-296], Type: Spill, Align: 8, Size: 8
+Offset: [SP-304], Type: Spill, Align: 8, Size: 8
+Offset: [SP-312], Type: Spill, Align: 8, Size: 8
+Offset: [SP-320], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: x25519_sc_reduce
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Spill, Align: 8, Size: 8
+Offset: [SP-128], Type: Spill, Align: 8, Size: 8
+Offset: [SP-136], Type: Spill, Align: 8, Size: 8
+Offset: [SP-144], Type: Spill, Align: 8, Size: 8
+Offset: [SP-152], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: ED25519_verify
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Variable, Align: 16, Size: 64
+Offset: [SP-280], Type: Variable, Align: 8, Size: 160
+Offset: [SP-1560], Type: Variable, Align: 16, Size: 1280
+Offset: [SP-1776], Type: Variable, Align: 8, Size: 216
+Offset: [SP-1800], Type: Spill, Align: 16, Size: 16
+Offset: [SP-1816], Type: Spill, Align: 16, Size: 16
+Offset: [SP-1944], Type: Variable, Align: 16, Size: 120
+Offset: [SP-1984], Type: Variable, Align: 8, Size: 40
+Offset: [SP-2024], Type: Variable, Align: 8, Size: 40
+Offset: [SP-2064], Type: Variable, Align: 8, Size: 40
+Offset: [SP-2328], Type: Variable, Align: 16, Size: 256
+Offset: [SP-2584], Type: Variable, Align: 16, Size: 256
+Offset: [SP-2616], Type: Variable, Align: 16, Size: 32
+Offset: [SP-2624], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2632], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2640], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2648], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2656], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2664], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2672], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2680], Type: Spill, Align: 8, Size: 8
+Offset: [SP-2840], Type: Variable, Align: 8, Size: 160
+Offset: [SP-3000], Type: Variable, Align: 16, Size: 160
+Offset: [SP-3008], Type: Spill, Align: 8, Size: 8
+Offset: [SP-3176], Type: Variable, Align: 16, Size: 160
+remark: <unknown>:0:0: 
+Function: fe_loose_invert
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-80], Type: Variable, Align: 8, Size: 40
+Offset: [SP-120], Type: Variable, Align: 8, Size: 40
+Offset: [SP-160], Type: Variable, Align: 8, Size: 40
+Offset: [SP-200], Type: Variable, Align: 8, Size: 40
+remark: <unknown>:0:0: 
+Function: sha512_final_impl
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: sha512_block_data_order
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Spill, Align: 8, Size: 8
+Offset: [SP-128], Type: Spill, Align: 8, Size: 8
+Offset: [SP-136], Type: Spill, Align: 8, Size: 8
+Offset: [SP-144], Type: Spill, Align: 8, Size: 8
+Offset: [SP-152], Type: Spill, Align: 8, Size: 8
+Offset: [SP-160], Type: Spill, Align: 8, Size: 8
+Offset: [SP-168], Type: Spill, Align: 8, Size: 8
+Offset: [SP-176], Type: Spill, Align: 8, Size: 8
+Offset: [SP-184], Type: Spill, Align: 8, Size: 8
+Offset: [SP-192], Type: Spill, Align: 8, Size: 8
+Offset: [SP-200], Type: Spill, Align: 8, Size: 8
+Offset: [SP-208], Type: Spill, Align: 8, Size: 8
+Offset: [SP-216], Type: Spill, Align: 8, Size: 8
+Offset: [SP-224], Type: Spill, Align: 8, Size: 8
+Offset: [SP-232], Type: Spill, Align: 8, Size: 8
+Offset: [SP-240], Type: Spill, Align: 8, Size: 8
+Offset: [SP-248], Type: Spill, Align: 8, Size: 8
+Offset: [SP-256], Type: Spill, Align: 8, Size: 8
+Offset: [SP-264], Type: Spill, Align: 8, Size: 8
+Offset: [SP-272], Type: Spill, Align: 8, Size: 8
+Offset: [SP-280], Type: Spill, Align: 8, Size: 8
+Offset: [SP-288], Type: Spill, Align: 8, Size: 8
+Offset: [SP-296], Type: Spill, Align: 8, Size: 8
+Offset: [SP-304], Type: Spill, Align: 8, Size: 8
+Offset: [SP-312], Type: Spill, Align: 8, Size: 8
+Offset: [SP-320], Type: Spill, Align: 8, Size: 8
+Offset: [SP-328], Type: Spill, Align: 8, Size: 8
+Offset: [SP-336], Type: Spill, Align: 8, Size: 8
+Offset: [SP-344], Type: Spill, Align: 8, Size: 8
+Offset: [SP-352], Type: Spill, Align: 8, Size: 8
+Offset: [SP-360], Type: Spill, Align: 8, Size: 8
+Offset: [SP-368], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: main
+remark: <unknown>:0:0: 
+Function: fe_mul_impl
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Spill, Align: 8, Size: 8
+Offset: [SP-128], Type: Spill, Align: 8, Size: 8
+Offset: [SP-136], Type: Spill, Align: 8, Size: 8
+Offset: [SP-144], Type: Spill, Align: 8, Size: 8
+Offset: [SP-152], Type: Spill, Align: 8, Size: 8
+Offset: [SP-160], Type: Spill, Align: 8, Size: 8
+Offset: [SP-168], Type: Spill, Align: 8, Size: 8
+Offset: [SP-176], Type: Spill, Align: 8, Size: 8
+Offset: [SP-184], Type: Spill, Align: 8, Size: 8
+Offset: [SP-192], Type: Spill, Align: 8, Size: 8
+Offset: [SP-200], Type: Spill, Align: 8, Size: 8
+Offset: [SP-208], Type: Spill, Align: 8, Size: 8
+Offset: [SP-216], Type: Spill, Align: 8, Size: 8
+Offset: [SP-224], Type: Spill, Align: 8, Size: 8
+Offset: [SP-232], Type: Spill, Align: 8, Size: 8
+Offset: [SP-240], Type: Spill, Align: 8, Size: 8
+Offset: [SP-248], Type: Spill, Align: 8, Size: 8
+Offset: [SP-256], Type: Spill, Align: 8, Size: 8
+Offset: [SP-264], Type: Spill, Align: 8, Size: 8
+Offset: [SP-272], Type: Spill, Align: 8, Size: 8
+Offset: [SP-280], Type: Spill, Align: 8, Size: 8
+Offset: [SP-288], Type: Spill, Align: 8, Size: 8
+Offset: [SP-296], Type: Spill, Align: 8, Size: 8
+Offset: [SP-304], Type: Spill, Align: 8, Size: 8
+Offset: [SP-312], Type: Spill, Align: 8, Size: 8
+Offset: [SP-320], Type: Spill, Align: 8, Size: 8
+Offset: [SP-328], Type: Spill, Align: 8, Size: 8
+Offset: [SP-336], Type: Spill, Align: 8, Size: 8
+Offset: [SP-344], Type: Spill, Align: 8, Size: 8
+Offset: [SP-352], Type: Spill, Align: 8, Size: 8
+Offset: [SP-360], Type: Spill, Align: 8, Size: 8
+Offset: [SP-368], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: fe_sq_tl
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Spill, Align: 8, Size: 8
+Offset: [SP-128], Type: Spill, Align: 8, Size: 8
+Offset: [SP-136], Type: Spill, Align: 8, Size: 8
+Offset: [SP-144], Type: Spill, Align: 8, Size: 8
+Offset: [SP-152], Type: Spill, Align: 8, Size: 8
+Offset: [SP-160], Type: Spill, Align: 8, Size: 8
+Offset: [SP-168], Type: Spill, Align: 8, Size: 8
+Offset: [SP-176], Type: Spill, Align: 8, Size: 8
+Offset: [SP-184], Type: Spill, Align: 8, Size: 8
+Offset: [SP-192], Type: Spill, Align: 8, Size: 8
+Offset: [SP-200], Type: Spill, Align: 8, Size: 8

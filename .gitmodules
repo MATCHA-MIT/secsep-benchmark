@@ -4,3 +4,6 @@
 [submodule "third_party/x64asm"]
 	path = third_party/x64asm
 	url = git@github.mit.edu:shixins/sechw-const-time-x64asm.git
+[submodule "third_party/scale"]
+	path = third_party/scale
+	url = git@github.mit.edu:kosinw/scale.git

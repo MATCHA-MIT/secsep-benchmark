@@ -13,3 +13,6 @@ cmake-build-release
 
 third_party/boringssl
 !third_party/boringssl/src
+
+.clangd
+__pycache__

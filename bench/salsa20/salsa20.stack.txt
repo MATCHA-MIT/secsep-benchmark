@@ -1,0 +1,37 @@
+remark: <unknown>:0:0: 
+Function: salsa20_words
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-56], Type: Spill, Align: 8, Size: 8
+Offset: [SP-64], Type: Spill, Align: 8, Size: 8
+Offset: [SP-72], Type: Spill, Align: 8, Size: 8
+Offset: [SP-80], Type: Spill, Align: 8, Size: 8
+Offset: [SP-88], Type: Spill, Align: 8, Size: 8
+Offset: [SP-96], Type: Spill, Align: 8, Size: 8
+Offset: [SP-104], Type: Spill, Align: 8, Size: 8
+Offset: [SP-112], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Spill, Align: 8, Size: 8
+Offset: [SP-124], Type: Spill, Align: 4, Size: 4
+Offset: [SP-136], Type: Spill, Align: 8, Size: 8
+Offset: [SP-144], Type: Spill, Align: 8, Size: 8
+remark: <unknown>:0:0: 
+Function: salsa20
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Variable, Align: 16, Size: 64
+Offset: [SP-184], Type: Variable, Align: 16, Size: 64
+Offset: [SP-248], Type: Variable, Align: 16, Size: 64
+remark: <unknown>:0:0: 
+Function: main
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8

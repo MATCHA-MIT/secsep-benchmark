@@ -19,6 +19,10 @@ typedef unsigned long uint64_t;
 	a ^= R(c+d, 18);\
 } while (0)
 
+/**
+* @scale out : @size(u32, 16);
+* @scale in : @size(u32, 16);
+*/
 NOINLINE
 void salsa20_words(uint32_t *out, uint32_t in[16]) {
 	uint32_t x[4][4];
@@ -39,6 +43,10 @@ void salsa20_words(uint32_t *out, uint32_t in[16]) {
 	for (i=0; i<16; ++i) out[i] = x[i/4][i%4] + in[i];
 }
 
+/**
+* @scale out : @size(u8, 64);
+* @scale key : @size(u8, 32);
+*/
 // inputting a key, message nonce, keystream index and constants to that transormation
 NOINLINE
 void salsa20_block(uint8_t* out, uint8_t key[32], uint64_t nonce, uint64_t index) {
@@ -67,6 +75,10 @@ void salsa20_block(uint8_t* out, uint8_t key[32], uint64_t nonce, uint64_t index
         out[i] = 0xff & (wordout[i / 4] >> (8 * (i % 4)));
 }
 
+/**
+* @scale message : @size(u8, mlen);
+* @scale key : @size(u8, 32);
+*/
 // enc/dec: xor a message with transformations of key, a per-message nonce and block index
 NOINLINE
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {

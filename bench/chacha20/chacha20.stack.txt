@@ -1,0 +1,5 @@
+remark: <unknown>:0:0: 
+Function: CRYPTO_chacha_20
+Offset: [SP-72], Type: Variable, Align: 16, Size: 64
+remark: <unknown>:0:0: 
+Function: main

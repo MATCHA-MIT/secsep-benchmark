@@ -1,0 +1,17 @@
+ED25519_sign
+fe_add
+fe_frombytes_strict
+fe_loose_invert
+fe_mul_impl
+fe_sq_tl
+fe_sq_tt
+fe_sub
+fe_tobytes
+ge_madd
+ge_p2_dbl
+main
+sha512_block_data_order
+sha512_final_impl
+table_select
+x25519_ge_scalarmult_base
+x25519_sc_reduce
