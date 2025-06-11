@@ -178,264 +178,281 @@ declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #1
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #1
 
-; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
+; Function Attrs: nofree noinline nosync nounwind memory(readwrite, inaccessiblemem: none)
 define dso_local void @CRYPTO_chacha_20(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1, i64 noundef %2, ptr nocapture noundef readonly %3, ptr nocapture noundef readonly %4, i32 noundef %5) local_unnamed_addr #2 {
-  %7 = alloca [64 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %7) #4
-  %8 = load <4 x i32>, ptr %3, align 1
-  %9 = getelementptr inbounds i8, ptr %3, i64 16
-  %10 = load <4 x i32>, ptr %9, align 1
-  %11 = load i32, ptr %4, align 1
-  %12 = icmp eq i64 %2, 0
-  br i1 %12, label %186, label %13
+  %7 = alloca [16 x i32], align 16
+  %8 = alloca [64 x i8], align 16
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %7) #6
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %8) #6
+  store <4 x i32> <i32 1634760805, i32 857760878, i32 2036477234, i32 1797285236>, ptr %7, align 16, !tbaa !6
+  %9 = getelementptr inbounds [16 x i32], ptr %7, i64 0, i64 4
+  %10 = load <4 x i32>, ptr %3, align 1
+  store <4 x i32> %10, ptr %9, align 16, !tbaa !6
+  %11 = getelementptr inbounds i8, ptr %3, i64 16
+  %12 = getelementptr inbounds [16 x i32], ptr %7, i64 0, i64 8
+  %13 = load <4 x i32>, ptr %11, align 1
+  store <4 x i32> %13, ptr %12, align 16, !tbaa !6
+  %14 = getelementptr inbounds [16 x i32], ptr %7, i64 0, i64 12
+  store i32 %5, ptr %14, align 16, !tbaa !6
+  %15 = getelementptr inbounds [16 x i32], ptr %7, i64 0, i64 13
+  %16 = load <2 x i32>, ptr %4, align 1
+  store <2 x i32> %16, ptr %15, align 4, !tbaa !6
+  %17 = getelementptr inbounds i8, ptr %4, i64 8
+  %18 = load i32, ptr %17, align 1
+  %19 = getelementptr inbounds [16 x i32], ptr %7, i64 0, i64 15
+  store i32 %18, ptr %19, align 4, !tbaa !6
+  %20 = icmp eq i64 %2, 0
+  br i1 %20, label %131, label %21
 
-13:                                               ; preds = %6
-  %14 = getelementptr inbounds i8, ptr %4, i64 4
-  %15 = load <2 x i32>, ptr %14, align 1
-  %16 = getelementptr inbounds i8, ptr %7, i64 8
-  %17 = getelementptr inbounds i8, ptr %7, i64 16
-  %18 = getelementptr inbounds i8, ptr %7, i64 32
-  %19 = getelementptr inbounds i8, ptr %7, i64 48
-  %20 = shufflevector <2 x i32> %15, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 undef, i32 undef>
-  %21 = extractelement <2 x i32> %15, i64 0
-  %22 = extractelement <2 x i32> %15, i64 1
-  %23 = insertelement <4 x i32> poison, i32 %21, i64 0
-  %24 = insertelement <4 x i32> %23, i32 %22, i64 1
-  %25 = shufflevector <4 x i32> %10, <4 x i32> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
-  br label %26
+21:                                               ; preds = %6, %125
+  %22 = phi ptr [ %126, %125 ], [ %0, %6 ]
+  %23 = phi ptr [ %127, %125 ], [ %1, %6 ]
+  %24 = phi i64 [ %128, %125 ], [ %2, %6 ]
+  %25 = phi i32 [ %129, %125 ], [ %5, %6 ]
+  %26 = call i64 @llvm.umin.i64(i64 %24, i64 64)
+  call fastcc void @chacha_core(ptr noundef nonnull %8, ptr noundef nonnull %7)
+  %27 = icmp ult i64 %26, 8
+  %28 = ptrtoint ptr %23 to i64
+  %29 = ptrtoint ptr %22 to i64
+  %30 = sub i64 %29, %28
+  %31 = icmp ult i64 %30, 32
+  %32 = select i1 %27, i1 true, i1 %31
+  br i1 %32, label %73, label %33
 
-26:                                               ; preds = %13, %180
-  %27 = phi ptr [ %0, %13 ], [ %181, %180 ]
-  %28 = phi ptr [ %1, %13 ], [ %182, %180 ]
-  %29 = phi i64 [ %2, %13 ], [ %183, %180 ]
-  %30 = phi i32 [ %5, %13 ], [ %184, %180 ]
-  %31 = ptrtoint ptr %27 to i64
-  %32 = ptrtoint ptr %28 to i64
-  %33 = insertelement <4 x i32> %24, i32 %30, i64 2
-  %34 = insertelement <4 x i32> %33, i32 %11, i64 3
-  br label %35
+33:                                               ; preds = %21
+  %34 = icmp ult i64 %26, 32
+  br i1 %34, label %58, label %35
 
-35:                                               ; preds = %35, %26
-  %36 = phi i32 [ 20, %26 ], [ %73, %35 ]
-  %37 = phi <4 x i32> [ %8, %26 ], [ %72, %35 ]
-  %38 = phi <4 x i32> [ <i32 1797285236, i32 1634760805, i32 857760878, i32 2036477234>, %26 ], [ %67, %35 ]
-  %39 = phi <4 x i32> [ %34, %26 ], [ %69, %35 ]
-  %40 = phi <4 x i32> [ %25, %26 ], [ %70, %35 ]
-  %41 = shufflevector <4 x i32> %37, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %42 = add <4 x i32> %38, %41
-  %43 = shufflevector <4 x i32> %42, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %44 = xor <4 x i32> %39, %43
-  %45 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %44, <4 x i32> %44, <4 x i32> <i32 16, i32 16, i32 16, i32 16>)
-  %46 = shufflevector <4 x i32> %45, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %47 = add <4 x i32> %46, %40
-  %48 = shufflevector <4 x i32> %47, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  %49 = xor <4 x i32> %48, %41
-  %50 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %49, <4 x i32> %49, <4 x i32> <i32 12, i32 12, i32 12, i32 12>)
-  %51 = add <4 x i32> %50, %42
-  %52 = shufflevector <4 x i32> %51, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %53 = xor <4 x i32> %52, %45
-  %54 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %53, <4 x i32> %53, <4 x i32> <i32 8, i32 8, i32 8, i32 8>)
-  %55 = shufflevector <4 x i32> %54, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %56 = add <4 x i32> %55, %47
-  %57 = shufflevector <4 x i32> %56, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %58 = shufflevector <4 x i32> %50, <4 x i32> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
-  %59 = xor <4 x i32> %57, %58
-  %60 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %59, <4 x i32> %59, <4 x i32> <i32 7, i32 7, i32 7, i32 7>)
-  %61 = add <4 x i32> %51, %60
-  %62 = xor <4 x i32> %54, %61
-  %63 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %62, <4 x i32> %62, <4 x i32> <i32 16, i32 16, i32 16, i32 16>)
-  %64 = add <4 x i32> %63, %56
-  %65 = xor <4 x i32> %64, %60
-  %66 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %65, <4 x i32> %65, <4 x i32> <i32 12, i32 12, i32 12, i32 12>)
-  %67 = add <4 x i32> %66, %61
-  %68 = xor <4 x i32> %67, %63
-  %69 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %68, <4 x i32> %68, <4 x i32> <i32 8, i32 8, i32 8, i32 8>)
-  %70 = add <4 x i32> %69, %64
-  %71 = xor <4 x i32> %70, %66
-  %72 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %71, <4 x i32> %71, <4 x i32> <i32 7, i32 7, i32 7, i32 7>)
-  %73 = add nsw i32 %36, -2
-  %74 = icmp ugt i32 %36, 2
-  br i1 %74, label %35, label %75, !llvm.loop !6
+35:                                               ; preds = %33
+  %36 = and i64 %26, 96
+  br label %37
 
-75:                                               ; preds = %35
-  %76 = call i64 @llvm.umin.i64(i64 %29, i64 64)
-  %77 = add <4 x i32> %72, %8
-  %78 = shufflevector <4 x i32> %70, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
-  %79 = shufflevector <4 x i32> %67, <4 x i32> undef, <2 x i32> <i32 1, i32 2>
-  %80 = add <2 x i32> %79, <i32 1634760805, i32 857760878>
-  store <2 x i32> %80, ptr %7, align 16
-  %81 = shufflevector <4 x i32> %67, <4 x i32> undef, <2 x i32> <i32 3, i32 0>
-  %82 = add <2 x i32> %81, <i32 2036477234, i32 1797285236>
-  store <2 x i32> %82, ptr %16, align 8
-  store <4 x i32> %77, ptr %17, align 16
-  %83 = add <4 x i32> %78, %10
-  store <4 x i32> %83, ptr %18, align 16
-  %84 = insertelement <4 x i32> %20, i32 %30, i64 2
-  %85 = insertelement <4 x i32> %84, i32 %11, i64 3
-  %86 = add <4 x i32> %69, %85
-  %87 = shufflevector <4 x i32> %86, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
-  store <4 x i32> %87, ptr %19, align 16
-  %88 = icmp eq i64 %76, 0
-  br i1 %88, label %180, label %89
+37:                                               ; preds = %37, %35
+  %38 = phi i64 [ 0, %35 ], [ %51, %37 ]
+  %39 = getelementptr inbounds i8, ptr %23, i64 %38
+  %40 = load <16 x i8>, ptr %39, align 1, !tbaa !10
+  %41 = getelementptr inbounds i8, ptr %39, i64 16
+  %42 = load <16 x i8>, ptr %41, align 1, !tbaa !10
+  %43 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %38
+  %44 = load <16 x i8>, ptr %43, align 16, !tbaa !10
+  %45 = getelementptr inbounds i8, ptr %43, i64 16
+  %46 = load <16 x i8>, ptr %45, align 16, !tbaa !10
+  %47 = xor <16 x i8> %44, %40
+  %48 = xor <16 x i8> %46, %42
+  %49 = getelementptr inbounds i8, ptr %22, i64 %38
+  store <16 x i8> %47, ptr %49, align 1, !tbaa !10
+  %50 = getelementptr inbounds i8, ptr %49, i64 16
+  store <16 x i8> %48, ptr %50, align 1, !tbaa !10
+  %51 = add nuw i64 %38, 32
+  %52 = icmp eq i64 %51, %36
+  br i1 %52, label %53, label %37, !llvm.loop !11
 
-89:                                               ; preds = %75
-  %90 = icmp ult i64 %76, 8
-  %91 = sub i64 %31, %32
-  %92 = icmp ult i64 %91, 16
-  %93 = select i1 %90, i1 true, i1 %92
-  br i1 %93, label %128, label %94
+53:                                               ; preds = %37
+  %54 = icmp eq i64 %26, %36
+  br i1 %54, label %125, label %55
 
-94:                                               ; preds = %89
-  %95 = icmp ult i64 %76, 16
-  br i1 %95, label %113, label %96
+55:                                               ; preds = %53
+  %56 = and i64 %26, 24
+  %57 = icmp eq i64 %56, 0
+  br i1 %57, label %73, label %58
 
-96:                                               ; preds = %94
-  %97 = and i64 %76, 112
-  br label %98
+58:                                               ; preds = %33, %55
+  %59 = phi i64 [ %36, %55 ], [ 0, %33 ]
+  %60 = and i64 %26, 120
+  br label %61
 
-98:                                               ; preds = %98, %96
-  %99 = phi i64 [ 0, %96 ], [ %106, %98 ]
-  %100 = getelementptr inbounds i8, ptr %28, i64 %99
-  %101 = load <16 x i8>, ptr %100, align 1, !tbaa !7
-  %102 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %99
-  %103 = load <16 x i8>, ptr %102, align 16, !tbaa !7
-  %104 = xor <16 x i8> %103, %101
-  %105 = getelementptr inbounds i8, ptr %27, i64 %99
-  store <16 x i8> %104, ptr %105, align 1, !tbaa !7
-  %106 = add nuw i64 %99, 16
-  %107 = icmp eq i64 %106, %97
-  br i1 %107, label %108, label %98, !llvm.loop !10
+61:                                               ; preds = %61, %58
+  %62 = phi i64 [ %59, %58 ], [ %69, %61 ]
+  %63 = getelementptr inbounds i8, ptr %23, i64 %62
+  %64 = load <8 x i8>, ptr %63, align 1, !tbaa !10
+  %65 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %62
+  %66 = load <8 x i8>, ptr %65, align 8, !tbaa !10
+  %67 = xor <8 x i8> %66, %64
+  %68 = getelementptr inbounds i8, ptr %22, i64 %62
+  store <8 x i8> %67, ptr %68, align 1, !tbaa !10
+  %69 = add nuw i64 %62, 8
+  %70 = icmp eq i64 %69, %60
+  br i1 %70, label %71, label %61, !llvm.loop !14
 
-108:                                              ; preds = %98
-  %109 = icmp eq i64 %76, %97
-  br i1 %109, label %180, label %110
+71:                                               ; preds = %61
+  %72 = icmp eq i64 %26, %60
+  br i1 %72, label %125, label %73
 
-110:                                              ; preds = %108
-  %111 = and i64 %76, 8
-  %112 = icmp eq i64 %111, 0
-  br i1 %112, label %128, label %113
+73:                                               ; preds = %21, %55, %71
+  %74 = phi i64 [ 0, %21 ], [ %36, %55 ], [ %60, %71 ]
+  %75 = xor i64 %74, -1
+  %76 = add nsw i64 %26, %75
+  %77 = and i64 %26, 3
+  %78 = icmp eq i64 %77, 0
+  br i1 %78, label %91, label %79
 
-113:                                              ; preds = %94, %110
-  %114 = phi i64 [ %97, %110 ], [ 0, %94 ]
-  %115 = and i64 %76, 120
-  br label %116
+79:                                               ; preds = %73, %79
+  %80 = phi i64 [ %88, %79 ], [ %74, %73 ]
+  %81 = phi i64 [ %89, %79 ], [ 0, %73 ]
+  %82 = getelementptr inbounds i8, ptr %23, i64 %80
+  %83 = load i8, ptr %82, align 1, !tbaa !10
+  %84 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %80
+  %85 = load i8, ptr %84, align 1, !tbaa !10
+  %86 = xor i8 %85, %83
+  %87 = getelementptr inbounds i8, ptr %22, i64 %80
+  store i8 %86, ptr %87, align 1, !tbaa !10
+  %88 = add nuw nsw i64 %80, 1
+  %89 = add i64 %81, 1
+  %90 = icmp eq i64 %89, %77
+  br i1 %90, label %91, label %79, !llvm.loop !15
 
-116:                                              ; preds = %116, %113
-  %117 = phi i64 [ %114, %113 ], [ %124, %116 ]
-  %118 = getelementptr inbounds i8, ptr %28, i64 %117
-  %119 = load <8 x i8>, ptr %118, align 1, !tbaa !7
-  %120 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %117
-  %121 = load <8 x i8>, ptr %120, align 8, !tbaa !7
-  %122 = xor <8 x i8> %121, %119
-  %123 = getelementptr inbounds i8, ptr %27, i64 %117
-  store <8 x i8> %122, ptr %123, align 1, !tbaa !7
-  %124 = add nuw i64 %117, 8
-  %125 = icmp eq i64 %124, %115
-  br i1 %125, label %126, label %116, !llvm.loop !13
+91:                                               ; preds = %79, %73
+  %92 = phi i64 [ %74, %73 ], [ %88, %79 ]
+  %93 = icmp ult i64 %76, 3
+  br i1 %93, label %125, label %94
 
-126:                                              ; preds = %116
-  %127 = icmp eq i64 %76, %115
-  br i1 %127, label %180, label %128
+94:                                               ; preds = %91, %94
+  %95 = phi i64 [ %123, %94 ], [ %92, %91 ]
+  %96 = getelementptr inbounds i8, ptr %23, i64 %95
+  %97 = load i8, ptr %96, align 1, !tbaa !10
+  %98 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %95
+  %99 = load i8, ptr %98, align 1, !tbaa !10
+  %100 = xor i8 %99, %97
+  %101 = getelementptr inbounds i8, ptr %22, i64 %95
+  store i8 %100, ptr %101, align 1, !tbaa !10
+  %102 = add nuw nsw i64 %95, 1
+  %103 = getelementptr inbounds i8, ptr %23, i64 %102
+  %104 = load i8, ptr %103, align 1, !tbaa !10
+  %105 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %102
+  %106 = load i8, ptr %105, align 1, !tbaa !10
+  %107 = xor i8 %106, %104
+  %108 = getelementptr inbounds i8, ptr %22, i64 %102
+  store i8 %107, ptr %108, align 1, !tbaa !10
+  %109 = add nuw nsw i64 %95, 2
+  %110 = getelementptr inbounds i8, ptr %23, i64 %109
+  %111 = load i8, ptr %110, align 1, !tbaa !10
+  %112 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %109
+  %113 = load i8, ptr %112, align 1, !tbaa !10
+  %114 = xor i8 %113, %111
+  %115 = getelementptr inbounds i8, ptr %22, i64 %109
+  store i8 %114, ptr %115, align 1, !tbaa !10
+  %116 = add nuw nsw i64 %95, 3
+  %117 = getelementptr inbounds i8, ptr %23, i64 %116
+  %118 = load i8, ptr %117, align 1, !tbaa !10
+  %119 = getelementptr inbounds [64 x i8], ptr %8, i64 0, i64 %116
+  %120 = load i8, ptr %119, align 1, !tbaa !10
+  %121 = xor i8 %120, %118
+  %122 = getelementptr inbounds i8, ptr %22, i64 %116
+  store i8 %121, ptr %122, align 1, !tbaa !10
+  %123 = add nuw nsw i64 %95, 4
+  %124 = icmp eq i64 %123, %26
+  br i1 %124, label %125, label %94, !llvm.loop !17
 
-128:                                              ; preds = %89, %110, %126
-  %129 = phi i64 [ 0, %89 ], [ %97, %110 ], [ %115, %126 ]
-  %130 = xor i64 %129, -1
-  %131 = add nsw i64 %76, %130
-  %132 = and i64 %76, 3
-  %133 = icmp eq i64 %132, 0
-  br i1 %133, label %146, label %134
+125:                                              ; preds = %91, %94, %71, %53
+  %126 = getelementptr inbounds i8, ptr %22, i64 %26
+  %127 = getelementptr inbounds i8, ptr %23, i64 %26
+  %128 = sub i64 %24, %26
+  %129 = add i32 %25, 1
+  store i32 %129, ptr %14, align 16, !tbaa !6
+  %130 = icmp eq i64 %128, 0
+  br i1 %130, label %131, label %21, !llvm.loop !18
 
-134:                                              ; preds = %128, %134
-  %135 = phi i64 [ %143, %134 ], [ %129, %128 ]
-  %136 = phi i64 [ %144, %134 ], [ 0, %128 ]
-  %137 = getelementptr inbounds i8, ptr %28, i64 %135
-  %138 = load i8, ptr %137, align 1, !tbaa !7
-  %139 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %135
-  %140 = load i8, ptr %139, align 1, !tbaa !7
-  %141 = xor i8 %140, %138
-  %142 = getelementptr inbounds i8, ptr %27, i64 %135
-  store i8 %141, ptr %142, align 1, !tbaa !7
-  %143 = add nuw nsw i64 %135, 1
-  %144 = add i64 %136, 1
-  %145 = icmp eq i64 %144, %132
-  br i1 %145, label %146, label %134, !llvm.loop !14
-
-146:                                              ; preds = %134, %128
-  %147 = phi i64 [ %129, %128 ], [ %143, %134 ]
-  %148 = icmp ult i64 %131, 3
-  br i1 %148, label %180, label %149
-
-149:                                              ; preds = %146, %149
-  %150 = phi i64 [ %178, %149 ], [ %147, %146 ]
-  %151 = getelementptr inbounds i8, ptr %28, i64 %150
-  %152 = load i8, ptr %151, align 1, !tbaa !7
-  %153 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %150
-  %154 = load i8, ptr %153, align 1, !tbaa !7
-  %155 = xor i8 %154, %152
-  %156 = getelementptr inbounds i8, ptr %27, i64 %150
-  store i8 %155, ptr %156, align 1, !tbaa !7
-  %157 = add nuw nsw i64 %150, 1
-  %158 = getelementptr inbounds i8, ptr %28, i64 %157
-  %159 = load i8, ptr %158, align 1, !tbaa !7
-  %160 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %157
-  %161 = load i8, ptr %160, align 1, !tbaa !7
-  %162 = xor i8 %161, %159
-  %163 = getelementptr inbounds i8, ptr %27, i64 %157
-  store i8 %162, ptr %163, align 1, !tbaa !7
-  %164 = add nuw nsw i64 %150, 2
-  %165 = getelementptr inbounds i8, ptr %28, i64 %164
-  %166 = load i8, ptr %165, align 1, !tbaa !7
-  %167 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %164
-  %168 = load i8, ptr %167, align 1, !tbaa !7
-  %169 = xor i8 %168, %166
-  %170 = getelementptr inbounds i8, ptr %27, i64 %164
-  store i8 %169, ptr %170, align 1, !tbaa !7
-  %171 = add nuw nsw i64 %150, 3
-  %172 = getelementptr inbounds i8, ptr %28, i64 %171
-  %173 = load i8, ptr %172, align 1, !tbaa !7
-  %174 = getelementptr inbounds [64 x i8], ptr %7, i64 0, i64 %171
-  %175 = load i8, ptr %174, align 1, !tbaa !7
-  %176 = xor i8 %175, %173
-  %177 = getelementptr inbounds i8, ptr %27, i64 %171
-  store i8 %176, ptr %177, align 1, !tbaa !7
-  %178 = add nuw nsw i64 %150, 4
-  %179 = icmp eq i64 %178, %76
-  br i1 %179, label %180, label %149, !llvm.loop !16
-
-180:                                              ; preds = %146, %149, %108, %126, %75
-  %181 = getelementptr inbounds i8, ptr %27, i64 %76
-  %182 = getelementptr inbounds i8, ptr %28, i64 %76
-  %183 = sub i64 %29, %76
-  %184 = add i32 %30, 1
-  %185 = icmp eq i64 %183, 0
-  br i1 %185, label %186, label %26, !llvm.loop !17
-
-186:                                              ; preds = %180, %6
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %7) #4
+131:                                              ; preds = %125, %6
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %8) #6
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %7) #6
   ret void
 }
 
+; Function Attrs: nofree noinline nosync nounwind memory(argmem: readwrite)
+define internal fastcc void @chacha_core(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) unnamed_addr #3 {
+  %3 = getelementptr inbounds i8, ptr %1, i64 16
+  %4 = getelementptr inbounds i8, ptr %1, i64 32
+  %5 = getelementptr inbounds i8, ptr %1, i64 48
+  %6 = load <4 x i32>, ptr %1, align 1
+  %7 = load <4 x i32>, ptr %3, align 1
+  %8 = load <4 x i32>, ptr %4, align 1
+  %9 = load <4 x i32>, ptr %5, align 1
+  br label %24
+
+10:                                               ; preds = %24
+  %11 = load <4 x i32>, ptr %1, align 4, !tbaa !6
+  %12 = shufflevector <4 x i32> %11, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
+  %13 = add <4 x i32> %51, %12
+  %14 = shufflevector <4 x i32> %13, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
+  %15 = getelementptr inbounds i8, ptr %0, i64 16
+  %16 = load <4 x i32>, ptr %3, align 4, !tbaa !6
+  %17 = add <4 x i32> %57, %16
+  %18 = getelementptr inbounds i8, ptr %0, i64 32
+  %19 = load <4 x i32>, ptr %4, align 4, !tbaa !6
+  %20 = add <4 x i32> %54, %19
+  %21 = getelementptr inbounds i8, ptr %0, i64 48
+  %22 = load <4 x i32>, ptr %5, align 4, !tbaa !6
+  %23 = add <4 x i32> %60, %22
+  store <4 x i32> %14, ptr %0, align 1
+  store <4 x i32> %17, ptr %15, align 1
+  store <4 x i32> %20, ptr %18, align 1
+  store <4 x i32> %23, ptr %21, align 1
+  ret void
+
+24:                                               ; preds = %2, %24
+  %25 = phi i32 [ 20, %2 ], [ %58, %24 ]
+  %26 = phi <4 x i32> [ %8, %2 ], [ %54, %24 ]
+  %27 = phi <4 x i32> [ %9, %2 ], [ %60, %24 ]
+  %28 = phi <4 x i32> [ %6, %2 ], [ %61, %24 ]
+  %29 = phi <4 x i32> [ %7, %2 ], [ %57, %24 ]
+  %30 = add <4 x i32> %28, %29
+  %31 = xor <4 x i32> %27, %30
+  %32 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %31, <4 x i32> %31, <4 x i32> <i32 16, i32 16, i32 16, i32 16>)
+  %33 = add <4 x i32> %26, %32
+  %34 = xor <4 x i32> %33, %29
+  %35 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %34, <4 x i32> %34, <4 x i32> <i32 12, i32 12, i32 12, i32 12>)
+  %36 = add <4 x i32> %35, %30
+  %37 = xor <4 x i32> %36, %32
+  %38 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %37, <4 x i32> %37, <4 x i32> <i32 8, i32 8, i32 8, i32 8>)
+  %39 = add <4 x i32> %38, %33
+  %40 = xor <4 x i32> %39, %35
+  %41 = shufflevector <4 x i32> %40, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
+  %42 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %41, <4 x i32> %41, <4 x i32> <i32 7, i32 7, i32 7, i32 7>)
+  %43 = shufflevector <4 x i32> %36, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
+  %44 = add <4 x i32> %43, %42
+  %45 = shufflevector <4 x i32> %38, <4 x i32> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
+  %46 = xor <4 x i32> %45, %44
+  %47 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %46, <4 x i32> %46, <4 x i32> <i32 16, i32 16, i32 16, i32 16>)
+  %48 = add <4 x i32> %39, %47
+  %49 = xor <4 x i32> %48, %42
+  %50 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %49, <4 x i32> %49, <4 x i32> <i32 12, i32 12, i32 12, i32 12>)
+  %51 = add <4 x i32> %50, %44
+  %52 = xor <4 x i32> %51, %47
+  %53 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %52, <4 x i32> %52, <4 x i32> <i32 8, i32 8, i32 8, i32 8>)
+  %54 = add <4 x i32> %53, %48
+  %55 = xor <4 x i32> %54, %50
+  %56 = call <4 x i32> @llvm.fshl.v4i32(<4 x i32> %55, <4 x i32> %55, <4 x i32> <i32 7, i32 7, i32 7, i32 7>)
+  %57 = shufflevector <4 x i32> %56, <4 x i32> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
+  %58 = add nsw i32 %25, -2
+  %59 = icmp ugt i32 %25, 2
+  %60 = shufflevector <4 x i32> %53, <4 x i32> poison, <4 x i32> <i32 3, i32 0, i32 1, i32 2>
+  %61 = shufflevector <4 x i32> %51, <4 x i32> poison, <4 x i32> <i32 2, i32 3, i32 0, i32 1>
+  br i1 %59, label %24, label %10, !llvm.loop !19
+}
+
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @main() local_unnamed_addr #2 {
-  %1 = load i32, ptr @counter, align 4, !tbaa !18
+define dso_local i32 @main() local_unnamed_addr #4 {
+  %1 = load i32, ptr @counter, align 4, !tbaa !6
   call void @CRYPTO_chacha_20(ptr noundef nonnull @output, ptr noundef nonnull @input, i64 noundef 1024, ptr noundef nonnull @key, ptr noundef nonnull @nonce, i32 noundef %1)
   ret i32 0
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.fshl.i32(i32, i32, i32) #3
+declare i32 @llvm.fshl.i32(i32, i32, i32) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #3
+declare i64 @llvm.umin.i64(i64, i64) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare <4 x i32> @llvm.fshl.v4i32(<4 x i32>, <4 x i32>, <4 x i32>) #3
+declare <4 x i32> @llvm.fshl.v4i32(<4 x i32>, <4 x i32>, <4 x i32>) #5
 
 attributes #0 = { nofree nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #4 = { nounwind }
+attributes #2 = { nofree noinline nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nofree noinline nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -446,17 +463,17 @@ attributes #4 = { nounwind }
 !3 = !{!"Ubuntu clang version 16.0.6 (23ubuntu4)"}
 !4 = distinct !{!4, !5}
 !5 = !{!"llvm.loop.mustprogress"}
-!6 = distinct !{!6, !5}
-!7 = !{!8, !8, i64 0}
+!6 = !{!7, !7, i64 0}
+!7 = !{!"int", !8, i64 0}
 !8 = !{!"omnipotent char", !9, i64 0}
 !9 = !{!"Simple C/C++ TBAA"}
-!10 = distinct !{!10, !5, !11, !12}
-!11 = !{!"llvm.loop.isvectorized", i32 1}
-!12 = !{!"llvm.loop.unroll.runtime.disable"}
-!13 = distinct !{!13, !5, !11, !12}
-!14 = distinct !{!14, !15}
-!15 = !{!"llvm.loop.unroll.disable"}
-!16 = distinct !{!16, !5, !11}
-!17 = distinct !{!17, !5}
-!18 = !{!19, !19, i64 0}
-!19 = !{!"int", !8, i64 0}
+!10 = !{!8, !8, i64 0}
+!11 = distinct !{!11, !5, !12, !13}
+!12 = !{!"llvm.loop.isvectorized", i32 1}
+!13 = !{!"llvm.loop.unroll.runtime.disable"}
+!14 = distinct !{!14, !5, !12, !13}
+!15 = distinct !{!15, !16}
+!16 = !{!"llvm.loop.unroll.disable"}
+!17 = distinct !{!17, !5, !12}
+!18 = distinct !{!18, !5}
+!19 = distinct !{!19, !5}

@@ -117,6 +117,7 @@ void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
 /**
  * @scale input : @valid(0, 16);
  */
+__attribute__((noinline))
 static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
   uint32_t x[16];
   int i;
@@ -146,6 +147,7 @@ static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
  * @scale in    : @size(in_len), @valid(0, in_len);
  * @scale nonce : @valid(0, 12);
  */
+__attribute__((noinline))
 void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
                       const uint8_t key[32], const uint8_t nonce[12],
                       uint32_t counter) {

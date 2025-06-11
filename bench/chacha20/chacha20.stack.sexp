@@ -2,8 +2,20 @@
 	(reg_type ())
 	(mem_type (
 		((4 (() true true)) 
-			((((SingleConst -72) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
+			((((SingleConst -184) (SingleConst -120)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -120) (SingleConst -56)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -48) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+((func_name chacha_core)
+	(reg_type ())
+	(mem_type (
+		((4 (() true true)) 
+			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
 ((func_name main)
 	(reg_type ())
 	(mem_type (

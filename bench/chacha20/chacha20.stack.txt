@@ -1,5 +1,14 @@
 remark: <unknown>:0:0: 
 Function: CRYPTO_chacha_20
-Offset: [SP-72], Type: Variable, Align: 16, Size: 64
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
+Offset: [SP-40], Type: Spill, Align: 16, Size: 8
+Offset: [SP-48], Type: Spill, Align: 8, Size: 8
+Offset: [SP-120], Type: Variable, Align: 16, Size: 64
+Offset: [SP-184], Type: Variable, Align: 16, Size: 64
+remark: <unknown>:0:0: 
+Function: chacha_core
 remark: <unknown>:0:0: 
 Function: main

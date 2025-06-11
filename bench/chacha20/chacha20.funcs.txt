@@ -1,2 +1,3 @@
 CRYPTO_chacha_20
+chacha_core
 main
