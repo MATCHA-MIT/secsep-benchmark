@@ -19,7 +19,7 @@ def resolve_special_struct(type: str, size: int, special_struct_map: dict):
         return [size]
 
 
-def resolve_one_stack_slot(off: int, type: str, size_list: list[int]):
+def resolve_one_stack_slot_old(off: int, type: str, size_list: list[int]):
     result = []
     is_spill = "true" if type == "Spill" else "false"
     for size in size_list:
@@ -29,6 +29,15 @@ def resolve_one_stack_slot(off: int, type: str, size_list: list[int]):
             f"(RangeConst ()) (SingleTop {is_spill}))"
         )
         result.append(s)
+        off += size
+    return result
+
+
+def resolve_one_stack_slot(off: int, type: str, size_list: list[int]):
+    result = []
+    is_spill = type == "Spill"
+    for size in size_list:
+        result.append(off, off + size, is_spill)
         off += size
     return result
 
@@ -44,22 +53,48 @@ def resolve_one_func_stack(entry_list: list, special_struct_map: dict):
     return result
 
 
-def parse_one_line(lines: list, special_struct_map: dict):
+def get_stack_layout_str(stack_info_list: list):
+    def get_one_str(x):
+        l, r, _ = x
+        return (
+            f"(((SingleConst {l}) "
+            f"(SingleConst {r})) "
+            f"(RangeConst ()) (SingleTop ()))"
+        )
+    str_list = list(map(get_one_str, stack_info_list))
+    return "\n\t\t\t".join(str_list)
+
+
+def get_stack_spill_str(stack_info_list: list):
+    str_list = []
+    for l, r, is_spill in stack_info_list:
+        if is_spill:
+            str_list.append(f"({l} {r})")
+    return "\n\t\t\t".join(str_list)
+
+
+def parse_one_file(lines: list, special_struct_map: dict):
+    def get_one_func_stack_layout_str(curr_func: str, stack_str_list_s: str):
+        return f"((func_name {curr_func})\n\t(reg_type ())\n\t(mem_type (\n\t\t((4 (() true true)) \n\t\t\t({stack_str_list_s})))))"
+
+    def get_one_func_stack_spill_str(curr_func: str, spill_str_list_s: str):
+        return f"((func_name {curr_func})\n\t(stack_spill_info ({spill_str_list_s})))"
+
     curr_func = None
     curr_stack = []
     result = []
+    result_spill = []
+
     for line in lines:
         func_match = re.match(r"Function: (.*)", line)
         if func_match is not None:
             if curr_func is not None:
                 curr_stack.reverse()
-                # print(len(curr_stack))
-                stack_str_list = resolve_one_func_stack(curr_stack, special_struct_map)
-                # result.append("\t({}\n\t\t({}))\n".format(curr_func, '\n\t\t\t'.join(stack_str_list)))
-                stack_str_list_s = "\n\t\t\t".join(stack_str_list)
-                result.append(
-                    f"((func_name {curr_func})\n\t(reg_type ())\n\t(mem_type (\n\t\t((4 (() true true)) \n\t\t\t({stack_str_list_s})))))"
-                )
+                stack_info_list = resolve_one_func_stack(curr_stack, special_struct_map)
+                stack_str_list_s = get_stack_layout_str(stack_info_list)
+                spill_str_list_s = get_stack_spill_str(stack_info_list)
+                result.append(get_one_func_stack_layout_str(curr_func, stack_str_list_s))
+                result_spill.append(get_one_func_stack_spill_str(curr_func, spill_str_list_s))
                 # result[curr_func] = curr_stack
             curr_func = func_match.group(1)
             curr_stack = [(0, "Other", 8)]
@@ -74,14 +109,14 @@ def parse_one_line(lines: list, special_struct_map: dict):
             curr_stack.append((int(x.group(1)), x.group(2), int(x.group(4))))
     if curr_func is not None:
         curr_stack.reverse()
-        stack_str_list = resolve_one_func_stack(curr_stack, special_struct_map)
-        # result.append("\t({}\n\t\t({}))\n".format(curr_func, '\n\t\t\t'.join(stack_str_list)))
-        stack_str_list_s = "\n\t\t\t".join(stack_str_list)
-        result.append(
-            f"((func_name {curr_func})\n\t(reg_type ())\n\t(mem_type (\n\t\t((4 (() true true)) \n\t\t\t({stack_str_list_s})))))"
-        )
+        stack_info_list = resolve_one_func_stack(curr_stack, special_struct_map)
+        stack_str_list_s = get_stack_layout_str(stack_info_list)
+        spill_str_list_s = get_stack_spill_str(stack_info_list)
+        result.append(get_one_func_stack_layout_str(curr_func, stack_str_list_s))
+        result_spill.append(get_one_func_stack_spill_str(curr_func, spill_str_list_s))
     result_s = "\n".join(result)
-    return f"({result_s})"
+    result_spill_s = "\n".join(result_spill)
+    return f"({result_s})", f"({result_spill_s})"
 
 
 def gen(special_struct_map, bench_dir, bench_name):
@@ -91,7 +126,7 @@ def gen(special_struct_map, bench_dir, bench_name):
     )
     with input_path.open() as input_file:
         lines = input_file.readlines()
-    output_lines = parse_one_line(lines, special_struct_map)
+    output_lines, _ = parse_one_file(lines, special_struct_map)
     with output_path.open(mode="w") as output_file:
         output_file.write("(\n")
         output_file.writelines(output_lines)

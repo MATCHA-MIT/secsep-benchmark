@@ -5,7 +5,7 @@ from itertools import chain
 from typing import List
 from pathlib import Path
 from collections import defaultdict, deque
-from parse_stack_layout import parse_one_line
+from parse_stack_layout import parse_one_file
 
 
 def parse_llvm_call_graph(text):
@@ -129,10 +129,12 @@ def analyze_benchmark(
     run_command(llc_cmd, out=str(output_dir / f"{name}.stack.txt"))
 
     with (output_dir / f"{name}.stack.txt").open(mode="r") as r:
+        lines = r.readlines()
+        stack_layout, stack_spill = parse_one_file(lines, dict())
         with (output_dir / f"{name}.stack.sexp").open(mode="w") as w:
-            input = r.readlines()
-            output = parse_one_line(input, dict())
-            w.writelines(output)
+            w.writelines(stack_layout)
+        with (output_dir / f"{name}.spill.sexp").open(mode="w") as w:
+            w.writelines(stack_spill)
 
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
     scale_cmd = [
