@@ -37,7 +37,7 @@ def resolve_one_stack_slot(off: int, type: str, size_list: list[int]):
     result = []
     is_spill = type == "Spill"
     for size in size_list:
-        result.append(off, off + size, is_spill)
+        result.append((off, off + size, is_spill))
         off += size
     return result
 

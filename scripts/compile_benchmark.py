@@ -7,6 +7,16 @@ from pathlib import Path
 from collections import defaultdict, deque
 from parse_stack_layout import parse_one_file
 
+SCALE_BIN = (
+    Path(__file__).parent.parent
+    / "third_party"
+    / "scale"
+    / "_build"
+    / "default"
+    / "src"
+    / "main.exe"
+)
+
 
 def parse_llvm_call_graph(text):
     call_graph = defaultdict(set)
@@ -138,7 +148,7 @@ def analyze_benchmark(
 
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
     scale_cmd = [
-        "scale",
+        str(SCALE_BIN),
         "build",
         "-w",
         funcs,
@@ -150,12 +160,14 @@ def analyze_benchmark(
     run_command(scale_cmd)
 
     merge_cmd = [
-        "scale",
+        str(SCALE_BIN),
         "merge",
         "-o",
         str(output_dir / f"{name}.final.sexp"),
         str(output_dir / f"{name}.sexp"),
         str(output_dir / f"{name}.stack.sexp"),
+        str(output_dir / f"{name}.spill.sexp"),
+        str(output_dir / f"{name}.gsymbol.sexp"),
     ]
     run_command(merge_cmd)
 

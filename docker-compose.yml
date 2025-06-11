@@ -10,3 +10,14 @@ services:
       # - ../valgrind:/root/valgrind
     stdin_open: true # docker run -i
     tty: true        # docker run -t
+  benchmark:
+    image: secsep-benchmark-env:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.bench
+      network: host
+    container_name: secsep-benchmark
+    volumes:
+      - .:/root/benchmarks
+    stdin_open: true # docker run -i
+    tty: true        # docker run -t
