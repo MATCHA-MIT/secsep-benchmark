@@ -14,7 +14,7 @@
   ((((SingleConst 0) (SingleConst 12))
     (RangeConst (((SingleConst 0) (SingleConst 12))))
     (SingleTop (true)))))
- (conter
+ (counter
   ((((SingleConst 0) (SingleConst 4))
     (RangeConst (((SingleConst 0) (SingleConst 4))))
     (SingleTop (true)))))
