@@ -35,29 +35,33 @@
   (mem_type (
     ((7 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 32))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 32))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name fe_mul_impl)
   (reg_type (
@@ -96,45 +100,53 @@
   (mem_type (
     ((7 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 5))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 5))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 5))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 5))))))
        (SingleTop (true)))))
     ((2 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 5))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 5))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name fe_loose_invert)
   (reg_type (
@@ -173,29 +185,33 @@
   (mem_type (
     ((7 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name ge_p2_dbl)
   (reg_type (
@@ -233,80 +249,92 @@
     ((SingleVar 31) (false))))
   (mem_type (
     ((7 (() true true))
-     ((((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+     ((((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 40))
+      (((SingleConst 40)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 80))
+      (((SingleConst 80)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 120))
+      (((SingleConst 120)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 120))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 120)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (() true false))
-     ((((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+     ((((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 40))
+      (((SingleConst 40)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 80))
+      (((SingleConst 80)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name ge_madd)
   (reg_type (
@@ -344,137 +372,165 @@
     ((SingleVar 31) (false))))
   (mem_type (
     ((7 (() true true))
-     ((((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+     ((((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 40))
+      (((SingleConst 40)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 80))
+      (((SingleConst 80)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 120))
+      (((SingleConst 120)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 120))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 120)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (() true false))
-     ((((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+     ((((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 40))
+      (((SingleConst 40)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 80))
+      (((SingleConst 80)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 120))
+      (((SingleConst 120)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 120))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 120)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 120))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 120)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6)  (SingleConst 120))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 120)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))))
     ((2 (() true false))
-     ((((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 0))
+     ((((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 40))
+      (((SingleConst 40)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 80))
+      (((SingleConst 80)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   2)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name table_select)
   (reg_type (
@@ -512,47 +568,59 @@
     ((SingleVar 31) (false))))
   (mem_type ((
     (7 (() true true))
-    ((((SingleBExp SingleAdd
-         (SingleVar   7)
-         (SingleConst 0))
+    ((((SingleConst 0)
        (SingleBExp SingleAdd
-         (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-         (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+         (SingleConst 0)
+         (SingleBExp SingleMul
+           (SingleConst 40)
+           (SingleConst 1))))
       (RangeConst ((
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 0)))
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))))
       (SingleTop (true)))
-     (((SingleBExp SingleAdd
-         (SingleVar   7)
-         (SingleConst 40))
+     (((SingleConst 40)
        (SingleBExp SingleAdd
-         (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-         (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+         (SingleConst 40)
+         (SingleBExp SingleMul
+           (SingleConst 40)
+           (SingleConst 1))))
       (RangeConst ((
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 0)))
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))))
       (SingleTop (true)))
-     (((SingleBExp SingleAdd
-         (SingleVar   7)
-         (SingleConst 80))
+     (((SingleConst 80)
        (SingleBExp SingleAdd
-         (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-         (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+         (SingleConst 80)
+         (SingleBExp SingleMul
+           (SingleConst 40)
+           (SingleConst 1))))
       (RangeConst ((
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 0)))
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))))
       (SingleTop (true))))))))
  ((func_name x25519_ge_scalarmult_base)
   (reg_type (
@@ -590,77 +658,97 @@
     ((SingleVar 31) (false))))
   (mem_type (
     ((7 (() true true))
-     ((((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+     ((((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 40))
+      (((SingleConst 40)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 40)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 40))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 40)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 80))
+      (((SingleConst 80)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 80)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 80))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 80)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))
-      (((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 120))
+      (((SingleConst 120)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 120))
-          (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))
+          (SingleConst 120)
+          (SingleBExp SingleMul
+            (SingleConst 40)
+            (SingleConst 1))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 120))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 0)))
+           (SingleConst 120)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7)  (SingleConst 120))
-           (SingleBExp SingleMul (SingleConst 40) (SingleConst 1))))))
+           (SingleConst 120)
+           (SingleBExp SingleMul
+             (SingleConst 40)
+             (SingleConst 1))))))
        (SingleTop (true)))))
     ((6 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 32))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 32))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 32))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 32))))))
        (SingleTop (true))))))))
  ((func_name x25519_sc_reduce)
   (reg_type (
@@ -699,19 +787,23 @@
   (mem_type ((
     (7 (() true true))
     ((
-      ((SingleBExp SingleAdd
-         (SingleVar   7)
-         (SingleConst 0))
+      ((SingleConst 0)
        (SingleBExp SingleAdd
-         (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-         (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))
+         (SingleConst 0)
+         (SingleBExp SingleMul
+           (SingleConst 1)
+           (SingleConst 64))))
       (RangeConst ((
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 0)))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 0)))
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 64))))))
       (SingleTop (true))))))))
  ((func_name ED25519_sign)
   (reg_type (
@@ -750,45 +842,53 @@
   (mem_type (
     ((7 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 64))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleVar   2))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleVar   2))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleVar   2))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleVar   2))))))
        (SingleTop (true)))))
     ((1 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   1)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   1) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 64))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   1) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   1) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 64))))))
        (SingleTop (true))))))))
  ((func_name sha512_block_data_order)
   (reg_type (
@@ -827,29 +927,29 @@
   (mem_type (
     ((7 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 8))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 8)
+            (SingleConst 8))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 8))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 8))))))
        (SingleTop (true)))))
     ((6 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd
-            (SingleVar   6)
-            (SingleConst 0))
+          (SingleConst 0)
           (SingleBExp SingleMul
             (SingleConst 1)
             (SingleBExp SingleMul
@@ -857,12 +957,12 @@
               (SingleConst 128)))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd
-             (SingleVar   6)
-             (SingleConst 0))
+           (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleBExp SingleMul

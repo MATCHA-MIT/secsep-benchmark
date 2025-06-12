@@ -35,22 +35,22 @@
   (mem_type (
     ((7 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 1))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))))
     ((2 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   2)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   2) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 1) (SingleConst 64))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 1)
+            (SingleConst 64))))
        (RangeConst ())
        (SingleTop (true))))))))
  ((func_name sha512_block_data_order)
@@ -90,29 +90,29 @@
   (mem_type (
     ((7 (() true true))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   7)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-          (SingleBExp SingleMul (SingleConst 8) (SingleConst 8))))
+          (SingleConst 0)
+          (SingleBExp SingleMul
+            (SingleConst 8)
+            (SingleConst 8))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   7) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 8) (SingleConst 8))))))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 8))))))
        (SingleTop (true)))))
     ((6 (() true false))
      ((
-       ((SingleBExp SingleAdd
-          (SingleVar   6)
-          (SingleConst 0))
+       ((SingleConst 0)
         (SingleBExp SingleAdd
-          (SingleBExp SingleAdd
-            (SingleVar   6)
-            (SingleConst 0))
+          (SingleConst 0)
           (SingleBExp SingleMul
             (SingleConst 1)
             (SingleBExp SingleMul
@@ -120,12 +120,12 @@
               (SingleConst 128)))))
        (RangeConst ((
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd (SingleVar   6) (SingleConst 0))
-           (SingleBExp SingleMul (SingleConst 1) (SingleConst 0)))
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
          (SingleBExp SingleAdd
-           (SingleBExp SingleAdd
-             (SingleVar   6)
-             (SingleConst 0))
+           (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleBExp SingleMul
