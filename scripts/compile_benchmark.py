@@ -1,11 +1,13 @@
 import argparse
+import logging
 import subprocess
 import re
 from itertools import chain
 from typing import List
 from pathlib import Path
 from collections import defaultdict, deque
-from parse_stack_layout import parse_one_file
+import parse_stack_layout
+import parse_section_symbol
 
 SCALE_BIN = (
     Path(__file__).parent.parent
@@ -15,6 +17,16 @@ SCALE_BIN = (
     / "default"
     / "src"
     / "main.exe"
+)
+
+CC = "clang"
+LLC = "llc"
+READOBJ = "llvm-readobj-16"
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
 )
 
 
@@ -103,7 +115,7 @@ def analyze_benchmark(
     ldflags = []
 
     clang_cmd = [
-        "clang",
+        CC,
         *include_para,
         *define_para,
         optimize_option,
@@ -127,20 +139,53 @@ def analyze_benchmark(
         for func in func_list:
             f.write(func + "\n")
 
-    llc_cmd = [
-        "llc",
+    llc_s_cmd = [
+        LLC,
         f"-filter-print-funcs={funcs}",
         "-pass-remarks-analysis=stack-frame-layout",
         "-relocation-model=pic",
+        "-filetype=asm",
         str(output_dir / f"{name}.ll"),
         "-o",
         str(output_dir / f"{name}.s"),
     ]
-    run_command(llc_cmd, out=str(output_dir / f"{name}.stack.txt"))
+    run_command(llc_s_cmd, out=str(output_dir / f"{name}.stack.txt"))
+    llc_o_cmd = [
+        LLC,
+        "-relocation-model=pic",
+        "-filetype=obj",
+        str(output_dir / f"{name}.ll"),
+        "-o",
+        str(output_dir / f"{name}.o"),
+    ]
+    run_command(llc_o_cmd)
+    readobj_sections = [
+        READOBJ,
+        "--sections",
+        str(output_dir / f"{name}.o"),
+    ]
+    run_command(
+        readobj_sections,
+        out=str(output_dir / f"{name}.sections.txt"),
+    )
+    readobj_symbols = [
+        READOBJ,
+        "--symbols",
+        str(output_dir / f"{name}.o"),
+    ]
+    run_command(
+        readobj_symbols,
+        out=str(output_dir / f"{name}.symbols.txt"),
+    )
+    parse_section_symbol.parse(
+        str(output_dir / f"{name}.sections.txt"),
+        str(output_dir / f"{name}.symbols.txt"),
+        str(output_dir / f"{name}.gsymbol.sexp"),
+    )
 
     with (output_dir / f"{name}.stack.txt").open(mode="r") as r:
         lines = r.readlines()
-        stack_layout, stack_spill = parse_one_file(lines, dict())
+        stack_layout, stack_spill = parse_stack_layout.parse_one_file(lines, dict())
         with (output_dir / f"{name}.stack.sexp").open(mode="w") as w:
             w.writelines(stack_layout)
         with (output_dir / f"{name}.spill.sexp").open(mode="w") as w:

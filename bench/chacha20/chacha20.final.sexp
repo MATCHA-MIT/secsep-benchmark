@@ -219,13 +219,6 @@
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI1_1 ((
-    ((SingleConst 0)
-     (SingleConst 16))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 16))))
-    (SingleTop (false)))))
   (key ((
     ((SingleConst 0)
      (SingleConst 32))
@@ -257,5 +250,7 @@
   (output ((
     ((SingleConst 0)
      (SingleConst 1024))
-    (RangeConst ())
+    (RangeConst ((
+      (SingleConst 0)
+      (SingleConst 1024))))
     (SingleTop (true)))))))
