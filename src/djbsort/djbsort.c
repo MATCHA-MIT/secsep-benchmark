@@ -1,12 +1,4 @@
 #include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#define TIMINGS4 2
-#define TIMINGS  (4 * (TIMINGS4)-1)
-
-#define LEN ((64))
 
 #define int32 int32_t
 
@@ -21,7 +13,12 @@
         b ^= c;                                                                \
     } while (0)
 
-void int32_sort(int32* x, long long n) {
+/**
+ * @scale x   : @size(n), @valid(0, n);
+ * @scale n   : @taint[0];
+ */
+void int32_sort(int32 *x, long long n)
+{
     long long top, p, q, r, i;
 
     if (n < 2)
@@ -46,35 +43,4 @@ void int32_sort(int32* x, long long n) {
             }
         }
     }
-}
-
-int main() {
-    long long i;
-    void* m;
-    int32_t* x;
-    long long size;
-
-    if (posix_memalign(&m, 128, (LEN + 64) * sizeof(int32_t)))
-        exit(111);
-
-    x = m;
-    /*
-    for (i = 0; i < LEN + 64; ++i)
-        x[i] = random();
-    */
-    x += 32;
-
-    for (size = 1; size <= LEN; size += size) {
-        for (i = 0; i <= TIMINGS; ++i) {
-            int32_sort(x, size);
-        }
-    }
-
-    for (size = 3; size <= LEN; size += size) {
-        for (i = 0; i <= TIMINGS; ++i) {
-            int32_sort(x, size);
-        }
-    }
-
-    return 0;
 }
