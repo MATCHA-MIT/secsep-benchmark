@@ -9,7 +9,7 @@ INCLUDES := -I $(LIB)/valgrind/include/ \
 			-I $(LIB)/boringssl/src/include/ \
 			-I $(SRC)/
 
-all: clean ed25519_sign ed25519_verify poly1305 sha512 x25519 chacha20 salsa20
+all: clean ed25519_sign ed25519_verify poly1305 poly1305_clean sha512 x25519 chacha20 salsa20
 
 chacha20: $(BENCH)/bench_chacha20.c
 	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
@@ -30,6 +30,9 @@ salsa20: $(BENCH)/bench_salsa20.c
 	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
 
 poly1305: $(BENCH)/bench_poly1305.c
+	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
+
+poly1305_clean: $(BENCH)/bench_poly1305_clean.c
 	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
 
 clean:

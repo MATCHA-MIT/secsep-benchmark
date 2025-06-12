@@ -46,6 +46,25 @@ poly1305_aligned_state(poly1305_state *state) {
   return align_pointer(state, 64);
 }
 
+/**
+ * @scale state->r0 : @valid(0, 1);
+ * @scale state->r1 : @valid(0, 1);
+ * @scale state->r2 : @valid(0, 1);
+ * @scale state->r3 : @valid(0, 1);
+ * @scale state->r4 : @valid(0, 1);
+ * @scale state->s1 : @valid(0, 1);
+ * @scale state->s2 : @valid(0, 1);
+ * @scale state->s3 : @valid(0, 1);
+ * @scale state->s4 : @valid(0, 1);
+ * @scale state->h0 : @valid(0, 1);
+ * @scale state->h1 : @valid(0, 1);
+ * @scale state->h2 : @valid(0, 1);
+ * @scale state->h3 : @valid(0, 1);
+ * @scale state->h4 : @valid(0, 1);
+ * @scale state->buf : @valid(0, 1);
+ * @scale state->buf_used : @valid(0, 1);
+ * @scale state->key : @valid(0, 1);
+ */
 static void poly1305_donna_mul(struct poly1305_state_st *state) {
     uint64_t t[5];
     uint32_t b;

@@ -1,0 +1,4 @@
+CRYPTO_poly1305_finish
+main
+poly1305_donna_mul
+poly1305_update
