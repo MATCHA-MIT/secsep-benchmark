@@ -38,5 +38,8 @@ poly1305_clean: $(BENCH)/bench_poly1305_clean.c
 djbsort: $(BENCH)/bench_djbsort.c
 	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
 
+djbsort_simple: $(BENCH)/bench_djbsort_simple.c
+	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
+
 clean:
 	rm -rf $(OUT) | true
