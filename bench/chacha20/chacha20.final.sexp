@@ -49,7 +49,7 @@
              (SingleConst 64))))
         (RangeConst ())
         (SingleTop (true)))))
-     ((6 (() true true))
+     ((6 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -145,7 +145,7 @@
               (SingleConst 1)
               (SingleVar   2))))))
         (SingleTop (true)))))
-     ((1 (() true true))
+     ((1 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -165,7 +165,7 @@
               (SingleConst 1)
               (SingleConst 32))))))
         (SingleTop (true)))))
-     ((8 (() true true))
+     ((8 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd

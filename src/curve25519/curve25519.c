@@ -213,8 +213,8 @@ static void fe_carry(fe *h, const fe_loose *f) {
 }
 
 /**
- * @scale in1 : @valid(0, 5);
- * @scale in2 : @valid(0, 5);
+ * @scale in1 : @valid(0, 5), @const;
+ * @scale in2 : @valid(0, 5), @const;
  */
 static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
                         const fe_limb_t in1[FE_NUM_LIMBS],
@@ -819,9 +819,7 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 #else
 
 /**
- * @scale t->yplusx.v : @valid(0, 1);
- * @scale t->yminusx.v : @valid(0, 1);
- * @scale t->xy2d.v : @valid(0, 1);
+ * @scale pos : @taint[0];
  */
 static void table_select(ge_precomp *t, const int pos, const signed char b) {
   uint8_t bnegative = constant_time_msb_w(b);
@@ -862,11 +860,7 @@ static void table_select(ge_precomp *t, const int pos, const signed char b) {
 // Preconditions:
 //   a[31] <= 127
 /**
- *  @scale  h->X.v  : @valid(0, 1);
- *  @scale  h->Y.v  : @valid(0, 1);
- *  @scale  h->Z.v  : @valid(0, 1);
- *  @scale  h->T.v  : @valid(0, 1);
- *  @scale  a       : @valid(0, 32), @const;
+ *  @scale a: @valid(0, 32), @const;
  */
 void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 #if defined(BORINGSSL_FE25519_ADX)
@@ -1948,6 +1942,7 @@ static void sc_muladd(uint8_t *s, const uint8_t *a, const uint8_t *b,
 
 /**
  * @scale message     : @size(message_len), @valid(0, message_len);
+ * @scale message_len : @taint[0];
  * @scale private_key : @valid(0, 64), @const;
  */
 int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,

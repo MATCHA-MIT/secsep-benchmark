@@ -411,8 +411,9 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
   } while (0)
 
 /**
+ * @scale state : @size(8), @valid(0, 8);
  * @scale in    : @size(num * 128), @valid(0, num * 128);
- * @scale state : @size(8), @valid(0,8);
+ * @scale num   : @taint[0];
  */
 static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
                                     size_t num) {

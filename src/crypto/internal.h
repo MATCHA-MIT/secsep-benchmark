@@ -1031,7 +1031,7 @@ static inline void *OPENSSL_memset(void *dst, int c, size_t n) {
 // requirements on the input and output pointers.
 
 /**
- * @scale in : @unit(4), @size(1);
+ * @scale in : @unit(4), @size(1), @valid(0, 1);
  */
 static inline uint32_t CRYPTO_load_u32_le(const void *in) {
   uint32_t v;
