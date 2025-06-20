@@ -12,6 +12,7 @@ services:
     tty: true        # docker run -t
   benchmark:
     image: secsep-benchmark-env:latest
+    platform: linux/amd64
     build:
       context: .
       dockerfile: Dockerfile.bench

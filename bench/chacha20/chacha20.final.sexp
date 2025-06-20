@@ -74,7 +74,7 @@
    (reg_type (
      ((SingleVar 0)  (false))
      ((SingleVar 1)  (false))
-     ((SingleVar 2)  (true))
+     ((SingleVar 2)  (false))
      ((SingleVar 3)  (false))
      ((SingleVar 4)  (false))
      ((SingleVar 5)  (false))
@@ -153,7 +153,17 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 32))))
-        (RangeConst ())
+        (RangeConst ((
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 1)
+              (SingleConst 0)))
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 1)
+              (SingleConst 32))))))
         (SingleTop (true)))))
      ((8 (() true true))
       ((
