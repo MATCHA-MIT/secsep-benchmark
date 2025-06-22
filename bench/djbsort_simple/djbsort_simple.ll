@@ -10,24 +10,24 @@ define dso_local void @int32_sort(ptr nocapture noundef %0, i64 noundef %1) loca
   %3 = icmp slt i64 %1, 1
   br i1 %3, label %76, label %4
 
-4:                                                ; preds = %2, %73
-  %5 = phi i64 [ %74, %73 ], [ %1, %2 ]
-  %6 = sub nsw i64 %1, %5
-  %7 = icmp sgt i64 %6, 0
-  br i1 %7, label %10, label %8
+4:                                                ; preds = %2, %72
+  %5 = phi i64 [ %74, %72 ], [ 0, %2 ]
+  %6 = phi i64 [ %73, %72 ], [ %1, %2 ]
+  %7 = icmp eq i64 %6, %1
+  br i1 %7, label %8, label %10
 
 8:                                                ; preds = %29, %4
-  %9 = icmp slt i64 %5, %1
-  br i1 %9, label %32, label %73
+  %9 = icmp slt i64 %6, %1
+  br i1 %9, label %32, label %72
 
 10:                                               ; preds = %4, %29
   %11 = phi i64 [ %30, %29 ], [ 0, %4 ]
-  %12 = and i64 %11, %5
+  %12 = and i64 %11, %6
   %13 = icmp eq i64 %12, 0
   br i1 %13, label %14, label %29
 
 14:                                               ; preds = %10
-  %15 = add nsw i64 %11, %5
+  %15 = add nsw i64 %11, %6
   %16 = getelementptr inbounds i32, ptr %0, i64 %15
   %17 = load i32, ptr %16, align 4, !tbaa !4
   %18 = getelementptr inbounds i32, ptr %0, i64 %11
@@ -47,74 +47,72 @@ define dso_local void @int32_sort(ptr nocapture noundef %0, i64 noundef %1) loca
 
 29:                                               ; preds = %10, %14
   %30 = add nuw nsw i64 %11, 1
-  %31 = icmp eq i64 %30, %6
+  %31 = icmp eq i64 %30, %5
   br i1 %31, label %8, label %10, !llvm.loop !8
 
-32:                                               ; preds = %8, %69
-  %33 = phi i64 [ %71, %69 ], [ %1, %8 ]
-  %34 = phi i64 [ %70, %69 ], [ 0, %8 ]
-  %35 = sub nsw i64 %1, %33
-  %36 = icmp slt i64 %34, %35
-  br i1 %36, label %37, label %69
+32:                                               ; preds = %8, %67
+  %33 = phi i64 [ %70, %67 ], [ 0, %8 ]
+  %34 = phi i64 [ %69, %67 ], [ %1, %8 ]
+  %35 = phi i64 [ %68, %67 ], [ 0, %8 ]
+  %36 = sub nsw i64 %1, %34
+  %37 = icmp slt i64 %35, %36
+  br i1 %37, label %38, label %67
 
-37:                                               ; preds = %32
-  %38 = icmp sgt i64 %33, %5
-  %39 = freeze i1 %38
-  br i1 %39, label %40, label %69
+38:                                               ; preds = %32, %46
+  %39 = phi i64 [ %47, %46 ], [ %35, %32 ]
+  %40 = and i64 %39, %6
+  %41 = icmp eq i64 %40, 0
+  br i1 %41, label %42, label %46
 
-40:                                               ; preds = %37, %48
-  %41 = phi i64 [ %49, %48 ], [ %34, %37 ]
-  %42 = and i64 %41, %5
-  %43 = icmp eq i64 %42, 0
-  br i1 %43, label %44, label %48
+42:                                               ; preds = %38
+  %43 = add nsw i64 %39, %6
+  %44 = getelementptr inbounds i32, ptr %0, i64 %43
+  %45 = load i32, ptr %44, align 4, !tbaa !4
+  br label %49
 
-44:                                               ; preds = %40
-  %45 = add nsw i64 %41, %5
-  %46 = getelementptr inbounds i32, ptr %0, i64 %45
-  %47 = load i32, ptr %46, align 4, !tbaa !4
-  br label %51
+46:                                               ; preds = %66, %38
+  %47 = add nsw i64 %39, 1
+  %48 = icmp slt i64 %47, %36
+  br i1 %48, label %38, label %67, !llvm.loop !10
 
-48:                                               ; preds = %68, %40
-  %49 = add nsw i64 %41, 1
-  %50 = icmp slt i64 %49, %35
-  br i1 %50, label %40, label %69, !llvm.loop !10
-
-51:                                               ; preds = %44, %51
-  %52 = phi i32 [ %47, %44 ], [ %64, %51 ]
-  %53 = phi i64 [ %33, %44 ], [ %66, %51 ]
-  %54 = add nsw i64 %53, %41
-  %55 = getelementptr inbounds i32, ptr %0, i64 %54
-  %56 = load i32, ptr %55, align 4, !tbaa !4
-  %57 = xor i32 %56, %52
-  %58 = sub nsw i32 %56, %52
+49:                                               ; preds = %42, %49
+  %50 = phi i32 [ %45, %42 ], [ %62, %49 ]
+  %51 = phi i64 [ %34, %42 ], [ %64, %49 ]
+  %52 = add nsw i64 %51, %39
+  %53 = getelementptr inbounds i32, ptr %0, i64 %52
+  %54 = load i32, ptr %53, align 4, !tbaa !4
+  %55 = xor i32 %54, %50
+  %56 = sub nsw i32 %54, %50
+  %57 = xor i32 %56, %54
+  %58 = and i32 %57, %55
   %59 = xor i32 %58, %56
-  %60 = and i32 %59, %57
-  %61 = xor i32 %60, %58
-  %62 = icmp slt i32 %61, 0
-  %63 = select i1 %62, i32 %57, i32 0
-  %64 = xor i32 %63, %52
-  %65 = xor i32 %63, %56
-  store i32 %65, ptr %55, align 4, !tbaa !4
-  %66 = lshr i64 %53, 1
-  %67 = icmp sgt i64 %66, %5
-  br i1 %67, label %51, label %68, !llvm.loop !11
+  %60 = icmp slt i32 %59, 0
+  %61 = select i1 %60, i32 %55, i32 0
+  %62 = xor i32 %61, %50
+  %63 = xor i32 %61, %54
+  store i32 %63, ptr %53, align 4, !tbaa !4
+  %64 = add nsw i64 %51, -1
+  %65 = icmp sgt i64 %64, %6
+  br i1 %65, label %49, label %66, !llvm.loop !11
 
-68:                                               ; preds = %51
-  store i32 %64, ptr %46, align 4, !tbaa !4
-  br label %48
+66:                                               ; preds = %49
+  store i32 %62, ptr %44, align 4, !tbaa !4
+  br label %46
 
-69:                                               ; preds = %48, %37, %32
-  %70 = phi i64 [ %34, %32 ], [ %35, %37 ], [ %49, %48 ]
-  %71 = lshr i64 %33, 1
-  %72 = icmp sgt i64 %71, %5
-  br i1 %72, label %32, label %73, !llvm.loop !12
+67:                                               ; preds = %46, %32
+  %68 = phi i64 [ %35, %32 ], [ %47, %46 ]
+  %69 = add nsw i64 %34, -1
+  %70 = add i64 %33, 1
+  %71 = icmp eq i64 %70, %5
+  br i1 %71, label %72, label %32, !llvm.loop !12
 
-73:                                               ; preds = %69, %8
-  %74 = lshr i64 %5, 1
-  %75 = icmp ult i64 %5, 2
+72:                                               ; preds = %67, %8
+  %73 = add nsw i64 %6, -1
+  %74 = add nuw nsw i64 %5, 1
+  %75 = icmp eq i64 %74, %1
   br i1 %75, label %76, label %4, !llvm.loop !13
 
-76:                                               ; preds = %73, %2
+76:                                               ; preds = %72, %2
   ret void
 }
 

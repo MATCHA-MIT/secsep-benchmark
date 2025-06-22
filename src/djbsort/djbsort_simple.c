@@ -27,16 +27,16 @@ void int32_sort(int32 *x, long long n)
 //    while (top < n - top)
 //        top += top;
 
-    for (p = n; p > 0; p >>= 1) {
+    for (p = n; p > 0; p -= 1) {
         for (i = 0; i < n - p; ++i)
             if (!(i & p))
                 int32_MINMAX(x[i], x[i + p]);
         i = 0;
-        for (q = n; q > p; q >>= 1) {
+        for (q = n; q > p; q -= 1) {
             for (; i < n - q; ++i) {
                 if (!(i & p)) {
                     int32 a = x[i + p];
-                    for (r = q; r > p; r >>= 1)
+                    for (r = q; r > p; r -= 1)
                         int32_MINMAX(a, x[i + r]);
                     x[i + p] = a;
                 }

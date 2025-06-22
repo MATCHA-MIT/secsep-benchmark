@@ -34,7 +34,10 @@
      ((SingleVar 31) (false))))
    (mem_type (
      ((4 (() true true))
-      ((((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
+      ((((SingleConst -64) (SingleConst -56)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -56) (SingleConst -48)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -48) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
        (((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
        (((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
        (((SingleConst -16) (SingleConst -8))  (RangeConst ()) (SingleTop ()))
@@ -61,6 +64,9 @@
               (SingleVar   6))))))
         (SingleTop (true)))))))
    (stack_spill_info (
+     (-64 -56)
+     (-56 -48)
+     (-48 -40)
      (-40 -32)
      (-32 -24)
      (-24 -16)

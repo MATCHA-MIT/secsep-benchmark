@@ -26,7 +26,7 @@ Symbols [
   Symbol {
     Name: int32_sort (18)
     Value: 0x0
-    Size: 327
+    Size: 355
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
@@ -34,7 +34,7 @@ Symbols [
   }
   Symbol {
     Name: main (45)
-    Value: 0x150
+    Value: 0x170
     Size: 22
     Binding: Global (0x1)
     Type: Function (0x2)
