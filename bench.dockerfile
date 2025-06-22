@@ -7,7 +7,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
     rm -rf /var/cache/apt/archives/lock && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     software-properties-common \
-    curl \
+    curl zsh git \
     libboost-all-dev \
     clang-16 \
     llvm-16 \
@@ -33,7 +33,15 @@ RUN --mount=type=cache,target=/var/cache/apt \
 RUN update-alternatives --install /usr/bin/clang clang /usr/bin/clang-16 100 && \
     update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-16 100 && \
     update-alternatives --install /usr/bin/llc llc /usr/bin/llc-16 100 && \
-    update-alternatives --install /usr/bin/opt opt /usr/bin/opt-16 100 
+    update-alternatives --install /usr/bin/opt opt /usr/bin/opt-16 100
+
+# Install and use oh-my-zsh
+RUN curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh > install.sh && \
+    sh install.sh && \
+    rm install.sh
+ENV THEME="agnoster"
+RUN sed -i s/^ZSH_THEME=".\+"$/ZSH_THEME=\"$THEME\"/g ~/.zshrc
+RUN echo "zsh" >> ~/.bashrc
 
 # COPY . /root/benchmarks
 WORKDIR /root/benchmarks
@@ -45,3 +53,6 @@ WORKDIR /root/benchmarks
 # SHELL ["/bin/fish", "-c"]
 # 
 # CMD ["fish"]
+
+ENV LC_ALL=C.UTF-8
+ENV LANG=C.UTF-8

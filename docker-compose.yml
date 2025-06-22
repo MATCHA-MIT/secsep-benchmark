@@ -15,7 +15,7 @@ services:
     platform: linux/amd64
     build:
       context: .
-      dockerfile: Dockerfile.bench
+      dockerfile: bench.dockerfile
       network: host
     container_name: secsep-benchmark
     volumes:
