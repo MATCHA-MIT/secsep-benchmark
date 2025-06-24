@@ -125,6 +125,7 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
  * @scale state->buf_used : @valid(0, 1);
  * @scale state->key : @valid(0, 1);
  * @scale in : @size(len), @valid(0, len);
+ * @scale len : @taint[0];
  */
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
@@ -293,7 +294,7 @@ void CRYPTO_poly1305_update(poly1305_state *statep, const uint8_t *in,
 
 /**
  * @scale statep  : @unit(1), @size(512), @valid(0, 512);
- * @scale mac     : @valid(0, 16);
+ * @scale mac     : @valid(0, 16), @taint[0];
  */
 void CRYPTO_poly1305_finish(poly1305_state *statep, uint8_t mac[16]) {
   struct poly1305_state_st *state = poly1305_aligned_state(statep);

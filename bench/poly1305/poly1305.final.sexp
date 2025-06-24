@@ -2,7 +2,7 @@
    (reg_type (
      ((SingleVar 0)  (false))
      ((SingleVar 1)  (false))
-     ((SingleVar 2)  (true))
+     ((SingleVar 2)  (false))
      ((SingleVar 3)  (false))
      ((SingleVar 4)  (false))
      ((SingleVar 5)  (false))
@@ -487,7 +487,7 @@
             (SingleBExp SingleMul
               (SingleConst 1)
               (SingleConst 16))))))
-        (SingleTop (true)))))))
+        (SingleTop (false)))))))
    (stack_spill_info (
      (-40 -32)
      (-32 -24)
