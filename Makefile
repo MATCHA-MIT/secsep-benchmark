@@ -9,7 +9,7 @@ INCLUDES := -I $(LIB)/valgrind/include/ \
 			-I $(LIB)/boringssl/src/include/ \
 			-I $(SRC)/
 
-all: clean ed25519_sign ed25519_verify poly1305 poly1305_clean sha512 x25519 chacha20 salsa20
+all: clean ed25519_sign ed25519_verify poly1305 poly1305_clean sha512 x25519 chacha20 salsa20 djbsort djbsort_simple
 
 chacha20: $(BENCH)/bench_chacha20.c
 	$(CC) -O 3 $(INCLUDES) $(FLAGS) -o $(OUT)/$@/ $@ $^
