@@ -71,7 +71,8 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
 }
 
 /**
- * @scale message : @size(mlen);
+ * @scale message : @size(mlen), @valid(0, mlen);
+ * @scale mlen    : @taint[0];
  * @scale key     : @valid(0, 32);
  */
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
