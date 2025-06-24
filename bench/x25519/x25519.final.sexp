@@ -191,7 +191,7 @@
              (SingleConst 5))))
         (RangeConst ())
         (SingleTop (true)))))
-     ((6 (() true true))
+     ((6 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -211,7 +211,7 @@
               (SingleConst 8)
               (SingleConst 5))))))
         (SingleTop (true)))))
-     ((2 (() true true))
+     ((2 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -509,19 +509,9 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 32))))
-        (RangeConst ((
-          (SingleBExp SingleAdd
-            (SingleConst 0)
-            (SingleBExp SingleMul
-              (SingleConst 1)
-              (SingleConst 0)))
-          (SingleBExp SingleAdd
-            (SingleConst 0)
-            (SingleBExp SingleMul
-              (SingleConst 1)
-              (SingleConst 32))))))
+        (RangeConst ())
         (SingleTop (true)))))
-     ((6 (() true true))
+     ((6 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -541,7 +531,7 @@
               (SingleConst 1)
               (SingleConst 32))))))
         (SingleTop (true)))))
-     ((2 (() true true))
+     ((2 (() true false))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
