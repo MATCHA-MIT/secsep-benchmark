@@ -6,7 +6,7 @@
     ((SingleVar 3)  (false))
     ((SingleVar 4)  (false))
     ((SingleVar 5)  (false))
-    ((SingleVar 6)  (true))
+    ((SingleVar 6)  (false))
     ((SingleVar 7)  (false))
     ((SingleVar 8)  (false))
     ((SingleVar 9)  (false))
@@ -40,8 +40,18 @@
           (SingleConst 0)
           (SingleBExp SingleMul
             (SingleConst 1)
-            (SingleConst 1))))
-       (RangeConst ())
+            (SingleVar   6))))
+       (RangeConst ((
+         (SingleBExp SingleAdd
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
+         (SingleBExp SingleAdd
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleVar   6))))))
        (SingleTop (true)))))
     ((2 (() true true))
      ((
@@ -57,7 +67,7 @@
   (reg_type (
     ((SingleVar 0)  (false))
     ((SingleVar 1)  (false))
-    ((SingleVar 2)  (true))
+    ((SingleVar 2)  (false))
     ((SingleVar 3)  (false))
     ((SingleVar 4)  (false))
     ((SingleVar 5)  (false))

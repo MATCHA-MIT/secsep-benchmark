@@ -131,6 +131,10 @@ uint8_t *SHA384(const uint8_t *data, size_t len,
   return out;
 }
 
+/**
+ * @scale data : @size(len), @valid(0, len);
+ * @scale len  : @taint[0];
+ */
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
   SHA512_CTX ctx;
