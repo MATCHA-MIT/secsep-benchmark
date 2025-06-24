@@ -108,7 +108,7 @@
             (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true true))
+    ((6 (() true false))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -128,7 +128,7 @@
              (SingleConst 8)
              (SingleConst 5))))))
        (SingleTop (true)))))
-    ((2 (() true true))
+    ((2 (() true false))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -1166,7 +1166,7 @@
     ((SingleVar 3)  (false))
     ((SingleVar 4)  (false))
     ((SingleVar 5)  (false))
-    ((SingleVar 6)  (true))
+    ((SingleVar 6)  (false))
     ((SingleVar 7)  (false))
     ((SingleVar 8)  (false))
     ((SingleVar 9)  (false))
@@ -1232,7 +1232,7 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 64))))))
-       (SingleTop (true)))))
+       (SingleTop (false)))))
     ((1 (() true false))
      ((
        ((SingleConst 0)
@@ -1252,12 +1252,12 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 32))))))
-       (SingleTop (true))))))))
+       (SingleTop (false))))))))
  ((func_name sha512_block_data_order)
   (reg_type (
     ((SingleVar 0)  (false))
     ((SingleVar 1)  (false))
-    ((SingleVar 2)  (true))
+    ((SingleVar 2)  (false))
     ((SingleVar 3)  (false))
     ((SingleVar 4)  (false))
     ((SingleVar 5)  (false))

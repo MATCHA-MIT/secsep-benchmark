@@ -166,7 +166,7 @@
   (signature
     ((((SingleConst 0) (SingleConst 64))
       (RangeConst (((SingleConst 0) (SingleConst 64))))
-      (SingleTop (true)))))
+      (SingleTop (false)))))
   (public_key
     ((((SingleConst 0) (SingleConst 32))
       (RangeConst (((SingleConst 0) (SingleConst 32))))

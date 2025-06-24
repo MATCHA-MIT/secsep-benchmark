@@ -25399,6 +25399,7 @@ message:
 	.size	message, 256
 
 	.type	signature,@object               # @signature
+	.section	public,"aw",@progbits
 	.globl	signature
 	.p2align	4, 0x90
 signature:
@@ -25406,7 +25407,6 @@ signature:
 	.size	signature, 64
 
 	.type	public_key,@object              # @public_key
-	.section	public,"aw",@progbits
 	.globl	public_key
 	.p2align	4, 0x90
 public_key:

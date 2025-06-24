@@ -1699,16 +1699,16 @@ Symbols [
   }
   Symbol {
     Name: signature (1748)
-    Value: 0x100
+    Value: 0x0
     Size: 64
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x9)
+    Section: public (0xA)
   }
   Symbol {
     Name: public_key (86)
-    Value: 0x0
+    Value: 0x40
     Size: 32
     Binding: Global (0x1)
     Type: Object (0x1)

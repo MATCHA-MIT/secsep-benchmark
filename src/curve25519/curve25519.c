@@ -1985,9 +1985,10 @@ int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
 }
 
 /**
- * @scale message     : @size(message_len), @valid(0, message_len), @const;
- * @scale signature   : @valid(0, 64), @const;
- * @scale public_key  : @valid(0, 32), @const;
+ * @scale message     : @size(message_len), @valid(0, message_len);
+ * @scale message_len : @taint[0];
+ * @scale signature   : @valid(0, 64), @taint[0], @const;
+ * @scale public_key  : @valid(0, 32), @taint[0], @const;
  */
 int ED25519_verify(const uint8_t *message, size_t message_len,
                    const uint8_t signature[64], const uint8_t public_key[32]) {
