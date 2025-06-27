@@ -16,7 +16,7 @@
 // (https://github.com/floodyberry/poly1305-donna) and released as public
 // domain.
 
-#include <openssl/poly1305.h>
+#include "openssl/poly1305_clean.h"
 
 #include <assert.h>
 #include <string.h>
@@ -25,14 +25,14 @@
 
 static uint64_t mul32x32_64(uint32_t a, uint32_t b) { return (uint64_t)a * b; }
 
-struct poly1305_state_st {
-  uint32_t r0, r1, r2, r3, r4;
-  uint32_t s1, s2, s3, s4;
-  uint32_t h0, h1, h2, h3, h4;
-  uint8_t buf[16];
-  size_t buf_used;
-  uint8_t key[16];
-};
+//struct poly1305_state_st {
+//  uint32_t r0, r1, r2, r3, r4;
+//  uint32_t s1, s2, s3, s4;
+//  uint32_t h0, h1, h2, h3, h4;
+//  uint8_t buf[16];
+//  size_t buf_used;
+//  uint8_t key[16];
+//};
 
 static_assert(
     sizeof(struct poly1305_state_st) + 63 <= sizeof(poly1305_state),
@@ -61,10 +61,11 @@ poly1305_aligned_state(poly1305_state *state) {
  * @scale state->h2 : @valid(0, 1);
  * @scale state->h3 : @valid(0, 1);
  * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, 1);
- * @scale state->buf_used : @valid(0, 1);
+ * @scale state->buf : @valid(0, state->buf_used);
+ * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 1);
  */
+NOINLINE
 static void poly1305_donna_mul(struct poly1305_state_st *state) {
     uint64_t t[5];
     uint32_t b;
@@ -121,12 +122,13 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
  * @scale state->h2 : @valid(0, 1);
  * @scale state->h3 : @valid(0, 1);
  * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, 1);
- * @scale state->buf_used : @valid(0, 1);
+ * @scale state->buf : @valid(0, state->buf_used);
+ * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 1);
  * @scale in : @size(len), @valid(0, len);
  * @scale len : @taint[0];
  */
+NOINLINE
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
   uint32_t t0, t1, t2, t3;
@@ -188,11 +190,11 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 }
 
 /**
- *  @scale statep : @unit(1), @size(512);
- *  @scale key    : @valid(0, 32);
+ * @scale key : @valid(0, 32);
  */
-void CRYPTO_poly1305_init(poly1305_state *statep, const uint8_t key[32]) {
-  struct poly1305_state_st *state = poly1305_aligned_state(statep);
+NOINLINE
+void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]) {
+//  struct poly1305_state_st *state = poly1305_aligned_state(statep);
   uint32_t t0, t1, t2, t3;
 
 #if defined(OPENSSL_POLY1305_NEON)
@@ -240,12 +242,29 @@ void CRYPTO_poly1305_init(poly1305_state *statep, const uint8_t key[32]) {
 /**
  * TODO : come back and calculate valid for statep
  *
- * @scale statep  : @unit(1), @size(512);
- * @scale in      : @size(in_len);
+ * @scale state->r0 : @valid(0, 1);
+ * @scale state->r1 : @valid(0, 1);
+ * @scale state->r2 : @valid(0, 1);
+ * @scale state->r3 : @valid(0, 1);
+ * @scale state->r4 : @valid(0, 1);
+ * @scale state->s1 : @valid(0, 1);
+ * @scale state->s2 : @valid(0, 1);
+ * @scale state->s3 : @valid(0, 1);
+ * @scale state->s4 : @valid(0, 1);
+ * @scale state->h0 : @valid(0, 1);
+ * @scale state->h1 : @valid(0, 1);
+ * @scale state->h2 : @valid(0, 1);
+ * @scale state->h3 : @valid(0, 1);
+ * @scale state->h4 : @valid(0, 1);
+ * @scale state->buf : @valid(0, state->buf_used);
+ * @scale state->buf_used : @valid(0, 1), @taint[0];
+ * @scale state->key : @valid(0, 1);
+ * @scale in : @size(in_len);
  */
-void CRYPTO_poly1305_update(poly1305_state *statep, const uint8_t *in,
+NOINLINE
+void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t in_len) {
-  struct poly1305_state_st *state = poly1305_aligned_state(statep);
+//  struct poly1305_state_st *state = poly1305_aligned_state(statep);
 
   // Work around a C language bug. See https://crbug.com/1019588.
   if (in_len == 0) {
@@ -293,11 +312,28 @@ void CRYPTO_poly1305_update(poly1305_state *statep, const uint8_t *in,
 }
 
 /**
- * @scale statep  : @unit(1), @size(512), @valid(0, 512);
- * @scale mac     : @valid(0, 16), @taint[0];
+ * @scale state->r0 : @valid(0, 1);
+ * @scale state->r1 : @valid(0, 1);
+ * @scale state->r2 : @valid(0, 1);
+ * @scale state->r3 : @valid(0, 1);
+ * @scale state->r4 : @valid(0, 1);
+ * @scale state->s1 : @valid(0, 1);
+ * @scale state->s2 : @valid(0, 1);
+ * @scale state->s3 : @valid(0, 1);
+ * @scale state->s4 : @valid(0, 1);
+ * @scale state->h0 : @valid(0, 1);
+ * @scale state->h1 : @valid(0, 1);
+ * @scale state->h2 : @valid(0, 1);
+ * @scale state->h3 : @valid(0, 1);
+ * @scale state->h4 : @valid(0, 1);
+ * @scale state->buf : @valid(0, state->buf_used);
+ * @scale state->buf_used : @valid(0, 1), @taint[0];
+ * @scale state->key : @valid(0, 1);
+ * @scale mac : @valid(0, 16), @taint[0];
  */
-void CRYPTO_poly1305_finish(poly1305_state *statep, uint8_t mac[16]) {
-  struct poly1305_state_st *state = poly1305_aligned_state(statep);
+NOINLINE
+void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {
+//  struct poly1305_state_st *state = poly1305_aligned_state(statep);
   uint32_t g0, g1, g2, g3, g4;
   uint32_t b, nb;
 

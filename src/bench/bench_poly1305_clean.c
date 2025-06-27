@@ -1,6 +1,6 @@
 #include <stdint.h>
 
-#include <openssl/poly1305.h>
+#include "openssl/poly1305_clean.h"
 
 #include "poly1305/poly1305_clean.c"
 
@@ -188,7 +188,7 @@ PUBLIC uint8_t message[] = {
 PUBLIC uint8_t mac[16] = {0};
 
 int main() {
-  poly1305_state state;
+  struct poly1305_state_st state;
   uint8_t out[16];
 
   // Test streaming byte-by-byte.
