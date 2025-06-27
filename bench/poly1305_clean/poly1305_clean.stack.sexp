@@ -1,4 +1,18 @@
-(((func_name poly1305_update)
+(((func_name CRYPTO_poly1305_init)
+	(reg_type ())
+	(mem_type (
+		((4 (() true true)) 
+			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+((func_name CRYPTO_poly1305_update)
+	(reg_type ())
+	(mem_type (
+		((4 (() true true)) 
+			((((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+((func_name poly1305_update)
 	(reg_type ())
 	(mem_type (
 		((4 (() true true)) 
@@ -21,11 +35,7 @@
 	(reg_type ())
 	(mem_type (
 		((4 (() true true)) 
-			((((SingleConst -552) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
+			((((SingleConst -104) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
 ((func_name poly1305_donna_mul)
