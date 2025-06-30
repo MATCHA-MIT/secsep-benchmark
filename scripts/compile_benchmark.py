@@ -204,6 +204,16 @@ def analyze_benchmark(
     ]
     run_command(scale_cmd)
 
+    scale_cmd = [
+        str(SCALE_BIN),
+        "struct",
+        *scale_include_para,
+        "-o",
+        str(output_dir / f"{name}.struct.sexp"),
+        src_name,
+    ]
+    run_command(scale_cmd)
+
     merge_cmd = [
         str(SCALE_BIN),
         "merge",
