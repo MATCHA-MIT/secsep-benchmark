@@ -183,14 +183,6 @@ def analyze_benchmark(
         str(output_dir / f"{name}.gsymbol.sexp"),
     )
 
-    with (output_dir / f"{name}.stack.txt").open(mode="r") as r:
-        lines = r.readlines()
-        stack_layout, stack_spill = parse_stack_layout.parse_one_file(lines, dict())
-        with (output_dir / f"{name}.stack.sexp").open(mode="w") as w:
-            w.writelines(stack_layout)
-        with (output_dir / f"{name}.spill.sexp").open(mode="w") as w:
-            w.writelines(stack_spill)
-
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
     scale_cmd = [
         str(SCALE_BIN),
@@ -213,6 +205,14 @@ def analyze_benchmark(
         src_name,
     ]
     run_command(scale_cmd)
+
+    special_struct_map = parse_stack_layout.get_func_special_struct_map(output_dir / f"{name}.ll", output_dir / f"{name}.struct.sexp")
+
+    stack_layout, stack_spill = parse_stack_layout.parse_stack_layout_analysis_output(output_dir / f"{name}.stack.txt", special_struct_map)
+    with (output_dir / f"{name}.stack.sexp").open(mode="w") as w:
+        w.writelines(stack_layout)
+    with (output_dir / f"{name}.spill.sexp").open(mode="w") as w:
+        w.writelines(stack_spill)
 
     merge_cmd = [
         str(SCALE_BIN),
