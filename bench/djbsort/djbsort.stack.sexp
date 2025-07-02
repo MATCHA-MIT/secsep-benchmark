@@ -1,7 +1,7 @@
 (((func_name int32_sort)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -48) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
@@ -12,5 +12,5 @@
 ((func_name main)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))))

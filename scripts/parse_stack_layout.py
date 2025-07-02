@@ -80,7 +80,7 @@ def parse_stack_layout_analysis_output(input_path: Path, special_struct_map: dic
         lines = input_file.readlines()
 
     def get_one_func_stack_layout_str(curr_func: str, stack_str_list_s: str):
-        return f"((func_name {curr_func})\n\t(reg_type ())\n\t(mem_type (\n\t\t((4 (() true true)) \n\t\t\t({stack_str_list_s})))))"
+        return f"((func_name {curr_func})\n\t(reg_type ())\n\t(mem_type (\n\t\t((4 (Unified (() true true))) \n\t\t\t({stack_str_list_s})))))"
 
     def get_one_func_stack_spill_str(curr_func: str, spill_str_list_s: str):
         return f"((func_name {curr_func})\n\t(stack_spill_info ({spill_str_list_s})))"

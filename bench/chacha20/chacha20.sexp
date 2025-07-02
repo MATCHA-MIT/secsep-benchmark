@@ -33,7 +33,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -43,7 +43,7 @@
             (SingleConst 64))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -98,7 +98,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -108,7 +108,7 @@
             (SingleVar   2))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -128,7 +128,7 @@
              (SingleConst 1)
              (SingleVar   2))))))
        (SingleTop (true)))))
-    ((1 (() true false))
+    ((1 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -148,7 +148,7 @@
              (SingleConst 1)
              (SingleConst 32))))))
        (SingleTop (true)))))
-    ((8 (() true false))
+    ((8 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd

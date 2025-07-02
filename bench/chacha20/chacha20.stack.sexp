@@ -1,7 +1,7 @@
 (((func_name CRYPTO_chacha_20)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -184) (SingleConst -120)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -120) (SingleConst -56)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -48) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
@@ -14,10 +14,10 @@
 ((func_name chacha_core)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
 ((func_name main)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))))

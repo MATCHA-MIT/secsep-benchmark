@@ -1,7 +1,7 @@
 (((func_name poly1305_update)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -184) (SingleConst -168)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -168) (SingleConst -160)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -160) (SingleConst -152)) (RangeConst ()) (SingleTop ()))
@@ -28,7 +28,7 @@
 ((func_name CRYPTO_poly1305_finish)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
@@ -38,7 +38,7 @@
 ((func_name main)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -552) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -40) (SingleConst -32)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))

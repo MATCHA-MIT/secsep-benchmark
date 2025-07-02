@@ -33,7 +33,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -43,7 +43,7 @@
             (SingleConst 32))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -98,7 +98,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -108,7 +108,7 @@
             (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -128,7 +128,7 @@
              (SingleConst 8)
              (SingleConst 5))))))
        (SingleTop (true)))))
-    ((2 (() true false))
+    ((2 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -183,7 +183,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -193,7 +193,7 @@
             (SingleConst 1))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -248,7 +248,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -258,7 +258,7 @@
             (SingleConst 32))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -278,7 +278,7 @@
              (SingleConst 1)
              (SingleConst 32))))))
        (SingleTop (true)))))
-    ((2 (() true false))
+    ((2 (Unified (() true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd

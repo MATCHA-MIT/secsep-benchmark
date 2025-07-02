@@ -1,7 +1,7 @@
 (((func_name fe_tobytes)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -120) (SingleConst -116)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -116) (SingleConst -112)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -112) (SingleConst -104)) (RangeConst ()) (SingleTop ()))
@@ -22,7 +22,7 @@
 ((func_name x25519_ge_frombytes_vartime)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -576) (SingleConst -568)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -568) (SingleConst -560)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -560) (SingleConst -552)) (RangeConst ()) (SingleTop ()))
@@ -70,14 +70,14 @@
 ((func_name fe_isnonzero)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -80) (SingleConst -40)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -40) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
 ((func_name x25519_ge_add)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -232) (SingleConst -224)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -224) (SingleConst -216)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -216) (SingleConst -208)) (RangeConst ()) (SingleTop ()))
@@ -95,7 +95,7 @@
 ((func_name x25519_ge_sub)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -232) (SingleConst -224)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -224) (SingleConst -216)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -216) (SingleConst -208)) (RangeConst ()) (SingleTop ()))
@@ -113,7 +113,7 @@
 ((func_name ge_madd)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -192) (SingleConst -184)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -184) (SingleConst -176)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -176) (SingleConst -168)) (RangeConst ()) (SingleTop ()))
@@ -130,7 +130,7 @@
 ((func_name ge_p2_dbl)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -344) (SingleConst -336)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -336) (SingleConst -328)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -328) (SingleConst -320)) (RangeConst ()) (SingleTop ()))
@@ -178,7 +178,7 @@
 ((func_name x25519_sc_reduce)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -152) (SingleConst -144)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -144) (SingleConst -136)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -136) (SingleConst -128)) (RangeConst ()) (SingleTop ()))
@@ -202,7 +202,7 @@
 ((func_name ED25519_verify)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -3096) (SingleConst -3056)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -3056) (SingleConst -3016)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -3016) (SingleConst -2976)) (RangeConst ()) (SingleTop ()))
@@ -249,7 +249,7 @@
 ((func_name fe_loose_invert)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -400) (SingleConst -392)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -392) (SingleConst -384)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -384) (SingleConst -376)) (RangeConst ()) (SingleTop ()))
@@ -288,7 +288,7 @@
 ((func_name sha512_block_data_order)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -368) (SingleConst -360)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -360) (SingleConst -352)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -352) (SingleConst -344)) (RangeConst ()) (SingleTop ()))
@@ -339,12 +339,12 @@
 ((func_name main)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
 ((func_name fe_mul_impl)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -368) (SingleConst -360)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -360) (SingleConst -352)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -352) (SingleConst -344)) (RangeConst ()) (SingleTop ()))

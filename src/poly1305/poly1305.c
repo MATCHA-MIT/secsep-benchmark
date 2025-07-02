@@ -64,10 +64,10 @@ poly1305_aligned_state(poly1305_state *state) {
  * @scale state->h2 : @valid(0, 1);
  * @scale state->h3 : @valid(0, 1);
  * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, 1);
- * @scale state->buf_used : @valid(0, 1);
+ * @scale state->buf : @valid(0, state->buf_used), @overlap(in);
+ * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 1);
- * @scale in : @size(len), @valid(0, len);
+ * @scale in : @size(len), @valid(0, len), @overlap(state->buf);
  * @scale len : @taint[0];
  */
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,

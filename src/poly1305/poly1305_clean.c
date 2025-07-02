@@ -122,10 +122,10 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
  * @scale state->h2 : @valid(0, 1);
  * @scale state->h3 : @valid(0, 1);
  * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used);
+ * @scale state->buf : @valid(0, state->buf_used), @overlap(in);
  * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 1);
- * @scale in : @size(len), @valid(0, len);
+ * @scale in : @size(len), @valid(0, len), @overlap(state->buf);
  * @scale len : @taint[0];
  */
 NOINLINE

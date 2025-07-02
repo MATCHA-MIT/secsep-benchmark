@@ -33,7 +33,25 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (
+       Separate (
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (() true true)
+         (((6 All)) true true)
+         (() true true)
+         (() true true))))
      ((((SingleConst 0)
         (SingleBExp SingleAdd
           (SingleConst 0)
@@ -302,7 +320,7 @@
            (SingleConst 56)
            (SingleBExp SingleMul
              (SingleConst 16)
-             (SingleConst 1))))))
+             (SingleVar   126))))))
        (SingleTop (true)))
       (((SingleConst 72)
         (SingleBExp SingleAdd
@@ -321,7 +339,7 @@
            (SingleBExp SingleMul
              (SingleConst 8)
              (SingleConst 1))))))
-       (SingleTop (true)))
+       ((SingleVar 126) (false)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
@@ -340,7 +358,7 @@
              (SingleConst 16)
              (SingleConst 1))))))
        (SingleTop (true)))))
-    ((6 (() true false))
+    ((6 (Unified (((7 (SlotSet (14)))) true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -395,7 +413,7 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (() true true))
+    ((7 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -415,7 +433,7 @@
              (SingleConst 1)
              (SingleConst 512))))))
        (SingleTop (true)))))
-    ((6 (() true true))
+    ((6 (Unified (() true true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd

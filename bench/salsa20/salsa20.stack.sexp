@@ -1,7 +1,7 @@
 (((func_name salsa20_words)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -144) (SingleConst -136)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -136) (SingleConst -128)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -124) (SingleConst -120)) (RangeConst ()) (SingleTop ()))
@@ -24,7 +24,7 @@
 ((func_name salsa20)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -248) (SingleConst -184)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -184) (SingleConst -120)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -120) (SingleConst -56)) (RangeConst ()) (SingleTop ()))
@@ -38,7 +38,7 @@
 ((func_name main)
 	(reg_type ())
 	(mem_type (
-		((4 (() true true)) 
+		((4 (Unified (() true true))) 
 			((((SingleConst -32) (SingleConst -24)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
