@@ -947,7 +947,7 @@
              (SingleConst 1))))
         (RangeConst ())
         (SingleTop (true)))))
-     ((6 (Unified (() true true)))
+     ((6 (Unified (() true false)))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd

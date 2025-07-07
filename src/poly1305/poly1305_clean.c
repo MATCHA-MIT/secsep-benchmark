@@ -190,7 +190,7 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 }
 
 /**
- * @scale key : @valid(0, 32);
+ * @scale key : @valid(0, 32), @const;
  */
 NOINLINE
 void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]) {
