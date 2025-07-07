@@ -61,7 +61,7 @@ poly1305_aligned_state(poly1305_state *state) {
  * @scale state->h2 : @valid(0, 1);
  * @scale state->h3 : @valid(0, 1);
  * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used);
+ * @scale state->buf : @valid(0, state->buf_used), @const;
  * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 1);
  */

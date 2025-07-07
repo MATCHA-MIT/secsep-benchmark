@@ -33,7 +33,25 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type ((
-    (7 (Unified (() true true)))
+    (7 (
+      Separate (
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true true)
+        (() true false)
+        (() true true)
+        (() true true))))
     ((((SingleConst 0)
        (SingleBExp SingleAdd
          (SingleConst 0)
