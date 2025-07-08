@@ -77,7 +77,7 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
  */
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
   int i;
-  uint8_t block[64];
+  uint8_t block[64] = {0};
   for (i = 0; i < mlen; i++) {
     if (i % 64 == 0)
       salsa20_block(block, key, nonce, i / 64);

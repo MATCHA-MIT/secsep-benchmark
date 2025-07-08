@@ -44,7 +44,7 @@ Symbols [
   Symbol {
     Name: salsa20 (123)
     Value: 0x350
-    Size: 283
+    Size: 299
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
@@ -52,7 +52,7 @@ Symbols [
   }
   Symbol {
     Name: main (46)
-    Value: 0x470
+    Value: 0x480
     Size: 78
     Binding: Global (0x1)
     Type: Function (0x2)
