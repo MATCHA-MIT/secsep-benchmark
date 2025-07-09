@@ -67,18 +67,18 @@
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
-             (SingleConst 1))))
+             (SingleConst 8)
+             (SingleConst 5))))
         (RangeConst ((
           (SingleBExp SingleAdd
             (SingleConst 0)
             (SingleBExp SingleMul
-              (SingleConst 40)
+              (SingleConst 8)
               (SingleConst 0)))
           (SingleBExp SingleAdd
             (SingleConst 0)
             (SingleBExp SingleMul
-              (SingleConst 40)
+              (SingleConst 8)
               (SingleConst 1))))))
         (SingleTop (true)))))))
    (stack_spill_info (
@@ -181,7 +181,12 @@
        (((SingleConst -16)  (SingleConst -8))   (RangeConst ()) (SingleTop ()))
        (((SingleConst -8)   (SingleConst 0))    (RangeConst ()) (SingleTop ()))
        (((SingleConst 0)    (SingleConst 8))    (RangeConst ()) (SingleTop ()))))
-     ((7 (Unified (() true true)))
+     ((7 (
+        Unified (
+          ((2 All)
+           (6 All))
+          true
+          true)))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -191,7 +196,7 @@
              (SingleConst 5))))
         (RangeConst ())
         (SingleTop (true)))))
-     ((6 (Unified (() true false)))
+     ((6 (Unified (((7 All)) true false)))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -211,7 +216,7 @@
               (SingleConst 8)
               (SingleConst 5))))))
         (SingleTop (true)))))
-     ((2 (Unified (() true false)))
+     ((2 (Unified (((7 All)) true false)))
       ((
         ((SingleConst 0)
          (SingleBExp SingleAdd
@@ -355,8 +360,8 @@
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
-             (SingleConst 1))))
+             (SingleConst 8)
+             (SingleConst 5))))
         (RangeConst ())
         (SingleTop (true)))))
      ((6 (Unified (() true false)))
@@ -365,18 +370,18 @@
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
-             (SingleConst 1))))
+             (SingleConst 8)
+             (SingleConst 5))))
         (RangeConst ((
           (SingleBExp SingleAdd
             (SingleConst 0)
             (SingleBExp SingleMul
-              (SingleConst 40)
+              (SingleConst 8)
               (SingleConst 0)))
           (SingleBExp SingleAdd
             (SingleConst 0)
             (SingleBExp SingleMul
-              (SingleConst 40)
+              (SingleConst 8)
               (SingleConst 1))))))
         (SingleTop (true)))))))
    (stack_spill_info (

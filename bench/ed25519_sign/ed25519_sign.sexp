@@ -49,18 +49,18 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name fe_mul_impl)
@@ -98,7 +98,12 @@
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
   (mem_type (
-    ((7 (Unified (() true true)))
+    ((7 (
+       Unified (
+         ((2 All)
+          (6 All))
+         true
+         true)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -108,7 +113,7 @@
             (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
-    ((6 (Unified (() true false)))
+    ((6 (Unified (((7 All)) true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -128,7 +133,7 @@
              (SingleConst 8)
              (SingleConst 5))))))
        (SingleTop (true)))))
-    ((2 (Unified (() true false)))
+    ((2 (Unified (((7 All)) true false)))
      ((
        ((SingleConst 0)
         (SingleBExp SingleAdd
@@ -189,8 +194,8 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (Unified (() true false)))
@@ -199,18 +204,18 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name ge_p2_dbl)
@@ -253,32 +258,32 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
           (SingleConst 40)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
           (SingleConst 120)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (Unified (() true false)))
@@ -286,54 +291,54 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
           (SingleConst 40)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 40)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 40)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name ge_madd)
@@ -376,32 +381,32 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
           (SingleConst 40)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
           (SingleConst 120)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (Unified (() true false)))
@@ -409,72 +414,72 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
           (SingleConst 40)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 40)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 40)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
           (SingleConst 120)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 120)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 120)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))))
     ((2 (Unified (() true false)))
@@ -482,54 +487,54 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 0)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
           (SingleConst 40)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 40)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 40)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 40)
+             (SingleConst 8)
              (SingleConst 1))))))
        (SingleTop (true))))))))
  ((func_name table_select)
@@ -572,24 +577,24 @@
        (SingleBExp SingleAdd
          (SingleConst 0)
          (SingleBExp SingleMul
-           (SingleConst 40)
-           (SingleConst 1))))
+           (SingleConst 8)
+           (SingleConst 5))))
       (RangeConst ())
       (SingleTop (true)))
      (((SingleConst 40)
        (SingleBExp SingleAdd
          (SingleConst 40)
          (SingleBExp SingleMul
-           (SingleConst 40)
-           (SingleConst 1))))
+           (SingleConst 8)
+           (SingleConst 5))))
       (RangeConst ())
       (SingleTop (true)))
      (((SingleConst 80)
        (SingleBExp SingleAdd
          (SingleConst 80)
          (SingleBExp SingleMul
-           (SingleConst 40)
-           (SingleConst 1))))
+           (SingleConst 8)
+           (SingleConst 5))))
       (RangeConst ())
       (SingleTop (true))))))))
  ((func_name x25519_ge_scalarmult_base)
@@ -632,32 +637,32 @@
         (SingleBExp SingleAdd
           (SingleConst 0)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
           (SingleConst 40)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
           (SingleConst 120)
           (SingleBExp SingleMul
-            (SingleConst 40)
-            (SingleConst 1))))
+            (SingleConst 8)
+            (SingleConst 5))))
        (RangeConst ())
        (SingleTop (true)))))
     ((6 (Unified (() true false)))

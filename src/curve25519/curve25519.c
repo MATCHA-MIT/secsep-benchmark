@@ -213,8 +213,9 @@ static void fe_carry(fe *h, const fe_loose *f) {
 }
 
 /**
- * @scale in1 : @valid(0, 5), @const;
- * @scale in2 : @valid(0, 5), @const;
+ * @scale out : @overlap(in1, in2);
+ * @scale in1 : @valid(0, 5), @const, @overlap(out);
+ * @scale in2 : @valid(0, 5), @const, @overlap(out);
  */
 static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
                         const fe_limb_t in1[FE_NUM_LIMBS],

@@ -308,18 +308,18 @@
         (SingleBExp SingleAdd
           (SingleConst 56)
           (SingleBExp SingleMul
-            (SingleConst 16)
-            (SingleConst 1))))
+            (SingleConst 1)
+            (SingleConst 16))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 56)
            (SingleBExp SingleMul
-             (SingleConst 16)
+             (SingleConst 1)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 56)
            (SingleBExp SingleMul
-             (SingleConst 16)
+             (SingleConst 1)
              (SingleVar   126))))))
        (SingleTop (true)))
       (((SingleConst 72)
@@ -344,18 +344,18 @@
         (SingleBExp SingleAdd
           (SingleConst 80)
           (SingleBExp SingleMul
-            (SingleConst 16)
-            (SingleConst 1))))
+            (SingleConst 1)
+            (SingleConst 16))))
        (RangeConst ((
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 16)
+             (SingleConst 1)
              (SingleConst 0)))
          (SingleBExp SingleAdd
            (SingleConst 80)
            (SingleBExp SingleMul
-             (SingleConst 16)
+             (SingleConst 1)
              (SingleConst 1))))))
        (SingleTop (true)))))
     ((6 (Unified (((7 (SlotSet (14)))) true false)))
