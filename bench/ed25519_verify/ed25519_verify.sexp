@@ -446,7 +446,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -464,7 +464,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -482,7 +482,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name ge_madd)
   (reg_type (
@@ -569,7 +569,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -587,7 +587,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -605,7 +605,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
@@ -623,7 +623,7 @@
            (SingleConst 120)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))))
     ((2 (Unified (() true false)))
      ((((SingleConst 0)
@@ -642,7 +642,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -660,7 +660,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -678,7 +678,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name x25519_ge_add)
   (reg_type (
@@ -765,7 +765,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -783,7 +783,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -801,7 +801,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
@@ -819,7 +819,7 @@
            (SingleConst 120)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))))
     ((2 (Unified (() true false)))
      ((((SingleConst 0)
@@ -838,7 +838,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -856,7 +856,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -874,7 +874,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
@@ -892,7 +892,7 @@
            (SingleConst 120)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name x25519_ge_sub)
   (reg_type (
@@ -979,7 +979,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -997,7 +997,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -1015,7 +1015,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
@@ -1033,7 +1033,7 @@
            (SingleConst 120)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))))
     ((2 (Unified (() true false)))
      ((((SingleConst 0)
@@ -1052,7 +1052,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 40)
         (SingleBExp SingleAdd
@@ -1070,7 +1070,7 @@
            (SingleConst 40)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
@@ -1088,7 +1088,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true)))
       (((SingleConst 120)
         (SingleBExp SingleAdd
@@ -1106,7 +1106,7 @@
            (SingleConst 120)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name x25519_sc_reduce)
   (reg_type (

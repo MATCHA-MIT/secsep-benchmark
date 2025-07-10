@@ -614,9 +614,9 @@ static void ge_p1p1_to_cached(ge_cached *r, const ge_p1p1 *p) {
 
 // r = 2 * p
 /**
- *  @scale  p->X.v : @valid(0, 1);
- *  @scale  p->Y.v : @valid(0, 1);
- *  @scale  p->Z.v : @valid(0, 1);
+ *  @scale  p->X.v : @valid(0, 5);
+ *  @scale  p->Y.v : @valid(0, 5);
+ *  @scale  p->Z.v : @valid(0, 5);
  */
 static void ge_p2_dbl(ge_p1p1 *r, const ge_p2 *p) {
   fe trX, trZ, trT;
@@ -645,13 +645,13 @@ static void ge_p3_dbl(ge_p1p1 *r, const ge_p3 *p) {
 
 // r = p + q
 /**
- *  @scale  p->X.v : @valid(0, 1);
- *  @scale  p->Y.v : @valid(0, 1);
- *  @scale  p->Z.v : @valid(0, 1);
- *  @scale  p->T.v : @valid(0, 1);
- *  @scale  q->yplusx.v : @valid(0, 1);
- *  @scale  q->yminusx.v : @valid(0, 1);
- *  @scale  q->xy2d.v : @valid(0, 1);
+ *  @scale  p->X.v : @valid(0, 5);
+ *  @scale  p->Y.v : @valid(0, 5);
+ *  @scale  p->Z.v : @valid(0, 5);
+ *  @scale  p->T.v : @valid(0, 5);
+ *  @scale  q->yplusx.v : @valid(0, 5);
+ *  @scale  q->yminusx.v : @valid(0, 5);
+ *  @scale  q->xy2d.v : @valid(0, 5);
  */
 static void ge_madd(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
   fe trY, trZ, trT;
@@ -671,13 +671,13 @@ static void ge_madd(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
 
 // r = p - q
 /**
- *  @scale  p->X.v : @valid(0, 1);
- *  @scale  p->Y.v : @valid(0, 1);
- *  @scale  p->Z.v : @valid(0, 1);
- *  @scale  p->T.v : @valid(0, 1);
- *  @scale  q->yplusx.v : @valid(0, 1);
- *  @scale  q->yminusx.v : @valid(0, 1);
- *  @scale  q->xy2d.v : @valid(0, 1);
+ *  @scale  p->X.v : @valid(0, 5);
+ *  @scale  p->Y.v : @valid(0, 5);
+ *  @scale  p->Z.v : @valid(0, 5);
+ *  @scale  p->T.v : @valid(0, 5);
+ *  @scale  q->yplusx.v : @valid(0, 5);
+ *  @scale  q->yminusx.v : @valid(0, 5);
+ *  @scale  q->xy2d.v : @valid(0, 5);
  */
 static void ge_msub(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
   fe trY, trZ, trT;
@@ -697,14 +697,14 @@ static void ge_msub(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
 
 // r = p + q
 /**
- *  @scale  p->X.v : @valid(0, 1);
- *  @scale  p->Y.v : @valid(0, 1);
- *  @scale  p->Z.v : @valid(0, 1);
- *  @scale  p->T.v : @valid(0, 1);
- *  @scale  q->YplusX.v : @valid(0, 1);
- *  @scale  q->YminusX.v : @valid(0, 1);
- *  @scale  q->Z.v : @valid(0, 1);
- *  @scale  q->T2d.v : @valid(0, 1);
+ *  @scale  p->X.v : @valid(0, 5);
+ *  @scale  p->Y.v : @valid(0, 5);
+ *  @scale  p->Z.v : @valid(0, 5);
+ *  @scale  p->T.v : @valid(0, 5);
+ *  @scale  q->YplusX.v : @valid(0, 5);
+ *  @scale  q->YminusX.v : @valid(0, 5);
+ *  @scale  q->Z.v : @valid(0, 5);
+ *  @scale  q->T2d.v : @valid(0, 5);
  */
 void x25519_ge_add(ge_p1p1 *r, const ge_p3 *p, const ge_cached *q) {
   fe trX, trY, trZ, trT;
@@ -725,14 +725,14 @@ void x25519_ge_add(ge_p1p1 *r, const ge_p3 *p, const ge_cached *q) {
 
 // r = p - q
 /**
- *  @scale  p->X.v : @valid(0, 1);
- *  @scale  p->Y.v : @valid(0, 1);
- *  @scale  p->Z.v : @valid(0, 1);
- *  @scale  p->T.v : @valid(0, 1);
- *  @scale  q->YplusX.v : @valid(0, 1);
- *  @scale  q->YminusX.v : @valid(0, 1);
- *  @scale  q->Z.v : @valid(0, 1);
- *  @scale  q->T2d.v : @valid(0, 1);
+ *  @scale  p->X.v : @valid(0, 5);
+ *  @scale  p->Y.v : @valid(0, 5);
+ *  @scale  p->Z.v : @valid(0, 5);
+ *  @scale  p->T.v : @valid(0, 5);
+ *  @scale  q->YplusX.v : @valid(0, 5);
+ *  @scale  q->YminusX.v : @valid(0, 5);
+ *  @scale  q->Z.v : @valid(0, 5);
+ *  @scale  q->T2d.v : @valid(0, 5);
  */
 void x25519_ge_sub(ge_p1p1 *r, const ge_p3 *p, const ge_cached *q) {
   fe trX, trY, trZ, trT;
