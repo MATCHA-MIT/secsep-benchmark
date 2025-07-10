@@ -157,7 +157,7 @@ static void fe_frombytes(fe *h, const uint8_t s[32]) {
 }
 
 /**
- * @scale f->v : @valid(0, 1);
+ * @scale f->v : @valid(0, 5);
  */
 static void fe_tobytes(uint8_t s[32], const fe *f) {
   assert_fe(f->v);
@@ -183,8 +183,8 @@ static void fe_loose_1(fe_loose *h) {
 // h = f + g
 // Can overlap h with f or g.
 /**
- * @scale f->v : @valid(0, 1);
- * @scale g->v : @valid(0, 1);
+ * @scale f->v : @valid(0, 5);
+ * @scale g->v : @valid(0, 5);
  */
 static void fe_add(fe_loose *h, const fe *f, const fe *g) {
   assert_fe(f->v);
@@ -196,8 +196,8 @@ static void fe_add(fe_loose *h, const fe *f, const fe *g) {
 // h = f - g
 // Can overlap h with f or g.
 /**
- * @scale f->v : @valid(0, 1);
- * @scale g->v : @valid(0, 1);
+ * @scale f->v : @valid(0, 5);
+ * @scale g->v : @valid(0, 5);
  */
 static void fe_sub(fe_loose *h, const fe *f, const fe *g) {
   assert_fe(f->v);
@@ -251,7 +251,7 @@ static void fe_mul_tll(fe *h, const fe_loose *f, const fe_loose *g) {
 }
 
 /**
- * @scale f->v : @valid(0, 1);
+ * @scale f->v : @valid(0, 5);
  */
 static void fe_sq_tl(fe *h, const fe_loose *f) {
   assert_fe_loose(f->v);
@@ -260,7 +260,7 @@ static void fe_sq_tl(fe *h, const fe_loose *f) {
 }
 
 /**
- * @scale f->v : @valid(0, 1);
+ * @scale f->v : @valid(0, 5);
  */
 static void fe_sq_tt(fe *h, const fe *f) {
   assert_fe_loose(f->v);
@@ -324,7 +324,7 @@ static void fe_copy_lt(fe_loose *h, const fe *f) {
 }
 
 /**
- * @scale z->v : @valid(0, 1);
+ * @scale z->v : @valid(0, 5);
  */
 static void fe_loose_invert(fe *out, const fe_loose *z) {
   fe t0;
@@ -393,7 +393,7 @@ static void fe_invert(fe *out, const fe *z) {
 // return 0 if f == 0
 // return 1 if f != 0
 /**
- *  @scale f->v : @valid(0, 1);
+ *  @scale f->v : @valid(0, 5);
  */
 static int fe_isnonzero(const fe_loose *f) {
   fe tight;

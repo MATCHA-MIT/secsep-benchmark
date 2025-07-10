@@ -79,7 +79,7 @@
             (SingleConst 0)
             (SingleBExp SingleMul
               (SingleConst 8)
-              (SingleConst 1))))))
+              (SingleConst 5))))))
         (SingleTop (true)))))))
    (stack_spill_info (
      (-120 -116)
@@ -382,7 +382,7 @@
             (SingleConst 0)
             (SingleBExp SingleMul
               (SingleConst 8)
-              (SingleConst 1))))))
+              (SingleConst 5))))))
         (SingleTop (true)))))))
    (stack_spill_info (
      (-400 -392)

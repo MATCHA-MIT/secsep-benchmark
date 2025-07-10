@@ -61,7 +61,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name fe_mul_impl)
   (reg_type (
@@ -216,7 +216,7 @@
            (SingleConst 0)
            (SingleBExp SingleMul
              (SingleConst 8)
-             (SingleConst 1))))))
+             (SingleConst 5))))))
        (SingleTop (true))))))))
  ((func_name ge_p2_dbl)
   (reg_type (
