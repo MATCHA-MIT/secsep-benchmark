@@ -63,7 +63,7 @@ poly1305_aligned_state(poly1305_state *state) {
  * @scale state->h4 : @valid(0, 1);
  * @scale state->buf : @valid(0, state->buf_used), @const;
  * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 1);
+ * @scale state->key : @valid(0, 16);
  */
 NOINLINE
 static void poly1305_donna_mul(struct poly1305_state_st *state) {
@@ -124,7 +124,7 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
  * @scale state->h4 : @valid(0, 1);
  * @scale state->buf : @valid(0, state->buf_used), @overlap(in);
  * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 1);
+ * @scale state->key : @valid(0, 16);
  * @scale in : @size(len), @valid(0, len), @overlap(state->buf);
  * @scale len : @taint[0];
  */
@@ -258,8 +258,8 @@ void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]
  * @scale state->h4 : @valid(0, 1);
  * @scale state->buf : @valid(0, state->buf_used);
  * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 1);
- * @scale in : @size(in_len);
+ * @scale state->key : @valid(0, 16);
+ * @scale in : @size(in_len), @valid(0, in_len);
  */
 NOINLINE
 void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
@@ -328,7 +328,7 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
  * @scale state->h4 : @valid(0, 1);
  * @scale state->buf : @valid(0, state->buf_used);
  * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 1);
+ * @scale state->key : @valid(0, 16);
  * @scale mac : @valid(0, 16), @taint[0];
  */
 NOINLINE

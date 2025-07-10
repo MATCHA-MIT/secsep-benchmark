@@ -43,7 +43,7 @@ Symbols [
   }
   Symbol {
     Name: poly1305_donna_mul (65)
-    Value: 0x750
+    Value: 0x820
     Size: 494
     Binding: Local (0x0)
     Type: Function (0x2)
@@ -89,7 +89,7 @@ Symbols [
   Symbol {
     Name: main (60)
     Value: 0x5E0
-    Size: 366
+    Size: 575
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0

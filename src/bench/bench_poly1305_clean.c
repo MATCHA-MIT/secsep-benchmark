@@ -191,12 +191,33 @@ int main() {
   struct poly1305_state_st state;
   uint8_t out[16];
 
+  // Test single-shot operation.
+  CRYPTO_poly1305_init(&state, key);
+  CRYPTO_poly1305_update(&state, message, 13);
+  CRYPTO_poly1305_finish(&state, out);
+
+  CRYPTO_poly1305_init(&state, key);
+  CRYPTO_poly1305_update(&state, message, 17);
+  CRYPTO_poly1305_finish(&state, out);
+
+  CRYPTO_poly1305_init(&state, key);
+  CRYPTO_poly1305_update(&state, message, 16);
+  CRYPTO_poly1305_finish(&state, out);
+
+  CRYPTO_poly1305_init(&state, key);
+  CRYPTO_poly1305_update(&state, message, 32);
+  CRYPTO_poly1305_finish(&state, out);
+
+  CRYPTO_poly1305_init(&state, key);
+  CRYPTO_poly1305_update(&state, message, 2048);
+  CRYPTO_poly1305_finish(&state, out);
+
   // Test streaming byte-by-byte.
   CRYPTO_poly1305_init(&state, key);
   for (int i = 0; i < 16; i++) {
     CRYPTO_poly1305_update(&state, &message[i], 1);
   }
-  CRYPTO_poly1305_finish(&state, mac);
+  CRYPTO_poly1305_finish(&state, out);
 
   return 0;
 }

@@ -356,7 +356,7 @@
           (SingleConst 80)
           (SingleBExp SingleMul
             (SingleConst 1)
-            (SingleConst 1))))))
+            (SingleConst 16))))))
       (SingleTop (true))))))))
  ((func_name poly1305_update)
   (reg_type (
@@ -716,7 +716,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 1)
-             (SingleConst 1))))))
+             (SingleConst 16))))))
        (SingleTop (true)))))
     ((6 (Unified (((7 (SlotSet (14)))) true false)))
      ((
@@ -1270,7 +1270,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 1)
-             (SingleConst 1))))))
+             (SingleConst 16))))))
        (SingleTop (true)))))
     ((6 (Unified (() true false)))
      ((
@@ -1280,7 +1280,17 @@
           (SingleBExp SingleMul
             (SingleConst 1)
             (SingleVar   2))))
-       (RangeConst ())
+       (RangeConst ((
+         (SingleBExp SingleAdd
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleConst 0)))
+         (SingleBExp SingleAdd
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleVar   2))))))
        (SingleTop (true))))))))
  ((func_name CRYPTO_poly1305_finish)
   (reg_type (
@@ -1622,7 +1632,7 @@
            (SingleConst 80)
            (SingleBExp SingleMul
              (SingleConst 1)
-             (SingleConst 1))))))
+             (SingleConst 16))))))
        (SingleTop (true)))))
     ((6 (Unified (() true true)))
      ((

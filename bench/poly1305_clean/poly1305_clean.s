@@ -492,15 +492,71 @@ CRYPTO_poly1305_finish:                 # @CRYPTO_poly1305_finish
 	.type	main,@function
 main:                                   # @main
 # %bb.0:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r12
 	pushq	%rbx
-	subq	$96, %rsp
-	leaq	key(%rip), %rsi
-	movq	%rsp, %rbx
+	subq	$120, %rsp
+	leaq	key(%rip), %r12
+	leaq	24(%rsp), %rbx
 	movq	%rbx, %rdi
+	movq	%r12, %rsi
 	callq	CRYPTO_poly1305_init
-	leaq	message(%rip), %rsi
+	leaq	message(%rip), %r15
+	movl	$13, %edx
+	movq	%rbx, %rdi
+	movq	%r15, %rsi
+	callq	CRYPTO_poly1305_update
+	movq	%rsp, %r14
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	CRYPTO_poly1305_finish
+	movq	%rbx, %rdi
+	movq	%r12, %rsi
+	callq	CRYPTO_poly1305_init
+	movl	$17, %edx
+	movq	%rbx, %rdi
+	movq	%r15, %rsi
+	callq	CRYPTO_poly1305_update
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	CRYPTO_poly1305_finish
+	movq	%rbx, %rdi
+	movq	%r12, %rsi
+	callq	CRYPTO_poly1305_init
+	movl	$16, %edx
+	movq	%rbx, %rdi
+	movq	%r15, %rsi
+	callq	CRYPTO_poly1305_update
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	CRYPTO_poly1305_finish
+	movq	%rbx, %rdi
+	movq	%r12, %rsi
+	callq	CRYPTO_poly1305_init
+	movl	$32, %edx
+	movq	%rbx, %rdi
+	movq	%r15, %rsi
+	callq	CRYPTO_poly1305_update
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	CRYPTO_poly1305_finish
+	movq	%rbx, %rdi
+	movq	%r12, %rsi
+	callq	CRYPTO_poly1305_init
+	movl	$2048, %edx                     # imm = 0x800
+	movq	%rbx, %rdi
+	movq	%r15, %rsi
+	callq	CRYPTO_poly1305_update
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	CRYPTO_poly1305_finish
+	movq	%rbx, %rdi
+	movq	%r12, %rsi
+	callq	CRYPTO_poly1305_init
 	movl	$1, %edx
 	movq	%rbx, %rdi
+	movq	%r15, %rsi
 	callq	CRYPTO_poly1305_update
 	leaq	message+1(%rip), %rsi
 	movl	$1, %edx
@@ -562,12 +618,15 @@ main:                                   # @main
 	movl	$1, %edx
 	movq	%rbx, %rdi
 	callq	CRYPTO_poly1305_update
-	leaq	mac(%rip), %rsi
 	movq	%rbx, %rdi
+	movq	%r14, %rsi
 	callq	CRYPTO_poly1305_finish
 	xorl	%eax, %eax
-	addq	$96, %rsp
+	addq	$120, %rsp
 	popq	%rbx
+	popq	%r12
+	popq	%r14
+	popq	%r15
 	retq
 .Lfunc_end4:
 	.size	main, .Lfunc_end4-main
