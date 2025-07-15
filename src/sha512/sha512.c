@@ -186,6 +186,18 @@ void SHA512_Transform(SHA512_CTX *c, const uint8_t block[SHA512_CBLOCK]) {
   sha512_block_data_order(c->h, block, 1);
 }
 
+/**
+ * @scale c->h      : @valid(0, 8);
+ * @scale c->Nl     : @valid(0, 1), @taint[0];
+ * @scale c->Nh     : @valid(0, 1), @taint[0];
+ * @scale c->p      : @valid(0, 128);
+ * @scale c->num    : @valid(0, 1), @taint[0], @sym;
+ * @scale c->md_len : @valid(0, 1), @taint[0], @sym;
+ * @scale in_data   : @unit(1), @size(len), @valid(0, len);
+ * @scale len       : @taint[0];
+ */
+// __attribute__((noinline))
+
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
   uint64_t l;
   uint8_t *p = c->p;
