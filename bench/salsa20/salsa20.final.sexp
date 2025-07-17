@@ -101,7 +101,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name salsa20)
    (reg_type (
      ((SingleVar 0) ())
@@ -194,7 +197,10 @@
      (-32 -24)
      (-24 -16)
      (-16 -8)
-     (-8  0))))
+     (-8  0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name main)
    (reg_type (
      ((SingleVar 0) ())
@@ -240,7 +246,10 @@
      (-32 -24)
      (-24 -16)
      (-16 -8)
-     (-8  0)))))
+     (-8  0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ())))))
  ((key ((
     ((SingleConst 0)
      (SingleConst 32))

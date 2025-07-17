@@ -62,7 +62,10 @@
            (SingleBExp SingleMul
              (SingleConst 8)
              (SingleConst 5))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name fe_mul_impl)
   (reg_type (
     ((SingleVar 0) ())
@@ -152,7 +155,10 @@
            (SingleBExp SingleMul
              (SingleConst 8)
              (SingleConst 5))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name fe_loose_invert)
   (reg_type (
     ((SingleVar 0) ())
@@ -217,7 +223,10 @@
            (SingleBExp SingleMul
              (SingleConst 8)
              (SingleConst 5))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name X25519)
   (reg_type (
     ((SingleVar 0) ())
@@ -302,7 +311,10 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 32))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name main)
   (reg_type (
     ((SingleVar 0) ())
@@ -337,4 +349,7 @@
     ((SingleVar 29) ())
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
-  (mem_type ())))
+  (mem_type ())
+  (constr_info (
+    (constr_in  ())
+    (constr_out ())))))

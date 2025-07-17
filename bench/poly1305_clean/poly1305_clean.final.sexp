@@ -396,7 +396,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name poly1305_update)
    (reg_type (
      ((SingleVar 0) ())
@@ -786,7 +789,10 @@
    (stack_spill_info (
      (-24 -16)
      (-16 -8)
-     (-8  0))))
+     (-8  0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name CRYPTO_poly1305_init)
    (reg_type (
      ((SingleVar 0) ())
@@ -985,7 +991,10 @@
               (SingleConst 1)
               (SingleConst 32))))))
         (SingleTop (true)))))))
-   (stack_spill_info ()))
+   (stack_spill_info ())
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name CRYPTO_poly1305_update)
    (reg_type (
      ((SingleVar 0) ())
@@ -1358,7 +1367,10 @@
      (-32 -24)
      (-24 -16)
      (-16 -8)
-     (-8  0))))
+     (-8  0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name CRYPTO_poly1305_finish)
    (reg_type (
      ((SingleVar 0) ())
@@ -1733,7 +1745,10 @@
      (-32 -24)
      (-24 -16)
      (-16 -8)
-     (-8  0))))
+     (-8  0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name main)
    (reg_type (
      ((SingleVar 0) ())
@@ -1797,7 +1812,10 @@
      (-32 -24)
      (-24 -16)
      (-16 -8)
-     (-8  0)))))
+     (-8  0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ())))))
  ((.LCPI2_0 ((
     ((SingleConst 0)
      (SingleConst 16))

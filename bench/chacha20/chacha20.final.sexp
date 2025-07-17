@@ -69,7 +69,10 @@
               (SingleConst 4)
               (SingleConst 16))))))
         (SingleTop (true)))))))
-   (stack_spill_info ()))
+   (stack_spill_info ())
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name CRYPTO_chacha_20)
    (reg_type (
      ((SingleVar 0) ())
@@ -191,7 +194,16 @@
      (-32 -24)
      (-24 -16)
      (-16 -8)
-     (-8  0))))
+     (-8  0)))
+   (constr_info (
+     (constr_in ((
+       Cond (
+         Le
+         (SingleBExp SingleSub
+           (SingleVar 7)
+           (SingleVar 6))
+         (SingleConst 32)))))
+     (constr_out ()))))
   ((func_name main)
    (reg_type (
      ((SingleVar 0) ())
@@ -233,7 +245,10 @@
         (SingleConst 8))
        (RangeConst ())
        (SingleTop  ()))))))
-   (stack_spill_info ())))
+   (stack_spill_info ())
+   (constr_info (
+     (constr_in  ())
+     (constr_out ())))))
  ((.LCPI1_0 ((
     ((SingleConst 0)
      (SingleConst 16))

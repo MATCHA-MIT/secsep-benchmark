@@ -97,7 +97,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name fe_mul_impl)
    (reg_type (
      ((SingleVar 0) ())
@@ -282,7 +285,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name fe_loose_invert)
    (reg_type (
      ((SingleVar 0) ())
@@ -414,7 +420,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name fe_isnonzero)
    (reg_type (
      ((SingleVar 0) ())
@@ -474,7 +483,10 @@
               (SingleConst 8)
               (SingleConst 5))))))
         (SingleTop (true)))))))
-   (stack_spill_info ()))
+   (stack_spill_info ())
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name x25519_ge_frombytes_vartime)
    (reg_type (
      ((SingleVar 0) ())
@@ -644,7 +656,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name ge_p2_dbl)
    (reg_type (
      ((SingleVar 0) ())
@@ -856,7 +871,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name ge_madd)
    (reg_type (
      ((SingleVar 0) ())
@@ -1076,7 +1094,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name x25519_ge_add)
    (reg_type (
      ((SingleVar 0) ())
@@ -1315,7 +1336,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name x25519_ge_sub)
    (reg_type (
      ((SingleVar 0) ())
@@ -1554,7 +1578,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name x25519_sc_reduce)
    (reg_type (
      ((SingleVar 0) ())
@@ -1650,7 +1677,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name ED25519_verify)
    (reg_type (
      ((SingleVar 0) ())
@@ -1889,7 +1919,10 @@
      (-32   -24)
      (-24   -16)
      (-16   -8)
-     (-8    0))))
+     (-8    0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name sha512_block_data_order)
    (reg_type (
      ((SingleVar 0) ())
@@ -2063,7 +2096,10 @@
      (-32  -24)
      (-24  -16)
      (-16  -8)
-     (-8   0))))
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
   ((func_name main)
    (reg_type (
      ((SingleVar 0) ())
@@ -2105,7 +2141,10 @@
         (SingleConst 8))
        (RangeConst ())
        (SingleTop  ()))))))
-   (stack_spill_info ())))
+   (stack_spill_info ())
+   (constr_info (
+     (constr_in  ())
+     (constr_out ())))))
  ((.LCPI84_0 ((
     ((SingleConst 0)
      (SingleConst 16))

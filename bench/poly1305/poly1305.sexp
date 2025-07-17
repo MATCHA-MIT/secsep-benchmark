@@ -377,7 +377,10 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleVar   2))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name CRYPTO_poly1305_finish)
   (reg_type (
     ((SingleVar 0) ())
@@ -452,7 +455,10 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 16))))))
-       (SingleTop (false))))))))
+       (SingleTop (false)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name main)
   (reg_type (
     ((SingleVar 0) ())
@@ -487,4 +493,7 @@
     ((SingleVar 29) ())
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
-  (mem_type ())))
+  (mem_type ())
+  (constr_info (
+    (constr_in  ())
+    (constr_out ())))))

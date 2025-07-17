@@ -18,7 +18,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name ge_madd)
 	(reg_type ())
 	(mem_type (
@@ -35,7 +36,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name x25519_ge_scalarmult_base)
 	(reg_type ())
 	(mem_type (
@@ -61,7 +63,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name table_select)
 	(reg_type ())
 	(mem_type (
@@ -82,7 +85,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name ge_p2_dbl)
 	(reg_type ())
 	(mem_type (
@@ -130,7 +134,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name x25519_sc_reduce)
 	(reg_type ())
 	(mem_type (
@@ -154,7 +159,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name ED25519_sign)
 	(reg_type ())
 	(mem_type (
@@ -227,7 +233,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name fe_loose_invert)
 	(reg_type ())
 	(mem_type (
@@ -266,7 +273,8 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name sha512_block_data_order)
 	(reg_type ())
 	(mem_type (
@@ -317,12 +325,14 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name main)
 	(reg_type ())
 	(mem_type (
 		((4 (Unified (() true true))) 
-			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ())))))))
+			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ()))))
 ((func_name fe_mul_impl)
 	(reg_type ())
 	(mem_type (
@@ -373,4 +383,5 @@
 			(((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
 			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
-			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+	(constr_info ((constr_in ()) (constr_out ())))))

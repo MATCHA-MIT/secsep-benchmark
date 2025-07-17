@@ -52,7 +52,10 @@
           (SingleBExp SingleMul
             (SingleConst 4)
             (SingleVar   6))))))
-      (SingleTop (true))))))))
+      (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name main)
   (reg_type (
     ((SingleVar 0) ())
@@ -87,4 +90,7 @@
     ((SingleVar 29) ())
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
-  (mem_type ())))
+  (mem_type ())
+  (constr_info (
+    (constr_in  ())
+    (constr_out ())))))

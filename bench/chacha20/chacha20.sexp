@@ -62,7 +62,10 @@
            (SingleBExp SingleMul
              (SingleConst 4)
              (SingleConst 16))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in  ())
+    (constr_out ()))))
  ((func_name CRYPTO_chacha_20)
   (reg_type (
     ((SingleVar 0) ())
@@ -167,7 +170,16 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 12))))))
-       (SingleTop (true))))))))
+       (SingleTop (true)))))))
+  (constr_info (
+    (constr_in ((
+      Cond (
+        Le
+        (SingleBExp SingleSub
+          (SingleVar 7)
+          (SingleVar 6))
+        (SingleConst 32)))))
+    (constr_out ()))))
  ((func_name main)
   (reg_type (
     ((SingleVar 0) ())
@@ -202,4 +214,7 @@
     ((SingleVar 29) ())
     ((SingleVar 30) ())
     ((SingleVar 31) ())))
-  (mem_type ())))
+  (mem_type ())
+  (constr_info (
+    (constr_in  ())
+    (constr_out ())))))
