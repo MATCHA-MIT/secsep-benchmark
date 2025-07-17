@@ -143,7 +143,7 @@ static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
 }
 
 /**
- * @scale out   : @size(in_len);
+ * @scale out   : @size(in_len), @valid(0, in_len);
  * @scale in    : @size(in_len), @valid(0, in_len);
  * @scale in_len : @taint[0];
  * @scale key   : @valid(0, 32), @const;

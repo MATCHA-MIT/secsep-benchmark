@@ -126,7 +126,17 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleVar   2))))
-        (RangeConst ())
+        (RangeConst ((
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 1)
+              (SingleConst 0)))
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 1)
+              (SingleVar   2))))))
         (SingleTop (true)))))
      ((6 (Unified (() true false)))
       ((
