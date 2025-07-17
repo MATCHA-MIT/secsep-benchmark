@@ -199,10 +199,10 @@
      (constr_in ((
        Cond (
          Le
+         (SingleConst 32)
          (SingleBExp SingleSub
            (SingleVar 7)
-           (SingleVar 6))
-         (SingleConst 32)))))
+           (SingleVar 6))))))
      (constr_out ()))))
   ((func_name main)
    (reg_type (
