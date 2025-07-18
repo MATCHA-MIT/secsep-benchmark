@@ -943,7 +943,7 @@
   (reg_type (
     ((SingleVar 0) ())
     ((SingleVar 1) ())
-    ((SingleVar 2) (true))
+    ((SingleVar 2) (false))
     ((SingleVar 3) ())
     ((SingleVar 4) (false))
     ((SingleVar 5) ())

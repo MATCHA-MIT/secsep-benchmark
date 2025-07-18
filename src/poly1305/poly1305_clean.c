@@ -260,6 +260,7 @@ void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]
  * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 16);
  * @scale in : @size(in_len), @valid(0, in_len);
+ * @scale in_len : @taint[0];
  */
 NOINLINE
 void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
