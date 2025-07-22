@@ -25413,6 +25413,7 @@ peer_public_value:
 	.size	peer_public_value, 32
 
 	.type	out_shared_key,@object          # @out_shared_key
+	.section	secret,"aw",@progbits
 	.globl	out_shared_key
 	.p2align	4, 0x90
 out_shared_key:

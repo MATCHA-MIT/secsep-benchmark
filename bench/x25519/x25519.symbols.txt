@@ -1713,7 +1713,7 @@ Symbols [
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: public (0xA)
+    Section: secret (0x9)
   }
   Symbol {
     Name: kOpenSSLReasonValuesLen (1014)

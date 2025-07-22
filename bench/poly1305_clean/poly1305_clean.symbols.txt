@@ -15,7 +15,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: bench_poly1305_clean.c (165)
+    Name: bench_poly1305_clean.c (154)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -33,7 +33,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: .LCPI2_0 (218)
+    Name: .LCPI2_0 (207)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -106,20 +106,11 @@ Symbols [
   }
   Symbol {
     Name: message (146)
-    Value: 0x0
+    Value: 0x20
     Size: 2048
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: public (0x6)
-  }
-  Symbol {
-    Name: mac (161)
-    Value: 0x800
-    Size: 16
-    Binding: Global (0x1)
-    Type: Object (0x1)
-    Other: 0
-    Section: public (0x6)
+    Section: secret (0x5)
   }
 ]

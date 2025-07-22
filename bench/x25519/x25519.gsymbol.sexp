@@ -163,11 +163,11 @@
     ((((SingleConst 0) (SingleConst 32))
       (RangeConst (((SingleConst 0) (SingleConst 32))))
       (SingleTop (true)))))
-  (peer_public_value
+  (out_shared_key
     ((((SingleConst 0) (SingleConst 32))
       (RangeConst (((SingleConst 0) (SingleConst 32))))
-      (SingleTop (false)))))
-  (out_shared_key
+      (SingleTop (true)))))
+  (peer_public_value
     ((((SingleConst 0) (SingleConst 32))
       (RangeConst (((SingleConst 0) (SingleConst 32))))
       (SingleTop (false)))))

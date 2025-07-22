@@ -2200,7 +2200,7 @@ static void x25519_scalar_mult(uint8_t out[32], const uint8_t scalar[32],
 
 /**
  * @scale private_key       : @valid(0, 32), @const;
- * @scale peer_public_value : @valid(0, 32), @const;
+ * @scale peer_public_value : @valid(0, 32), @const, @taint[0];
  */
 int X25519(uint8_t out_shared_key[32], const uint8_t private_key[32],
            const uint8_t peer_public_value[32]) {

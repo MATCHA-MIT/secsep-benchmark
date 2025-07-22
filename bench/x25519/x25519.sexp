@@ -311,7 +311,7 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 32))))))
-       (SingleTop (true)))))))
+       (SingleTop (false)))))))
   (constr_info (
     (constr_in  ())
     (constr_out ()))))

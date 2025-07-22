@@ -907,7 +907,7 @@
             (SingleConst 8)
             (SingleConst 1))))
        (RangeConst ())
-       (SingleTop (true)))
+       (SingleTop (false)))
       (((SingleConst 80)
         (SingleBExp SingleAdd
           (SingleConst 80)
@@ -1665,7 +1665,7 @@
            (SingleBExp SingleMul
              (SingleConst 1)
              (SingleConst 16))))))
-       (SingleTop (false)))))))
+       (SingleTop (true)))))))
   (constr_info (
     (constr_in  ())
     (constr_out ()))))

@@ -21,13 +21,13 @@ Sections [
   }
   Section {
     Index: 1
-    Name: .strtab (188)
+    Name: .strtab (177)
     Type: SHT_STRTAB (0x3)
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x18F0
-    Size: 227
+    Offset: 0x18C8
+    Size: 216
     Link: 0
     Info: 0
     AddressAlignment: 1
@@ -57,16 +57,16 @@ Sections [
       SHF_INFO_LINK (0x40)
     ]
     Address: 0x0
-    Offset: 0x13F8
+    Offset: 0x13D0
     Size: 1272
-    Link: 9
+    Link: 8
     Info: 2
     AddressAlignment: 8
     EntrySize: 24
   }
   Section {
     Index: 4
-    Name: .rodata.cst16 (204)
+    Name: .rodata.cst16 (193)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x12)
       SHF_ALLOC (0x2)
@@ -90,7 +90,7 @@ Sections [
     ]
     Address: 0x0
     Offset: 0xA60
-    Size: 32
+    Size: 2080
     Link: 0
     Info: 0
     AddressAlignment: 16
@@ -98,22 +98,6 @@ Sections [
   }
   Section {
     Index: 6
-    Name: public (154)
-    Type: SHT_PROGBITS (0x1)
-    Flags [ (0x3)
-      SHF_ALLOC (0x2)
-      SHF_WRITE (0x1)
-    ]
-    Address: 0x0
-    Offset: 0xA80
-    Size: 2064
-    Link: 0
-    Info: 0
-    AddressAlignment: 16
-    EntrySize: 0
-  }
-  Section {
-    Index: 7
     Name: .comment (16)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x30)
@@ -121,7 +105,7 @@ Sections [
       SHF_STRINGS (0x20)
     ]
     Address: 0x0
-    Offset: 0x1290
+    Offset: 0x1280
     Size: 41
     Link: 0
     Info: 0
@@ -129,13 +113,13 @@ Sections [
     EntrySize: 1
   }
   Section {
-    Index: 8
+    Index: 7
     Name: .note.GNU-stack (84)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x12B9
+    Offset: 0x12A9
     Size: 0
     Link: 0
     Info: 0
@@ -143,14 +127,14 @@ Sections [
     EntrySize: 0
   }
   Section {
-    Index: 9
-    Name: .symtab (196)
+    Index: 8
+    Name: .symtab (185)
     Type: SHT_SYMTAB (0x2)
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x12C0
-    Size: 312
+    Offset: 0x12B0
+    Size: 288
     Link: 1
     Info: 5
     AddressAlignment: 8

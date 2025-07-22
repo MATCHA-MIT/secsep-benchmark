@@ -154,7 +154,7 @@ Sections [
     ]
     Address: 0x0
     Offset: 0x21BB0
-    Size: 32
+    Size: 64
     Link: 0
     Info: 0
     AddressAlignment: 16
@@ -169,8 +169,8 @@ Sections [
       SHF_WRITE (0x1)
     ]
     Address: 0x0
-    Offset: 0x21BD0
-    Size: 64
+    Offset: 0x21BF0
+    Size: 32
     Link: 0
     Info: 0
     AddressAlignment: 16

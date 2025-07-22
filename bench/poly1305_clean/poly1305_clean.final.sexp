@@ -962,7 +962,7 @@
              (SingleConst 8)
              (SingleConst 1))))
         (RangeConst ())
-        (SingleTop (true)))
+        (SingleTop (false)))
        (((SingleConst 80)
          (SingleBExp SingleAdd
            (SingleConst 80)
@@ -1739,7 +1739,7 @@
             (SingleBExp SingleMul
               (SingleConst 1)
               (SingleConst 16))))))
-        (SingleTop (false)))))))
+        (SingleTop (true)))))))
    (stack_spill_info (
      (-40 -32)
      (-32 -24)
@@ -1836,11 +1836,4 @@
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 2048))))
-    (SingleTop (false)))))
-  (mac ((
-    ((SingleConst 0)
-     (SingleConst 16))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 16))))
-    (SingleTop (false)))))))
+    (SingleTop (true)))))))
