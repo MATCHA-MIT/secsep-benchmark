@@ -1654,17 +1654,7 @@
           (SingleBExp SingleMul
             (SingleConst 1)
             (SingleConst 16))))
-       (RangeConst ((
-         (SingleBExp SingleAdd
-           (SingleConst 0)
-           (SingleBExp SingleMul
-             (SingleConst 1)
-             (SingleConst 0)))
-         (SingleBExp SingleAdd
-           (SingleConst 0)
-           (SingleBExp SingleMul
-             (SingleConst 1)
-             (SingleConst 16))))))
+       (RangeConst ())
        (SingleTop (true)))))))
   (constr_info (
     (constr_in  ())

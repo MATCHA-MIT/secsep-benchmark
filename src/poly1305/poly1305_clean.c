@@ -331,7 +331,6 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
  * @scale state->buf : @valid(0, state->buf_used);
  * @scale state->buf_used : @valid(0, 1), @taint[0];
  * @scale state->key : @valid(0, 16);
- * @scale mac : @valid(0, 16);
  */
 NOINLINE
 void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {
