@@ -15,7 +15,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: bench_poly1305_clean.c (154)
+    Name: bench_poly1305_clean.c (164)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -24,7 +24,7 @@ Symbols [
     Section: Absolute (0xFFF1)
   }
   Symbol {
-    Name: poly1305_update (130)
+    Name: poly1305_update (140)
     Value: 0x270
     Size: 508
     Binding: Local (0x0)
@@ -33,7 +33,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: .LCPI2_0 (207)
+    Name: .LCPI2_0 (217)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -43,7 +43,7 @@ Symbols [
   }
   Symbol {
     Name: poly1305_donna_mul (65)
-    Value: 0x820
+    Value: 0xA20
     Size: 494
     Binding: Local (0x0)
     Type: Function (0x2)
@@ -60,7 +60,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_poly1305_update (123)
+    Name: CRYPTO_poly1305_update (133)
     Value: 0x90
     Size: 465
     Binding: Global (0x1)
@@ -78,7 +78,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: CRYPTO_poly1305_finish (100)
+    Name: CRYPTO_poly1305_finish (110)
     Value: 0x470
     Size: 360
     Binding: Global (0x1)
@@ -87,9 +87,9 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: main (60)
+    Name: benchmark (84)
     Value: 0x5E0
-    Size: 575
+    Size: 573
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
@@ -105,12 +105,21 @@ Symbols [
     Section: secret (0x5)
   }
   Symbol {
-    Name: message (146)
+    Name: message (156)
     Value: 0x20
     Size: 2048
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
     Section: secret (0x5)
+  }
+  Symbol {
+    Name: main (60)
+    Value: 0x820
+    Size: 505
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
   }
 ]

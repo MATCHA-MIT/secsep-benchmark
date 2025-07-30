@@ -111,6 +111,7 @@ SECRET uint8_t input[] = {
 SECRET uint8_t output[0x400] = {0};
 
 int main() {
-  CRYPTO_chacha_20(output, input, sizeof(input), key, nonce, counter);
+  for (int t = 0; t < 100; t++)
+    CRYPTO_chacha_20(output, input, sizeof(input) - (t & 15), key, nonce, counter);
   return 0;
 }

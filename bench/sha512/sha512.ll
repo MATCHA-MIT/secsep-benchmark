@@ -5706,8 +5706,20 @@ define internal fastcc void @sha512_block_data_order(ptr nocapture noundef %0, p
 
 ; Function Attrs: nounwind
 define dso_local i32 @main() local_unnamed_addr #3 {
-  %1 = call ptr @SHA512(ptr noundef nonnull @message, i64 noundef 256, ptr noundef nonnull @out)
+  br label %2
+
+1:                                                ; preds = %2
   ret i32 0
+
+2:                                                ; preds = %0, %2
+  %3 = phi i32 [ 0, %0 ], [ %8, %2 ]
+  %4 = and i32 %3, 15
+  %5 = sub nuw nsw i32 256, %4
+  %6 = zext i32 %5 to i64
+  %7 = call ptr @SHA512(ptr noundef nonnull @message, i64 noundef %6, ptr noundef nonnull @out)
+  %8 = add nuw nsw i32 %3, 1
+  %9 = icmp eq i32 %8, 100
+  br i1 %9, label %1, label %2, !llvm.loop !61
 }
 
 ; Function Attrs: nounwind
@@ -5813,7 +5825,7 @@ attributes #36 = { nounwind allocsize(0) }
 !29 = !{ptr @OPENSSL_free, ptr @free}
 !30 = !{!31, !31, i64 0}
 !31 = !{!"long", !6, i64 0}
-!32 = !{i64 889455}
+!32 = !{i64 889501}
 !33 = distinct !{!33, !21}
 !34 = !{!35, !31, i64 8}
 !35 = !{!"err_save_state_st", !5, i64 0, !31, i64 8}
@@ -5842,3 +5854,4 @@ attributes #36 = { nounwind allocsize(0) }
 !58 = distinct !{!58, !46}
 !59 = distinct !{!59, !21}
 !60 = distinct !{!60, !21}
+!61 = distinct !{!61, !21}

@@ -26275,7 +26275,26 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
+#   pushq	%rbp
+	mov		%rbp, -1048584(%rsp)
+
+#   pushq	%r15
+	mov		%r15, -1048592(%rsp)
+
+#   pushq	%r14
+	mov		%r14, -1048600(%rsp)
+
+#   pushq	%rbx
+	mov		%rbx, -1048608(%rsp)
+	add		$-32, %rsp
+
 	subq	$72, %rsp
+	movl	$100, %ebp
+	leaq	out_shared_key(%rip), %rbx
+	leaq	32(%rsp), %r14
+	movq	%rsp, %r15
+	.p2align	4, 0x90
+.LBB118_1:
 	movaps	private_key(%rip), %xmm0
 
 #   movaps	%xmm0, 32(%rsp)
@@ -26290,17 +26309,33 @@ main:
 	movaps	%xmm0, (%rsp)
 	movaps	peer_public_value+16(%rip), %xmm0
 	movaps	%xmm0, 16(%rsp)
-	leaq	out_shared_key(%rip), %rdi
-	leaq	32(%rsp), %rsi
-	movq	%rsp, %rdx
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	movq	%r15, %rdx
 
 #   callq	X25519
 	add		$-1048576, %rsi
 	add		$-1048576, %rdx
 	callq	X25519
 
+	decl	%ebp
+	jne	.LBB118_1
 	xorl	%eax, %eax
 	addq	$72, %rsp
+
+#   popq	%rbx
+	mov		-1048576(%rsp), %rbx
+
+#   popq	%r14
+	mov		-1048568(%rsp), %r14
+
+#   popq	%r15
+	mov		-1048560(%rsp), %r15
+
+#   popq	%rbp
+	mov		-1048552(%rsp), %rbp
+	add		$32, %rsp
+
 	retq
 .Lfunc_end118:
 	.size	main, .Lfunc_end118-main

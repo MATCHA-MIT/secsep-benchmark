@@ -29231,14 +29231,45 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
+	pushq	%rbp
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
 	pushq	%rax
-	leaq	signature(%rip), %rdi
-	leaq	message(%rip), %rsi
-	leaq	private_key(%rip), %rcx
+	xorl	%ebp, %ebp
+	leaq	signature(%rip), %rbx
+	leaq	message(%rip), %r14
+	leaq	private_key(%rip), %r15
+	.p2align	4, 0x90
+.LBB118_1:
+	movl	%ebp, %eax
+	andl	$15, %eax
 	movl	$256, %edx
+	subl	%eax, %edx
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	movq	%r15, %rcx
+
+#   callq	ED25519_sign
+	mov		%rbx, 8(%rsp)
+	mov		%r14, 16(%rsp)
+	mov		%r15, 24(%rsp)
+	mov		%rbp, 32(%rsp)
 	callq	ED25519_sign
+	mov		8(%rsp), %rbx
+	mov		16(%rsp), %r14
+	mov		24(%rsp), %r15
+	mov		32(%rsp), %rbp
+
+	incl	%ebp
+	cmpl	$100, %ebp
+	jne	.LBB118_1
 	xorl	%eax, %eax
-	popq	%rcx
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	popq	%rbp
 	retq
 .Lfunc_end118:
 	.size	main, .Lfunc_end118-main

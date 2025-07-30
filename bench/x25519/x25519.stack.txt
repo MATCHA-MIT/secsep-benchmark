@@ -110,8 +110,12 @@ Offset: [SP-392], Type: Spill, Align: 8, Size: 8
 Offset: [SP-400], Type: Spill, Align: 8, Size: 8
 remark: <unknown>:0:0: 
 Function: main
-Offset: [SP-40], Type: Variable, Align: 16, Size: 32
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8
+Offset: [SP-32], Type: Spill, Align: 8, Size: 8
 Offset: [SP-72], Type: Variable, Align: 16, Size: 32
+Offset: [SP-104], Type: Variable, Align: 16, Size: 32
 remark: <unknown>:0:0: 
 Function: fe_mul_impl
 Offset: [SP-8], Type: Spill, Align: 16, Size: 8

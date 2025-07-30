@@ -7011,19 +7011,51 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-#   pushq	%rax
-	mov		%rax, -1048584(%rsp)
-	add		$-8, %rsp
+#   pushq	%rbp
+	mov		%rbp, -1048584(%rsp)
 
-	leaq	message(%rip), %rdi
-	leaq	out(%rip), %rdx
+#   pushq	%r14
+	mov		%r14, -1048592(%rsp)
+
+#   pushq	%rbx
+	mov		%rbx, -1048600(%rsp)
+	add		$-24, %rsp
+
+	xorl	%ebp, %ebp
+	leaq	message(%rip), %rbx
+	leaq	out(%rip), %r14
+	.p2align	4, 0x90
+.LBB96_1:
+	movl	%ebp, %eax
+	andl	$15, %eax
 	movl	$256, %esi
+	subl	%eax, %esi
+	movq	%rbx, %rdi
+	movq	%r14, %rdx
+
+#   callq	SHA512
+	mov		%rbx, 0(%rsp)
+	mov		%r14, 8(%rsp)
+	mov		%rbp, 16(%rsp)
 	callq	SHA512
+	mov		0(%rsp), %rbx
+	mov		8(%rsp), %r14
+	mov		16(%rsp), %rbp
+
+	incl	%ebp
+	cmpl	$100, %ebp
+	jne	.LBB96_1
 	xorl	%eax, %eax
 
-#   popq	%rcx
-	mov		-1048576(%rsp), %rcx
-	add		$8, %rsp
+#   popq	%rbx
+	mov		-1048576(%rsp), %rbx
+
+#   popq	%r14
+	mov		-1048568(%rsp), %r14
+
+#   popq	%rbp
+	mov		-1048560(%rsp), %rbp
+	add		$24, %rsp
 
 	retq
 .Lfunc_end96:

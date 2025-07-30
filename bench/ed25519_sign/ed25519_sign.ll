@@ -18947,8 +18947,20 @@ define internal fastcc void @sha512_block_data_order(ptr nocapture noundef %0, p
 
 ; Function Attrs: nounwind
 define dso_local i32 @main() local_unnamed_addr #3 {
-  %1 = call i32 @ED25519_sign(ptr noundef nonnull @signature, ptr noundef nonnull @message, i64 noundef 256, ptr noundef nonnull @private_key)
+  br label %2
+
+1:                                                ; preds = %2
   ret i32 0
+
+2:                                                ; preds = %0, %2
+  %3 = phi i32 [ 0, %0 ], [ %8, %2 ]
+  %4 = and i32 %3, 15
+  %5 = sub nuw nsw i32 256, %4
+  %6 = zext i32 %5 to i64
+  %7 = call i32 @ED25519_sign(ptr noundef nonnull @signature, ptr noundef nonnull @message, i64 noundef %6, ptr noundef nonnull @private_key)
+  %8 = add nuw nsw i32 %3, 1
+  %9 = icmp eq i32 %8, 100
+  br i1 %9, label %1, label %2, !llvm.loop !96
 }
 
 ; Function Attrs: nounwind
@@ -19192,7 +19204,7 @@ attributes #43 = { nounwind memory(none) }
 !29 = !{ptr @OPENSSL_free, ptr @free}
 !30 = !{!31, !31, i64 0}
 !31 = !{!"long", !6, i64 0}
-!32 = !{i64 890085}
+!32 = !{i64 890130}
 !33 = distinct !{!33, !21}
 !34 = !{!35, !31, i64 8}
 !35 = !{!"err_save_state_st", !5, i64 0, !31, i64 8}
@@ -19211,7 +19223,7 @@ attributes #43 = { nounwind memory(none) }
 !48 = distinct !{!48, !46}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !21}
-!51 = !{i64 1193183}
+!51 = !{i64 1193239}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = distinct !{!54, !21}
@@ -19224,8 +19236,8 @@ attributes #43 = { nounwind memory(none) }
 !61 = distinct !{!61, !21}
 !62 = distinct !{!62, !21}
 !63 = distinct !{!63, !21}
-!64 = !{i64 929603}
-!65 = !{i64 573024}
+!64 = !{i64 929648}
+!65 = !{i64 573069}
 !66 = distinct !{!66, !21}
 !67 = distinct !{!67, !21}
 !68 = distinct !{!68, !21}
@@ -19247,7 +19259,7 @@ attributes #43 = { nounwind memory(none) }
 !84 = distinct !{!84, !21}
 !85 = distinct !{!85, !21}
 !86 = distinct !{!86, !21}
-!87 = !{i64 573264}
+!87 = !{i64 573309}
 !88 = distinct !{!88, !21}
 !89 = distinct !{!89, !21}
 !90 = distinct !{!90, !21}
@@ -19256,3 +19268,4 @@ attributes #43 = { nounwind memory(none) }
 !93 = distinct !{!93, !21}
 !94 = distinct !{!94, !21}
 !95 = distinct !{!95, !21}
+!96 = distinct !{!96, !21}

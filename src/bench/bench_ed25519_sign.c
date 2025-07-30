@@ -33,6 +33,7 @@ SECRET uint8_t private_key[64] = {
     224, 235, 184, 51,  60,  8,   29,  183, 248, 173, 157, 171};
 
 int main() {
-  ED25519_sign(signature, message, sizeof(message), private_key);
+  for (int t = 0; t < 100; t++)
+    ED25519_sign(signature, message, sizeof(message) - (t & 15), private_key);
   return 0;
 }

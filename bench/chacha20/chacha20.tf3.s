@@ -441,16 +441,37 @@ chacha_core:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	pushq	%rax
-	movl	counter(%rip), %r9d
-	leaq	output(%rip), %rdi
-	leaq	input(%rip), %rsi
-	leaq	key(%rip), %rcx
-	leaq	nonce(%rip), %r8
+	pushq	%rbp
+	pushq	%r15
+	pushq	%r14
+	pushq	%r12
+	pushq	%rbx
+	xorl	%ebp, %ebp
+	leaq	output(%rip), %rbx
+	leaq	input(%rip), %r14
+	leaq	key(%rip), %r15
+	leaq	nonce(%rip), %r12
+	.p2align	4, 0x90
+.LBB3_1:
+	movl	%ebp, %eax
+	andl	$15, %eax
 	movl	$1024, %edx
+	subl	%eax, %edx
+	movl	counter(%rip), %r9d
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	movq	%r15, %rcx
+	movq	%r12, %r8
 	callq	CRYPTO_chacha_20
+	incl	%ebp
+	cmpl	$100, %ebp
+	jne	.LBB3_1
 	xorl	%eax, %eax
-	popq	%rcx
+	popq	%rbx
+	popq	%r12
+	popq	%r14
+	popq	%r15
+	popq	%rbp
 	retq
 .Lfunc_end3:
 	.size	main, .Lfunc_end3-main

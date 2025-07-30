@@ -52,4 +52,6 @@
 			(-16 -8)
 			(-8 0))))
 ((func_name main)
-	(stack_spill_info ())))
+	(stack_spill_info ((-24 -16)
+			(-16 -8)
+			(-8 0)))))

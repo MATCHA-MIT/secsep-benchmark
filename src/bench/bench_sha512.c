@@ -23,6 +23,8 @@ SECRET uint8_t message[256] = {
 SECRET uint8_t out[SHA512_DIGEST_LENGTH];
 
 int main() {
-  SHA512(message, sizeof(message), out);
+  for (int t = 0; t < 100; t++)
+    SHA512(message, sizeof(message) - (t & 15), out);
+
   return 0;
 }

@@ -487,10 +487,10 @@ CRYPTO_poly1305_finish:                 # @CRYPTO_poly1305_finish
 .Lfunc_end3:
 	.size	CRYPTO_poly1305_finish, .Lfunc_end3-CRYPTO_poly1305_finish
                                         # -- End function
-	.globl	main                            # -- Begin function main
+	.globl	benchmark                       # -- Begin function benchmark
 	.p2align	4, 0x90
-	.type	main,@function
-main:                                   # @main
+	.type	benchmark,@function
+benchmark:                              # @benchmark
 # %bb.0:
 	pushq	%r15
 	pushq	%r14
@@ -621,7 +621,6 @@ main:                                   # @main
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
 	callq	CRYPTO_poly1305_finish
-	xorl	%eax, %eax
 	addq	$120, %rsp
 	popq	%rbx
 	popq	%r12
@@ -629,7 +628,119 @@ main:                                   # @main
 	popq	%r15
 	retq
 .Lfunc_end4:
-	.size	main, .Lfunc_end4-main
+	.size	benchmark, .Lfunc_end4-benchmark
+                                        # -- End function
+	.globl	main                            # -- Begin function main
+	.p2align	4, 0x90
+	.type	main,@function
+main:                                   # @main
+# %bb.0:
+	pushq	%rax
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	callq	benchmark
+	xorl	%eax, %eax
+	popq	%rcx
+	retq
+.Lfunc_end5:
+	.size	main, .Lfunc_end5-main
                                         # -- End function
 	.p2align	4, 0x90                         # -- Begin function poly1305_donna_mul
 	.type	poly1305_donna_mul,@function
@@ -773,8 +884,8 @@ poly1305_donna_mul:                     # @poly1305_donna_mul
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end5:
-	.size	poly1305_donna_mul, .Lfunc_end5-poly1305_donna_mul
+.Lfunc_end6:
+	.size	poly1305_donna_mul, .Lfunc_end6-poly1305_donna_mul
                                         # -- End function
 	.type	key,@object                     # @key
 	.section	secret,"aw",@progbits

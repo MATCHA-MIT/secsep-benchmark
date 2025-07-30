@@ -1250,7 +1250,7 @@ Symbols [
   Symbol {
     Name: main (794)
     Value: 0x4F80
-    Size: 29
+    Size: 69
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0

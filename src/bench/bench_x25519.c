@@ -48,6 +48,7 @@ PUBLIC uint8_t peer_public_value[32] = {
 SECRET uint8_t out_shared_key[32] = {0};
 
 int main() {
-  ctwrapX25519(out_shared_key, private_key, peer_public_value);
+  for (int t = 0; t < 100; t++)
+    ctwrapX25519(out_shared_key, private_key, peer_public_value);
   return 0;
 }

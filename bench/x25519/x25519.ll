@@ -18948,14 +18948,23 @@ define internal fastcc void @sha512_block_data_order(ptr nocapture noundef %0, p
 define dso_local i32 @main() local_unnamed_addr #33 {
   %1 = alloca [32 x i8], align 16
   %2 = alloca [32 x i8], align 16
+  br label %4
+
+3:                                                ; preds = %4
+  ret i32 0
+
+4:                                                ; preds = %0, %4
+  %5 = phi i32 [ 0, %0 ], [ %7, %4 ]
   call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %1) #40
   call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %2) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %1, ptr noundef nonnull align 16 dereferenceable(32) @private_key, i64 32, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %2, ptr noundef nonnull align 16 dereferenceable(32) @peer_public_value, i64 32, i1 false)
-  %3 = call i32 @X25519(ptr noundef nonnull @out_shared_key, ptr noundef nonnull %1, ptr noundef nonnull %2)
+  %6 = call i32 @X25519(ptr noundef nonnull @out_shared_key, ptr noundef nonnull %1, ptr noundef nonnull %2)
   call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %2) #40
   call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %1) #40
-  ret i32 0
+  %7 = add nuw nsw i32 %5, 1
+  %8 = icmp eq i32 %7, 100
+  br i1 %8, label %3, label %4, !llvm.loop !96
 }
 
 ; Function Attrs: nounwind
@@ -19200,7 +19209,7 @@ attributes #44 = { nounwind memory(none) }
 !29 = !{ptr @OPENSSL_free, ptr @free}
 !30 = !{!31, !31, i64 0}
 !31 = !{!"long", !6, i64 0}
-!32 = !{i64 890390}
+!32 = !{i64 890424}
 !33 = distinct !{!33, !21}
 !34 = !{!35, !31, i64 8}
 !35 = !{!"err_save_state_st", !5, i64 0, !31, i64 8}
@@ -19219,7 +19228,7 @@ attributes #44 = { nounwind memory(none) }
 !48 = distinct !{!48, !46}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !21}
-!51 = !{i64 1193499}
+!51 = !{i64 1193533}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = distinct !{!54, !21}
@@ -19232,8 +19241,8 @@ attributes #44 = { nounwind memory(none) }
 !61 = distinct !{!61, !21}
 !62 = distinct !{!62, !21}
 !63 = distinct !{!63, !21}
-!64 = !{i64 929908}
-!65 = !{i64 573329}
+!64 = !{i64 929942}
+!65 = !{i64 573363}
 !66 = distinct !{!66, !21}
 !67 = distinct !{!67, !21}
 !68 = distinct !{!68, !21}
@@ -19255,7 +19264,7 @@ attributes #44 = { nounwind memory(none) }
 !84 = distinct !{!84, !21}
 !85 = distinct !{!85, !21}
 !86 = distinct !{!86, !21}
-!87 = !{i64 573569}
+!87 = !{i64 573603}
 !88 = distinct !{!88, !21}
 !89 = distinct !{!89, !21}
 !90 = distinct !{!90, !21}
@@ -19264,3 +19273,4 @@ attributes #44 = { nounwind memory(none) }
 !93 = distinct !{!93, !21}
 !94 = distinct !{!94, !21}
 !95 = distinct !{!95, !21}
+!96 = distinct !{!96, !21}

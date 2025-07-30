@@ -6824,13 +6824,29 @@ sha512_block_data_order:                # @sha512_block_data_order
 	.type	main,@function
 main:                                   # @main
 # %bb.0:
-	pushq	%rax
-	leaq	message(%rip), %rdi
-	leaq	out(%rip), %rdx
+	pushq	%rbp
+	pushq	%r14
+	pushq	%rbx
+	xorl	%ebp, %ebp
+	leaq	message(%rip), %rbx
+	leaq	out(%rip), %r14
+	.p2align	4, 0x90
+.LBB96_1:                               # =>This Inner Loop Header: Depth=1
+	movl	%ebp, %eax
+	andl	$15, %eax
 	movl	$256, %esi                      # imm = 0x100
+	subl	%eax, %esi
+	movq	%rbx, %rdi
+	movq	%r14, %rdx
 	callq	SHA512
+	incl	%ebp
+	cmpl	$100, %ebp
+	jne	.LBB96_1
+# %bb.2:
 	xorl	%eax, %eax
-	popq	%rcx
+	popq	%rbx
+	popq	%r14
+	popq	%rbp
 	retq
 .Lfunc_end96:
 	.size	main, .Lfunc_end96-main

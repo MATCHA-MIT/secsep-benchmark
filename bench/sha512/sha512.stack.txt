@@ -56,3 +56,6 @@ Offset: [SP-360], Type: Spill, Align: 8, Size: 8
 Offset: [SP-368], Type: Spill, Align: 8, Size: 8
 remark: <unknown>:0:0: 
 Function: main
+Offset: [SP-8], Type: Spill, Align: 16, Size: 8
+Offset: [SP-16], Type: Spill, Align: 8, Size: 8
+Offset: [SP-24], Type: Spill, Align: 16, Size: 8

@@ -71,5 +71,8 @@
 	(reg_type ())
 	(mem_type (
 		((4 (Unified (() true true))) 
-			((((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
+			((((SingleConst -24) (SingleConst -16)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -16) (SingleConst -8)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst -8) (SingleConst 0)) (RangeConst ()) (SingleTop ()))
+			(((SingleConst 0) (SingleConst 8)) (RangeConst ()) (SingleTop ()))))))
 	(constr_info ((constr_in ()) (constr_out ())))))

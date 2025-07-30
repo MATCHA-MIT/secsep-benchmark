@@ -478,22 +478,72 @@ chacha_core:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-#   pushq	%rax
-	mov		%rax, -1048584(%rsp)
-	add		$-8, %rsp
+#   pushq	%rbp
+	mov		%rbp, -1048584(%rsp)
 
-	movl	counter(%rip), %r9d
-	leaq	output(%rip), %rdi
-	leaq	input(%rip), %rsi
-	leaq	key(%rip), %rcx
-	leaq	nonce(%rip), %r8
+#   pushq	%r15
+	mov		%r15, -1048592(%rsp)
+
+#   pushq	%r14
+	mov		%r14, -1048600(%rsp)
+
+#   pushq	%r12
+	mov		%r12, -1048608(%rsp)
+
+#   pushq	%rbx
+	mov		%rbx, -1048616(%rsp)
+	add		$-40, %rsp
+
+	xorl	%ebp, %ebp
+	leaq	output(%rip), %rbx
+	leaq	input(%rip), %r14
+	leaq	key(%rip), %r15
+	leaq	nonce(%rip), %r12
+	.p2align	4, 0x90
+.LBB3_1:
+	movl	%ebp, %eax
+	andl	$15, %eax
 	movl	$1024, %edx
+	subl	%eax, %edx
+	movl	counter(%rip), %r9d
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	movq	%r15, %rcx
+	movq	%r12, %r8
+
+#   callq	CRYPTO_chacha_20
+	mov		%rbx, 0(%rsp)
+	mov		%r12, 8(%rsp)
+	mov		%r14, 16(%rsp)
+	mov		%r15, 24(%rsp)
+	mov		%rbp, 32(%rsp)
 	callq	CRYPTO_chacha_20
+	mov		0(%rsp), %rbx
+	mov		8(%rsp), %r12
+	mov		16(%rsp), %r14
+	mov		24(%rsp), %r15
+	mov		32(%rsp), %rbp
+
+	incl	%ebp
+	cmpl	$100, %ebp
+	jne	.LBB3_1
 	xorl	%eax, %eax
 
-#   popq	%rcx
-	mov		-1048576(%rsp), %rcx
-	add		$8, %rsp
+#   popq	%rbx
+	mov		-1048576(%rsp), %rbx
+
+#   popq	%r12
+	mov		-1048568(%rsp), %r12
+
+#   popq	%r14
+	mov		-1048560(%rsp), %r14
+
+#   popq	%r15
+	mov		-1048552(%rsp), %r15
+
+#   popq	%rbp
+	mov		-1048544(%rsp), %rbp
+	add		$40, %rsp
 
 	retq
 .Lfunc_end3:

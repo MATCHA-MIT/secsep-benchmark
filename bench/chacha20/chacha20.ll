@@ -432,9 +432,21 @@ define internal fastcc void @chacha_core(ptr nocapture noundef writeonly %0, ptr
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
 define dso_local i32 @main() local_unnamed_addr #4 {
-  %1 = load i32, ptr @counter, align 4, !tbaa !6
-  call void @CRYPTO_chacha_20(ptr noundef nonnull @output, ptr noundef nonnull @input, i64 noundef 1024, ptr noundef nonnull @key, ptr noundef nonnull @nonce, i32 noundef %1)
+  br label %2
+
+1:                                                ; preds = %2
   ret i32 0
+
+2:                                                ; preds = %0, %2
+  %3 = phi i32 [ 0, %0 ], [ %8, %2 ]
+  %4 = and i32 %3, 15
+  %5 = sub nuw nsw i32 1024, %4
+  %6 = zext i32 %5 to i64
+  %7 = load i32, ptr @counter, align 4, !tbaa !6
+  call void @CRYPTO_chacha_20(ptr noundef nonnull @output, ptr noundef nonnull @input, i64 noundef %6, ptr noundef nonnull @key, ptr noundef nonnull @nonce, i32 noundef %7)
+  %8 = add nuw nsw i32 %3, 1
+  %9 = icmp eq i32 %8, 100
+  br i1 %9, label %1, label %2, !llvm.loop !20
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
@@ -477,3 +489,4 @@ attributes #6 = { nounwind }
 !17 = distinct !{!17, !5, !12}
 !18 = distinct !{!18, !5}
 !19 = distinct !{!19, !5}
+!20 = distinct !{!20, !5}

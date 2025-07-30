@@ -23498,7 +23498,17 @@ sha512_block_data_order:                # @sha512_block_data_order
 	.type	main,@function
 main:                                   # @main
 # %bb.0:
+	pushq	%rbp
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
 	subq	$72, %rsp
+	movl	$100, %ebp
+	leaq	out_shared_key(%rip), %rbx
+	leaq	32(%rsp), %r14
+	movq	%rsp, %r15
+	.p2align	4, 0x90
+.LBB118_1:                              # =>This Inner Loop Header: Depth=1
 	movaps	private_key(%rip), %xmm0
 	movaps	%xmm0, 32(%rsp)
 	movaps	private_key+16(%rip), %xmm0
@@ -23507,12 +23517,19 @@ main:                                   # @main
 	movaps	%xmm0, (%rsp)
 	movaps	peer_public_value+16(%rip), %xmm0
 	movaps	%xmm0, 16(%rsp)
-	leaq	out_shared_key(%rip), %rdi
-	leaq	32(%rsp), %rsi
-	movq	%rsp, %rdx
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	movq	%r15, %rdx
 	callq	X25519
+	decl	%ebp
+	jne	.LBB118_1
+# %bb.2:
 	xorl	%eax, %eax
 	addq	$72, %rsp
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	popq	%rbp
 	retq
 .Lfunc_end118:
 	.size	main, .Lfunc_end118-main

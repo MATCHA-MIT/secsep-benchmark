@@ -28796,20 +28796,54 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
+#   pushq	%rbp
+	mov		%rbp, -1048584(%rsp)
+
+#   pushq	%r15
+	mov		%r15, -1048592(%rsp)
+
+#   pushq	%r14
+	mov		%r14, -1048600(%rsp)
+
+#   pushq	%rbx
+	mov		%rbx, -1048608(%rsp)
+
 #   pushq	%rax
-	mov		%rax, -1048584(%rsp)
-	add		$-8, %rsp
+	mov		%rax, -1048616(%rsp)
+	add		$-40, %rsp
 
-	leaq	signature(%rip), %rdi
-	leaq	message(%rip), %rsi
-	leaq	private_key(%rip), %rcx
+	xorl	%ebp, %ebp
+	leaq	signature(%rip), %rbx
+	leaq	message(%rip), %r14
+	leaq	private_key(%rip), %r15
+	.p2align	4, 0x90
+.LBB118_1:
+	movl	%ebp, %eax
+	andl	$15, %eax
 	movl	$256, %edx
+	subl	%eax, %edx
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	movq	%r15, %rcx
 	callq	ED25519_sign
+	incl	%ebp
+	cmpl	$100, %ebp
+	jne	.LBB118_1
 	xorl	%eax, %eax
+	addq	$8, %rsp
 
-#   popq	%rcx
-	mov		-1048576(%rsp), %rcx
-	add		$8, %rsp
+#   popq	%rbx
+	mov		-1048576(%rsp), %rbx
+
+#   popq	%r14
+	mov		-1048568(%rsp), %r14
+
+#   popq	%r15
+	mov		-1048560(%rsp), %r15
+
+#   popq	%rbp
+	mov		-1048552(%rsp), %rbp
+	add		$32, %rsp
 
 	retq
 .Lfunc_end118:

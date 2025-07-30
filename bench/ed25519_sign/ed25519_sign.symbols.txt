@@ -187,7 +187,7 @@ Symbols [
   }
   Symbol {
     Name: fe_mul_impl (1086)
-    Value: 0x16500
+    Value: 0x16520
     Size: 924
     Binding: Local (0x0)
     Type: Function (0x2)
@@ -1682,7 +1682,7 @@ Symbols [
   Symbol {
     Name: main (969)
     Value: 0x164D0
-    Size: 36
+    Size: 78
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
