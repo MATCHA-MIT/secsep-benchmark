@@ -15,62 +15,62 @@ CRYPTO_poly1305_init:
 	andl	$67108863, %r9d
 
 #   movl	%r9d, (%rdi)
-	movl	%r9d, -1048576(%rdi)
+	movl	%r9d, -8388608(%rdi)
 
 	andl	$67108611, %ecx
 
 #   movl	%ecx, 4(%rdi)
-	movl	%ecx, -1048572(%rdi)
+	movl	%ecx, -8388604(%rdi)
 
 	andl	$67092735, %edx
 
 #   movl	%edx, 8(%rdi)
-	movl	%edx, -1048568(%rdi)
+	movl	%edx, -8388600(%rdi)
 
 	andl	$66076671, %r8d
 
 #   movl	%r8d, 12(%rdi)
-	movl	%r8d, -1048564(%rdi)
+	movl	%r8d, -8388596(%rdi)
 
 	shrl	$8, %eax
 	andl	$1048575, %eax
 
 #   movl	%eax, 16(%rdi)
-	movl	%eax, -1048560(%rdi)
+	movl	%eax, -8388592(%rdi)
 
 	leal	(%rcx,%rcx,4), %ecx
 
 #   movl	%ecx, 20(%rdi)
-	movl	%ecx, -1048556(%rdi)
+	movl	%ecx, -8388588(%rdi)
 
 	leal	(%rdx,%rdx,4), %ecx
 
 #   movl	%ecx, 24(%rdi)
-	movl	%ecx, -1048552(%rdi)
+	movl	%ecx, -8388584(%rdi)
 
 	leal	(%r8,%r8,4), %ecx
 
 #   movl	%ecx, 28(%rdi)
-	movl	%ecx, -1048548(%rdi)
+	movl	%ecx, -8388580(%rdi)
 
 	leal	(%rax,%rax,4), %eax
 
 #   movl	%eax, 32(%rdi)
-	movl	%eax, -1048544(%rdi)
+	movl	%eax, -8388576(%rdi)
 
 	movq	$0, 72(%rdi)
 	xorps	%xmm0, %xmm0
 
 #   movups	%xmm0, 36(%rdi)
-	movups	%xmm0, -1048540(%rdi)
+	movups	%xmm0, -8388572(%rdi)
 
 #   movl	$0, 52(%rdi)
-	movl	$0, -1048524(%rdi)
+	movl	$0, -8388556(%rdi)
 
 	movups	16(%rsi), %xmm0
 
 #   movups	%xmm0, 80(%rdi)
-	movups	%xmm0, -1048496(%rdi)
+	movups	%xmm0, -8388528(%rdi)
 
 	retq
 .Lfunc_end0:
@@ -80,106 +80,106 @@ CRYPTO_poly1305_init:
 	.type	CRYPTO_poly1305_update,@function
 CRYPTO_poly1305_update:
 #   pushq	%r15
-	mov		%r15, -1048584(%rsp)
+	mov		%r15, -8388616(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048592(%rsp)
+	mov		%r14, -8388624(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048600(%rsp)
+	mov		%r12, -8388632(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048608(%rsp)
+	mov		%rbx, -8388640(%rsp)
 
 #   pushq	%rax
-	mov		%rax, -1048616(%rsp)
+	mov		%rax, -8388648(%rsp)
 	add		$-40, %rsp
 
 	testq	%rdx, %rdx
-	je	.LBB1_20
+	je	.LBB1_24
 	movq	%rdx, %rbx
 	movq	%rsi, %r15
 	movq	%rdi, %r14
 	movq	72(%rdi), %rcx
 	testq	%rcx, %rcx
-	je	.LBB1_11
+	je	.LBB1_13
 	movl	$16, %eax
 	subq	%rcx, %rax
 	cmpq	%rbx, %rax
 	cmovaeq	%rbx, %rax
 	testq	%rax, %rax
-	je	.LBB1_9
+	je	.LBB1_11
 	movl	%eax, %ecx
 	andl	$3, %ecx
 	cmpq	$4, %rax
-	jae	.LBB1_21
+	jae	.LBB1_5
 	xorl	%edx, %edx
-	jmp	.LBB1_5
-.LBB1_21:
+	jmp	.LBB1_7
+.LBB1_5:
 	movq	%rax, %rsi
 	andq	$-4, %rsi
 	xorl	%edx, %edx
 	.p2align	4, 0x90
-.LBB1_22:
+.LBB1_6:
 	movzbl	(%r15,%rdx), %edi
 	movq	72(%r14), %r8
 	addq	%r14, %r8
 
 #   movb	%dil, 56(%rdx,%r8)
-	movb	%dil, -1048520(%rdx, %r8, )
+	movb	%dil, -8388552(%rdx, %r8, )
 
 	movzbl	1(%r15,%rdx), %edi
 	movq	72(%r14), %r8
 	addq	%r14, %r8
 
 #   movb	%dil, 57(%rdx,%r8)
-	movb	%dil, -1048519(%rdx, %r8, )
+	movb	%dil, -8388551(%rdx, %r8, )
 
 	movzbl	2(%r15,%rdx), %edi
 	movq	72(%r14), %r8
 	addq	%r14, %r8
 
 #   movb	%dil, 58(%rdx,%r8)
-	movb	%dil, -1048518(%rdx, %r8, )
+	movb	%dil, -8388550(%rdx, %r8, )
 
 	movzbl	3(%r15,%rdx), %edi
 	movq	72(%r14), %r8
 	addq	%r14, %r8
 
 #   movb	%dil, 59(%rdx,%r8)
-	movb	%dil, -1048517(%rdx, %r8, )
+	movb	%dil, -8388549(%rdx, %r8, )
 
 	addq	$4, %rdx
 	cmpq	%rdx, %rsi
-	jne	.LBB1_22
-.LBB1_5:
+	jne	.LBB1_6
+.LBB1_7:
 	testq	%rcx, %rcx
-	je	.LBB1_8
+	je	.LBB1_10
 	leaq	(%rdx,%r14), %rsi
 	addq	$56, %rsi
 	addq	%r15, %rdx
 	xorl	%edi, %edi
 	.p2align	4, 0x90
-.LBB1_7:
+.LBB1_9:
 	movzbl	(%rdx,%rdi), %r8d
 	movq	72(%r14), %r9
 	addq	%rsi, %r9
 
 #   movb	%r8b, (%rdi,%r9)
-	movb	%r8b, -1048576(%rdi, %r9, )
+	movb	%r8b, -8388608(%rdi, %r9, )
 
 	incq	%rdi
 	cmpq	%rdi, %rcx
-	jne	.LBB1_7
-.LBB1_8:
+	jne	.LBB1_9
+.LBB1_10:
 	movq	72(%r14), %rcx
-.LBB1_9:
+.LBB1_11:
 	addq	%rax, %rcx
 	movq	%rcx, 72(%r14)
 	subq	%rax, %rbx
 	addq	%rax, %r15
 	cmpq	$16, %rcx
-	jne	.LBB1_11
+	jne	.LBB1_13
 	leaq	56(%r14), %rsi
 	movl	$16, %edx
 	movq	%r14, %rdi
@@ -188,16 +188,16 @@ CRYPTO_poly1305_update:
 	mov		%rbx, 8(%rsp)
 	mov		%r14, 24(%rsp)
 	mov		%r15, 32(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	poly1305_update
 	mov		8(%rsp), %rbx
 	mov		24(%rsp), %r14
 	mov		32(%rsp), %r15
 
 	movq	$0, 72(%r14)
-.LBB1_11:
+.LBB1_13:
 	cmpq	$16, %rbx
-	jb	.LBB1_13
+	jb	.LBB1_15
 	movq	%rbx, %r12
 	andq	$-16, %r12
 	movq	%r14, %rdi
@@ -217,77 +217,77 @@ CRYPTO_poly1305_update:
 
 	addq	%r12, %r15
 	andl	$15, %ebx
-.LBB1_13:
+.LBB1_15:
 	testq	%rbx, %rbx
-	je	.LBB1_20
+	je	.LBB1_24
 	movl	%ebx, %eax
 	andl	$3, %eax
 	cmpq	$4, %rbx
-	jae	.LBB1_23
+	jae	.LBB1_18
 	xorl	%ecx, %ecx
-	jmp	.LBB1_16
-.LBB1_23:
+	jmp	.LBB1_20
+.LBB1_18:
 	movl	%ebx, %edx
 	andl	$12, %edx
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB1_24:
+.LBB1_19:
 	movzbl	(%r15,%rcx), %esi
 
 #   movb	%sil, 56(%r14,%rcx)
-	movb	%sil, -1048520(%r14, %rcx, )
+	movb	%sil, -8388552(%r14, %rcx, )
 
 	movzbl	1(%r15,%rcx), %esi
 
 #   movb	%sil, 57(%r14,%rcx)
-	movb	%sil, -1048519(%r14, %rcx, )
+	movb	%sil, -8388551(%r14, %rcx, )
 
 	movzbl	2(%r15,%rcx), %esi
 
 #   movb	%sil, 58(%r14,%rcx)
-	movb	%sil, -1048518(%r14, %rcx, )
+	movb	%sil, -8388550(%r14, %rcx, )
 
 	movzbl	3(%r15,%rcx), %esi
 
 #   movb	%sil, 59(%r14,%rcx)
-	movb	%sil, -1048517(%r14, %rcx, )
+	movb	%sil, -8388549(%r14, %rcx, )
 
 	addq	$4, %rcx
 	cmpq	%rcx, %rdx
-	jne	.LBB1_24
-.LBB1_16:
+	jne	.LBB1_19
+.LBB1_20:
 	testq	%rax, %rax
-	je	.LBB1_19
+	je	.LBB1_23
 	leaq	(%rcx,%r14), %rdx
 	addq	$56, %rdx
 	addq	%rcx, %r15
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB1_18:
+.LBB1_22:
 	movzbl	(%r15,%rcx), %esi
 
 #   movb	%sil, (%rdx,%rcx)
-	movb	%sil, -1048576(%rdx, %rcx, )
+	movb	%sil, -8388608(%rdx, %rcx, )
 
 	incq	%rcx
 	cmpq	%rcx, %rax
-	jne	.LBB1_18
-.LBB1_19:
+	jne	.LBB1_22
+.LBB1_23:
 	movq	%rbx, 72(%r14)
-.LBB1_20:
+.LBB1_24:
 	addq	$8, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r14
-	mov		-1048560(%rsp), %r14
+	mov		-8388592(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048552(%rsp), %r15
+	mov		-8388584(%rsp), %r15
 	add		$32, %rsp
 
 	retq
@@ -305,13 +305,13 @@ CRYPTO_poly1305_update:
 	.type	poly1305_update,@function
 poly1305_update:
 #   pushq	%r15
-	mov		%r15, -1048584(%rsp)
+	mov		%r15, -8388616(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048592(%rsp)
+	mov		%r14, -8388624(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048600(%rsp)
+	mov		%rbx, -8388632(%rsp)
 	add		$-24, %rsp
 
 	subq	$16, %rsp
@@ -340,7 +340,7 @@ poly1305_update:
 	shrq	$14, %rdi
 
 #   movdqu	36(%rbx), %xmm0
-	movdqu	-1048540(%rbx), %xmm0
+	movdqu	-8388572(%rbx), %xmm0
 
 	movd	%edi, %xmm1
 	movd	%esi, %xmm2
@@ -353,18 +353,18 @@ poly1305_update:
 	paddd	%xmm0, %xmm3
 
 #   movdqu	%xmm3, 36(%rbx)
-	movdqu	%xmm3, -1048540(%rbx)
+	movdqu	%xmm3, -8388572(%rbx)
 
 	shrl	$8, %eax
 
 #   movl	52(%rbx), %ecx
-	movl	-1048524(%rbx), %ecx
+	movl	-8388556(%rbx), %ecx
 
 	addl	%ecx, %eax
 	addl	$16777216, %eax
 
 #   movl	%eax, 52(%rbx)
-	movl	%eax, -1048524(%rbx)
+	movl	%eax, -8388556(%rbx)
 
 	movq	%rbx, %rdi
 
@@ -398,7 +398,7 @@ poly1305_update:
 	movq	(%r15,%rdx), %rsi
 
 #   movq	%rsi, (%rsp,%rdx)
-	movq	%rsi, -1048576(%rsp, %rdx, )
+	movq	%rsi, -8388608(%rsp, %rdx, )
 
 	addq	$8, %rdx
 	cmpq	%rdx, %rcx
@@ -417,7 +417,7 @@ poly1305_update:
 	movzbl	(%r15,%rcx), %edi
 
 #   movb	%dil, (%rsp,%rcx)
-	movb	%dil, -1048576(%rsp, %rcx, )
+	movb	%dil, -8388608(%rsp, %rcx, )
 
 	incq	%rcx
 	decq	%rsi
@@ -430,29 +430,29 @@ poly1305_update:
 	movzbl	(%r15,%rcx), %edx
 
 #   movb	%dl, (%rsp,%rcx)
-	movb	%dl, -1048576(%rsp, %rcx, )
+	movb	%dl, -8388608(%rsp, %rcx, )
 
 	movzbl	1(%r15,%rcx), %edx
 
 #   movb	%dl, 1(%rsp,%rcx)
-	movb	%dl, -1048575(%rsp, %rcx, )
+	movb	%dl, -8388607(%rsp, %rcx, )
 
 	movzbl	2(%r15,%rcx), %edx
 
 #   movb	%dl, 2(%rsp,%rcx)
-	movb	%dl, -1048574(%rsp, %rcx, )
+	movb	%dl, -8388606(%rsp, %rcx, )
 
 	movzbl	3(%r15,%rcx), %edx
 
 #   movb	%dl, 3(%rsp,%rcx)
-	movb	%dl, -1048573(%rsp, %rcx, )
+	movb	%dl, -8388605(%rsp, %rcx, )
 
 	addq	$4, %rcx
 	cmpq	%rcx, %r14
 	jne	.LBB2_11
 .LBB2_12:
 #   movb	$1, (%rsp,%r14)
-	movb	$1, -1048576(%rsp, %r14, )
+	movb	$1, -8388608(%rsp, %r14, )
 
 	cmpq	$15, %r14
 	je	.LBB2_14
@@ -466,7 +466,7 @@ poly1305_update:
 	mov		%rbx, 16(%rsp)
 	mov		%r14, 24(%rsp)
 	mov		%r15, 32(%rsp)
-	add		$-1048576, %rdi
+	add		$-8388608, %rdi
 	callq	memset@PLT
 	mov		16(%rsp), %rbx
 	mov		24(%rsp), %r14
@@ -474,16 +474,16 @@ poly1305_update:
 
 .LBB2_14:
 #   movl	(%rsp), %ecx
-	movl	-1048576(%rsp), %ecx
+	movl	-8388608(%rsp), %ecx
 
 #   movl	4(%rsp), %edx
-	movl	-1048572(%rsp), %edx
+	movl	-8388604(%rsp), %edx
 
 #   movl	8(%rsp), %esi
-	movl	-1048568(%rsp), %esi
+	movl	-8388600(%rsp), %esi
 
 #   movl	12(%rsp), %eax
-	movl	-1048564(%rsp), %eax
+	movl	-8388596(%rsp), %eax
 
 	movq	%rax, %rdi
 	shlq	$32, %rdi
@@ -497,7 +497,7 @@ poly1305_update:
 	shrq	$14, %rdi
 
 #   movdqu	36(%rbx), %xmm0
-	movdqu	-1048540(%rbx), %xmm0
+	movdqu	-8388572(%rbx), %xmm0
 
 	movd	%edi, %xmm1
 	movd	%esi, %xmm2
@@ -510,12 +510,12 @@ poly1305_update:
 	paddd	%xmm0, %xmm3
 
 #   movdqu	%xmm3, 36(%rbx)
-	movdqu	%xmm3, -1048540(%rbx)
+	movdqu	%xmm3, -8388572(%rbx)
 
 	shrl	$8, %eax
 
 #   addl	%eax, 52(%rbx)
-	addl	%eax, -1048524(%rbx)
+	addl	%eax, -8388556(%rbx)
 
 	movq	%rbx, %rdi
 
@@ -532,13 +532,13 @@ poly1305_update:
 	addq	$16, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r14
-	mov		-1048568(%rsp), %r14
+	mov		-8388600(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048560(%rsp), %r15
+	mov		-8388592(%rsp), %r15
 	add		$24, %rsp
 
 	retq
@@ -549,19 +549,19 @@ poly1305_update:
 	.type	CRYPTO_poly1305_finish,@function
 CRYPTO_poly1305_finish:
 #   pushq	%rbp
-	mov		%rbp, -1048584(%rsp)
+	mov		%rbp, -8388616(%rsp)
 
 #   pushq	%r15
-	mov		%r15, -1048592(%rsp)
+	mov		%r15, -8388624(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048600(%rsp)
+	mov		%r14, -8388632(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048608(%rsp)
+	mov		%r12, -8388640(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048616(%rsp)
+	mov		%rbx, -8388648(%rsp)
 	add		$-40, %rsp
 
 	movq	%rsi, %rbx
@@ -575,34 +575,34 @@ CRYPTO_poly1305_finish:
 #   callq	poly1305_update
 	mov		%rbx, 0(%rsp)
 	mov		%r14, 16(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	poly1305_update
 	mov		0(%rsp), %rbx
 	mov		16(%rsp), %r14
 
 .LBB3_2:
 #   movl	36(%r14), %edx
-	movl	-1048540(%r14), %edx
+	movl	-8388572(%r14), %edx
 
 	movl	%edx, %eax
 	shrl	$26, %eax
 	andl	$67108863, %edx
 
 #   addl	40(%r14), %eax
-	addl	-1048536(%r14), %eax
+	addl	-8388568(%r14), %eax
 
 	movl	%eax, %ecx
 	shrl	$26, %ecx
 	andl	$67108863, %eax
 
 #   addl	44(%r14), %ecx
-	addl	-1048532(%r14), %ecx
+	addl	-8388564(%r14), %ecx
 
 	movl	%ecx, %esi
 	shrl	$26, %esi
 
 #   addl	48(%r14), %esi
-	addl	-1048528(%r14), %esi
+	addl	-8388560(%r14), %esi
 
 	andl	$67108863, %ecx
 	movl	%esi, %edi
@@ -610,7 +610,7 @@ CRYPTO_poly1305_finish:
 	andl	$67108863, %esi
 
 #   addl	52(%r14), %edi
-	addl	-1048524(%r14), %edi
+	addl	-8388556(%r14), %edi
 
 	movq	%rdi, %r8
 	shrq	$26, %r8
@@ -654,25 +654,25 @@ CRYPTO_poly1305_finish:
 	orl	%r12d, %r15d
 
 #   movl	84(%r14), %eax
-	movl	-1048492(%r14), %eax
+	movl	-8388524(%r14), %eax
 
 #   movl	%r10d, 36(%r14)
-	movl	%r10d, -1048540(%r14)
+	movl	%r10d, -8388572(%r14)
 
 #   movl	%r8d, 40(%r14)
-	movl	%r8d, -1048536(%r14)
+	movl	%r8d, -8388568(%r14)
 
 #   movl	%r9d, 44(%r14)
-	movl	%r9d, -1048532(%r14)
+	movl	%r9d, -8388564(%r14)
 
 #   movl	%r15d, 48(%r14)
-	movl	%r15d, -1048528(%r14)
+	movl	%r15d, -8388560(%r14)
 
 	andl	$67108863, %edi
 	orl	%edi, %edx
 
 #   movl	%edx, 52(%r14)
-	movl	%edx, -1048524(%r14)
+	movl	%edx, -8388556(%r14)
 
 	movl	%r8d, %ecx
 	shll	$26, %ecx
@@ -687,7 +687,7 @@ CRYPTO_poly1305_finish:
 	orl	%r9d, %edi
 
 #   movl	88(%r14), %r8d
-	movl	-1048488(%r14), %r8d
+	movl	-8388520(%r14), %r8d
 
 	addq	%rdi, %r8
 	shrl	$18, %r15d
@@ -695,10 +695,10 @@ CRYPTO_poly1305_finish:
 	orl	%r15d, %edx
 
 #   addl	92(%r14), %edx
-	addl	-1048484(%r14), %edx
+	addl	-8388516(%r14), %edx
 
 #   addl	80(%r14), %ecx
-	addl	-1048496(%r14), %ecx
+	addl	-8388528(%r14), %ecx
 
 	adcq	%rsi, %rax
 	movl	%ecx, (%rbx)
@@ -711,19 +711,19 @@ CRYPTO_poly1305_finish:
 	movl	%eax, 12(%rbx)
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r14
-	mov		-1048560(%rsp), %r14
+	mov		-8388592(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048552(%rsp), %r15
+	mov		-8388584(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048544(%rsp), %rbp
+	mov		-8388576(%rsp), %rbp
 	add		$40, %rsp
 
 	retq
@@ -734,16 +734,16 @@ CRYPTO_poly1305_finish:
 	.type	benchmark,@function
 benchmark:
 #   pushq	%r15
-	mov		%r15, -1048584(%rsp)
+	mov		%r15, -8388616(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048592(%rsp)
+	mov		%r14, -8388624(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048600(%rsp)
+	mov		%r12, -8388632(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048608(%rsp)
+	mov		%rbx, -8388640(%rsp)
 	add		$-32, %rsp
 
 	subq	$120, %rsp
@@ -782,7 +782,7 @@ benchmark:
 	mov		%r12, 128(%rsp)
 	mov		%r14, 136(%rsp)
 	mov		%r15, 144(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	CRYPTO_poly1305_finish
 	mov		120(%rsp), %rbx
 	mov		128(%rsp), %r12
@@ -826,7 +826,7 @@ benchmark:
 	mov		%r12, 128(%rsp)
 	mov		%r14, 136(%rsp)
 	mov		%r15, 144(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	CRYPTO_poly1305_finish
 	mov		120(%rsp), %rbx
 	mov		128(%rsp), %r12
@@ -870,7 +870,7 @@ benchmark:
 	mov		%r12, 128(%rsp)
 	mov		%r14, 136(%rsp)
 	mov		%r15, 144(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	CRYPTO_poly1305_finish
 	mov		120(%rsp), %rbx
 	mov		128(%rsp), %r12
@@ -914,7 +914,7 @@ benchmark:
 	mov		%r12, 128(%rsp)
 	mov		%r14, 136(%rsp)
 	mov		%r15, 144(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	CRYPTO_poly1305_finish
 	mov		120(%rsp), %rbx
 	mov		128(%rsp), %r12
@@ -958,7 +958,7 @@ benchmark:
 	mov		%r12, 128(%rsp)
 	mov		%r14, 136(%rsp)
 	mov		%r15, 144(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	CRYPTO_poly1305_finish
 	mov		120(%rsp), %rbx
 	mov		128(%rsp), %r12
@@ -1227,7 +1227,7 @@ benchmark:
 	mov		%r12, 128(%rsp)
 	mov		%r14, 136(%rsp)
 	mov		%r15, 144(%rsp)
-	add		$-1048576, %rsi
+	add		$-8388608, %rsi
 	callq	CRYPTO_poly1305_finish
 	mov		120(%rsp), %rbx
 	mov		128(%rsp), %r12
@@ -1237,16 +1237,16 @@ benchmark:
 	addq	$120, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r14
-	mov		-1048560(%rsp), %r14
+	mov		-8388592(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048552(%rsp), %r15
+	mov		-8388584(%rsp), %r15
 	add		$32, %rsp
 
 	retq
@@ -1257,7 +1257,7 @@ benchmark:
 	.type	main,@function
 main:
 #   pushq	%rax
-	mov		%rax, -1048584(%rsp)
+	mov		%rax, -8388616(%rsp)
 	add		$-8, %rsp
 
 	callq	benchmark
@@ -1363,7 +1363,7 @@ main:
 	xorl	%eax, %eax
 
 #   popq	%rcx
-	mov		-1048576(%rsp), %rcx
+	mov		-8388608(%rsp), %rcx
 	add		$8, %rsp
 
 	retq
@@ -1373,102 +1373,102 @@ main:
 	.type	poly1305_donna_mul,@function
 poly1305_donna_mul:
 #   pushq	%rbp
-	mov		%rbp, -1048584(%rsp)
+	mov		%rbp, -8388616(%rsp)
 
 #   pushq	%r15
-	mov		%r15, -1048592(%rsp)
+	mov		%r15, -8388624(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048600(%rsp)
+	mov		%r14, -8388632(%rsp)
 
 #   pushq	%r13
-	mov		%r13, -1048608(%rsp)
+	mov		%r13, -8388640(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048616(%rsp)
+	mov		%r12, -8388648(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048624(%rsp)
+	mov		%rbx, -8388656(%rsp)
 	add		$-48, %rsp
 
 	movq	%rdi, %r14
 
 #   movl	4(%rdi), %esi
-	movl	-1048572(%rdi), %esi
+	movl	-8388604(%rdi), %esi
 
 #   movl	40(%rdi), %r12d
-	movl	-1048536(%rdi), %r12d
+	movl	-8388568(%rdi), %r12d
 
 #   movl	32(%rdi), %ecx
-	movl	-1048544(%rdi), %ecx
+	movl	-8388576(%rdi), %ecx
 
 	movq	%rcx, %rdx
 	imulq	%r12, %rdx
 
 #   movq	%rdx, -8(%rsp)
-	movq	%rdx, -1048584(%rsp)
+	movq	%rdx, -8388616(%rsp)
 
 #   movl	44(%rdi), %r11d
-	movl	-1048532(%rdi), %r11d
+	movl	-8388564(%rdi), %r11d
 
 #   movl	28(%rdi), %eax
-	movl	-1048548(%rdi), %eax
+	movl	-8388580(%rdi), %eax
 
 	movq	%rax, %rdi
 	movq	%rax, %r9
 	imulq	%r11, %rdi
 
 #   movq	%rdi, -16(%rsp)
-	movq	%rdi, -1048592(%rsp)
+	movq	%rdi, -8388624(%rsp)
 
 #   movl	48(%r14), %r10d
-	movl	-1048528(%r14), %r10d
+	movl	-8388560(%r14), %r10d
 
 #   movl	24(%r14), %edx
-	movl	-1048552(%r14), %edx
+	movl	-8388584(%r14), %edx
 
 	movq	%rdx, %rdi
 	imulq	%r10, %rdi
 
 #   movq	%rdi, -24(%rsp)
-	movq	%rdi, -1048600(%rsp)
+	movq	%rdi, -8388632(%rsp)
 
 #   movl	52(%r14), %ebp
-	movl	-1048524(%r14), %ebp
+	movl	-8388556(%r14), %ebp
 
 #   movl	20(%r14), %ebx
-	movl	-1048556(%r14), %ebx
+	movl	-8388588(%r14), %ebx
 
 	imulq	%rbp, %rbx
 
 #   movl	8(%r14), %edi
-	movl	-1048568(%r14), %edi
+	movl	-8388600(%r14), %edi
 
 	movq	%rsi, %rax
 	imulq	%r12, %rax
 
 #   movq	%rax, -32(%rsp)
-	movq	%rax, -1048608(%rsp)
+	movq	%rax, -8388640(%rsp)
 
 	movq	%rdi, %rax
 	imulq	%r12, %rax
 
 #   movq	%rax, -48(%rsp)
-	movq	%rax, -1048624(%rsp)
+	movq	%rax, -8388656(%rsp)
 
 #   movl	12(%r14), %eax
-	movl	-1048564(%r14), %eax
+	movl	-8388596(%r14), %eax
 
 #   movq	%rax, -40(%rsp)
-	movq	%rax, -1048616(%rsp)
+	movq	%rax, -8388648(%rsp)
 
 	imulq	%r12, %rax
 
 #   movq	%rax, -56(%rsp)
-	movq	%rax, -1048632(%rsp)
+	movq	%rax, -8388664(%rsp)
 
 #   movl	(%r14), %eax
-	movl	-1048576(%r14), %eax
+	movl	-8388608(%r14), %eax
 
 	imulq	%rax, %r12
 	movq	%rsi, %r8
@@ -1477,7 +1477,7 @@ poly1305_donna_mul:
 	imulq	%r11, %rdi
 
 #   movq	%rdi, -64(%rsp)
-	movq	%rdi, -1048640(%rsp)
+	movq	%rdi, -8388672(%rsp)
 
 	movq	%r11, %r15
 	movq	%r11, %rdi
@@ -1487,7 +1487,7 @@ poly1305_donna_mul:
 	imulq	%rbp, %rdx
 
 #   movq	%rdx, -96(%rsp)
-	movq	%rdx, -1048672(%rsp)
+	movq	%rdx, -8388704(%rsp)
 
 	imulq	%rax, %r15
 	movq	%r10, %rdx
@@ -1495,45 +1495,45 @@ poly1305_donna_mul:
 	imulq	%rbp, %r9
 
 #   movq	%r9, -88(%rsp)
-	movq	%r9, -1048664(%rsp)
+	movq	%r9, -8388696(%rsp)
 
 	movq	%rsi, %r9
 	imulq	%r10, %rsi
 
 #   movq	%rsi, -72(%rsp)
-	movq	%rsi, -1048648(%rsp)
+	movq	%rsi, -8388680(%rsp)
 
 	imulq	%rax, %r10
 	imulq	%rbp, %rcx
 
 #   movq	%rcx, -80(%rsp)
-	movq	%rcx, -1048656(%rsp)
+	movq	%rcx, -8388688(%rsp)
 
 	imulq	%rax, %rbp
 	movq	%rax, %rsi
 
 #   movl	36(%r14), %eax
-	movl	-1048540(%r14), %eax
+	movl	-8388572(%r14), %eax
 
 	imulq	%rax, %rsi
 
 #   movq	-8(%rsp), %rcx
-	movq	-1048584(%rsp), %rcx
+	movq	-8388616(%rsp), %rcx
 
 	addq	%rsi, %rcx
 
 #   movq	-24(%rsp), %rsi
-	movq	-1048600(%rsp), %rsi
+	movq	-8388632(%rsp), %rsi
 
 #   addq	-16(%rsp), %rsi
-	addq	-1048592(%rsp), %rsi
+	addq	-8388624(%rsp), %rsi
 
 	addq	%rcx, %rsi
 	addq	%rsi, %rbx
 	addq	%r12, %rdi
 
 #   movq	-96(%rsp), %rcx
-	movq	-1048672(%rsp), %rcx
+	movq	-8388704(%rsp), %rcx
 
 	addq	%r11, %rcx
 	addq	%rdi, %rcx
@@ -1543,10 +1543,10 @@ poly1305_donna_mul:
 	addq	%r15, %rdx
 
 #   movq	-88(%rsp), %rcx
-	movq	-1048664(%rsp), %rcx
+	movq	-8388696(%rsp), %rcx
 
 #   addq	-32(%rsp), %rcx
-	addq	-1048608(%rsp), %rcx
+	addq	-8388640(%rsp), %rcx
 
 	addq	%rdx, %rcx
 	imulq	%rax, %r13
@@ -1554,34 +1554,34 @@ poly1305_donna_mul:
 	movq	%rcx, %rdx
 
 #   addq	-48(%rsp), %r8
-	addq	-1048624(%rsp), %r8
+	addq	-8388656(%rsp), %r8
 
 #   movq	-80(%rsp), %rcx
-	movq	-1048656(%rsp), %rcx
+	movq	-8388688(%rsp), %rcx
 
 	addq	%r10, %rcx
 	addq	%r8, %rcx
 
 #   movq	-40(%rsp), %rsi
-	movq	-1048616(%rsp), %rsi
+	movq	-8388648(%rsp), %rsi
 
 	imulq	%rax, %rsi
 	addq	%rsi, %rcx
 	movq	%rcx, %rsi
 
 #   movl	16(%r14), %ecx
-	movl	-1048560(%r14), %ecx
+	movl	-8388592(%r14), %ecx
 
 	imulq	%rax, %rcx
 
 #   movq	-64(%rsp), %rax
-	movq	-1048640(%rsp), %rax
+	movq	-8388672(%rsp), %rax
 
 #   addq	-56(%rsp), %rax
-	addq	-1048632(%rsp), %rax
+	addq	-8388664(%rsp), %rax
 
 #   addq	-72(%rsp), %rbp
-	addq	-1048648(%rsp), %rbp
+	addq	-8388680(%rsp), %rbp
 
 	addq	%rax, %rbp
 	addq	%rcx, %rbp
@@ -1592,7 +1592,7 @@ poly1305_donna_mul:
 	andl	$67108863, %ecx
 
 #   movl	%ecx, 40(%r14)
-	movl	%ecx, -1048536(%r14)
+	movl	%ecx, -8388568(%r14)
 
 	shrq	$26, %rbx
 	movl	%ebx, %ecx
@@ -1601,7 +1601,7 @@ poly1305_donna_mul:
 	andl	$67108863, %edx
 
 #   movl	%edx, 44(%r14)
-	movl	%edx, -1048532(%r14)
+	movl	%edx, -8388564(%r14)
 
 	shrq	$26, %rcx
 	movl	%ecx, %ecx
@@ -1610,7 +1610,7 @@ poly1305_donna_mul:
 	andl	$67108863, %edx
 
 #   movl	%edx, 48(%r14)
-	movl	%edx, -1048528(%r14)
+	movl	%edx, -8388560(%r14)
 
 	shrq	$26, %rcx
 	movl	%ecx, %ecx
@@ -1619,7 +1619,7 @@ poly1305_donna_mul:
 	andl	$67108863, %edx
 
 #   movl	%edx, 52(%r14)
-	movl	%edx, -1048524(%r14)
+	movl	%edx, -8388556(%r14)
 
 	andl	$67108863, %eax
 	shrq	$26, %rcx
@@ -1627,32 +1627,32 @@ poly1305_donna_mul:
 	addl	%eax, %ecx
 
 #   movl	%ecx, 36(%r14)
-	movl	%ecx, -1048540(%r14)
+	movl	%ecx, -8388572(%r14)
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048560(%rsp), %r13
+	mov		-8388592(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048552(%rsp), %r14
+	mov		-8388584(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048544(%rsp), %r15
+	mov		-8388576(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048536(%rsp), %rbp
+	mov		-8388568(%rsp), %rbp
 	add		$48, %rsp
 
 	retq
 .Lfunc_end6:
 	.size	poly1305_donna_mul, .Lfunc_end6-poly1305_donna_mul
 	.type	key,@object                     # @key
-	.section	secret,"aw",@progbits
+	.section	.secsep.secret,"aw",@progbits
 	.globl	key
 	.p2align	4, 0x90
 key:

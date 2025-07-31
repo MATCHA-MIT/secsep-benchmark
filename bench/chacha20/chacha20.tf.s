@@ -173,52 +173,52 @@ CRYPTO_hchacha20:
 	.type	CRYPTO_chacha_20,@function
 CRYPTO_chacha_20:
 #   pushq	%rbp
-	mov		%rbp, -1048584(%rsp)
+	mov		%rbp, -8388616(%rsp)
 
 #   pushq	%r15
-	mov		%r15, -1048592(%rsp)
+	mov		%r15, -8388624(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048600(%rsp)
+	mov		%r14, -8388632(%rsp)
 
 #   pushq	%r13
-	mov		%r13, -1048608(%rsp)
+	mov		%r13, -8388640(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048616(%rsp)
+	mov		%r12, -8388648(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048624(%rsp)
+	mov		%rbx, -8388656(%rsp)
 	add		$-48, %rsp
 
 	subq	$136, %rsp
 	movaps	.LCPI1_0(%rip), %xmm0
 
 #   movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, -1048512(%rsp)
+	movaps	%xmm0, -8388544(%rsp)
 
 	movups	(%rcx), %xmm0
 
 #   movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, -1048496(%rsp)
+	movaps	%xmm0, -8388528(%rsp)
 
 	movups	16(%rcx), %xmm0
 
 #   movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, -1048480(%rsp)
+	movaps	%xmm0, -8388512(%rsp)
 
 #   movl	%r9d, 112(%rsp)
-	movl	%r9d, -1048464(%rsp)
+	movl	%r9d, -8388496(%rsp)
 
 	movq	(%r8), %rax
 
 #   movq	%rax, 116(%rsp)
-	movq	%rax, -1048460(%rsp)
+	movq	%rax, -8388492(%rsp)
 
 	movl	8(%r8), %eax
 
 #   movl	%eax, 124(%rsp)
-	movl	%eax, -1048452(%rsp)
+	movl	%eax, -8388484(%rsp)
 
 	testq	%rdx, %rdx
 	je	.LBB1_19
@@ -235,7 +235,7 @@ CRYPTO_chacha_20:
 	incl	%ebx
 
 #   movl	%ebx, 112(%rsp)
-	movl	%ebx, -1048464(%rsp)
+	movl	%ebx, -8388496(%rsp)
 
 	subq	%r13, %r14
 	je	.LBB1_19
@@ -252,8 +252,8 @@ CRYPTO_chacha_20:
 	mov		%r14, 160(%rsp)
 	mov		%r15, 168(%rsp)
 	mov		%rbp, 176(%rsp)
-	add		$-1048576, %rdi
-	add		$-1048576, %rsi
+	add		$-8388608, %rdi
+	add		$-8388608, %rsi
 	callq	chacha_core
 	mov		144(%rsp), %r12
 	mov		152(%rsp), %r13
@@ -287,10 +287,10 @@ CRYPTO_chacha_20:
 	movups	16(%r15,%rcx), %xmm1
 
 #   xorps	(%rsp,%rcx), %xmm0
-	xorps	-1048576(%rsp, %rcx, ), %xmm0
+	xorps	-8388608(%rsp, %rcx, ), %xmm0
 
 #   xorps	16(%rsp,%rcx), %xmm1
-	xorps	-1048560(%rsp, %rcx, ), %xmm1
+	xorps	-8388592(%rsp, %rcx, ), %xmm1
 
 	movups	%xmm0, (%r12,%rcx)
 	movups	%xmm1, 16(%r12,%rcx)
@@ -308,7 +308,7 @@ CRYPTO_chacha_20:
 	.p2align	4, 0x90
 .LBB1_12:
 #   movq	(%rsp,%rcx), %rdx
-	movq	-1048576(%rsp, %rcx, ), %rdx
+	movq	-8388608(%rsp, %rcx, ), %rdx
 
 	xorq	(%r15,%rcx), %rdx
 	movq	%rdx, (%r12,%rcx)
@@ -327,7 +327,7 @@ CRYPTO_chacha_20:
 	.p2align	4, 0x90
 .LBB1_15:
 #   movzbl	(%rsp,%rax), %esi
-	movzbl	-1048576(%rsp, %rax, ), %esi
+	movzbl	-8388608(%rsp, %rax, ), %esi
 
 	xorb	(%r15,%rax), %sil
 	movb	%sil, (%r12,%rax)
@@ -340,25 +340,25 @@ CRYPTO_chacha_20:
 	.p2align	4, 0x90
 .LBB1_17:
 #   movzbl	(%rsp,%rax), %ecx
-	movzbl	-1048576(%rsp, %rax, ), %ecx
+	movzbl	-8388608(%rsp, %rax, ), %ecx
 
 	xorb	(%r15,%rax), %cl
 	movb	%cl, (%r12,%rax)
 
 #   movzbl	1(%rsp,%rax), %ecx
-	movzbl	-1048575(%rsp, %rax, ), %ecx
+	movzbl	-8388607(%rsp, %rax, ), %ecx
 
 	xorb	1(%r15,%rax), %cl
 	movb	%cl, 1(%r12,%rax)
 
 #   movzbl	2(%rsp,%rax), %ecx
-	movzbl	-1048574(%rsp, %rax, ), %ecx
+	movzbl	-8388606(%rsp, %rax, ), %ecx
 
 	xorb	2(%r15,%rax), %cl
 	movb	%cl, 2(%r12,%rax)
 
 #   movzbl	3(%rsp,%rax), %ecx
-	movzbl	-1048573(%rsp, %rax, ), %ecx
+	movzbl	-8388605(%rsp, %rax, ), %ecx
 
 	xorb	3(%r15,%rax), %cl
 	movb	%cl, 3(%r12,%rax)
@@ -370,22 +370,22 @@ CRYPTO_chacha_20:
 	addq	$136, %rsp
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r13
-	mov		-1048560(%rsp), %r13
+	mov		-8388592(%rsp), %r13
 
 #   popq	%r14
-	mov		-1048552(%rsp), %r14
+	mov		-8388584(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048544(%rsp), %r15
+	mov		-8388576(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048536(%rsp), %rbp
+	mov		-8388568(%rsp), %rbp
 	add		$48, %rsp
 
 	retq
@@ -479,19 +479,19 @@ chacha_core:
 	.type	main,@function
 main:
 #   pushq	%rbp
-	mov		%rbp, -1048584(%rsp)
+	mov		%rbp, -8388616(%rsp)
 
 #   pushq	%r15
-	mov		%r15, -1048592(%rsp)
+	mov		%r15, -8388624(%rsp)
 
 #   pushq	%r14
-	mov		%r14, -1048600(%rsp)
+	mov		%r14, -8388632(%rsp)
 
 #   pushq	%r12
-	mov		%r12, -1048608(%rsp)
+	mov		%r12, -8388640(%rsp)
 
 #   pushq	%rbx
-	mov		%rbx, -1048616(%rsp)
+	mov		%rbx, -8388648(%rsp)
 	add		$-40, %rsp
 
 	xorl	%ebp, %ebp
@@ -530,26 +530,26 @@ main:
 	xorl	%eax, %eax
 
 #   popq	%rbx
-	mov		-1048576(%rsp), %rbx
+	mov		-8388608(%rsp), %rbx
 
 #   popq	%r12
-	mov		-1048568(%rsp), %r12
+	mov		-8388600(%rsp), %r12
 
 #   popq	%r14
-	mov		-1048560(%rsp), %r14
+	mov		-8388592(%rsp), %r14
 
 #   popq	%r15
-	mov		-1048552(%rsp), %r15
+	mov		-8388584(%rsp), %r15
 
 #   popq	%rbp
-	mov		-1048544(%rsp), %rbp
+	mov		-8388576(%rsp), %rbp
 	add		$40, %rsp
 
 	retq
 .Lfunc_end3:
 	.size	main, .Lfunc_end3-main
 	.type	key,@object                     # @key
-	.section	secret,"aw",@progbits
+	.section	.secsep.secret,"aw",@progbits
 	.globl	key
 	.p2align	4, 0x90
 key:
