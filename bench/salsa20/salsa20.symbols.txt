@@ -15,7 +15,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: bench_salsa20.c (91)
+    Name: bench_salsa20.c (99)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -24,7 +24,7 @@ Symbols [
     Section: Absolute (0xFFF1)
   }
   Symbol {
-    Name: salsa20_words (32)
+    Name: salsa20_words (40)
     Value: 0x0
     Size: 672
     Binding: Global (0x1)
@@ -33,7 +33,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: salsa20_block (51)
+    Name: salsa20_block (59)
     Value: 0x2A0
     Size: 171
     Binding: Global (0x1)
@@ -42,7 +42,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: salsa20 (123)
+    Name: salsa20 (131)
     Value: 0x350
     Size: 299
     Binding: Global (0x1)
@@ -51,7 +51,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: main (46)
+    Name: main (54)
     Value: 0x480
     Size: 78
     Binding: Global (0x1)
@@ -60,22 +60,22 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: nonce (85)
+    Name: nonce (93)
     Value: 0x20
     Size: 8
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x4)
+    Section: .secsep.secret (0x4)
   }
   Symbol {
-    Name: msg (81)
+    Name: msg (89)
     Value: 0x30
     Size: 128
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x4)
+    Section: .secsep.secret (0x4)
   }
   Symbol {
     Name: key (1)
@@ -84,6 +84,6 @@ Symbols [
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x4)
+    Section: .secsep.secret (0x4)
   }
 ]

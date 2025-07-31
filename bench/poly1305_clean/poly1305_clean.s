@@ -53,35 +53,35 @@ CRYPTO_poly1305_update:                 # @CRYPTO_poly1305_update
 	pushq	%rbx
 	pushq	%rax
 	testq	%rdx, %rdx
-	je	.LBB1_20
+	je	.LBB1_24
 # %bb.1:
 	movq	%rdx, %rbx
 	movq	%rsi, %r15
 	movq	%rdi, %r14
 	movq	72(%rdi), %rcx
 	testq	%rcx, %rcx
-	je	.LBB1_11
+	je	.LBB1_13
 # %bb.2:
 	movl	$16, %eax
 	subq	%rcx, %rax
 	cmpq	%rbx, %rax
 	cmovaeq	%rbx, %rax
 	testq	%rax, %rax
-	je	.LBB1_9
+	je	.LBB1_11
 # %bb.3:
 	movl	%eax, %ecx
 	andl	$3, %ecx
 	cmpq	$4, %rax
-	jae	.LBB1_21
+	jae	.LBB1_5
 # %bb.4:
 	xorl	%edx, %edx
-	jmp	.LBB1_5
-.LBB1_21:
+	jmp	.LBB1_7
+.LBB1_5:
 	movq	%rax, %rsi
 	andq	$-4, %rsi
 	xorl	%edx, %edx
 	.p2align	4, 0x90
-.LBB1_22:                               # =>This Inner Loop Header: Depth=1
+.LBB1_6:                                # =>This Inner Loop Header: Depth=1
 	movzbl	(%r15,%rdx), %edi
 	movq	72(%r14), %r8
 	addq	%r14, %r8
@@ -100,43 +100,43 @@ CRYPTO_poly1305_update:                 # @CRYPTO_poly1305_update
 	movb	%dil, 59(%rdx,%r8)
 	addq	$4, %rdx
 	cmpq	%rdx, %rsi
-	jne	.LBB1_22
-.LBB1_5:
+	jne	.LBB1_6
+.LBB1_7:
 	testq	%rcx, %rcx
-	je	.LBB1_8
-# %bb.6:                                # %.preheader2
+	je	.LBB1_10
+# %bb.8:                                # %.preheader2
 	leaq	(%rdx,%r14), %rsi
 	addq	$56, %rsi
 	addq	%r15, %rdx
 	xorl	%edi, %edi
 	.p2align	4, 0x90
-.LBB1_7:                                # =>This Inner Loop Header: Depth=1
+.LBB1_9:                                # =>This Inner Loop Header: Depth=1
 	movzbl	(%rdx,%rdi), %r8d
 	movq	72(%r14), %r9
 	addq	%rsi, %r9
 	movb	%r8b, (%rdi,%r9)
 	incq	%rdi
 	cmpq	%rdi, %rcx
-	jne	.LBB1_7
-.LBB1_8:
+	jne	.LBB1_9
+.LBB1_10:
 	movq	72(%r14), %rcx
-.LBB1_9:
+.LBB1_11:
 	addq	%rax, %rcx
 	movq	%rcx, 72(%r14)
 	subq	%rax, %rbx
 	addq	%rax, %r15
 	cmpq	$16, %rcx
-	jne	.LBB1_11
-# %bb.10:
+	jne	.LBB1_13
+# %bb.12:
 	leaq	56(%r14), %rsi
 	movl	$16, %edx
 	movq	%r14, %rdi
 	callq	poly1305_update
 	movq	$0, 72(%r14)
-.LBB1_11:
+.LBB1_13:
 	cmpq	$16, %rbx
-	jb	.LBB1_13
-# %bb.12:
+	jb	.LBB1_15
+# %bb.14:
 	movq	%rbx, %r12
 	andq	$-16, %r12
 	movq	%r14, %rdi
@@ -145,23 +145,23 @@ CRYPTO_poly1305_update:                 # @CRYPTO_poly1305_update
 	callq	poly1305_update
 	addq	%r12, %r15
 	andl	$15, %ebx
-.LBB1_13:
+.LBB1_15:
 	testq	%rbx, %rbx
-	je	.LBB1_20
-# %bb.14:
+	je	.LBB1_24
+# %bb.16:
 	movl	%ebx, %eax
 	andl	$3, %eax
 	cmpq	$4, %rbx
-	jae	.LBB1_23
-# %bb.15:
+	jae	.LBB1_18
+# %bb.17:
 	xorl	%ecx, %ecx
-	jmp	.LBB1_16
-.LBB1_23:
+	jmp	.LBB1_20
+.LBB1_18:
 	movl	%ebx, %edx
 	andl	$12, %edx
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB1_24:                               # =>This Inner Loop Header: Depth=1
+.LBB1_19:                               # =>This Inner Loop Header: Depth=1
 	movzbl	(%r15,%rcx), %esi
 	movb	%sil, 56(%r14,%rcx)
 	movzbl	1(%r15,%rcx), %esi
@@ -172,25 +172,25 @@ CRYPTO_poly1305_update:                 # @CRYPTO_poly1305_update
 	movb	%sil, 59(%r14,%rcx)
 	addq	$4, %rcx
 	cmpq	%rcx, %rdx
-	jne	.LBB1_24
-.LBB1_16:
+	jne	.LBB1_19
+.LBB1_20:
 	testq	%rax, %rax
-	je	.LBB1_19
-# %bb.17:                               # %.preheader
+	je	.LBB1_23
+# %bb.21:                               # %.preheader
 	leaq	(%rcx,%r14), %rdx
 	addq	$56, %rdx
 	addq	%rcx, %r15
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB1_18:                               # =>This Inner Loop Header: Depth=1
+.LBB1_22:                               # =>This Inner Loop Header: Depth=1
 	movzbl	(%r15,%rcx), %esi
 	movb	%sil, (%rdx,%rcx)
 	incq	%rcx
 	cmpq	%rcx, %rax
-	jne	.LBB1_18
-.LBB1_19:
+	jne	.LBB1_22
+.LBB1_23:
 	movq	%rbx, 72(%r14)
-.LBB1_20:
+.LBB1_24:
 	addq	$8, %rsp
 	popq	%rbx
 	popq	%r12
@@ -888,7 +888,7 @@ poly1305_donna_mul:                     # @poly1305_donna_mul
 	.size	poly1305_donna_mul, .Lfunc_end6-poly1305_donna_mul
                                         # -- End function
 	.type	key,@object                     # @key
-	.section	secret,"aw",@progbits
+	.section	.secsep.secret,"aw",@progbits
 	.globl	key
 	.p2align	4, 0x90
 key:

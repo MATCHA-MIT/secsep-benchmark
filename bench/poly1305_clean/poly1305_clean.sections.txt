@@ -21,13 +21,13 @@ Sections [
   }
   Section {
     Index: 1
-    Name: .strtab (187)
+    Name: .strtab (195)
     Type: SHT_STRTAB (0x3)
     Flags [ (0x0)
     ]
     Address: 0x0
     Offset: 0x2440
-    Size: 226
+    Size: 234
     Link: 0
     Info: 0
     AddressAlignment: 1
@@ -66,7 +66,7 @@ Sections [
   }
   Section {
     Index: 4
-    Name: .rodata.cst16 (203)
+    Name: .rodata.cst16 (211)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x12)
       SHF_ALLOC (0x2)
@@ -82,7 +82,7 @@ Sections [
   }
   Section {
     Index: 5
-    Name: secret (53)
+    Name: .secsep.secret (53)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x3)
       SHF_ALLOC (0x2)
@@ -114,7 +114,7 @@ Sections [
   }
   Section {
     Index: 7
-    Name: .note.GNU-stack (94)
+    Name: .note.GNU-stack (102)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x0)
     ]
@@ -128,7 +128,7 @@ Sections [
   }
   Section {
     Index: 8
-    Name: .symtab (195)
+    Name: .symtab (203)
     Type: SHT_SYMTAB (0x2)
     Flags [ (0x0)
     ]

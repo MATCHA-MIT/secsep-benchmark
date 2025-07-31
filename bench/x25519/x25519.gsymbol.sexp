@@ -135,10 +135,6 @@
     ((((SingleConst 0) (SingleConst 18))
       (RangeConst (((SingleConst 0) (SingleConst 18))))
       (SingleTop (false)))))
-  (k25519Precomp
-    ((((SingleConst 0) (SingleConst 24576))
-      (RangeConst (((SingleConst 0) (SingleConst 24576))))
-      (SingleTop (false)))))
   (d
     ((((SingleConst 0) (SingleConst 40))
       (RangeConst (((SingleConst 0) (SingleConst 40))))
@@ -154,6 +150,10 @@
   (Bi
     ((((SingleConst 0) (SingleConst 960))
       (RangeConst (((SingleConst 0) (SingleConst 960))))
+      (SingleTop (false)))))
+  (k25519Precomp
+    ((((SingleConst 0) (SingleConst 24576))
+      (RangeConst (((SingleConst 0) (SingleConst 24576))))
       (SingleTop (false)))))
   (K512
     ((((SingleConst 0) (SingleConst 640))

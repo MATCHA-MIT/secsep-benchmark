@@ -3,9 +3,9 @@ source_filename = "src/bench/bench_salsa20.c"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
 
-@key = dso_local global [32 x i8] c"\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08", section "secret", align 16
-@nonce = dso_local local_unnamed_addr global i64 0, section "secret", align 8
-@msg = dso_local global [128 x i8] c"\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08", section "secret", align 16
+@key = dso_local global [32 x i8] c"\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08", section ".secsep.secret", align 16
+@nonce = dso_local local_unnamed_addr global i64 0, section ".secsep.secret", align 8
+@msg = dso_local global [128 x i8] c"\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08", section ".secsep.secret", align 16
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
 define dso_local void @salsa20_words(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #0 {
@@ -237,36 +237,36 @@ declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #1
 define dso_local void @salsa20_block(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1, i64 noundef %2, i64 noundef %3) local_unnamed_addr #0 {
   %5 = alloca [16 x i32], align 16
   %6 = alloca [16 x i32], align 16
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %5) #5
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %5) #6
   store i32 1634760805, ptr %5, align 16, !tbaa !4
-  %7 = getelementptr inbounds i32, ptr %5, i64 1
+  %7 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 1
   %8 = load <4 x i32>, ptr %1, align 1
   store <4 x i32> %8, ptr %7, align 4, !tbaa !4
-  %9 = getelementptr inbounds i32, ptr %5, i64 5
+  %9 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 5
   store i32 857760878, ptr %9, align 4, !tbaa !4
-  %10 = getelementptr inbounds i32, ptr %5, i64 6
-  %11 = trunc i64 %2 to i32
-  store i32 %11, ptr %10, align 8, !tbaa !4
-  %12 = getelementptr inbounds i32, ptr %5, i64 7
-  %13 = lshr i64 %2, 32
-  %14 = trunc i64 %13 to i32
-  store i32 %14, ptr %12, align 4, !tbaa !4
-  %15 = getelementptr inbounds i32, ptr %5, i64 8
-  %16 = trunc i64 %3 to i32
-  store i32 %16, ptr %15, align 16, !tbaa !4
-  %17 = getelementptr inbounds i32, ptr %5, i64 9
-  %18 = lshr i64 %3, 32
-  %19 = trunc i64 %18 to i32
-  store i32 %19, ptr %17, align 4, !tbaa !4
-  %20 = getelementptr inbounds i32, ptr %5, i64 10
+  %10 = trunc i64 %2 to i32
+  %11 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 6
+  store i32 %10, ptr %11, align 8, !tbaa !4
+  %12 = lshr i64 %2, 32
+  %13 = trunc i64 %12 to i32
+  %14 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 7
+  store i32 %13, ptr %14, align 4, !tbaa !4
+  %15 = trunc i64 %3 to i32
+  %16 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 8
+  store i32 %15, ptr %16, align 16, !tbaa !4
+  %17 = lshr i64 %3, 32
+  %18 = trunc i64 %17 to i32
+  %19 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 9
+  store i32 %18, ptr %19, align 4, !tbaa !4
+  %20 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 10
   store i32 2036477234, ptr %20, align 8, !tbaa !4
-  %21 = getelementptr inbounds i32, ptr %5, i64 11
-  %22 = getelementptr inbounds i8, ptr %1, i64 16
-  %23 = load <4 x i32>, ptr %22, align 1
-  store <4 x i32> %23, ptr %21, align 4, !tbaa !4
-  %24 = getelementptr inbounds i32, ptr %5, i64 15
+  %21 = getelementptr inbounds i8, ptr %1, i64 16
+  %22 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 11
+  %23 = load <4 x i32>, ptr %21, align 1
+  store <4 x i32> %23, ptr %22, align 4, !tbaa !4
+  %24 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 15
   store i32 1797285236, ptr %24, align 4, !tbaa !4
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %6) #5
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %6) #6
   call void @salsa20_words(ptr noundef nonnull %6, ptr noundef nonnull %5)
   br label %25
 
@@ -300,35 +300,35 @@ define dso_local void @salsa20_block(ptr nocapture noundef writeonly %0, ptr noc
   br i1 %49, label %50, label %25, !llvm.loop !11
 
 50:                                               ; preds = %25
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %6) #5
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %5) #5
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %6) #6
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %5) #6
   ret void
 }
 
-; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define dso_local void @salsa20(ptr nocapture noundef %0, i64 noundef %1, ptr nocapture noundef readonly %2, i64 noundef %3) local_unnamed_addr #0 {
+; Function Attrs: nofree noinline nosync nounwind memory(argmem: readwrite)
+define dso_local void @salsa20(ptr nocapture noundef %0, i64 noundef %1, ptr nocapture noundef readonly %2, i64 noundef %3) local_unnamed_addr #2 {
   %5 = alloca [16 x i32], align 16
   %6 = alloca [16 x i32], align 16
   %7 = alloca [64 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %7) #5
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %7) #6
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(64) %7, i8 0, i64 64, i1 false)
   %8 = icmp eq i64 %1, 0
   br i1 %8, label %67, label %9
 
 9:                                                ; preds = %4
-  %10 = getelementptr inbounds i32, ptr %5, i64 1
-  %11 = getelementptr inbounds i32, ptr %5, i64 5
-  %12 = getelementptr inbounds i32, ptr %5, i64 6
-  %13 = trunc i64 %3 to i32
-  %14 = getelementptr inbounds i32, ptr %5, i64 7
-  %15 = lshr i64 %3, 32
-  %16 = trunc i64 %15 to i32
-  %17 = getelementptr inbounds i32, ptr %5, i64 8
-  %18 = getelementptr inbounds i32, ptr %5, i64 9
-  %19 = getelementptr inbounds i32, ptr %5, i64 10
-  %20 = getelementptr inbounds i32, ptr %5, i64 11
-  %21 = getelementptr inbounds i8, ptr %2, i64 16
-  %22 = getelementptr inbounds i32, ptr %5, i64 15
+  %10 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 1
+  %11 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 5
+  %12 = trunc i64 %3 to i32
+  %13 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 6
+  %14 = lshr i64 %3, 32
+  %15 = trunc i64 %14 to i32
+  %16 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 7
+  %17 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 8
+  %18 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 9
+  %19 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 10
+  %20 = getelementptr inbounds i8, ptr %2, i64 16
+  %21 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 11
+  %22 = getelementptr inbounds [16 x i32], ptr %5, i64 0, i64 15
   br label %23
 
 23:                                               ; preds = %9, %58
@@ -340,20 +340,20 @@ define dso_local void @salsa20(ptr nocapture noundef %0, i64 noundef %1, ptr noc
 
 28:                                               ; preds = %23
   %29 = lshr i32 %25, 6
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %5) #5
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %5) #6
   store i32 1634760805, ptr %5, align 16, !tbaa !4
   %30 = load <4 x i32>, ptr %2, align 1
   store <4 x i32> %30, ptr %10, align 4, !tbaa !4
   store i32 857760878, ptr %11, align 4, !tbaa !4
-  store i32 %13, ptr %12, align 8, !tbaa !4
-  store i32 %16, ptr %14, align 4, !tbaa !4
+  store i32 %12, ptr %13, align 8, !tbaa !4
+  store i32 %15, ptr %16, align 4, !tbaa !4
   store i32 %29, ptr %17, align 16, !tbaa !4
   store i32 0, ptr %18, align 4, !tbaa !4
   store i32 2036477234, ptr %19, align 8, !tbaa !4
-  %31 = load <4 x i32>, ptr %21, align 1
-  store <4 x i32> %31, ptr %20, align 4, !tbaa !4
+  %31 = load <4 x i32>, ptr %20, align 1
+  store <4 x i32> %31, ptr %21, align 4, !tbaa !4
   store i32 1797285236, ptr %22, align 4, !tbaa !4
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %6) #5
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %6) #6
   call void @salsa20_words(ptr noundef nonnull %6, ptr noundef nonnull %5)
   br label %32
 
@@ -387,8 +387,8 @@ define dso_local void @salsa20(ptr nocapture noundef %0, i64 noundef %1, ptr noc
   br i1 %56, label %57, label %32, !llvm.loop !11
 
 57:                                               ; preds = %32
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %6) #5
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %5) #5
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %6) #6
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %5) #6
   br label %58
 
 58:                                               ; preds = %57, %23
@@ -404,41 +404,42 @@ define dso_local void @salsa20(ptr nocapture noundef %0, i64 noundef %1, ptr noc
   br i1 %66, label %67, label %23, !llvm.loop !12
 
 67:                                               ; preds = %58, %4
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %7) #5
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %7) #6
   ret void
 }
 
 ; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #2
+declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #3
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, argmem: none, inaccessiblemem: none)
-define dso_local i32 @main() local_unnamed_addr #3 {
+define dso_local i32 @main() local_unnamed_addr #4 {
   %1 = load i64, ptr @nonce, align 8, !tbaa !13
-  br label %3
+  br label %2
 
-2:                                                ; preds = %3
+2:                                                ; preds = %0, %2
+  %3 = phi i32 [ 0, %0 ], [ %7, %2 ]
+  %4 = and i32 %3, 15
+  %5 = sub nuw nsw i32 128, %4
+  %6 = zext i32 %5 to i64
+  call void @salsa20(ptr noundef nonnull @msg, i64 noundef %6, ptr noundef nonnull @key, i64 noundef %1)
+  %7 = add nuw nsw i32 %3, 1
+  %8 = icmp eq i32 %7, 100
+  br i1 %8, label %9, label %2, !llvm.loop !15
+
+9:                                                ; preds = %2
   ret i32 0
-
-3:                                                ; preds = %0, %3
-  %4 = phi i32 [ 0, %0 ], [ %8, %3 ]
-  %5 = and i32 %4, 15
-  %6 = sub nuw nsw i32 128, %5
-  %7 = zext i32 %6 to i64
-  call void @salsa20(ptr noundef nonnull @msg, i64 noundef %7, ptr noundef nonnull @key, i64 noundef %1)
-  %8 = add nuw nsw i32 %4, 1
-  %9 = icmp eq i32 %8, 100
-  br i1 %9, label %2, label %3, !llvm.loop !15
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.fshl.i32(i32, i32, i32) #4
+declare i32 @llvm.fshl.i32(i32, i32, i32) #5
 
 attributes #0 = { nofree nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: write) }
-attributes #3 = { nofree nosync nounwind memory(readwrite, argmem: none, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #5 = { nounwind }
+attributes #2 = { nofree noinline nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: write) }
+attributes #4 = { nofree nosync nounwind memory(readwrite, argmem: none, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #6 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

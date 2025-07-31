@@ -21,6 +21,8 @@
 
 #include "crypto/internal.h"
 
+#include "secsep.h"
+
 // sigma contains the ChaCha constants, which happen to be an ASCII string.
 static const uint8_t sigma[16] = {'e', 'x', 'p', 'a', 'n', 'd', ' ', '3',
                                   '2', '-', 'b', 'y', 't', 'e', ' ', 'k'};
@@ -117,10 +119,10 @@ void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
 /**
  * @scale input : @valid(0, 16), @const;
  */
-__attribute__((noinline))
+NOINLINE
 static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
-  uint32_t x[16];
-  int i;
+  SECRET_VAR uint32_t x[16];
+  PUBLIC_VAR int i;
 
   OPENSSL_memcpy(x, input, sizeof(uint32_t) * 16);
   for (i = 20; i > 0; i -= 2) {
@@ -150,15 +152,15 @@ static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
  * @scale nonce : @valid(0, 12), @const;
  * @scale_in(out - in >= 32);
  */
-__attribute__((noinline))
+NOINLINE
 void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
                       const uint8_t key[32], const uint8_t nonce[12],
                       uint32_t counter) {
   assert(!buffers_alias(out, in_len, in, in_len) || in == out);
 
-  uint32_t input[16];
-  uint8_t buf[64];
-  size_t todo, i;
+  SECRET_VAR uint32_t input[16];
+  SECRET_VAR uint8_t buf[64];
+  PUBLIC_VAR size_t todo, i;
 
   input[0] = CRYPTO_load_u32_le(sigma + 0);
   input[1] = CRYPTO_load_u32_le(sigma + 4);

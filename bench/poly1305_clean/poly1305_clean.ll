@@ -5,8 +5,8 @@ target triple = "x86_64-pc-linux-gnu"
 
 %struct.poly1305_state_st = type { i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, i32, [16 x i8], i64, [16 x i8] }
 
-@key = dso_local global [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", section "secret", align 16
-@message = dso_local global [2048 x i8] c"$\8A\C3\10\85\B6\C2\AD\AA\A3\82Y\A0\D7\19,\\5\D1\BBN\F3\9A\D9L8\D1\C8$y\E2\DD!Y\A0w\02K\05\89\BC\8A \10\1BPo\0A\1A\D0\BB\ABv\E8:\83\F1\B9K\E6\BE\AEt\E8t\CA\B6\92\C5\96:uCkwa!\EC\9Fb9\9A>f\B2\D2'\07\DA\E8\193\B6'\7F<\85\16\BC\BE&\DB\BD\86\F3s\10=|\F4\CA\D1\88\8C\95!\18\FB\FB\D0\D7\B4\BE\DCJ\E4\93j\FF\91\15~z\A4|TD.\A7\8Dj\C2Q\D3$\A0\FB\E4\9D\89\CC5!\B6m\16\E9\C6j7\09\89NN\B0\A4\EE\DCJ\E1\94h\E6k\81\F2q5\1B\1D\92\1E\A5Q\04z\BC\C6\B8z\90\1F\DE}\B7\9F\A1\81\8C\113m\BC\07$J@\EB\14\CFw\BD\E3^x\AE\9A\D7\D3\F5~\D7\E7\F29&\C9\17/\82\D7v\84\EA^\D7\D7N\BCo\14+\99p6\BC\B7\CC\E8\DF\1B\BC\0D[5\A4e\09\C9T\FC\94i\D2\14\D6#\8F\16l\BF\87!V\B4\C4\1Dz\ACYB\CF\FB\17P#\07\82R\A3\F3n1\\]L\E0\E3\99(\A0\18%(b\BE\CA\CE\F9j\19\F0;\DC\F4muXB\99\D1\F8\B0<\01i\E9\E4\07\D97\14[^P$\13\9Ep\22\A1\97\8F\11O$\CD\FA#x\0A\11\975\C4\1D\A8\FBu\9B\BB?\02\\n\C3\0Eln\9B\CE\86\15\BEh\E3\92\FC\E5\9F\D2j\8Ejl\C5\C6\06\E3\84\81\16\E4\D0\1D)VZ\1F\AC\FBRKm)d;\82n\EE\1EB\86\9F\C7m\F2)\DDy\B3\9A+\1D\F2\8B\B35\C3\A5\F1Z\85]\01!\E4\A6\DA4\B5\E4\D5\B7\B5\D5tj\03\EC\FFp\81\1E\15\16\FC\EC\1B\F7F.\88v\A2\D2\17\10\AA\16\8Cx\F4Zj\15\01YP\E2!\DA\85\D3\EC\82*\D6\D0\A6\93\1B%\A0k{\B5\F3\C1\0B\B3l\D4\D6G\F9V\19\82\FD\E9\81\8D\E5\D4\BF\8D\B7\F8lS\B4\FF\14\92\8A\C1_y\02;a\86\1Es\E4B\16T\0B\B3\02\157p\DA%3\DE\97\95%*\B5\FBw\AD\92L\938\C8\14L#\D4\C9\0D\AB\9A\18\FE\AC\1A\15t\D4T^\145\EB@^lLC\9F\C7$\FC\E9\92\AE\85\BA\DF4[\AD\16\D8_\BD3\8F\04C7\03aGT\D0\E7\E5LL\CD\E2g\05\87\D5.\CF\B5\A7\0A\14\A5\01\BA\CCrw\22d\991\D8Q[\13\D0 \A7\8EQ\1F\E16\D4_\BF\97\F9\C7\F6\89\FC\C6w\CF\B3h7#\87\83P\FF\E9\D0\810\CCnV{ay\E0\1B~\B2\B3\BB\CF\08s\E10\8E\EC\01\8E\DE\B8\CC\E9F3\8E\15\D5\BFh\C7\19\16\A8:\995\809\EF\07\1E\00\95F\A2\DF\93hy\DF\FB\BA9z\93\92]\22\9AF\9F\D1}q\B7\F5$\E0:0\DAn\E9'T/\8B6\9B\EDG4\FE%\DB\D6=$\FF\D2\A2\22\F5\F8Ou\D8X\AB\98\9B\E9%\AFW\0A\D6\D4[\D2\8C\E6\1BQ9\E1\DD/\0Bw\95\FE\07.n\83\AC\BB^{wzp\C6A\E4\CA\B2\AF@\EE\D6\9A\BC3L\D2p<2s O\ACX\0Cj=f\80B~_}\05\1E\83\80\A5?\93\A1\80\F4Un\CE\A4S\0B\9A-YH\DA\D6=A[ht\F6\B9\0Ev}m&[\E8cQ\B5;\A6\90x\0B\B5|!\B5t\18\C5\B9uY\E8@\C6\82W\F89\E7X:K\F7\C7d\\Y\87\D4\0C\C1\BAy\A2\18\C3^\DF\AC\DA\BEX\1D\95\0EK\B7\A4\81\EB\E6Ma\D0\0Eu\B1\F2_\1C\E5\F5F#4\A5\B9\03\8Aiz\A0\93z?\80\17\E0],\9C\05\DC\B0\\\0B\02P\8D\EAa\9B\13\7FTD\B6\F0\88\EB<\B2\C6g\88\F8\8A\FD\FB\BA\8F\AA\1CI\04\85bL\88\AE\11\E5sG\A6v\90.uS\F0V\18\84\93 \9B\DB\B3\0A\CCc\C9\E4\1E\16\A9\D6\C0\09AkR\0Av\BA8\F5v(\17\0CCbk\\\B4ay\DC[\F6]\E8e\08_\84\BFt\1C\22?\BEGM-\19\D8\F49\14\FB\D6XcQ\08\9Es\BA\BF4O\98\8Byc\FEDR\84W\D7\AA\D3\C5d\F6\BC\BD\0Dw*L\9F\D3(\E6\02-\1C|\9F\86ro\8DZ#y}0\9C\0Fe:\B1\AChx3\EB'\00\F1V)`b\A8\B3w\07\8FE\F6\B6\8C=\07\CA\E1\91;\A8\D5\A6\F9\BFu%\A3C\9E\B92\D4\CE\FCK\F8\E1\B0{H\CA\13\EC\E3f\CB\C3\E08\89\15\91]\17WGQ\03\A9\E9EN~cU\DE-j\CB\F4q\0F\9Ac\E4\F6\D3\CDp\C2\D6\FC\A8\8D\D8\A1DH\FD\B6<\E95\0F\DA\AF\BE\0B\8B\D1\C5\D3\07\DA\E7m\FE\D7\99\AE\F2\D8\F2=V\08\D3}\130\DD8\B9H`\90]\BE\EB\F7\8D{s\18\B7\D4*\ED@\D3\F9\89\9E\9FB\0C\BD\92\A6\EE\AE0&\F7rV\94\E0\E4\BE\E0\16\BA4o\ED,!\17+\DBJF\1C\EB\E0\CF\E3\8EvdR&\AC\12z%\9C\192d\D75\CE\8C\8AW\E1}\D3\F0W\9E.\86\DC)Z\D1\F4[\A2\D8]\B3PD\DAa\F7\D4\01'K1\EE\FB\EB4\E8\D2\AEYn\9BEA\AA\E1\17\BD\AC^\D0\B3$\C2\059\C2|\07\A4\11\D5(\8B\0B_o\A1n\9A}\F8]\C3\19\FAkq\CD\08\A8Y\C0j?{\02\89\E1u\0A\DB\F1\82\F9u\0F\EA\96\FE\A5\ABz\A3G3@`|\D7\ED,boS\82I\1C&\D5\D5\BE\A6\14\01\DE\E71\9C\94\D4\18\F2\97\E6\1C\EA\C8\F2X\EE\8C#\83\1B\DA\08\15\91\F5\A9\18\E9hUwM\DE\DF\FCQ\E5\B1\80\F1\97\18\06\D4/\C33\02\0BsJ\EBE\AD\B0\BCG2]\0C\EA_g\13\A7\86U\80\22\AF\C3\9DW8\92\AA65\EF\BF\D8\BC\B1\1CW\F3\06\C7!F\AF\E8\B4S\88\12\\\B7\BF\9E\CF\96Z{\A4\F7h\C7{\E3fG\0D\CD\CF!K\7FjZ\94`\EDO\E4J\E5Y\D8^/\DC \94\DE\83\FF\F1.\A8\80M\B1!\\L\A8e\87\1B\DD\7F\8E\F3*\B7\99\BF\92?\FB\02\C1\DE\D7\D1)\BE\AD\ADF\C5\ED\A3\1A\B1\A6\F4=\A0^\A0\8B\FF\7F\FA\88\D8\96cS\D0\180U\8C9\B90\B0\1D\17^Cq$\D8\ED\D0\D2i\8F\D8\93/+,\9B\14tnR\87\9CW\A3\95S\81P\F3\90&O\00\E6\0DG\07\11 /A\94I\9F\F7\907\CA\98\85\DC\8Di_}\91z0\86\CA\88\E8\F8\D0$>\FE\E0\93\02\CF9\E09\EB|\C8\DD\19\D2\81 \D5\FES;W'\CD9\131\81\C7)\CAo\90\A0\15\ED0\BEvh\D5\CB^\CC3\A5>\E6\9B\F7\D1\A5\EC\BD\B1S\807C\C6\AD\AA\AB\D3k\F8N[\E3\8D?\04\A5\D5\DB\FDg\BD\CD;\17ne\BD\13\91\AD\E7u\CC2\CEC\A8G\FBlg*?\E9z]@\81\C4\98iY\EC_\B8\98\F4*\93\97\BA+>\C2\C1\01\8F\8Dv\D0W\F26k\D0\E4FU\14\ADe`\C5\99fO\B8V!\FEw\1E\00\F4=9\B5\91\B2\A6\A3!\10\0FM\1E\F2:7mZ\E3\EE\ED\BF\E2=\A7=\FF\0E\E4\D1k4\EB\DD\D8\F5\F0S\DB\98$\10_\C70\0D\BE\E7\EAj\F5k\11#\19\E3\E2\15\A0\FCy\AE\94okR'E>\C7\FC\AF\17\CFvQ\F7\14\99\A5\0D\81\22\14\04\D5\F1)\ACP\EAu(\FF\0E\00i\ECJ\B8\AC\B7\91\9D\81t\9A\B3z\87\0C^\F2\CCZ\15\CF\96p\9D<e\B4\AD\DCw\E7AhG\16\0B\CA\BB\94\EA67~\0E\F7\1B\E8\0B\\\C5>\FF\D5DH\88\04J55t\C7,\92K\BA*\8BN\83T\18\8E\BF\ED", section "secret", align 16
+@key = dso_local global [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", section ".secsep.secret", align 16
+@message = dso_local global [2048 x i8] c"$\8A\C3\10\85\B6\C2\AD\AA\A3\82Y\A0\D7\19,\\5\D1\BBN\F3\9A\D9L8\D1\C8$y\E2\DD!Y\A0w\02K\05\89\BC\8A \10\1BPo\0A\1A\D0\BB\ABv\E8:\83\F1\B9K\E6\BE\AEt\E8t\CA\B6\92\C5\96:uCkwa!\EC\9Fb9\9A>f\B2\D2'\07\DA\E8\193\B6'\7F<\85\16\BC\BE&\DB\BD\86\F3s\10=|\F4\CA\D1\88\8C\95!\18\FB\FB\D0\D7\B4\BE\DCJ\E4\93j\FF\91\15~z\A4|TD.\A7\8Dj\C2Q\D3$\A0\FB\E4\9D\89\CC5!\B6m\16\E9\C6j7\09\89NN\B0\A4\EE\DCJ\E1\94h\E6k\81\F2q5\1B\1D\92\1E\A5Q\04z\BC\C6\B8z\90\1F\DE}\B7\9F\A1\81\8C\113m\BC\07$J@\EB\14\CFw\BD\E3^x\AE\9A\D7\D3\F5~\D7\E7\F29&\C9\17/\82\D7v\84\EA^\D7\D7N\BCo\14+\99p6\BC\B7\CC\E8\DF\1B\BC\0D[5\A4e\09\C9T\FC\94i\D2\14\D6#\8F\16l\BF\87!V\B4\C4\1Dz\ACYB\CF\FB\17P#\07\82R\A3\F3n1\\]L\E0\E3\99(\A0\18%(b\BE\CA\CE\F9j\19\F0;\DC\F4muXB\99\D1\F8\B0<\01i\E9\E4\07\D97\14[^P$\13\9Ep\22\A1\97\8F\11O$\CD\FA#x\0A\11\975\C4\1D\A8\FBu\9B\BB?\02\\n\C3\0Eln\9B\CE\86\15\BEh\E3\92\FC\E5\9F\D2j\8Ejl\C5\C6\06\E3\84\81\16\E4\D0\1D)VZ\1F\AC\FBRKm)d;\82n\EE\1EB\86\9F\C7m\F2)\DDy\B3\9A+\1D\F2\8B\B35\C3\A5\F1Z\85]\01!\E4\A6\DA4\B5\E4\D5\B7\B5\D5tj\03\EC\FFp\81\1E\15\16\FC\EC\1B\F7F.\88v\A2\D2\17\10\AA\16\8Cx\F4Zj\15\01YP\E2!\DA\85\D3\EC\82*\D6\D0\A6\93\1B%\A0k{\B5\F3\C1\0B\B3l\D4\D6G\F9V\19\82\FD\E9\81\8D\E5\D4\BF\8D\B7\F8lS\B4\FF\14\92\8A\C1_y\02;a\86\1Es\E4B\16T\0B\B3\02\157p\DA%3\DE\97\95%*\B5\FBw\AD\92L\938\C8\14L#\D4\C9\0D\AB\9A\18\FE\AC\1A\15t\D4T^\145\EB@^lLC\9F\C7$\FC\E9\92\AE\85\BA\DF4[\AD\16\D8_\BD3\8F\04C7\03aGT\D0\E7\E5LL\CD\E2g\05\87\D5.\CF\B5\A7\0A\14\A5\01\BA\CCrw\22d\991\D8Q[\13\D0 \A7\8EQ\1F\E16\D4_\BF\97\F9\C7\F6\89\FC\C6w\CF\B3h7#\87\83P\FF\E9\D0\810\CCnV{ay\E0\1B~\B2\B3\BB\CF\08s\E10\8E\EC\01\8E\DE\B8\CC\E9F3\8E\15\D5\BFh\C7\19\16\A8:\995\809\EF\07\1E\00\95F\A2\DF\93hy\DF\FB\BA9z\93\92]\22\9AF\9F\D1}q\B7\F5$\E0:0\DAn\E9'T/\8B6\9B\EDG4\FE%\DB\D6=$\FF\D2\A2\22\F5\F8Ou\D8X\AB\98\9B\E9%\AFW\0A\D6\D4[\D2\8C\E6\1BQ9\E1\DD/\0Bw\95\FE\07.n\83\AC\BB^{wzp\C6A\E4\CA\B2\AF@\EE\D6\9A\BC3L\D2p<2s O\ACX\0Cj=f\80B~_}\05\1E\83\80\A5?\93\A1\80\F4Un\CE\A4S\0B\9A-YH\DA\D6=A[ht\F6\B9\0Ev}m&[\E8cQ\B5;\A6\90x\0B\B5|!\B5t\18\C5\B9uY\E8@\C6\82W\F89\E7X:K\F7\C7d\\Y\87\D4\0C\C1\BAy\A2\18\C3^\DF\AC\DA\BEX\1D\95\0EK\B7\A4\81\EB\E6Ma\D0\0Eu\B1\F2_\1C\E5\F5F#4\A5\B9\03\8Aiz\A0\93z?\80\17\E0],\9C\05\DC\B0\\\0B\02P\8D\EAa\9B\13\7FTD\B6\F0\88\EB<\B2\C6g\88\F8\8A\FD\FB\BA\8F\AA\1CI\04\85bL\88\AE\11\E5sG\A6v\90.uS\F0V\18\84\93 \9B\DB\B3\0A\CCc\C9\E4\1E\16\A9\D6\C0\09AkR\0Av\BA8\F5v(\17\0CCbk\\\B4ay\DC[\F6]\E8e\08_\84\BFt\1C\22?\BEGM-\19\D8\F49\14\FB\D6XcQ\08\9Es\BA\BF4O\98\8Byc\FEDR\84W\D7\AA\D3\C5d\F6\BC\BD\0Dw*L\9F\D3(\E6\02-\1C|\9F\86ro\8DZ#y}0\9C\0Fe:\B1\AChx3\EB'\00\F1V)`b\A8\B3w\07\8FE\F6\B6\8C=\07\CA\E1\91;\A8\D5\A6\F9\BFu%\A3C\9E\B92\D4\CE\FCK\F8\E1\B0{H\CA\13\EC\E3f\CB\C3\E08\89\15\91]\17WGQ\03\A9\E9EN~cU\DE-j\CB\F4q\0F\9Ac\E4\F6\D3\CDp\C2\D6\FC\A8\8D\D8\A1DH\FD\B6<\E95\0F\DA\AF\BE\0B\8B\D1\C5\D3\07\DA\E7m\FE\D7\99\AE\F2\D8\F2=V\08\D3}\130\DD8\B9H`\90]\BE\EB\F7\8D{s\18\B7\D4*\ED@\D3\F9\89\9E\9FB\0C\BD\92\A6\EE\AE0&\F7rV\94\E0\E4\BE\E0\16\BA4o\ED,!\17+\DBJF\1C\EB\E0\CF\E3\8EvdR&\AC\12z%\9C\192d\D75\CE\8C\8AW\E1}\D3\F0W\9E.\86\DC)Z\D1\F4[\A2\D8]\B3PD\DAa\F7\D4\01'K1\EE\FB\EB4\E8\D2\AEYn\9BEA\AA\E1\17\BD\AC^\D0\B3$\C2\059\C2|\07\A4\11\D5(\8B\0B_o\A1n\9A}\F8]\C3\19\FAkq\CD\08\A8Y\C0j?{\02\89\E1u\0A\DB\F1\82\F9u\0F\EA\96\FE\A5\ABz\A3G3@`|\D7\ED,boS\82I\1C&\D5\D5\BE\A6\14\01\DE\E71\9C\94\D4\18\F2\97\E6\1C\EA\C8\F2X\EE\8C#\83\1B\DA\08\15\91\F5\A9\18\E9hUwM\DE\DF\FCQ\E5\B1\80\F1\97\18\06\D4/\C33\02\0BsJ\EBE\AD\B0\BCG2]\0C\EA_g\13\A7\86U\80\22\AF\C3\9DW8\92\AA65\EF\BF\D8\BC\B1\1CW\F3\06\C7!F\AF\E8\B4S\88\12\\\B7\BF\9E\CF\96Z{\A4\F7h\C7{\E3fG\0D\CD\CF!K\7FjZ\94`\EDO\E4J\E5Y\D8^/\DC \94\DE\83\FF\F1.\A8\80M\B1!\\L\A8e\87\1B\DD\7F\8E\F3*\B7\99\BF\92?\FB\02\C1\DE\D7\D1)\BE\AD\ADF\C5\ED\A3\1A\B1\A6\F4=\A0^\A0\8B\FF\7F\FA\88\D8\96cS\D0\180U\8C9\B90\B0\1D\17^Cq$\D8\ED\D0\D2i\8F\D8\93/+,\9B\14tnR\87\9CW\A3\95S\81P\F3\90&O\00\E6\0DG\07\11 /A\94I\9F\F7\907\CA\98\85\DC\8Di_}\91z0\86\CA\88\E8\F8\D0$>\FE\E0\93\02\CF9\E09\EB|\C8\DD\19\D2\81 \D5\FES;W'\CD9\131\81\C7)\CAo\90\A0\15\ED0\BEvh\D5\CB^\CC3\A5>\E6\9B\F7\D1\A5\EC\BD\B1S\807C\C6\AD\AA\AB\D3k\F8N[\E3\8D?\04\A5\D5\DB\FDg\BD\CD;\17ne\BD\13\91\AD\E7u\CC2\CEC\A8G\FBlg*?\E9z]@\81\C4\98iY\EC_\B8\98\F4*\93\97\BA+>\C2\C1\01\8F\8Dv\D0W\F26k\D0\E4FU\14\ADe`\C5\99fO\B8V!\FEw\1E\00\F4=9\B5\91\B2\A6\A3!\10\0FM\1E\F2:7mZ\E3\EE\ED\BF\E2=\A7=\FF\0E\E4\D1k4\EB\DD\D8\F5\F0S\DB\98$\10_\C70\0D\BE\E7\EAj\F5k\11#\19\E3\E2\15\A0\FCy\AE\94okR'E>\C7\FC\AF\17\CFvQ\F7\14\99\A5\0D\81\22\14\04\D5\F1)\ACP\EAu(\FF\0E\00i\ECJ\B8\AC\B7\91\9D\81t\9A\B3z\87\0C^\F2\CCZ\15\CF\96p\9D<e\B4\AD\DCw\E7AhG\16\0B\CA\BB\94\EA67~\0E\F7\1B\E8\0B\\\C5>\FF\D5DH\88\04J55t\C7,\92K\BA*\8BN\83T\18\8E\BF\ED", section ".secsep.secret", align 16
 
 ; Function Attrs: mustprogress nofree noinline nosync nounwind willreturn memory(argmem: readwrite)
 define dso_local void @CRYPTO_poly1305_init(ptr nocapture noundef %0, ptr nocapture noundef readonly %1) local_unnamed_addr #0 {
@@ -78,93 +78,93 @@ define dso_local void @CRYPTO_poly1305_update(ptr nocapture noundef %0, ptr noca
   %10 = sub i64 16, %7
   %11 = call i64 @llvm.umin.i64(i64 %10, i64 %2)
   %12 = icmp eq i64 %11, 0
-  br i1 %12, label %34, label %13
+  br i1 %12, label %63, label %13
 
 13:                                               ; preds = %9
   %14 = and i64 %11, 3
   %15 = icmp ult i64 %11, 4
-  br i1 %15, label %18, label %16
+  br i1 %15, label %47, label %16
 
 16:                                               ; preds = %13
   %17 = and i64 %11, -4
-  br label %40
+  br label %18
 
-18:                                               ; preds = %40, %13
-  %19 = phi i64 [ 0, %13 ], [ %66, %40 ]
-  %20 = icmp eq i64 %14, 0
-  br i1 %20, label %32, label %21
+18:                                               ; preds = %18, %16
+  %19 = phi i64 [ 0, %16 ], [ %44, %18 ]
+  %20 = phi i64 [ 0, %16 ], [ %45, %18 ]
+  %21 = getelementptr inbounds i8, ptr %1, i64 %19
+  %22 = load i8, ptr %21, align 1, !tbaa !19
+  %23 = load i64, ptr %6, align 8, !tbaa !18
+  %24 = add i64 %23, %19
+  %25 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %24
+  store i8 %22, ptr %25, align 1, !tbaa !19
+  %26 = or i64 %19, 1
+  %27 = getelementptr inbounds i8, ptr %1, i64 %26
+  %28 = load i8, ptr %27, align 1, !tbaa !19
+  %29 = load i64, ptr %6, align 8, !tbaa !18
+  %30 = add i64 %29, %26
+  %31 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %30
+  store i8 %28, ptr %31, align 1, !tbaa !19
+  %32 = or i64 %19, 2
+  %33 = getelementptr inbounds i8, ptr %1, i64 %32
+  %34 = load i8, ptr %33, align 1, !tbaa !19
+  %35 = load i64, ptr %6, align 8, !tbaa !18
+  %36 = add i64 %35, %32
+  %37 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %36
+  store i8 %34, ptr %37, align 1, !tbaa !19
+  %38 = or i64 %19, 3
+  %39 = getelementptr inbounds i8, ptr %1, i64 %38
+  %40 = load i8, ptr %39, align 1, !tbaa !19
+  %41 = load i64, ptr %6, align 8, !tbaa !18
+  %42 = add i64 %41, %38
+  %43 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %42
+  store i8 %40, ptr %43, align 1, !tbaa !19
+  %44 = add nuw i64 %19, 4
+  %45 = add i64 %20, 4
+  %46 = icmp eq i64 %45, %17
+  br i1 %46, label %47, label %18, !llvm.loop !20
 
-21:                                               ; preds = %18, %21
-  %22 = phi i64 [ %29, %21 ], [ %19, %18 ]
-  %23 = phi i64 [ %30, %21 ], [ 0, %18 ]
-  %24 = getelementptr inbounds i8, ptr %1, i64 %22
-  %25 = load i8, ptr %24, align 1, !tbaa !19
-  %26 = load i64, ptr %6, align 8, !tbaa !18
-  %27 = add i64 %26, %22
-  %28 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %27
-  store i8 %25, ptr %28, align 1, !tbaa !19
-  %29 = add nuw i64 %22, 1
-  %30 = add i64 %23, 1
-  %31 = icmp eq i64 %30, %14
-  br i1 %31, label %32, label %21, !llvm.loop !20
+47:                                               ; preds = %18, %13
+  %48 = phi i64 [ 0, %13 ], [ %44, %18 ]
+  %49 = icmp eq i64 %14, 0
+  br i1 %49, label %61, label %50
 
-32:                                               ; preds = %21, %18
-  %33 = load i64, ptr %6, align 8, !tbaa !18
-  br label %34
+50:                                               ; preds = %47, %50
+  %51 = phi i64 [ %58, %50 ], [ %48, %47 ]
+  %52 = phi i64 [ %59, %50 ], [ 0, %47 ]
+  %53 = getelementptr inbounds i8, ptr %1, i64 %51
+  %54 = load i8, ptr %53, align 1, !tbaa !19
+  %55 = load i64, ptr %6, align 8, !tbaa !18
+  %56 = add i64 %55, %51
+  %57 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %56
+  store i8 %54, ptr %57, align 1, !tbaa !19
+  %58 = add nuw i64 %51, 1
+  %59 = add i64 %52, 1
+  %60 = icmp eq i64 %59, %14
+  br i1 %60, label %61, label %50, !llvm.loop !22
 
-34:                                               ; preds = %32, %9
-  %35 = phi i64 [ %33, %32 ], [ %7, %9 ]
-  %36 = add i64 %35, %11
-  store i64 %36, ptr %6, align 8, !tbaa !18
-  %37 = sub i64 %2, %11
-  %38 = getelementptr inbounds i8, ptr %1, i64 %11
-  %39 = icmp eq i64 %36, 16
-  br i1 %39, label %69, label %71
+61:                                               ; preds = %50, %47
+  %62 = load i64, ptr %6, align 8, !tbaa !18
+  br label %63
 
-40:                                               ; preds = %40, %16
-  %41 = phi i64 [ 0, %16 ], [ %66, %40 ]
-  %42 = phi i64 [ 0, %16 ], [ %67, %40 ]
-  %43 = getelementptr inbounds i8, ptr %1, i64 %41
-  %44 = load i8, ptr %43, align 1, !tbaa !19
-  %45 = load i64, ptr %6, align 8, !tbaa !18
-  %46 = add i64 %45, %41
-  %47 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %46
-  store i8 %44, ptr %47, align 1, !tbaa !19
-  %48 = or i64 %41, 1
-  %49 = getelementptr inbounds i8, ptr %1, i64 %48
-  %50 = load i8, ptr %49, align 1, !tbaa !19
-  %51 = load i64, ptr %6, align 8, !tbaa !18
-  %52 = add i64 %51, %48
-  %53 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %52
-  store i8 %50, ptr %53, align 1, !tbaa !19
-  %54 = or i64 %41, 2
-  %55 = getelementptr inbounds i8, ptr %1, i64 %54
-  %56 = load i8, ptr %55, align 1, !tbaa !19
-  %57 = load i64, ptr %6, align 8, !tbaa !18
-  %58 = add i64 %57, %54
-  %59 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %58
-  store i8 %56, ptr %59, align 1, !tbaa !19
-  %60 = or i64 %41, 3
-  %61 = getelementptr inbounds i8, ptr %1, i64 %60
-  %62 = load i8, ptr %61, align 1, !tbaa !19
-  %63 = load i64, ptr %6, align 8, !tbaa !18
-  %64 = add i64 %63, %60
-  %65 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %64
-  store i8 %62, ptr %65, align 1, !tbaa !19
-  %66 = add nuw i64 %41, 4
-  %67 = add i64 %42, 4
-  %68 = icmp eq i64 %67, %17
-  br i1 %68, label %18, label %40, !llvm.loop !22
+63:                                               ; preds = %61, %9
+  %64 = phi i64 [ %62, %61 ], [ %7, %9 ]
+  %65 = add i64 %64, %11
+  store i64 %65, ptr %6, align 8, !tbaa !18
+  %66 = sub i64 %2, %11
+  %67 = getelementptr inbounds i8, ptr %1, i64 %11
+  %68 = icmp eq i64 %65, 16
+  br i1 %68, label %69, label %71
 
-69:                                               ; preds = %34
+69:                                               ; preds = %63
   %70 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14
   call fastcc void @poly1305_update(ptr noundef nonnull %0, ptr noundef nonnull %70, i64 noundef 16)
   store i64 0, ptr %6, align 8, !tbaa !18
   br label %71
 
-71:                                               ; preds = %34, %69, %5
-  %72 = phi i64 [ %2, %5 ], [ %37, %69 ], [ %37, %34 ]
-  %73 = phi ptr [ %1, %5 ], [ %38, %69 ], [ %38, %34 ]
+71:                                               ; preds = %63, %69, %5
+  %72 = phi i64 [ %2, %5 ], [ %66, %69 ], [ %66, %63 ]
+  %73 = phi ptr [ %1, %5 ], [ %67, %69 ], [ %67, %63 ]
   %74 = icmp ugt i64 %72, 15
   br i1 %74, label %75, label %79
 
@@ -184,61 +184,61 @@ define dso_local void @CRYPTO_poly1305_update(ptr nocapture noundef %0, ptr noca
 83:                                               ; preds = %79
   %84 = and i64 %80, 3
   %85 = icmp ult i64 %80, 4
-  br i1 %85, label %88, label %86
+  br i1 %85, label %109, label %86
 
 86:                                               ; preds = %83
   %87 = and i64 %80, 12
-  br label %101
+  br label %88
 
-88:                                               ; preds = %101, %83
-  %89 = phi i64 [ 0, %83 ], [ %119, %101 ]
-  %90 = icmp eq i64 %84, 0
-  br i1 %90, label %100, label %91
+88:                                               ; preds = %88, %86
+  %89 = phi i64 [ 0, %86 ], [ %106, %88 ]
+  %90 = phi i64 [ 0, %86 ], [ %107, %88 ]
+  %91 = getelementptr inbounds i8, ptr %81, i64 %89
+  %92 = load i8, ptr %91, align 1, !tbaa !19
+  %93 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %89
+  store i8 %92, ptr %93, align 1, !tbaa !19
+  %94 = or i64 %89, 1
+  %95 = getelementptr inbounds i8, ptr %81, i64 %94
+  %96 = load i8, ptr %95, align 1, !tbaa !19
+  %97 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %94
+  store i8 %96, ptr %97, align 1, !tbaa !19
+  %98 = or i64 %89, 2
+  %99 = getelementptr inbounds i8, ptr %81, i64 %98
+  %100 = load i8, ptr %99, align 1, !tbaa !19
+  %101 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %98
+  store i8 %100, ptr %101, align 1, !tbaa !19
+  %102 = or i64 %89, 3
+  %103 = getelementptr inbounds i8, ptr %81, i64 %102
+  %104 = load i8, ptr %103, align 1, !tbaa !19
+  %105 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %102
+  store i8 %104, ptr %105, align 1, !tbaa !19
+  %106 = add nuw nsw i64 %89, 4
+  %107 = add i64 %90, 4
+  %108 = icmp eq i64 %107, %87
+  br i1 %108, label %109, label %88, !llvm.loop !24
 
-91:                                               ; preds = %88, %91
-  %92 = phi i64 [ %97, %91 ], [ %89, %88 ]
-  %93 = phi i64 [ %98, %91 ], [ 0, %88 ]
-  %94 = getelementptr inbounds i8, ptr %81, i64 %92
-  %95 = load i8, ptr %94, align 1, !tbaa !19
-  %96 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %92
-  store i8 %95, ptr %96, align 1, !tbaa !19
-  %97 = add nuw nsw i64 %92, 1
-  %98 = add i64 %93, 1
-  %99 = icmp eq i64 %98, %84
-  br i1 %99, label %100, label %91, !llvm.loop !24
+109:                                              ; preds = %88, %83
+  %110 = phi i64 [ 0, %83 ], [ %106, %88 ]
+  %111 = icmp eq i64 %84, 0
+  br i1 %111, label %121, label %112
 
-100:                                              ; preds = %91, %88
+112:                                              ; preds = %109, %112
+  %113 = phi i64 [ %118, %112 ], [ %110, %109 ]
+  %114 = phi i64 [ %119, %112 ], [ 0, %109 ]
+  %115 = getelementptr inbounds i8, ptr %81, i64 %113
+  %116 = load i8, ptr %115, align 1, !tbaa !19
+  %117 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %113
+  store i8 %116, ptr %117, align 1, !tbaa !19
+  %118 = add nuw nsw i64 %113, 1
+  %119 = add i64 %114, 1
+  %120 = icmp eq i64 %119, %84
+  br i1 %120, label %121, label %112, !llvm.loop !25
+
+121:                                              ; preds = %112, %109
   store i64 %80, ptr %6, align 8, !tbaa !18
   br label %122
 
-101:                                              ; preds = %101, %86
-  %102 = phi i64 [ 0, %86 ], [ %119, %101 ]
-  %103 = phi i64 [ 0, %86 ], [ %120, %101 ]
-  %104 = getelementptr inbounds i8, ptr %81, i64 %102
-  %105 = load i8, ptr %104, align 1, !tbaa !19
-  %106 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %102
-  store i8 %105, ptr %106, align 1, !tbaa !19
-  %107 = or i64 %102, 1
-  %108 = getelementptr inbounds i8, ptr %81, i64 %107
-  %109 = load i8, ptr %108, align 1, !tbaa !19
-  %110 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %107
-  store i8 %109, ptr %110, align 1, !tbaa !19
-  %111 = or i64 %102, 2
-  %112 = getelementptr inbounds i8, ptr %81, i64 %111
-  %113 = load i8, ptr %112, align 1, !tbaa !19
-  %114 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %111
-  store i8 %113, ptr %114, align 1, !tbaa !19
-  %115 = or i64 %102, 3
-  %116 = getelementptr inbounds i8, ptr %81, i64 %115
-  %117 = load i8, ptr %116, align 1, !tbaa !19
-  %118 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 14, i64 %115
-  store i8 %117, ptr %118, align 1, !tbaa !19
-  %119 = add nuw nsw i64 %102, 4
-  %120 = add i64 %103, 4
-  %121 = icmp eq i64 %120, %87
-  br i1 %121, label %88, label %101, !llvm.loop !25
-
-122:                                              ; preds = %3, %100, %79
+122:                                              ; preds = %3, %121, %79
   ret void
 }
 
@@ -880,19 +880,19 @@ attributes #9 = { nounwind }
 !18 = !{!5, !9, i64 72}
 !19 = !{!7, !7, i64 0}
 !20 = distinct !{!20, !21}
-!21 = !{!"llvm.loop.unroll.disable"}
+!21 = !{!"llvm.loop.mustprogress"}
 !22 = distinct !{!22, !23}
-!23 = !{!"llvm.loop.mustprogress"}
+!23 = !{!"llvm.loop.unroll.disable"}
 !24 = distinct !{!24, !21}
 !25 = distinct !{!25, !23}
 !26 = !{!6, !6, i64 0}
 !27 = !{!5, !6, i64 52}
-!28 = distinct !{!28, !23}
-!29 = distinct !{!29, !23, !30, !31}
+!28 = distinct !{!28, !21}
+!29 = distinct !{!29, !21, !30, !31}
 !30 = !{!"llvm.loop.isvectorized", i32 1}
 !31 = !{!"llvm.loop.unroll.runtime.disable"}
-!32 = distinct !{!32, !21}
-!33 = distinct !{!33, !23, !30}
+!32 = distinct !{!32, !23}
+!33 = distinct !{!33, !21, !30}
 !34 = !{!5, !6, i64 36}
 !35 = !{!5, !6, i64 40}
 !36 = !{!5, !6, i64 44}

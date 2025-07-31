@@ -23,6 +23,8 @@
 
 #include "crypto/internal.h"
 
+#include "secsep.h"
+
 static uint64_t mul32x32_64(uint32_t a, uint32_t b) { return (uint64_t)a * b; }
 
 //struct poly1305_state_st {
@@ -67,9 +69,9 @@ poly1305_aligned_state(poly1305_state *state) {
  */
 NOINLINE
 static void poly1305_donna_mul(struct poly1305_state_st *state) {
-    uint64_t t[5];
-    uint32_t b;
-    uint64_t c;
+    SECRET_VAR uint64_t t[5];
+    SECRET_VAR uint32_t b;
+    SECRET_VAR uint64_t c;
 
     t[0] = mul32x32_64(state->h0, state->r0) + mul32x32_64(state->h1, state->s4) +
            mul32x32_64(state->h2, state->s3) + mul32x32_64(state->h3, state->s2) +
@@ -131,7 +133,7 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
 NOINLINE
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
-  uint32_t t0, t1, t2, t3;
+  SECRET_VAR uint32_t t0, t1, t2, t3;
 //  uint64_t t[5];
 //  uint32_t b;
 //  uint64_t c;
@@ -163,8 +165,8 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
     return;
   }
 
-  size_t j;
-  uint8_t mp[16];
+  PUBLIC_VAR size_t j;
+  SECRET_VAR uint8_t mp[16];
   for (j = 0; j < len; j++) {
     mp[j] = in[j];
   }
@@ -196,7 +198,7 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 NOINLINE
 void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]) {
 //  struct poly1305_state_st *state = poly1305_aligned_state(statep);
-  uint32_t t0, t1, t2, t3;
+  SECRET_VAR uint32_t t0, t1, t2, t3;
 
 #if defined(OPENSSL_POLY1305_NEON)
   if (CRYPTO_is_NEON_capable()) {
@@ -281,11 +283,13 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 #endif
 
   if (state->buf_used) {
-    size_t todo = 16 - state->buf_used;
+    OVERTAINT_VAR size_t todo;
+    todo = 16 - state->buf_used;
     if (todo > in_len) {
       todo = in_len;
     }
-    for (size_t i = 0; i < todo; i++) {
+    PUBLIC_VAR size_t i;
+    for (i = 0; i < todo; i++) {
       state->buf[state->buf_used + i] = in[i];
     }
     state->buf_used += todo;
@@ -299,14 +303,16 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
   }
 
   if (in_len >= 16) {
-    size_t todo = in_len & ~0xf;
+    PUBLIC_VAR size_t todo;
+    todo = in_len & ~0xf;
     poly1305_update(state, in, todo);
     in += todo;
     in_len &= 0xf;
   }
 
   if (in_len) {
-    for (size_t i = 0; i < in_len; i++) {
+    PUBLIC_VAR size_t i;
+    for (i = 0; i < in_len; i++) {
       state->buf[i] = in[i];
     }
     state->buf_used = in_len;
@@ -335,8 +341,8 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 NOINLINE
 void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {
 //  struct poly1305_state_st *state = poly1305_aligned_state(statep);
-  uint32_t g0, g1, g2, g3, g4;
-  uint32_t b, nb;
+  SECRET_VAR uint32_t g0, g1, g2, g3, g4;
+  SECRET_VAR uint32_t b, nb;
 
 #if defined(OPENSSL_POLY1305_NEON)
   if (CRYPTO_is_NEON_capable()) {
@@ -387,13 +393,14 @@ void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {
   state->h3 = (state->h3 & nb) | (g3 & b);
   state->h4 = (state->h4 & nb) | (g4 & b);
 
-  uint64_t f0 = ((state->h0) | (state->h1 << 26)) +
+  SECRET_VAR uint64_t f0, f1, f2, f3;
+  f0 = ((state->h0) | (state->h1 << 26)) +
                 (uint64_t)CRYPTO_load_u32_le(&state->key[0]);
-  uint64_t f1 = ((state->h1 >> 6) | (state->h2 << 20)) +
+  f1 = ((state->h1 >> 6) | (state->h2 << 20)) +
                 (uint64_t)CRYPTO_load_u32_le(&state->key[4]);
-  uint64_t f2 = ((state->h2 >> 12) | (state->h3 << 14)) +
+  f2 = ((state->h2 >> 12) | (state->h3 << 14)) +
                 (uint64_t)CRYPTO_load_u32_le(&state->key[8]);
-  uint64_t f3 = ((state->h3 >> 18) | (state->h4 << 8)) +
+  f3 = ((state->h3 >> 18) | (state->h4 << 8)) +
                 (uint64_t)CRYPTO_load_u32_le(&state->key[12]);
 
   CRYPTO_store_u32_le(&mac[0], (uint32_t)f0);

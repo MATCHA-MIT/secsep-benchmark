@@ -7694,7 +7694,7 @@ kBoringSSLBinaryTag:
 	.local	g_thread_locals
 	.comm	g_thread_locals,40,16
 	.type	message,@object                 # @message
-	.section	secret,"aw",@progbits
+	.section	.secsep.secret,"aw",@progbits
 	.globl	message
 	.p2align	4, 0x90
 message:
@@ -7947,7 +7947,7 @@ kLibraryNames:
 	.size	.L.str.47, 9
 
 	.type	K512,@object                    # @K512
-	.section	.rodata,"a",@progbits
+	.section	.secsep.public.ro,"a",@progbits
 	.p2align	4, 0x0
 K512:
 	.quad	4794697086780616226             # 0x428a2f98d728ae22

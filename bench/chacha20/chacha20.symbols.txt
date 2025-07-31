@@ -15,7 +15,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: bench_chacha20.c (92)
+    Name: bench_chacha20.c (100)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -24,7 +24,7 @@ Symbols [
     Section: Absolute (0xFFF1)
   }
   Symbol {
-    Name: .LCPI1_0 (139)
+    Name: .LCPI1_0 (147)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -33,7 +33,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: chacha_core (74)
+    Name: chacha_core (82)
     Value: 0x3D0
     Size: 342
     Binding: Local (0x0)
@@ -42,7 +42,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_hchacha20 (148)
+    Name: CRYPTO_hchacha20 (156)
     Value: 0x0
     Size: 499
     Binding: Global (0x1)
@@ -51,7 +51,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_chacha_20 (165)
+    Name: CRYPTO_chacha_20 (173)
     Value: 0x200
     Size: 457
     Binding: Global (0x1)
@@ -60,7 +60,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: main (53)
+    Name: main (61)
     Value: 0x530
     Size: 102
     Binding: Global (0x1)
@@ -75,7 +75,7 @@ Symbols [
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x5)
+    Section: .secsep.secret (0x5)
   }
   Symbol {
     Name: input (23)
@@ -84,7 +84,7 @@ Symbols [
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x5)
+    Section: .secsep.secret (0x5)
   }
   Symbol {
     Name: key (1)
@@ -93,24 +93,24 @@ Symbols [
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x5)
+    Section: .secsep.secret (0x5)
   }
   Symbol {
-    Name: nonce (86)
+    Name: nonce (94)
     Value: 0x20
     Size: 12
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x5)
+    Section: .secsep.secret (0x5)
   }
   Symbol {
-    Name: counter (45)
+    Name: counter (53)
     Value: 0x2C
     Size: 4
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: secret (0x5)
+    Section: .secsep.secret (0x5)
   }
 ]

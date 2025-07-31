@@ -62,6 +62,8 @@
 
 #include "crypto/internal.h"
 
+#include "secsep.h"
+
 // The 32-bit hash algorithms share a common byte-order neutral collector and
 // padding function implementations that operate on unaligned data,
 // ../digest/md32_common.h. SHA-512 is the only 64-bit hash algorithm, as of
@@ -135,9 +137,10 @@ uint8_t *SHA384(const uint8_t *data, size_t len,
  * @scale data : @size(len), @valid(0, len);
  * @scale len  : @taint[0];
  */
+NOINLINE
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
-  SHA512_CTX ctx;
+  SECRET_VAR SHA512_CTX ctx;
   SHA512_Init(&ctx);
   SHA512_Update(&ctx, data, len);
   SHA512_Final(out, &ctx);
@@ -293,7 +296,8 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
 }
 
 #ifndef SHA512_ASM
-static const uint64_t K512[80] = {
+PUBLIC_CONSTSYM
+static uint64_t K512[80] = {
     UINT64_C(0x428a2f98d728ae22), UINT64_C(0x7137449123ef65cd),
     UINT64_C(0xb5c0fbcfec4d3b2f), UINT64_C(0xe9b5dba58189dbbc),
     UINT64_C(0x3956c25bf348b538), UINT64_C(0x59f111f1b605d019),
@@ -431,11 +435,12 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
  * @scale in    : @size(num * 128), @valid(0, num * 128);
  * @scale num   : @taint[0];
  */
+NOINLINE
 static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
                                     size_t num) {
-  uint64_t a, b, c, d, e, f, g, h, s0, s1, T1;
-  uint64_t X[16];
-  int i;
+  SECRET_VAR uint64_t a, b, c, d, e, f, g, h, s0, s1, T1;
+  SECRET_VAR uint64_t X[16];
+  PUBLIC_VAR int i;
 
   while (num--) {
 

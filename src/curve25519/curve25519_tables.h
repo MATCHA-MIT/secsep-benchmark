@@ -16,6 +16,9 @@
 //    ./make_curve25519_tables.py > curve25519_tables.h
 
 
+#include "secsep.h"
+
+
 static const fe d = {{
 #if defined(OPENSSL_64_BIT)
     929955233495203, 466365720129213, 1662059464998953, 2033849074728123,
@@ -142,7 +145,8 @@ static const uint8_t k25519SmallPrecomp[15 * 2 * 32] = {
 #else
 
 // k25519Precomp[i][j] = (j+1)*256^i*B
-const uint8_t k25519Precomp[32][8][3][32] = {
+PUBLIC_CONSTSYM
+uint8_t k25519Precomp[32][8][3][32] = {
     {
         {
             {0x85, 0x3b, 0x8c, 0xf5, 0xc6, 0x93, 0xbc, 0x2f, 0x19, 0xe,  0x8c,

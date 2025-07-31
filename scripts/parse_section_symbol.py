@@ -13,7 +13,7 @@ SYMBOL_SIZE = re.compile(r"^\s*Size:\s*(\S+)\s*")
 SYMBOL_SEC = re.compile(r"^\s*Section:\s*([^()\s]+)\s*")
 SYMBOL_END = re.compile(r"^\s*\}")
 
-TARGET_SECTION = re.compile(r"(public|secret|\S*rodata\S*)")
+TARGET_SECTION = re.compile(r"(\.secsep|\S*rodata\S*)")
 
 
 def panic(message: str):
@@ -126,7 +126,7 @@ def output_sexp(output_file: str, symbols: list[Symbol]):
                     f"Symbol '{symbol.name}' in section '{symbol.section}' has size 0, skipping."
                 )
                 continue
-            taint = "true" if symbol.section == "secret" else "false"
+            taint = "true" if symbol.section.find(".secsep.secret") != -1 else "false"
             f.write(
                 f"""  ({symbol.name}
     ((((SingleConst 0) (SingleConst {symbol.size}))
@@ -151,7 +151,7 @@ def parse(section_file: str, symbol_file: str, output_file: str):
 
     gsymbols = []
     for section in sections.values():
-        if TARGET_SECTION.fullmatch(section.name):
+        if TARGET_SECTION.match(section.name):
             section.sort_symbols()
             section.fill_size()
             gsymbols.extend(section.symbols)

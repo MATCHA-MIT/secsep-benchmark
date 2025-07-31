@@ -457,7 +457,7 @@ main:                                   # @main
 	.size	main, .Lfunc_end3-main
                                         # -- End function
 	.type	key,@object                     # @key
-	.section	secret,"aw",@progbits
+	.section	.secsep.secret,"aw",@progbits
 	.globl	key
 	.p2align	4, 0x90
 key:

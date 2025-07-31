@@ -23,6 +23,11 @@ CC = "clang"
 LLC = "llc"
 READOBJ = "llvm-readobj-16"
 
+PROSPECT_PUB = "PROSPECT_PUBSTK"
+PROSPECT_SEC = "PROSPECT_SECSTK"
+PROSPECT_PUB_SUF = "prospect_pubstk"
+PROSPECT_SEC_SUF = "prospect_secstk"
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -78,9 +83,9 @@ def run_command(command: List[str], out=None):
     print(" ".join(command))
     if out is not None:
         with open(out, mode="w") as f:
-            subprocess.run(command, shell=False, stdout=f, stderr=f)
+            subprocess.run(command, shell=False, stdout=f, stderr=f, check=True)
     else:
-        subprocess.run(command, shell=False)
+        subprocess.run(command, shell=False, check=True)
 
 
 def run_command_stderr(command: List[str]):
@@ -91,6 +96,14 @@ def run_command_stderr(command: List[str]):
     return result.stderr.decode()
 
 
+def get_call_graphs(output_dir: Path, name: str):
+    opt_callgraph = ["opt", "-p=print-callgraph", str(output_dir / f"{name}.ll")]
+    call_graph = parse_llvm_call_graph(run_command_stderr(opt_callgraph))
+    func_list = bfs_call_graph(call_graph, "main", blacklist=["__assert_fail"])
+    func_list.sort()
+    return func_list
+
+
 def analyze_benchmark(
     name: str,
     src: Path,
@@ -98,6 +111,7 @@ def analyze_benchmark(
     include_dirs: List[str],
     defines: List[str],
     optimize_level: int,
+    prospect: bool,
 ):
     optimize_option = f"-O{optimize_level}"
     src_name = str(src)
@@ -112,7 +126,37 @@ def analyze_benchmark(
         "-fno-optimize-sibling-calls",
     ]
 
-    ldflags = []
+    if prospect:
+        for flag, suf in [(PROSPECT_PUB, PROSPECT_PUB_SUF), (PROSPECT_SEC, PROSPECT_SEC_SUF)]:
+            clang_cmd = [
+                CC,
+                *include_para,
+                *define_para,
+                optimize_option,
+                *cflags,
+                f"-D{flag}",
+                "-S",
+                "-emit-llvm",
+                src_name,
+                "-o",
+                str(output_dir / f"{name}.{suf}.ll"),
+            ]
+            run_command(clang_cmd)
+
+            func_list = get_call_graphs(output_dir, f"{name}.{suf}")
+            with open(str(output_dir / f"{name}.{suf}.funcs.txt"), mode="w") as f:
+                for func in func_list:
+                    f.write(func + "\n")
+
+            llc_s_cmd = [
+                LLC,
+                "-relocation-model=pic",
+                "-filetype=asm",
+                str(output_dir / f"{name}.{suf}.ll"),
+                "-o",
+                str(output_dir / f"{name}.{suf}.s"),
+            ]
+            run_command(llc_s_cmd)
 
     clang_cmd = [
         CC,
@@ -128,17 +172,12 @@ def analyze_benchmark(
     ]
     run_command(clang_cmd)
 
-    opt_callgraph = ["opt", "-p=print-callgraph", str(output_dir / f"{name}.ll")]
-
-    call_graph = parse_llvm_call_graph(run_command_stderr(opt_callgraph))
-    func_list = bfs_call_graph(call_graph, "main", blacklist=["__assert_fail"])
-    func_list.sort()
-    funcs = ",".join(func_list)
-
+    func_list = get_call_graphs(output_dir, name)
     with open(str(output_dir / f"{name}.funcs.txt"), mode="w") as f:
         for func in func_list:
             f.write(func + "\n")
 
+    funcs = ",".join(func_list)
     llc_s_cmd = [
         LLC,
         f"-filter-print-funcs={funcs}",
@@ -237,6 +276,7 @@ def main():
     )
     parser.add_argument("-D", action="append", nargs="*", default=[], help="Defines")
     parser.add_argument("-O", type=int, default=3, help="Optimization level")
+    parser.add_argument("-p", "--prospect", action="store_true", help="Compile ProSpeCT variations")
 
     args = parser.parse_args()
 
@@ -250,6 +290,7 @@ def main():
         include_dirs=I,
         defines=D,
         optimize_level=args.O,
+        prospect=args.prospect,
     )
 
 

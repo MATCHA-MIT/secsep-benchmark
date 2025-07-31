@@ -17,8 +17,6 @@
 
 #include "openssl/base.h"
 
-#define NOINLINE __attribute__((noinline))
-
 #ifdef  __cplusplus
 extern "C" {
 #endif

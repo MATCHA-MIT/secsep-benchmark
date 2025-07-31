@@ -1,7 +1,6 @@
 #include <stdint.h>
 
-#define SECRET __attribute__((section("secret")))
-#define PUBLIC __attribute__((section("public")))
+#include "secsep.h"
 
 #define R(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
 
@@ -18,8 +17,8 @@
  * @scale in  : @valid(0, 16);
  */
 void salsa20_words(uint32_t *out, uint32_t in[16]) {
-  uint32_t x[4][4];
-  int i;
+  SECRET_VAR uint32_t x[4][4];
+  PUBLIC_VAR int i;
   for (i = 0; i < 16; ++i)
     x[i / 4][i % 4] = in[i];
   for (i = 0; i < 10; ++i) { // 10 double rounds = 20 rounds
@@ -45,27 +44,28 @@ void salsa20_words(uint32_t *out, uint32_t in[16]) {
  */
 void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
                    uint64_t index) {
-  static const char c[17] = "expand 32-byte k"; // arbitrary constant
+  PUBLIC_CONSTVAR char c[17] = "expand 32-byte k"; // arbitrary constant
 #define LE(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
-  uint32_t in[16] = {(uint32_t)LE(c),
-                     (uint32_t)LE(key),
-                     (uint32_t)LE(key + 4),
-                     (uint32_t)LE(key + 8),
-                     (uint32_t)LE(key + 12),
-                     (uint32_t)LE(c + 4),
-                     (uint32_t)(nonce & 0xffffffff),
-                     (uint32_t)(nonce >> 32),
-                     (uint32_t)(index & 0xffffffff),
-                     (uint32_t)(index >> 32),
-                     (uint32_t)LE(c + 8),
-                     (uint32_t)LE(key + 16),
-                     (uint32_t)LE(key + 20),
-                     (uint32_t)LE(key + 24),
-                     (uint32_t)LE(key + 28),
-                     (uint32_t)LE(c + 12)};
-  uint32_t wordout[16];
+  SECRET_VAR uint32_t in[16];
+  in[0]  = (uint32_t)LE(c);
+  in[1]  = (uint32_t)LE(key);
+  in[2]  = (uint32_t)LE(key + 4);
+  in[3]  = (uint32_t)LE(key + 8);
+  in[4]  = (uint32_t)LE(key + 12);
+  in[5]  = (uint32_t)LE(c + 4);
+  in[6]  = (uint32_t)(nonce & 0xffffffff);
+  in[7]  = (uint32_t)(nonce >> 32);
+  in[8]  = (uint32_t)(index & 0xffffffff);
+  in[9]  = (uint32_t)(index >> 32);
+  in[10] = (uint32_t)LE(c + 8);
+  in[11] = (uint32_t)LE(key + 16);
+  in[12] = (uint32_t)LE(key + 20);
+  in[13] = (uint32_t)LE(key + 24);
+  in[14] = (uint32_t)LE(key + 28);
+  in[15] = (uint32_t)LE(c + 12);
+  SECRET_VAR uint32_t wordout[16];
   salsa20_words(wordout, in);
-  int i;
+  PUBLIC_VAR int i;
   for (i = 0; i < 64; ++i)
     out[i] = 0xff & (wordout[i / 4] >> (8 * (i % 4)));
 }
@@ -75,9 +75,10 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
  * @scale mlen    : @taint[0];
  * @scale key     : @valid(0, 32);
  */
+NOINLINE
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
-  int i;
-  uint8_t block[64] = {0};
+  PUBLIC_VAR int i;
+  SECRET_VAR uint8_t block[64] = {0};
   for (i = 0; i < mlen; i++) {
     if (i % 64 == 0)
       salsa20_block(block, key, nonce, i / 64);
@@ -85,10 +86,10 @@ void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
   }
 }
 
-SECRET uint8_t key[32] = {8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8,
+SECRET_SYM uint8_t key[32] = {8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8,
                    8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8};
-SECRET uint64_t nonce = 0;
-SECRET uint8_t msg[128] = {
+SECRET_SYM uint64_t nonce = 0;
+SECRET_SYM uint8_t msg[128] = {
     8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8, 8, 1, 2, 3, 4, 5,
     6, 7, 7, 6, 5, 4, 3, 2, 1, 8, 8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4,
     3, 2, 1, 8, 8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8, 8, 1,
@@ -98,8 +99,8 @@ SECRET uint8_t msg[128] = {
 };
 
 int main() {
-  for (int t = 0; t < 100; t++)
+  PUBLIC_VAR int t;
+  for (t = 0; t < 100; t++)
     salsa20(msg, sizeof(msg) - (t & 15), key, nonce);
-
   return 0;
 }

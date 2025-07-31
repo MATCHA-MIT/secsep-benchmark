@@ -407,13 +407,6 @@
       (SingleConst 0)
       (SingleConst 18))))
     (SingleTop (false)))))
-  (K512 ((
-    ((SingleConst 0)
-     (SingleConst 640))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 640))))
-    (SingleTop (false)))))
   (message ((
     ((SingleConst 0)
      (SingleConst 256))
@@ -427,4 +420,11 @@
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 64))))
-    (SingleTop (true)))))))
+    (SingleTop (true)))))
+  (K512 ((
+    ((SingleConst 0)
+     (SingleConst 640))
+    (RangeConst ((
+      (SingleConst 0)
+      (SingleConst 640))))
+    (SingleTop (false)))))))

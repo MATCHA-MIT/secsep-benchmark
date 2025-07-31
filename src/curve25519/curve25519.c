@@ -33,6 +33,8 @@
 #include "curve25519/curve25519_tables.h"
 #include "fiat/curve25519_64.h"
 
+#include "secsep.h"
+
 // Low-level intrinsic operations
 
 static uint64_t load_3(const uint8_t *in) {
@@ -159,6 +161,7 @@ static void fe_frombytes(fe *h, const uint8_t s[32]) {
 /**
  * @scale f->v : @valid(0, 5);
  */
+NOINLINE
 static void fe_tobytes(uint8_t s[32], const fe *f) {
   assert_fe(f->v);
   fiat_25519_to_bytes(s, f->v);
@@ -217,6 +220,7 @@ static void fe_carry(fe *h, const fe_loose *f) {
  * @scale in1 : @valid(0, 5), @const, @overlap(out);
  * @scale in2 : @valid(0, 5), @const, @overlap(out);
  */
+NOINLINE
 static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
                         const fe_limb_t in1[FE_NUM_LIMBS],
                         const fe_limb_t in2[FE_NUM_LIMBS]) {
@@ -326,12 +330,13 @@ static void fe_copy_lt(fe_loose *h, const fe *f) {
 /**
  * @scale z->v : @valid(0, 5);
  */
+NOINLINE
 static void fe_loose_invert(fe *out, const fe_loose *z) {
-  fe t0;
-  fe t1;
-  fe t2;
-  fe t3;
-  int i;
+  SECRET_VAR fe t0;
+  SECRET_VAR fe t1;
+  SECRET_VAR fe t2;
+  SECRET_VAR fe t3;
+  PUBLIC_VAR int i;
 
   fe_sq_tl(&t0, z);
   fe_sq_tt(&t1, &t0);
@@ -619,8 +624,8 @@ static void ge_p1p1_to_cached(ge_cached *r, const ge_p1p1 *p) {
  *  @scale  p->Z.v : @valid(0, 5);
  */
 static void ge_p2_dbl(ge_p1p1 *r, const ge_p2 *p) {
-  fe trX, trZ, trT;
-  fe t0;
+  SECRET_VAR fe trX, trZ, trT;
+  SECRET_VAR fe t0;
 
   fe_sq_tt(&trX, &p->X);
   fe_sq_tt(&trZ, &p->Y);
@@ -654,7 +659,7 @@ static void ge_p3_dbl(ge_p1p1 *r, const ge_p3 *p) {
  *  @scale  q->xy2d.v : @valid(0, 5);
  */
 static void ge_madd(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
-  fe trY, trZ, trT;
+  SECRET_VAR fe trY, trZ, trT;
 
   fe_add(&r->X, &p->Y, &p->X);
   fe_sub(&r->Y, &p->Y, &p->X);
@@ -822,23 +827,36 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 /**
  * @scale pos : @taint[0];
  */
+NOINLINE
 static void table_select(ge_precomp *t, const int pos, const signed char b) {
-  uint8_t bnegative = constant_time_msb_w(b);
-  uint8_t babs = b - ((bnegative & b) << 1);
+  SECRET_VAR uint8_t bnegative;
+  SECRET_VAR uint8_t babs;
+  bnegative = constant_time_msb_w(b);
+  babs = b - ((bnegative & b) << 1);
 
+#if defined(PROSPECT)
+  SECRET_VAR uint8_t t_bytes[3][32];
+  OPENSSL_memset(t_bytes, 0, sizeof(t_bytes));
+  t_bytes[0][0] = constant_time_is_zero_w(b) & 1;
+  t_bytes[1][0] = constant_time_is_zero_w(b) & 1;
+  t_bytes[2][0] = 0;
+#else
   uint8_t t_bytes[3][32] = {
       {constant_time_is_zero_w(b) & 1}, {constant_time_is_zero_w(b) & 1}, {0}};
+#endif
+
 #if defined(__clang__) // materialize for vectorization, 6% speedup
   __asm__("" : "+m"(t_bytes) : /*no inputs*/);
 #endif
   static_assert(sizeof(t_bytes) == sizeof(k25519Precomp[pos][0]), "");
-  for (int i = 0; i < 8; i++) {
+  PUBLIC_VAR int i;
+  for (i = 0; i < 8; i++) {
     constant_time_conditional_memxor(t_bytes, k25519Precomp[pos][i],
                                      sizeof(t_bytes),
                                      constant_time_eq_w(babs, 1 + i));
   }
 
-  fe yplusx, yminusx, xy2d;
+  SECRET_VAR fe yplusx, yminusx, xy2d;
   fe_frombytes_strict(&yplusx, t_bytes[0]);
   fe_frombytes_strict(&yminusx, t_bytes[1]);
   fe_frombytes_strict(&xy2d, t_bytes[2]);
@@ -847,7 +865,7 @@ static void table_select(ge_precomp *t, const int pos, const signed char b) {
   fe_copy_lt(&t->yminusx, &yminusx);
   fe_copy_lt(&t->xy2d, &xy2d);
 
-  ge_precomp minust;
+  SECRET_VAR ge_precomp minust;
   fe_copy_lt(&minust.yplusx, &yminusx);
   fe_copy_lt(&minust.yminusx, &yplusx);
   fe_neg(&minust.xy2d, &xy2d);
@@ -867,7 +885,7 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 #if defined(BORINGSSL_FE25519_ADX)
   if (CRYPTO_is_BMI1_capable() && CRYPTO_is_BMI2_capable() &&
       CRYPTO_is_ADX_capable()) {
-    uint8_t t[4][32];
+    SECRET_VAR uint8_t t[4][32];
     x25519_ge_scalarmult_base_adx(t, a);
     fiat_25519_from_bytes(h->X.v, t[0]);
     fiat_25519_from_bytes(h->Y.v, t[1]);
@@ -876,12 +894,12 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
     return;
   }
 #endif
-  signed char e[64];
-  signed char carry;
-  ge_p1p1 r;
-  ge_p2 s;
-  ge_precomp t;
-  int i;
+  SECRET_VAR signed char e[64];
+  SECRET_VAR signed char carry;
+  SECRET_VAR ge_p1p1 r;
+  SECRET_VAR ge_p2 s;
+  SECRET_VAR ge_precomp t;
+  PUBLIC_VAR int i;
 
   for (i = 0; i < 32; ++i) {
     e[2 * i + 0] = (a[i] >> 0) & 15;
@@ -1113,47 +1131,71 @@ static inline int64_t int64_lshift21(int64_t a) {
  * @scale s : @valid(0, 64);
  */
 void x25519_sc_reduce(uint8_t s[64]) {
-  int64_t s0 = 2097151 & load_3(s);
-  int64_t s1 = 2097151 & (load_4(s + 2) >> 5);
-  int64_t s2 = 2097151 & (load_3(s + 5) >> 2);
-  int64_t s3 = 2097151 & (load_4(s + 7) >> 7);
-  int64_t s4 = 2097151 & (load_4(s + 10) >> 4);
-  int64_t s5 = 2097151 & (load_3(s + 13) >> 1);
-  int64_t s6 = 2097151 & (load_4(s + 15) >> 6);
-  int64_t s7 = 2097151 & (load_3(s + 18) >> 3);
-  int64_t s8 = 2097151 & load_3(s + 21);
-  int64_t s9 = 2097151 & (load_4(s + 23) >> 5);
-  int64_t s10 = 2097151 & (load_3(s + 26) >> 2);
-  int64_t s11 = 2097151 & (load_4(s + 28) >> 7);
-  int64_t s12 = 2097151 & (load_4(s + 31) >> 4);
-  int64_t s13 = 2097151 & (load_3(s + 34) >> 1);
-  int64_t s14 = 2097151 & (load_4(s + 36) >> 6);
-  int64_t s15 = 2097151 & (load_3(s + 39) >> 3);
-  int64_t s16 = 2097151 & load_3(s + 42);
-  int64_t s17 = 2097151 & (load_4(s + 44) >> 5);
-  int64_t s18 = 2097151 & (load_3(s + 47) >> 2);
-  int64_t s19 = 2097151 & (load_4(s + 49) >> 7);
-  int64_t s20 = 2097151 & (load_4(s + 52) >> 4);
-  int64_t s21 = 2097151 & (load_3(s + 55) >> 1);
-  int64_t s22 = 2097151 & (load_4(s + 57) >> 6);
-  int64_t s23 = (load_4(s + 60) >> 3);
-  int64_t carry0;
-  int64_t carry1;
-  int64_t carry2;
-  int64_t carry3;
-  int64_t carry4;
-  int64_t carry5;
-  int64_t carry6;
-  int64_t carry7;
-  int64_t carry8;
-  int64_t carry9;
-  int64_t carry10;
-  int64_t carry11;
-  int64_t carry12;
-  int64_t carry13;
-  int64_t carry14;
-  int64_t carry15;
-  int64_t carry16;
+  SECRET_VAR int64_t s0;
+  SECRET_VAR int64_t s1;
+  SECRET_VAR int64_t s2;
+  SECRET_VAR int64_t s3;
+  SECRET_VAR int64_t s4;
+  SECRET_VAR int64_t s5;
+  SECRET_VAR int64_t s6;
+  SECRET_VAR int64_t s7;
+  SECRET_VAR int64_t s8;
+  SECRET_VAR int64_t s9;
+  SECRET_VAR int64_t s10;
+  SECRET_VAR int64_t s11;
+  SECRET_VAR int64_t s12;
+  SECRET_VAR int64_t s13;
+  SECRET_VAR int64_t s14;
+  SECRET_VAR int64_t s15;
+  SECRET_VAR int64_t s16;
+  SECRET_VAR int64_t s17;
+  SECRET_VAR int64_t s18;
+  SECRET_VAR int64_t s19;
+  SECRET_VAR int64_t s20;
+  SECRET_VAR int64_t s21;
+  SECRET_VAR int64_t s22;
+  SECRET_VAR int64_t s23;
+  s0 = 2097151 & load_3(s);
+  s1 = 2097151 & (load_4(s + 2) >> 5);
+  s2 = 2097151 & (load_3(s + 5) >> 2);
+  s3 = 2097151 & (load_4(s + 7) >> 7);
+  s4 = 2097151 & (load_4(s + 10) >> 4);
+  s5 = 2097151 & (load_3(s + 13) >> 1);
+  s6 = 2097151 & (load_4(s + 15) >> 6);
+  s7 = 2097151 & (load_3(s + 18) >> 3);
+  s8 = 2097151 & load_3(s + 21);
+  s9 = 2097151 & (load_4(s + 23) >> 5);
+  s10 = 2097151 & (load_3(s + 26) >> 2);
+  s11 = 2097151 & (load_4(s + 28) >> 7);
+  s12 = 2097151 & (load_4(s + 31) >> 4);
+  s13 = 2097151 & (load_3(s + 34) >> 1);
+  s14 = 2097151 & (load_4(s + 36) >> 6);
+  s15 = 2097151 & (load_3(s + 39) >> 3);
+  s16 = 2097151 & load_3(s + 42);
+  s17 = 2097151 & (load_4(s + 44) >> 5);
+  s18 = 2097151 & (load_3(s + 47) >> 2);
+  s19 = 2097151 & (load_4(s + 49) >> 7);
+  s20 = 2097151 & (load_4(s + 52) >> 4);
+  s21 = 2097151 & (load_3(s + 55) >> 1);
+  s22 = 2097151 & (load_4(s + 57) >> 6);
+  s23 = (load_4(s + 60) >> 3);
+  SECRET_VAR int64_t carry0;
+  SECRET_VAR int64_t carry1;
+  SECRET_VAR int64_t carry2;
+  SECRET_VAR int64_t carry3;
+  SECRET_VAR int64_t carry4;
+  SECRET_VAR int64_t carry5;
+  SECRET_VAR int64_t carry6;
+  SECRET_VAR int64_t carry7;
+  SECRET_VAR int64_t carry8;
+  SECRET_VAR int64_t carry9;
+  SECRET_VAR int64_t carry10;
+  SECRET_VAR int64_t carry11;
+  SECRET_VAR int64_t carry12;
+  SECRET_VAR int64_t carry13;
+  SECRET_VAR int64_t carry14;
+  SECRET_VAR int64_t carry15;
+  SECRET_VAR int64_t carry16;
 
   s11 += s23 * 666643;
   s12 += s23 * 470296;
@@ -1946,6 +1988,7 @@ static void sc_muladd(uint8_t *s, const uint8_t *a, const uint8_t *b,
  * @scale message_len : @taint[0];
  * @scale private_key : @valid(0, 64), @const;
  */
+NOINLINE
 int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
                  size_t message_len, const uint8_t private_key[64]) {
   // NOTE: The documentation on this function says that it returns zero on
@@ -1953,22 +1996,22 @@ int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
   // implementation, we want to reserve the ability to allocate in this
   // implementation in the future.
 
-  uint8_t az[SHA512_DIGEST_LENGTH];
+  SECRET_VAR uint8_t az[SHA512_DIGEST_LENGTH];
   SHA512(private_key, 32, az);
 
   az[0] &= 248;
   az[31] &= 63;
   az[31] |= 64;
 
-  SHA512_CTX hash_ctx;
+  SECRET_VAR SHA512_CTX hash_ctx;
   SHA512_Init(&hash_ctx);
   SHA512_Update(&hash_ctx, az + 32, 32);
   SHA512_Update(&hash_ctx, message, message_len);
-  uint8_t nonce[SHA512_DIGEST_LENGTH];
+  SECRET_VAR uint8_t nonce[SHA512_DIGEST_LENGTH];
   SHA512_Final(nonce, &hash_ctx);
 
   x25519_sc_reduce(nonce);
-  ge_p3 R;
+  SECRET_VAR ge_p3 R;
   x25519_ge_scalarmult_base(&R, nonce);
   ge_p3_tobytes(out_sig, &R);
 
@@ -1976,7 +2019,7 @@ int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
   SHA512_Update(&hash_ctx, out_sig, 32);
   SHA512_Update(&hash_ctx, private_key + 32, 32);
   SHA512_Update(&hash_ctx, message, message_len);
-  uint8_t hram[SHA512_DIGEST_LENGTH];
+  SECRET_VAR uint8_t hram[SHA512_DIGEST_LENGTH];
   SHA512_Final(hram, &hash_ctx);
 
   x25519_sc_reduce(hram);
@@ -2204,7 +2247,7 @@ static void x25519_scalar_mult(uint8_t out[32], const uint8_t scalar[32],
  */
 int X25519(uint8_t out_shared_key[32], const uint8_t private_key[32],
            const uint8_t peer_public_value[32]) {
-  static const uint8_t kZeros[32] = {0};
+  PUBLIC_CONSTVAR uint8_t kZeros[32] = {0};
   x25519_scalar_mult(out_shared_key, private_key, peer_public_value);
   // The all-zero output results when the input is a point of small order.
   return constant_time_declassify_int(
