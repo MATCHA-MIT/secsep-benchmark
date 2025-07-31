@@ -26315,7 +26315,6 @@ main:
 
 #   callq	X25519
 	add		$-1048576, %rsi
-	add		$-1048576, %rdx
 	callq	X25519
 
 	decl	%ebp

@@ -26347,7 +26347,6 @@ main:
 	mov		%r15, 88(%rsp)
 	mov		%rbp, 96(%rsp)
 	add		$-1048576, %rsi
-	add		$-1048576, %rdx
 	callq	X25519
 	mov		72(%rsp), %rbx
 	mov		80(%rsp), %r14
