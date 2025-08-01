@@ -4,12 +4,30 @@
 	.p2align	4, 0x90
 	.type	salsa20_words,@function
 salsa20_words:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	movq	%rdi, -64(%rsp)
 	movl	(%rsi), %r12d
 	movl	4(%rsi), %r11d
@@ -248,12 +266,31 @@ salsa20_words:
 	movl	%ebp, 56(%r12)
 	addl	60(%rsi), %ebx
 	movl	%ebx, 60(%r12)
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end0:
 	.size	salsa20_words, .Lfunc_end0-salsa20_words
@@ -310,12 +347,30 @@ salsa20_block:
 	.p2align	4, 0x90
 	.type	salsa20,@function
 salsa20:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$200, %rsp
 	xorps	%xmm0, %xmm0
 
@@ -440,12 +495,31 @@ salsa20:
 	jmp	.LBB2_5
 .LBB2_6:
 	addq	$200, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end2:
 	.size	salsa20, .Lfunc_end2-salsa20
@@ -453,11 +527,26 @@ salsa20:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
+#   pushq	%rax
+	add		$-8, %rsp
+	mov		%rax, -8388608(%rsp)
+
 	xorl	%ebp, %ebp
 	movq	nonce(%rip), %rbx
 	leaq	msg(%rip), %r14
@@ -486,10 +575,23 @@ main:
 	jne	.LBB3_1
 	xorl	%eax, %eax
 	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end3:
 	.size	main, .Lfunc_end3-main

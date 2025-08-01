@@ -172,12 +172,30 @@ CRYPTO_hchacha20:
 	.p2align	4, 0x90
 	.type	CRYPTO_chacha_20,@function
 CRYPTO_chacha_20:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$136, %rsp
 	movaps	.LCPI1_0(%rip), %xmm0
 
@@ -355,12 +373,31 @@ CRYPTO_chacha_20:
 	jmp	.LBB1_18
 .LBB1_19:
 	addq	$136, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end1:
 	.size	CRYPTO_chacha_20, .Lfunc_end1-CRYPTO_chacha_20
@@ -451,11 +488,26 @@ chacha_core:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	xorl	%ebp, %ebp
 	leaq	output(%rip), %rbx
 	leaq	input(%rip), %r14
@@ -490,11 +542,27 @@ main:
 	cmpl	$100, %ebp
 	jne	.LBB3_1
 	xorl	%eax, %eax
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end3:
 	.size	main, .Lfunc_end3-main

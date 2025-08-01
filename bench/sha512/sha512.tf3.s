@@ -3861,11 +3861,26 @@ SHA384_Final:
 	.p2align	4, 0x90
 	.type	SHA512,@function
 SHA512:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$224, %rsp
 	movq	%rdx, %rbx
 	movabsq	$7640891576956012808, %rax
@@ -4131,11 +4146,27 @@ SHA512:
 	movq	$0, 208(%rsp)
 	movq	%rbx, %rax
 	addq	$224, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
 	retq
 .Lfunc_end88:
 	.size	SHA512, .Lfunc_end88-SHA512
@@ -4646,12 +4677,30 @@ SHA512_Transform:
 	.p2align	4, 0x90                         # -- Begin function sha512_block_data_order
 	.type	sha512_block_data_order,@function
 sha512_block_data_order:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$192, %rsp
 	movq	%rdi, 64(%rsp)
 	testq	%rdx, %rdx
@@ -6896,12 +6945,31 @@ sha512_block_data_order:
 	jne	.LBB95_2
 .LBB95_5:
 	addq	$192, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end95:
 	.size	sha512_block_data_order, .Lfunc_end95-sha512_block_data_order
@@ -6909,9 +6977,18 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	pushq	%rbp
-	pushq	%r14
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	xorl	%ebp, %ebp
 	leaq	message(%rip), %rbx
 	leaq	out(%rip), %r14
@@ -6928,9 +7005,19 @@ main:
 	cmpl	$100, %ebp
 	jne	.LBB96_1
 	xorl	%eax, %eax
-	popq	%rbx
-	popq	%r14
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end96:
 	.size	main, .Lfunc_end96-main

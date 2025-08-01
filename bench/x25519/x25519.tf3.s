@@ -3512,12 +3512,30 @@ x25519_ge_tobytes:
 	.p2align	4, 0x90                         # -- Begin function fe_tobytes
 	.type	fe_tobytes,@function
 fe_tobytes:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	movq	(%rsi), %rax
 	movabsq	$-2251799813685247, %r15
 	leaq	(%rax,%r15), %rcx
@@ -3745,12 +3763,31 @@ fe_tobytes:
 	shrq	$44, %rdx
 	andb	$127, %dl
 	movb	%dl, 31(%rdi)
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end83:
 	.size	fe_tobytes, .Lfunc_end83-fe_tobytes
@@ -15594,12 +15631,30 @@ ED25519_keypair_from_seed:
 	.p2align	4, 0x90
 	.type	X25519,@function
 X25519:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$776, %rsp
 	movq	%rdi, 512(%rsp)
 	movabsq	$2251799813685247, %r13
@@ -17625,12 +17680,31 @@ X25519:
 	testl	%ecx, %ecx
 	setne	%al
 	addq	$776, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end105:
 	.size	X25519, .Lfunc_end105-X25519
@@ -17725,12 +17799,30 @@ X25519_public_from_private:
 	.p2align	4, 0x90
 	.type	fe_loose_invert,@function
 fe_loose_invert:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$360, %rsp
 	movq	%rsi, %r12
 	movq	32(%rsi), %r15
@@ -23611,12 +23703,31 @@ fe_loose_invert:
 	callq	fe_mul_impl
 
 	addq	$360, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end107:
 	.size	fe_loose_invert, .Lfunc_end107-fe_loose_invert
@@ -26052,10 +26163,22 @@ sha512_block_data_order:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$72, %rsp
 	movl	$100, %ebp
 	leaq	out_shared_key(%rip), %rbx
@@ -26089,10 +26212,23 @@ main:
 	jne	.LBB118_1
 	xorl	%eax, %eax
 	addq	$72, %rsp
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end118:
 	.size	main, .Lfunc_end118-main
@@ -26105,12 +26241,30 @@ main:
 	.p2align	4, 0x90
 	.type	fe_mul_impl,@function
 fe_mul_impl:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$192, %rsp
 	movq	%rdx, %r11
 	movq	32(%rsi), %r15
@@ -26522,12 +26676,31 @@ fe_mul_impl:
 	pand	.LCPI119_0(%rip), %xmm1
 	movdqu	%xmm1, 24(%rdi)
 	addq	$192, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end119:
 	.size	fe_mul_impl, .Lfunc_end119-fe_mul_impl

@@ -79,11 +79,26 @@ CRYPTO_poly1305_init:
 	.p2align	4, 0x90
 	.type	CRYPTO_poly1305_update,@function
 CRYPTO_poly1305_update:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
+#   pushq	%rax
+	add		$-8, %rsp
+	mov		%rax, -8388608(%rsp)
+
 	testq	%rdx, %rdx
 	je	.LBB1_24
 	movq	%rdx, %rbx
@@ -248,10 +263,23 @@ CRYPTO_poly1305_update:
 	movq	%rbx, 72(%r14)
 .LBB1_24:
 	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
 	retq
 .Lfunc_end1:
 	.size	CRYPTO_poly1305_update, .Lfunc_end1-CRYPTO_poly1305_update
@@ -266,9 +294,18 @@ CRYPTO_poly1305_update:
 	.p2align	4, 0x90
 	.type	poly1305_update,@function
 poly1305_update:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$16, %rsp
 	movq	%rdx, %r14
 	movq	%rsi, %r15
@@ -461,9 +498,19 @@ poly1305_update:
 	callq	poly1305_donna_mul
 .LBB2_15:
 	addq	$16, %rsp
-	popq	%rbx
-	popq	%r14
-	popq	%r15
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
 	retq
 .Lfunc_end2:
 	.size	poly1305_update, .Lfunc_end2-poly1305_update
@@ -471,11 +518,26 @@ poly1305_update:
 	.p2align	4, 0x90
 	.type	CRYPTO_poly1305_finish,@function
 CRYPTO_poly1305_finish:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	movq	%rsi, %rbx
 	movq	%rdi, %r14
 	movq	72(%rdi), %rdx
@@ -617,11 +679,27 @@ CRYPTO_poly1305_finish:
 	shrq	$32, %rax
 	addl	%edx, %eax
 	movl	%eax, 12(%rbx)
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end3:
 	.size	CRYPTO_poly1305_finish, .Lfunc_end3-CRYPTO_poly1305_finish
@@ -629,10 +707,22 @@ CRYPTO_poly1305_finish:
 	.p2align	4, 0x90
 	.type	benchmark,@function
 benchmark:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	subq	$120, %rsp
 	leaq	key(%rip), %r12
 	leaq	24(%rsp), %rbx
@@ -783,10 +873,23 @@ benchmark:
 	callq	CRYPTO_poly1305_finish
 
 	addq	$120, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
 	retq
 .Lfunc_end4:
 	.size	benchmark, .Lfunc_end4-benchmark
@@ -794,7 +897,10 @@ benchmark:
 	.p2align	4, 0x90
 	.type	main,@function
 main:
-	pushq	%rax
+#   pushq	%rax
+	add		$-8, %rsp
+	mov		%rax, -8388608(%rsp)
+
 	callq	benchmark
 	callq	benchmark
 	callq	benchmark
@@ -896,19 +1002,41 @@ main:
 	callq	benchmark
 	callq	benchmark
 	xorl	%eax, %eax
-	popq	%rcx
+
+#   popq	%rcx
+	mov		-8388608(%rsp), %rcx
+	add		$8, %rsp
+
 	retq
 .Lfunc_end5:
 	.size	main, .Lfunc_end5-main
 	.p2align	4, 0x90                         # -- Begin function poly1305_donna_mul
 	.type	poly1305_donna_mul,@function
 poly1305_donna_mul:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
+#   pushq	%rbp
+	add		$-8, %rsp
+	mov		%rbp, -8388608(%rsp)
+
+#   pushq	%r15
+	add		$-8, %rsp
+	mov		%r15, -8388608(%rsp)
+
+#   pushq	%r14
+	add		$-8, %rsp
+	mov		%r14, -8388608(%rsp)
+
+#   pushq	%r13
+	add		$-8, %rsp
+	mov		%r13, -8388608(%rsp)
+
+#   pushq	%r12
+	add		$-8, %rsp
+	mov		%r12, -8388608(%rsp)
+
+#   pushq	%rbx
+	add		$-8, %rsp
+	mov		%rbx, -8388608(%rsp)
+
 	movq	%rdi, %r14
 
 #   movl	4(%rdi), %esi
@@ -1147,12 +1275,30 @@ poly1305_donna_mul:
 #   movl	%ecx, 36(%r14)
 	movl	%ecx, -8388572(%r14)
 
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+	add		$8, %rsp
+
+#   popq	%r12
+	mov		-8388608(%rsp), %r12
+	add		$8, %rsp
+
+#   popq	%r13
+	mov		-8388608(%rsp), %r13
+	add		$8, %rsp
+
+#   popq	%r14
+	mov		-8388608(%rsp), %r14
+	add		$8, %rsp
+
+#   popq	%r15
+	mov		-8388608(%rsp), %r15
+	add		$8, %rsp
+
+#   popq	%rbp
+	mov		-8388608(%rsp), %rbp
+	add		$8, %rsp
+
 	retq
 .Lfunc_end6:
 	.size	poly1305_donna_mul, .Lfunc_end6-poly1305_donna_mul
