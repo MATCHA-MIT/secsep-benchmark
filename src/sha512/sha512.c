@@ -198,8 +198,7 @@ void SHA512_Transform(SHA512_CTX *c, const uint8_t block[SHA512_CBLOCK]) {
  * @scale in_data   : @unit(1), @size(len), @valid(0, len);
  * @scale len       : @taint[0];
  */
-// __attribute__((noinline))
-
+// NOINLINE
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
   uint64_t l;
   uint8_t *p = c->p;
