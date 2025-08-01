@@ -137,7 +137,6 @@ uint8_t *SHA384(const uint8_t *data, size_t len,
  * @scale data : @size(len), @valid(0, len);
  * @scale len  : @taint[0];
  */
-NOINLINE
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
   SECRET_VAR SHA512_CTX ctx;
@@ -435,7 +434,6 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
  * @scale in    : @size(num * 128), @valid(0, num * 128);
  * @scale num   : @taint[0];
  */
-NOINLINE
 static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
                                     size_t num) {
   SECRET_VAR uint64_t a, b, c, d, e, f, g, h, s0, s1, T1;

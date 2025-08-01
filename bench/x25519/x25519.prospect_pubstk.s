@@ -11883,29 +11883,103 @@ ED25519_sign:                           # @ED25519_sign
 	movq	%rdx, %r14
 	movq	%rsi, %r15
 	movq	%rdi, 264(%rsp)                 # 8-byte Spill
-	movabsq	$7640891576956012808, %rbp      # imm = 0x6A09E667F3BCC908
-	movabsq	$4354685564936845355, %r12      # imm = 0x3C6EF372FE94F82B
-	movabsq	$2270897969802886507, %r13      # imm = 0x1F83D9ABFB41BD6B
-	leaq	ED25519_sign.az(%rip), %rdx
-	movl	$32, %esi
-	movq	%rcx, %rdi
-	callq	SHA512
+	movabsq	$-4942790177534073029, %rsi     # imm = 0xBB67AE8584CAA73B
+	movabsq	$-6534734903238641935, %rdx     # imm = 0xA54FF53A5F1D36F1
+	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
+	movabsq	$7640891576956012808, %r12      # imm = 0x6A09E667F3BCC908
+	movabsq	$6620516959819538809, %rcx      # imm = 0x5BE0CD19137E2179
+	movabsq	$5840696475078001361, %rbp      # imm = 0x510E527FADE682D1
+	movabsq	$4354685564936845355, %r13      # imm = 0x3C6EF372FE94F82B
+	movabsq	$2270897969802886507, %r8       # imm = 0x1F83D9ABFB41BD6B
+	movq	%r12, SHA512.ctx(%rip)
+	leaq	SHA512.ctx(%rip), %rdi
+	movq	%rsi, SHA512.ctx+8(%rip)
+	movq	%r13, SHA512.ctx+16(%rip)
+	movq	%rdx, SHA512.ctx+24(%rip)
+	movq	%rbp, SHA512.ctx+32(%rip)
+	movq	%rax, SHA512.ctx+40(%rip)
+	movq	%r8, SHA512.ctx+48(%rip)
+	movq	%rcx, SHA512.ctx+56(%rip)
+	movabsq	$274877906944, %rax             # imm = 0x4000000000
+	movq	%rax, SHA512.ctx+208(%rip)
+	movq	$0, SHA512.ctx+72(%rip)
+	movq	$256, SHA512.ctx+64(%rip)       # imm = 0x100
+	movups	(%rbx), %xmm0
+	movups	16(%rbx), %xmm1
+	movups	%xmm0, SHA512.ctx+80(%rip)
+	movups	%xmm1, SHA512.ctx+96(%rip)
+	movl	$32, SHA512.ctx+208(%rip)
+	movb	$-128, SHA512.ctx+112(%rip)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, SHA512.ctx+113(%rip)
+	movups	%xmm0, SHA512.ctx+129(%rip)
+	movups	%xmm0, SHA512.ctx+145(%rip)
+	movups	%xmm0, SHA512.ctx+161(%rip)
+	movups	%xmm0, SHA512.ctx+177(%rip)
+	movq	$0, SHA512.ctx+192(%rip)
+	movabsq	$281474976710656, %rax          # imm = 0x1000000000000
+	movq	%rax, SHA512.ctx+200(%rip)
+	leaq	SHA512.ctx+80(%rip), %rsi
+	movl	$1, %edx
+	callq	sha512_block_data_order
+	movq	SHA512.ctx(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az(%rip)
+	movq	SHA512.ctx+8(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+8(%rip)
+	movq	SHA512.ctx+16(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+16(%rip)
+	movq	SHA512.ctx+24(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+24(%rip)
+	movq	SHA512.ctx+32(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+32(%rip)
+	movq	SHA512.ctx+40(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+40(%rip)
+	movq	SHA512.ctx+48(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+48(%rip)
+	movq	SHA512.ctx+56(%rip), %rax
+	bswapq	%rax
+	movq	%rax, ED25519_sign.az+56(%rip)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, SHA512.ctx+64(%rip)
+	movups	%xmm0, SHA512.ctx+80(%rip)
+	movups	%xmm0, SHA512.ctx+96(%rip)
+	movups	%xmm0, SHA512.ctx+112(%rip)
+	movups	%xmm0, SHA512.ctx+128(%rip)
+	movups	%xmm0, SHA512.ctx+144(%rip)
+	movups	%xmm0, SHA512.ctx+160(%rip)
+	movups	%xmm0, SHA512.ctx+176(%rip)
+	movups	%xmm0, SHA512.ctx+192(%rip)
+	movups	%xmm0, SHA512.ctx(%rip)
+	movups	%xmm0, SHA512.ctx+16(%rip)
+	movups	%xmm0, SHA512.ctx+32(%rip)
+	movups	%xmm0, SHA512.ctx+48(%rip)
+	movq	$0, SHA512.ctx+208(%rip)
+	leaq	SHA512.ctx(%rip), %rax
+	#APP
+	#NO_APP
 	andb	$-8, ED25519_sign.az(%rip)
 	movzbl	ED25519_sign.az+31(%rip), %eax
 	andb	$63, %al
 	orb	$64, %al
 	movb	%al, ED25519_sign.az+31(%rip)
-	movq	%rbp, ED25519_sign.hash_ctx(%rip)
+	movq	%r12, ED25519_sign.hash_ctx(%rip)
 	movabsq	$-4942790177534073029, %rax     # imm = 0xBB67AE8584CAA73B
 	movq	%rax, ED25519_sign.hash_ctx+8(%rip)
-	movq	%r12, ED25519_sign.hash_ctx+16(%rip)
+	movq	%r13, ED25519_sign.hash_ctx+16(%rip)
 	movabsq	$-6534734903238641935, %rax     # imm = 0xA54FF53A5F1D36F1
 	movq	%rax, ED25519_sign.hash_ctx+24(%rip)
-	movabsq	$5840696475078001361, %rax      # imm = 0x510E527FADE682D1
-	movq	%rax, ED25519_sign.hash_ctx+32(%rip)
+	movq	%rbp, ED25519_sign.hash_ctx+32(%rip)
 	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
 	movq	%rax, ED25519_sign.hash_ctx+40(%rip)
-	movq	%r13, ED25519_sign.hash_ctx+48(%rip)
+	movabsq	$2270897969802886507, %rax      # imm = 0x1F83D9ABFB41BD6B
+	movq	%rax, ED25519_sign.hash_ctx+48(%rip)
 	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
 	movq	%rax, ED25519_sign.hash_ctx+56(%rip)
 	movq	$0, ED25519_sign.hash_ctx+72(%rip)
@@ -16168,42 +16242,119 @@ ED25519_keypair_from_seed:              # @ED25519_keypair_from_seed
 	movq	%rdx, %r15
 	movq	%rsi, %rbx
 	movq	%rdi, %r14
-	leaq	48(%rsp), %r12
-	movl	$32, %esi
-	movq	%rdx, %rdi
-	movq	%r12, %rdx
-	callq	SHA512
-	andb	$-8, 48(%rsp)
-	movzbl	79(%rsp), %eax
-	andb	$63, %al
-	orb	$64, %al
-	movb	%al, 79(%rsp)
-	leaq	152(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rsi
-	callq	x25519_ge_scalarmult_base
-	movq	264(%rsp), %rax
-	movq	%rax, 32(%rsp)
-	movups	232(%rsp), %xmm0
-	movups	248(%rsp), %xmm1
-	movaps	%xmm1, 16(%rsp)
-	movaps	%xmm0, (%rsp)
-	leaq	352(%rsp), %r12
+	movabsq	$7640891576956012808, %rax      # imm = 0x6A09E667F3BCC908
+	movq	%rax, SHA512.ctx(%rip)
+	leaq	SHA512.ctx(%rip), %r12
+	movabsq	$-4942790177534073029, %rax     # imm = 0xBB67AE8584CAA73B
+	movq	%rax, SHA512.ctx+8(%rip)
+	movabsq	$4354685564936845355, %rax      # imm = 0x3C6EF372FE94F82B
+	movq	%rax, SHA512.ctx+16(%rip)
+	movabsq	$-6534734903238641935, %rax     # imm = 0xA54FF53A5F1D36F1
+	movq	%rax, SHA512.ctx+24(%rip)
+	movabsq	$5840696475078001361, %rax      # imm = 0x510E527FADE682D1
+	movq	%rax, SHA512.ctx+32(%rip)
+	movabsq	$-7276294671716946913, %rax     # imm = 0x9B05688C2B3E6C1F
+	movq	%rax, SHA512.ctx+40(%rip)
+	movabsq	$2270897969802886507, %rax      # imm = 0x1F83D9ABFB41BD6B
+	movq	%rax, SHA512.ctx+48(%rip)
+	movabsq	$6620516959819538809, %rax      # imm = 0x5BE0CD19137E2179
+	movq	%rax, SHA512.ctx+56(%rip)
+	movabsq	$274877906944, %rax             # imm = 0x4000000000
+	movq	%rax, SHA512.ctx+208(%rip)
+	movq	$0, SHA512.ctx+72(%rip)
+	movq	$256, SHA512.ctx+64(%rip)       # imm = 0x100
+	movups	(%rdx), %xmm0
+	movups	16(%rdx), %xmm1
+	movups	%xmm0, SHA512.ctx+80(%rip)
+	movups	%xmm1, SHA512.ctx+96(%rip)
+	leaq	SHA512.ctx+80(%rip), %rsi
+	movl	$32, SHA512.ctx+208(%rip)
+	movb	$-128, SHA512.ctx+112(%rip)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, SHA512.ctx+113(%rip)
+	movups	%xmm0, SHA512.ctx+129(%rip)
+	movups	%xmm0, SHA512.ctx+145(%rip)
+	movups	%xmm0, SHA512.ctx+161(%rip)
+	movups	%xmm0, SHA512.ctx+177(%rip)
+	movq	$0, SHA512.ctx+192(%rip)
+	movabsq	$281474976710656, %rax          # imm = 0x1000000000000
+	movq	%rax, SHA512.ctx+200(%rip)
+	movl	$1, %edx
+	movq	%r12, %rdi
+	callq	sha512_block_data_order
+	movq	SHA512.ctx(%rip), %rax
+	bswapq	%rax
+	movq	%rax, (%rsp)
+	movq	SHA512.ctx+8(%rip), %rcx
+	bswapq	%rcx
+	movq	%rcx, 8(%rsp)
+	movq	SHA512.ctx+16(%rip), %rcx
+	bswapq	%rcx
+	movq	%rcx, 16(%rsp)
+	movq	SHA512.ctx+24(%rip), %rcx
+	bswapq	%rcx
+	movq	%rcx, 24(%rsp)
+	movq	SHA512.ctx+32(%rip), %rdx
+	bswapq	%rdx
+	movq	%rdx, 32(%rsp)
+	movq	SHA512.ctx+40(%rip), %rdx
+	bswapq	%rdx
+	movq	%rdx, 40(%rsp)
+	movq	SHA512.ctx+48(%rip), %rdx
+	bswapq	%rdx
+	movq	%rdx, 48(%rsp)
+	movq	SHA512.ctx+56(%rip), %rdx
+	bswapq	%rdx
+	movq	%rdx, 56(%rsp)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, SHA512.ctx+64(%rip)
+	movups	%xmm0, SHA512.ctx+80(%rip)
+	movups	%xmm0, SHA512.ctx+96(%rip)
+	movups	%xmm0, SHA512.ctx+112(%rip)
+	movups	%xmm0, SHA512.ctx+128(%rip)
+	movups	%xmm0, SHA512.ctx+144(%rip)
+	movups	%xmm0, SHA512.ctx+160(%rip)
+	movups	%xmm0, SHA512.ctx+176(%rip)
+	movups	%xmm0, SHA512.ctx+192(%rip)
+	movups	%xmm0, SHA512.ctx(%rip)
+	movups	%xmm0, SHA512.ctx+16(%rip)
+	movups	%xmm0, SHA512.ctx+32(%rip)
+	movups	%xmm0, SHA512.ctx+48(%rip)
+	movq	$0, SHA512.ctx+208(%rip)
+	#APP
+	#NO_APP
+	andb	$-8, %al
+	movb	%al, (%rsp)
+	shrq	$56, %rcx
+	andb	$63, %cl
+	orb	$64, %cl
+	movb	%cl, 31(%rsp)
+	leaq	152(%rsp), %r12
 	movq	%rsp, %rsi
 	movq	%r12, %rdi
+	callq	x25519_ge_scalarmult_base
+	movq	264(%rsp), %rax
+	movq	%rax, 96(%rsp)
+	movups	232(%rsp), %xmm0
+	movups	248(%rsp), %xmm1
+	movaps	%xmm1, 80(%rsp)
+	movaps	%xmm0, 64(%rsp)
+	leaq	352(%rsp), %r13
+	leaq	64(%rsp), %rsi
+	movq	%r13, %rdi
 	callq	fe_loose_invert
-	movq	%rsp, %rbp
+	leaq	64(%rsp), %rbp
 	movq	%rbp, %rdi
-	movq	%r13, %rsi
-	movq	%r12, %rdx
+	movq	%r12, %rsi
+	movq	%r13, %rdx
 	callq	fe_mul_impl
 	leaq	192(%rsp), %rsi
-	leaq	312(%rsp), %r13
-	movq	%r13, %rdi
-	movq	%r12, %rdx
+	leaq	312(%rsp), %r12
+	movq	%r12, %rdi
+	movq	%r13, %rdx
 	callq	fe_mul_impl
 	movq	%r14, %rdi
-	movq	%r13, %rsi
+	movq	%r12, %rsi
 	callq	fe_tobytes
 	leaq	112(%rsp), %rdi
 	movq	%rbp, %rsi

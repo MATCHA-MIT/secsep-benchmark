@@ -116,7 +116,7 @@ define dso_local i32 @ERR_get_error() local_unnamed_addr #0 {
   %20 = load i32, ptr %19, align 8, !tbaa !12
   %21 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 %17, i32 1
   %22 = load ptr, ptr %21, align 8, !tbaa !15
-  call void @free(ptr noundef %22) #44
+  call void @free(ptr noundef %22) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %18, i8 0, i64 24, i1 false)
   store i32 %16, ptr %9, align 4, !tbaa !8
   br label %23
@@ -224,7 +224,7 @@ define internal fastcc i32 @get_error_values(i32 noundef %0, i32 noundef %1, ptr
 58:                                               ; preds = %55
   %59 = getelementptr inbounds %struct.err_state_st, ptr %14, i64 0, i32 3
   %60 = load ptr, ptr %59, align 8, !tbaa !19
-  call void @free(ptr noundef %60) #44
+  call void @free(ptr noundef %60) #40
   %61 = load ptr, ptr %45, align 8, !tbaa !15
   store ptr %61, ptr %59, align 8, !tbaa !19
   br label %62
@@ -244,7 +244,7 @@ define internal fastcc i32 @get_error_values(i32 noundef %0, i32 noundef %1, ptr
 
 68:                                               ; preds = %65, %62
   %69 = phi ptr [ %67, %65 ], [ null, %62 ]
-  call void @free(ptr noundef %69) #44
+  call void @free(ptr noundef %69) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %26, i8 0, i64 24, i1 false)
   store i32 %24, ptr %15, align 4, !tbaa !8
   br label %70
@@ -311,7 +311,7 @@ define dso_local i32 @ERR_get_error_line(ptr noundef writeonly %0, ptr noundef w
 36:                                               ; preds = %33, %16
   %37 = getelementptr inbounds [16 x %struct.err_error_st], ptr %10, i64 0, i64 %19, i32 1
   %38 = load ptr, ptr %37, align 8, !tbaa !15
-  call void @free(ptr noundef %38) #44
+  call void @free(ptr noundef %38) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %20, i8 0, i64 24, i1 false)
   store i32 %18, ptr %11, align 4, !tbaa !8
   br label %39
@@ -698,86 +698,86 @@ define dso_local void @ERR_clear_error() local_unnamed_addr #3 {
   %8 = phi ptr [ %4, %6 ], [ %1, %0 ]
   %9 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 0, i32 1
   %10 = load ptr, ptr %9, align 8, !tbaa !15
-  call void @free(ptr noundef %10) #44
+  call void @free(ptr noundef %10) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %8, i8 0, i64 24, i1 false)
   %11 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 1
   %12 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 1, i32 1
   %13 = load ptr, ptr %12, align 8, !tbaa !15
-  call void @free(ptr noundef %13) #44
+  call void @free(ptr noundef %13) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %11, i8 0, i64 24, i1 false)
   %14 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 2
   %15 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 2, i32 1
   %16 = load ptr, ptr %15, align 8, !tbaa !15
-  call void @free(ptr noundef %16) #44
+  call void @free(ptr noundef %16) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %14, i8 0, i64 24, i1 false)
   %17 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 3
   %18 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 3, i32 1
   %19 = load ptr, ptr %18, align 8, !tbaa !15
-  call void @free(ptr noundef %19) #44
+  call void @free(ptr noundef %19) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %17, i8 0, i64 24, i1 false)
   %20 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 4
   %21 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 4, i32 1
   %22 = load ptr, ptr %21, align 8, !tbaa !15
-  call void @free(ptr noundef %22) #44
+  call void @free(ptr noundef %22) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %20, i8 0, i64 24, i1 false)
   %23 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 5
   %24 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 5, i32 1
   %25 = load ptr, ptr %24, align 8, !tbaa !15
-  call void @free(ptr noundef %25) #44
+  call void @free(ptr noundef %25) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %23, i8 0, i64 24, i1 false)
   %26 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 6
   %27 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 6, i32 1
   %28 = load ptr, ptr %27, align 8, !tbaa !15
-  call void @free(ptr noundef %28) #44
+  call void @free(ptr noundef %28) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %26, i8 0, i64 24, i1 false)
   %29 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 7
   %30 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 7, i32 1
   %31 = load ptr, ptr %30, align 8, !tbaa !15
-  call void @free(ptr noundef %31) #44
+  call void @free(ptr noundef %31) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %29, i8 0, i64 24, i1 false)
   %32 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 8
   %33 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 8, i32 1
   %34 = load ptr, ptr %33, align 8, !tbaa !15
-  call void @free(ptr noundef %34) #44
+  call void @free(ptr noundef %34) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %32, i8 0, i64 24, i1 false)
   %35 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 9
   %36 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 9, i32 1
   %37 = load ptr, ptr %36, align 8, !tbaa !15
-  call void @free(ptr noundef %37) #44
+  call void @free(ptr noundef %37) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %35, i8 0, i64 24, i1 false)
   %38 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 10
   %39 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 10, i32 1
   %40 = load ptr, ptr %39, align 8, !tbaa !15
-  call void @free(ptr noundef %40) #44
+  call void @free(ptr noundef %40) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %38, i8 0, i64 24, i1 false)
   %41 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 11
   %42 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 11, i32 1
   %43 = load ptr, ptr %42, align 8, !tbaa !15
-  call void @free(ptr noundef %43) #44
+  call void @free(ptr noundef %43) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %41, i8 0, i64 24, i1 false)
   %44 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 12
   %45 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 12, i32 1
   %46 = load ptr, ptr %45, align 8, !tbaa !15
-  call void @free(ptr noundef %46) #44
+  call void @free(ptr noundef %46) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %44, i8 0, i64 24, i1 false)
   %47 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 13
   %48 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 13, i32 1
   %49 = load ptr, ptr %48, align 8, !tbaa !15
-  call void @free(ptr noundef %49) #44
+  call void @free(ptr noundef %49) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %47, i8 0, i64 24, i1 false)
   %50 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 14
   %51 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 14, i32 1
   %52 = load ptr, ptr %51, align 8, !tbaa !15
-  call void @free(ptr noundef %52) #44
+  call void @free(ptr noundef %52) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %50, i8 0, i64 24, i1 false)
   %53 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 15
   %54 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 15, i32 1
   %55 = load ptr, ptr %54, align 8, !tbaa !15
-  call void @free(ptr noundef %55) #44
+  call void @free(ptr noundef %55) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %53, i8 0, i64 24, i1 false)
   %56 = getelementptr inbounds %struct.err_state_st, ptr %8, i64 0, i32 3
   %57 = load ptr, ptr %56, align 8, !tbaa !19
-  call void @free(ptr noundef %57) #44
+  call void @free(ptr noundef %57) #40
   %58 = getelementptr inbounds %struct.err_state_st, ptr %8, i64 0, i32 1
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %58, i8 0, i64 16, i1 false)
   br label %59
@@ -834,7 +834,7 @@ define dso_local void @ERR_remove_state(i64 noundef %0) local_unnamed_addr #3 {
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(write, inaccessiblemem: none)
 define dso_local void @ERR_clear_system_error() local_unnamed_addr #8 {
-  %1 = call ptr @__errno_location() #45
+  %1 = call ptr @__errno_location() #41
   store i32 0, ptr %1, align 4, !tbaa !18
   ret void
 }
@@ -878,7 +878,7 @@ define dso_local ptr @ERR_reason_error_string(i32 noundef %0) local_unnamed_addr
   br i1 %6, label %7, label %55
 
 7:                                                ; preds = %5
-  %8 = call ptr @strerror(i32 noundef %3) #44
+  %8 = call ptr @strerror(i32 noundef %3) #40
   br label %55
 
 9:                                                ; preds = %1
@@ -995,7 +995,7 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
   br i1 %19, label %20, label %68
 
 20:                                               ; preds = %18
-  %21 = call ptr @strerror(i32 noundef %9) #44
+  %21 = call ptr @strerror(i32 noundef %9) #40
   br label %68
 
 22:                                               ; preds = %15
@@ -1070,8 +1070,8 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 
 68:                                               ; preds = %56, %30, %64, %18, %20, %24, %33, %60
   %69 = phi ptr [ %21, %20 ], [ %27, %24 ], [ null, %18 ], [ null, %33 ], [ %63, %60 ], [ %67, %64 ], [ null, %30 ], [ null, %56 ]
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %5) #44
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %5) #40
   %70 = icmp eq ptr %16, null
   br i1 %70, label %71, label %73
 
@@ -1091,7 +1091,7 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 78:                                               ; preds = %76, %73
   %79 = phi ptr [ %5, %76 ], [ %69, %73 ]
   %80 = call i32 (ptr, i64, ptr, ...) @BIO_snprintf(ptr noundef %1, i64 noundef %2, ptr noundef nonnull @.str.5, i32 noundef %0, ptr noundef %74, ptr noundef %79)
-  %81 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #46
+  %81 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %1) #42
   %82 = add i64 %2, -1
   %83 = icmp eq i64 %81, %82
   %84 = icmp ugt i64 %2, 4
@@ -1101,7 +1101,7 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 86:                                               ; preds = %78
   %87 = getelementptr inbounds i8, ptr %1, i64 %81
   %88 = getelementptr inbounds i8, ptr %87, i64 -4
-  %89 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %1, i32 noundef 58) #46
+  %89 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %1, i32 noundef 58) #42
   %90 = icmp eq ptr %89, null
   %91 = icmp ugt ptr %89, %88
   %92 = select i1 %90, i1 true, i1 %91
@@ -1115,7 +1115,7 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 
 96:                                               ; preds = %86
   %97 = getelementptr inbounds i8, ptr %89, i64 1
-  %98 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %97, i32 noundef 58) #46
+  %98 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %97, i32 noundef 58) #42
   %99 = getelementptr inbounds i8, ptr %88, i64 1
   %100 = icmp eq ptr %98, null
   %101 = icmp ugt ptr %98, %99
@@ -1124,7 +1124,7 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 
 103:                                              ; preds = %96
   %104 = getelementptr inbounds i8, ptr %98, i64 1
-  %105 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %104, i32 noundef 58) #46
+  %105 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %104, i32 noundef 58) #42
   %106 = getelementptr inbounds i8, ptr %88, i64 2
   %107 = icmp eq ptr %105, null
   %108 = icmp ugt ptr %105, %106
@@ -1133,7 +1133,7 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 
 110:                                              ; preds = %103
   %111 = getelementptr inbounds i8, ptr %105, i64 1
-  %112 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %111, i32 noundef 58) #46
+  %112 = call ptr @strchr(ptr noundef nonnull dereferenceable(1) %111, i32 noundef 58) #42
   %113 = getelementptr inbounds i8, ptr %88, i64 3
   %114 = icmp eq ptr %112, null
   %115 = icmp ugt ptr %112, %113
@@ -1141,8 +1141,8 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
   br i1 %116, label %93, label %117
 
 117:                                              ; preds = %110, %93, %78
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %4) #40
   br label %118
 
 118:                                              ; preds = %3, %117
@@ -1153,11 +1153,11 @@ define dso_local ptr @ERR_error_string_n(i32 noundef %0, ptr noundef %1, i64 nou
 ; Function Attrs: nofree nounwind
 define dso_local i32 @BIO_snprintf(ptr nocapture noundef %0, i64 noundef %1, ptr nocapture noundef readonly %2, ...) local_unnamed_addr #10 {
   %4 = alloca [1 x %struct.__va_list_tag], align 16
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %4) #40
   call void @llvm.va_start(ptr nonnull %4)
-  %5 = call i32 @vsnprintf(ptr noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef nonnull %4) #44
+  %5 = call i32 @vsnprintf(ptr noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef nonnull %4) #40
   call void @llvm.va_end(ptr nonnull %4)
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %4) #40
   ret i32 %5
 }
 
@@ -1171,8 +1171,8 @@ declare ptr @strchr(ptr noundef, i32 noundef) local_unnamed_addr #11
 define dso_local void @ERR_print_errors_cb(ptr nocapture noundef readonly %0, ptr noundef %1) local_unnamed_addr #3 {
   %3 = alloca [120 x i8], align 16
   %4 = alloca [1024 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %3) #44
-  call void @llvm.lifetime.start.p0(i64 1024, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %3) #40
+  call void @llvm.lifetime.start.p0(i64 1024, ptr nonnull %4) #40
   %5 = load ptr, ptr @g_thread_locals, align 16, !tbaa !4
   %6 = icmp eq ptr %5, null
   br i1 %6, label %7, label %11
@@ -1242,7 +1242,7 @@ define dso_local void @ERR_print_errors_cb(ptr nocapture noundef readonly %0, pt
 47:                                               ; preds = %41
   %48 = getelementptr inbounds %struct.err_state_st, ptr %22, i64 0, i32 3
   %49 = load ptr, ptr %48, align 8, !tbaa !19
-  call void @free(ptr noundef %49) #44
+  call void @free(ptr noundef %49) #40
   %50 = load ptr, ptr %44, align 8, !tbaa !15
   store ptr %50, ptr %48, align 8, !tbaa !19
   br label %51
@@ -1257,14 +1257,14 @@ define dso_local void @ERR_print_errors_cb(ptr nocapture noundef readonly %0, pt
 54:                                               ; preds = %51
   %55 = call ptr @ERR_error_string_n(i32 noundef %34, ptr noundef nonnull %3, i64 noundef 120)
   %56 = call i32 (ptr, i64, ptr, ...) @BIO_snprintf(ptr noundef nonnull %4, i64 noundef 1024, ptr noundef nonnull @.str.6, i64 noundef %13, ptr noundef nonnull %3, ptr noundef nonnull %42, i32 noundef %43, ptr noundef nonnull %52)
-  %57 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %4) #46
-  %58 = call i32 %0(ptr noundef nonnull %4, i64 noundef %57, ptr noundef %1) #44
+  %57 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %4) #42
+  %58 = call i32 %0(ptr noundef nonnull %4, i64 noundef %57, ptr noundef %1) #40
   %59 = icmp slt i32 %58, 1
   br i1 %59, label %60, label %14
 
 60:                                               ; preds = %17, %21, %54, %51
-  call void @llvm.lifetime.end.p0(i64 1024, ptr nonnull %4) #44
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 1024, ptr nonnull %4) #40
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %3) #40
   ret void
 }
 
@@ -1305,7 +1305,7 @@ define dso_local void @ERR_put_error(i32 noundef %0, i32 noundef %1, i32 noundef
   br i1 %16, label %17, label %20
 
 17:                                               ; preds = %12
-  %18 = call ptr @__errno_location() #45
+  %18 = call ptr @__errno_location() #41
   %19 = load i32, ptr %18, align 4, !tbaa !18
   br label %20
 
@@ -1332,7 +1332,7 @@ define dso_local void @ERR_put_error(i32 noundef %0, i32 noundef %1, i32 noundef
   %34 = getelementptr inbounds [16 x %struct.err_error_st], ptr %13, i64 0, i64 %33
   %35 = getelementptr inbounds [16 x %struct.err_error_st], ptr %13, i64 0, i64 %33, i32 1
   %36 = load ptr, ptr %35, align 8, !tbaa !15
-  call void @free(ptr noundef %36) #44
+  call void @free(ptr noundef %36) #40
   %37 = getelementptr inbounds i8, ptr %34, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %37, i8 0, i64 16, i1 false)
   store ptr %3, ptr %34, align 8, !tbaa !16
@@ -1354,9 +1354,9 @@ define dso_local void @ERR_put_error(i32 noundef %0, i32 noundef %1, i32 noundef
 define dso_local void @ERR_add_error_data(i32 noundef %0, ...) local_unnamed_addr #3 {
   %2 = alloca [1 x %struct.__va_list_tag], align 16
   %3 = alloca [1 x %struct.__va_list_tag], align 16
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %3) #40
   call void @llvm.va_start(ptr nonnull %3)
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %2) #44
+  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %2) #40
   call void @llvm.va_copy(ptr nonnull %2, ptr nonnull %3)
   %4 = zext i32 %0 to i64
   %5 = icmp eq i32 %0, 0
@@ -1403,7 +1403,7 @@ define dso_local void @ERR_add_error_data(i32 noundef %0, ...) local_unnamed_add
   br i1 %30, label %36, label %31
 
 31:                                               ; preds = %25
-  %32 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %29) #46
+  %32 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %29) #42
   %33 = xor i64 %15, -1
   %34 = icmp ugt i64 %32, %33
   %35 = add i64 %32, %15
@@ -1423,7 +1423,7 @@ define dso_local void @ERR_add_error_data(i32 noundef %0, ...) local_unnamed_add
 42:                                               ; preds = %40, %6
   %43 = phi i64 [ 0, %6 ], [ %37, %40 ]
   %44 = add nuw i64 %43, 1
-  %45 = call noalias ptr @malloc(i64 noundef %44) #47
+  %45 = call noalias ptr @malloc(i64 noundef %44) #43
   %46 = icmp eq ptr %45, null
   br i1 %46, label %115, label %47
 
@@ -1461,14 +1461,14 @@ define dso_local void @ERR_add_error_data(i32 noundef %0, ...) local_unnamed_add
   br i1 %64, label %65, label %66
 
 65:                                               ; preds = %58, %54
-  call void @free(ptr noundef %45) #44
+  call void @free(ptr noundef %45) #40
   br label %115
 
 66:                                               ; preds = %58
   %67 = zext i32 %61 to i64
   %68 = getelementptr inbounds [16 x %struct.err_error_st], ptr %59, i64 0, i64 %67, i32 1
   %69 = load ptr, ptr %68, align 8, !tbaa !15
-  call void @free(ptr noundef %69) #44
+  call void @free(ptr noundef %69) #40
   store ptr %45, ptr %68, align 8, !tbaa !15
   br label %115
 
@@ -1546,9 +1546,9 @@ define dso_local void @ERR_add_error_data(i32 noundef %0, ...) local_unnamed_add
   br i1 %114, label %51, label %70, !llvm.loop !26
 
 115:                                              ; preds = %31, %40, %42, %65, %66
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %2) #44
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %2) #40
   call void @llvm.va_end(ptr nonnull %3)
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %3) #40
   ret void
 }
 
@@ -1562,16 +1562,16 @@ declare void @llvm.va_end(ptr) #12
 define dso_local void @ERR_add_error_dataf(ptr nocapture noundef readonly %0, ...) local_unnamed_addr #3 {
   %2 = alloca [1 x %struct.__va_list_tag], align 16
   %3 = alloca [1 x %struct.__va_list_tag], align 16
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %3) #40
   call void @llvm.va_start(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %2)
-  %4 = call dereferenceable_or_null(64) ptr @malloc(i64 noundef 64) #44, !callees !27
+  %4 = call dereferenceable_or_null(64) ptr @malloc(i64 noundef 64) #40, !callees !27
   %5 = icmp eq ptr %4, null
   br i1 %5, label %26, label %6
 
 6:                                                ; preds = %1
   call void @llvm.va_copy(ptr nonnull %2, ptr nonnull %3)
-  %7 = call i32 @vsnprintf(ptr noundef nonnull %4, i64 noundef 64, ptr noundef %0, ptr noundef nonnull %2) #44
+  %7 = call i32 @vsnprintf(ptr noundef nonnull %4, i64 noundef 64, ptr noundef %0, ptr noundef nonnull %2) #40
   call void @llvm.va_end(ptr nonnull %2)
   %8 = icmp slt i32 %7, 0
   br i1 %8, label %26, label %9
@@ -1583,12 +1583,12 @@ define dso_local void @ERR_add_error_dataf(ptr nocapture noundef readonly %0, ..
 11:                                               ; preds = %9
   %12 = zext i32 %7 to i64
   %13 = add nuw nsw i64 %12, 1
-  %14 = call ptr @realloc(ptr noundef nonnull %4, i64 noundef %13) #44, !callees !28
+  %14 = call ptr @realloc(ptr noundef nonnull %4, i64 noundef %13) #40, !callees !28
   %15 = icmp eq ptr %14, null
   br i1 %15, label %26, label %16
 
 16:                                               ; preds = %11
-  %17 = call i32 @vsnprintf(ptr noundef nonnull %14, i64 noundef %13, ptr noundef %0, ptr noundef nonnull %3) #44
+  %17 = call i32 @vsnprintf(ptr noundef nonnull %14, i64 noundef %13, ptr noundef %0, ptr noundef nonnull %3) #40
   br label %18
 
 18:                                               ; preds = %16, %9
@@ -1603,8 +1603,8 @@ define dso_local void @ERR_add_error_dataf(ptr nocapture noundef readonly %0, ..
 
 26:                                               ; preds = %1, %6, %11, %18
   %27 = phi ptr [ null, %1 ], [ %4, %6 ], [ %19, %18 ], [ %4, %11 ]
-  call void @free(ptr noundef %27) #44, !callees !29
-  %28 = call ptr @__errno_location() #45
+  call void @free(ptr noundef %27) #40, !callees !29
+  %28 = call ptr @__errno_location() #41
   store i32 12, ptr %28, align 4, !tbaa !18
   call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %2)
   br label %48
@@ -1635,19 +1635,19 @@ define dso_local void @ERR_add_error_dataf(ptr nocapture noundef readonly %0, ..
   br i1 %42, label %43, label %44
 
 43:                                               ; preds = %36, %32
-  call void @free(ptr noundef nonnull %19) #44
+  call void @free(ptr noundef nonnull %19) #40
   br label %48
 
 44:                                               ; preds = %36
   %45 = zext i32 %39 to i64
   %46 = getelementptr inbounds [16 x %struct.err_error_st], ptr %37, i64 0, i64 %45, i32 1
   %47 = load ptr, ptr %46, align 8, !tbaa !15
-  call void @free(ptr noundef %47) #44
+  call void @free(ptr noundef %47) #40
   store ptr %19, ptr %46, align 8, !tbaa !15
   br label %48
 
 48:                                               ; preds = %44, %43, %26
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %3) #40
   ret void
 }
 
@@ -1658,13 +1658,13 @@ define dso_local i32 @OPENSSL_vasprintf_internal(ptr nocapture noundef writeonly
   %7 = select i1 %6, ptr @OPENSSL_malloc, ptr @malloc
   %8 = select i1 %6, ptr @OPENSSL_free, ptr @free
   %9 = select i1 %6, ptr @OPENSSL_realloc, ptr @realloc
-  %10 = call ptr %7(i64 noundef 64) #44, !callees !27
+  %10 = call ptr %7(i64 noundef 64) #40, !callees !27
   %11 = icmp eq ptr %10, null
   br i1 %11, label %33, label %12
 
 12:                                               ; preds = %4
   call void @llvm.va_copy(ptr nonnull %5, ptr %2)
-  %13 = call i32 @vsnprintf(ptr noundef nonnull %10, i64 noundef 64, ptr noundef %1, ptr noundef nonnull %5) #44
+  %13 = call i32 @vsnprintf(ptr noundef nonnull %10, i64 noundef 64, ptr noundef %1, ptr noundef nonnull %5) #40
   call void @llvm.va_end(ptr nonnull %5)
   %14 = icmp slt i32 %13, 0
   br i1 %14, label %33, label %15
@@ -1676,12 +1676,12 @@ define dso_local i32 @OPENSSL_vasprintf_internal(ptr nocapture noundef writeonly
 17:                                               ; preds = %15
   %18 = zext i32 %13 to i64
   %19 = add nuw nsw i64 %18, 1
-  %20 = call ptr %9(ptr noundef nonnull %10, i64 noundef %19) #44, !callees !28
+  %20 = call ptr %9(ptr noundef nonnull %10, i64 noundef %19) #40, !callees !28
   %21 = icmp eq ptr %20, null
   br i1 %21, label %33, label %22
 
 22:                                               ; preds = %17
-  %23 = call i32 @vsnprintf(ptr noundef nonnull %20, i64 noundef %19, ptr noundef %1, ptr noundef %2) #44
+  %23 = call i32 @vsnprintf(ptr noundef nonnull %20, i64 noundef %19, ptr noundef %1, ptr noundef %2) #40
   br label %24
 
 24:                                               ; preds = %22, %15
@@ -1700,9 +1700,9 @@ define dso_local i32 @OPENSSL_vasprintf_internal(ptr nocapture noundef writeonly
 
 33:                                               ; preds = %17, %24, %12, %4
   %34 = phi ptr [ null, %4 ], [ %10, %12 ], [ %25, %24 ], [ %10, %17 ]
-  call void %8(ptr noundef %34) #44, !callees !29
+  call void %8(ptr noundef %34) #40, !callees !29
   store ptr null, ptr %0, align 8, !tbaa !4
-  %35 = call ptr @__errno_location() #45
+  %35 = call ptr @__errno_location() #41
   store i32 12, ptr %35, align 4, !tbaa !18
   br label %36
 
@@ -1718,7 +1718,7 @@ define dso_local void @ERR_set_error_data(ptr noundef %0, i32 noundef %1) local_
   br i1 %4, label %43, label %5
 
 5:                                                ; preds = %2
-  %6 = call noalias ptr @strdup(ptr noundef %0) #44
+  %6 = call noalias ptr @strdup(ptr noundef %0) #40
   %7 = icmp eq ptr %6, null
   br i1 %7, label %27, label %8
 
@@ -1746,14 +1746,14 @@ define dso_local void @ERR_set_error_data(ptr noundef %0, i32 noundef %1) local_
   br i1 %21, label %22, label %23
 
 22:                                               ; preds = %15, %11
-  call void @free(ptr noundef nonnull %6) #44
+  call void @free(ptr noundef nonnull %6) #40
   br label %27
 
 23:                                               ; preds = %15
   %24 = zext i32 %18 to i64
   %25 = getelementptr inbounds [16 x %struct.err_error_st], ptr %16, i64 0, i64 %24, i32 1
   %26 = load ptr, ptr %25, align 8, !tbaa !15
-  call void @free(ptr noundef %26) #44
+  call void @free(ptr noundef %26) #40
   store ptr %6, ptr %25, align 8, !tbaa !15
   br label %27
 
@@ -1768,7 +1768,7 @@ define dso_local void @ERR_set_error_data(ptr noundef %0, i32 noundef %1) local_
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %33, label %34
 
 33:                                               ; preds = %32
-  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #40
   br label %43
 
 34:                                               ; preds = %32
@@ -1783,15 +1783,15 @@ define dso_local void @ERR_set_error_data(ptr noundef %0, i32 noundef %1) local_
   br label %40
 
 40:                                               ; preds = %39, %34
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %35) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %35) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %41, label %42
 
 41:                                               ; preds = %40
-  call void @sdallocx(ptr noundef nonnull %35, i64 noundef %37, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %35, i64 noundef %37, i32 noundef 0) #40
   br label %43
 
 42:                                               ; preds = %40
-  call void @free(ptr noundef nonnull %35) #44
+  call void @free(ptr noundef nonnull %35) #40
   br label %43
 
 43:                                               ; preds = %42, %41, %33, %27, %2
@@ -1810,7 +1810,7 @@ define dso_local void @OPENSSL_free(ptr noundef %0) local_unnamed_addr #3 {
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %4, label %5
 
 4:                                                ; preds = %3
-  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #40
   br label %14
 
 5:                                                ; preds = %3
@@ -1825,15 +1825,15 @@ define dso_local void @OPENSSL_free(ptr noundef %0) local_unnamed_addr #3 {
   br label %11
 
 11:                                               ; preds = %5, %10
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %6) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %6) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %12, label %13
 
 12:                                               ; preds = %11
-  call void @sdallocx(ptr noundef nonnull %6, i64 noundef %8, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %6, i64 noundef %8, i32 noundef 0) #40
   br label %14
 
 13:                                               ; preds = %11
-  call void @free(ptr noundef nonnull %6) #44
+  call void @free(ptr noundef nonnull %6) #40
   br label %14
 
 14:                                               ; preds = %12, %13, %1, %4
@@ -1919,7 +1919,7 @@ define dso_local i32 @ERR_pop_to_mark() local_unnamed_addr #3 {
   %24 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 %16
   %25 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 %16, i32 1
   %26 = load ptr, ptr %25, align 8, !tbaa !15
-  call void @free(ptr noundef %26) #44
+  call void @free(ptr noundef %26) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %24, i8 0, i64 24, i1 false)
   %27 = load i32, ptr %10, align 8, !tbaa !11
   %28 = icmp eq i32 %27, 0
@@ -1973,8 +1973,8 @@ define dso_local void @ERR_SAVE_STATE_free(ptr noundef %0) local_unnamed_addr #3
 
 7:                                                ; preds = %9, %3
   %8 = load ptr, ptr %0, align 8, !tbaa !36
-  call void @free(ptr noundef %8) #44
-  call void @free(ptr noundef nonnull %0) #44
+  call void @free(ptr noundef %8) #40
+  call void @free(ptr noundef nonnull %0) #40
   br label %18
 
 9:                                                ; preds = %3, %9
@@ -1983,7 +1983,7 @@ define dso_local void @ERR_SAVE_STATE_free(ptr noundef %0) local_unnamed_addr #3
   %12 = getelementptr inbounds %struct.err_error_st, ptr %11, i64 %10
   %13 = getelementptr inbounds %struct.err_error_st, ptr %11, i64 %10, i32 1
   %14 = load ptr, ptr %13, align 8, !tbaa !15
-  call void @free(ptr noundef %14) #44
+  call void @free(ptr noundef %14) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %12, i8 0, i64 24, i1 false)
   %15 = add nuw i64 %10, 1
   %16 = load i64, ptr %4, align 8, !tbaa !34
@@ -2019,7 +2019,7 @@ define dso_local noalias ptr @ERR_save_state() local_unnamed_addr #3 {
   br i1 %13, label %60, label %14
 
 14:                                               ; preds = %7
-  %15 = call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #47
+  %15 = call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #43
   %16 = icmp eq ptr %15, null
   br i1 %16, label %60, label %17
 
@@ -2030,13 +2030,13 @@ define dso_local noalias ptr @ERR_save_state() local_unnamed_addr #3 {
   %21 = sub i32 %20, %12
   %22 = zext i32 %21 to i64
   %23 = mul nuw nsw i64 %22, 24
-  %24 = call noalias ptr @malloc(i64 noundef %23) #47
+  %24 = call noalias ptr @malloc(i64 noundef %23) #43
   store ptr %24, ptr %15, align 8, !tbaa !36
   %25 = icmp eq ptr %24, null
   br i1 %25, label %26, label %27
 
 26:                                               ; preds = %17
-  call void @free(ptr noundef nonnull %15) #44
+  call void @free(ptr noundef nonnull %15) #40
   br label %60
 
 27:                                               ; preds = %17
@@ -2066,7 +2066,7 @@ define dso_local noalias ptr @ERR_save_state() local_unnamed_addr #3 {
   %42 = getelementptr inbounds [16 x %struct.err_error_st], ptr %8, i64 0, i64 %40
   %43 = getelementptr inbounds %struct.err_error_st, ptr %24, i64 %35, i32 1
   %44 = load ptr, ptr %43, align 8, !tbaa !15
-  call void @free(ptr noundef %44) #44
+  call void @free(ptr noundef %44) #40
   %45 = getelementptr inbounds i8, ptr %41, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %45, i8 0, i64 16, i1 false)
   %46 = load ptr, ptr %42, align 8, !tbaa !16
@@ -2077,7 +2077,7 @@ define dso_local noalias ptr @ERR_save_state() local_unnamed_addr #3 {
   br i1 %49, label %52, label %50
 
 50:                                               ; preds = %34
-  %51 = call noalias ptr @strdup(ptr noundef nonnull %48) #44
+  %51 = call noalias ptr @strdup(ptr noundef nonnull %48) #40
   store ptr %51, ptr %43, align 8, !tbaa !15
   br label %52
 
@@ -2150,7 +2150,7 @@ define dso_local void @ERR_restore_state(ptr noundef readonly %0) local_unnamed_
   %26 = getelementptr inbounds %struct.err_error_st, ptr %25, i64 %23
   %27 = getelementptr inbounds [16 x %struct.err_error_st], ptr %16, i64 0, i64 %23, i32 1
   %28 = load ptr, ptr %27, align 8, !tbaa !15
-  call void @free(ptr noundef %28) #44
+  call void @free(ptr noundef %28) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %24, i8 0, i64 24, i1 false)
   %29 = load ptr, ptr %26, align 8, !tbaa !16
   store ptr %29, ptr %24, align 8, !tbaa !16
@@ -2160,7 +2160,7 @@ define dso_local void @ERR_restore_state(ptr noundef readonly %0) local_unnamed_
   br i1 %32, label %35, label %33
 
 33:                                               ; preds = %22
-  %34 = call noalias ptr @strdup(ptr noundef nonnull %31) #44
+  %34 = call noalias ptr @strdup(ptr noundef nonnull %31) #40
   store ptr %34, ptr %27, align 8, !tbaa !15
   br label %35
 
@@ -2187,7 +2187,7 @@ define dso_local ptr @OPENSSL_malloc(i64 noundef %0) local_unnamed_addr #3 {
   br i1 icmp ne (ptr @OPENSSL_memory_alloc, ptr null), label %2, label %7
 
 2:                                                ; preds = %1
-  %3 = call ptr @OPENSSL_memory_alloc(i64 noundef %0) #44
+  %3 = call ptr @OPENSSL_memory_alloc(i64 noundef %0) #40
   %4 = icmp eq ptr %3, null
   %5 = icmp ne i64 %0, 0
   %6 = and i1 %5, %4
@@ -2203,7 +2203,7 @@ define dso_local ptr @OPENSSL_malloc(i64 noundef %0) local_unnamed_addr #3 {
 
 11:                                               ; preds = %7
   %12 = add nuw i64 %0, 8
-  %13 = call noalias ptr @malloc(i64 noundef %12) #47
+  %13 = call noalias ptr @malloc(i64 noundef %12) #43
   %14 = icmp eq ptr %13, null
   br i1 %14, label %17, label %15
 
@@ -2249,7 +2249,7 @@ define dso_local ptr @OPENSSL_malloc(i64 noundef %0) local_unnamed_addr #3 {
   %38 = getelementptr inbounds [16 x %struct.err_error_st], ptr %25, i64 0, i64 %37
   %39 = getelementptr inbounds [16 x %struct.err_error_st], ptr %25, i64 0, i64 %37, i32 1
   %40 = load ptr, ptr %39, align 8, !tbaa !15
-  call void @free(ptr noundef %40) #44
+  call void @free(ptr noundef %40) #40
   %41 = getelementptr inbounds i8, ptr %38, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %41, i8 0, i64 16, i1 false)
   store ptr @.str.8, ptr %38, align 8, !tbaa !16
@@ -2278,7 +2278,7 @@ define dso_local void @OPENSSL_cleanse(ptr noundef %0, i64 noundef %1) local_unn
   br label %5
 
 5:                                                ; preds = %2, %4
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %0) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %0) #40, !srcloc !32
   ret void
 }
 
@@ -2297,7 +2297,7 @@ define dso_local ptr @OPENSSL_realloc(ptr noundef %0, i64 noundef %1) local_unna
   br i1 icmp ne (ptr @OPENSSL_memory_get_size, ptr null), label %7, label %9
 
 7:                                                ; preds = %6
-  %8 = call i64 @OPENSSL_memory_get_size(ptr noundef nonnull %0) #44
+  %8 = call i64 @OPENSSL_memory_get_size(ptr noundef nonnull %0) #40
   br label %12
 
 9:                                                ; preds = %6
@@ -2317,7 +2317,7 @@ define dso_local ptr @OPENSSL_realloc(ptr noundef %0, i64 noundef %1) local_unna
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %18, label %19
 
 18:                                               ; preds = %16
-  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #40
   br label %28
 
 19:                                               ; preds = %16
@@ -2332,15 +2332,15 @@ define dso_local ptr @OPENSSL_realloc(ptr noundef %0, i64 noundef %1) local_unna
   br label %25
 
 25:                                               ; preds = %24, %19
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %20) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %20) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %26, label %27
 
 26:                                               ; preds = %25
-  call void @sdallocx(ptr noundef nonnull %20, i64 noundef %22, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %20, i64 noundef %22, i32 noundef 0) #40
   br label %28
 
 27:                                               ; preds = %25
-  call void @free(ptr noundef nonnull %20) #44
+  call void @free(ptr noundef nonnull %20) #40
   br label %28
 
 28:                                               ; preds = %27, %26, %18, %12, %4
@@ -2362,7 +2362,7 @@ define dso_local void @OPENSSL_clear_free(ptr noundef %0, i64 noundef %1) local_
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %5, label %6
 
 5:                                                ; preds = %4
-  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #40
   br label %15
 
 6:                                                ; preds = %4
@@ -2377,15 +2377,15 @@ define dso_local void @OPENSSL_clear_free(ptr noundef %0, i64 noundef %1) local_
   br label %12
 
 12:                                               ; preds = %11, %6
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %7) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %7) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %13, label %14
 
 13:                                               ; preds = %12
-  call void @sdallocx(ptr noundef nonnull %7, i64 noundef %9, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %7, i64 noundef %9, i32 noundef 0) #40
   br label %15
 
 14:                                               ; preds = %12
-  call void @free(ptr noundef nonnull %7) #44
+  call void @free(ptr noundef nonnull %7) #40
   br label %15
 
 15:                                               ; preds = %2, %5, %13, %14
@@ -2422,7 +2422,7 @@ define dso_local void @OPENSSL_secure_clear_free(ptr noundef %0, i64 noundef %1)
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %5, label %6
 
 5:                                                ; preds = %4
-  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #40
   br label %15
 
 6:                                                ; preds = %4
@@ -2437,15 +2437,15 @@ define dso_local void @OPENSSL_secure_clear_free(ptr noundef %0, i64 noundef %1)
   br label %12
 
 12:                                               ; preds = %11, %6
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %7) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %7) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %13, label %14
 
 13:                                               ; preds = %12
-  call void @sdallocx(ptr noundef nonnull %7, i64 noundef %9, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %7, i64 noundef %9, i32 noundef 0) #40
   br label %15
 
 14:                                               ; preds = %12
-  call void @free(ptr noundef nonnull %7) #44
+  call void @free(ptr noundef nonnull %7) #40
   br label %15
 
 15:                                               ; preds = %2, %5, %13, %14
@@ -2627,7 +2627,7 @@ define dso_local i32 @OPENSSL_hash32(ptr nocapture noundef readonly %0, i64 noun
 
 ; Function Attrs: nofree nounwind memory(argmem: read)
 define dso_local i32 @OPENSSL_strhash(ptr nocapture noundef readonly %0) local_unnamed_addr #18 {
-  %2 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #46
+  %2 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #42
   %3 = icmp eq i64 %2, 0
   br i1 %3, label %56, label %4
 
@@ -2727,7 +2727,7 @@ define dso_local ptr @OPENSSL_strdup(ptr noundef readonly %0) local_unnamed_addr
   br i1 %2, label %11, label %3
 
 3:                                                ; preds = %1
-  %4 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #46
+  %4 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #42
   %5 = add i64 %4, 1
   %6 = call ptr @OPENSSL_malloc(i64 noundef %5)
   %7 = icmp eq ptr %6, null
@@ -2928,7 +2928,7 @@ define dso_local i32 @OPENSSL_strncasecmp(ptr nocapture noundef readonly %0, ptr
 
 ; Function Attrs: nofree nounwind
 define dso_local i32 @BIO_vsnprintf(ptr nocapture noundef %0, i64 noundef %1, ptr nocapture noundef readonly %2, ptr noundef %3) local_unnamed_addr #10 {
-  %5 = call i32 @vsnprintf(ptr noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef %3) #44
+  %5 = call i32 @vsnprintf(ptr noundef %0, i64 noundef %1, ptr noundef %2, ptr noundef %3) #40
   ret i32 %5
 }
 
@@ -2945,13 +2945,13 @@ declare void @llvm.va_copy(ptr, ptr) #12
 define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1, ptr noundef %2) local_unnamed_addr #3 {
   %4 = alloca [1 x %struct.__va_list_tag], align 16
   call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %4)
-  %5 = call ptr @OPENSSL_malloc(i64 noundef 64) #44, !callees !27
+  %5 = call ptr @OPENSSL_malloc(i64 noundef 64) #40, !callees !27
   %6 = icmp eq ptr %5, null
   br i1 %6, label %59, label %7
 
 7:                                                ; preds = %3
   call void @llvm.va_copy(ptr nonnull %4, ptr %2)
-  %8 = call i32 @vsnprintf(ptr noundef nonnull %5, i64 noundef 64, ptr noundef %1, ptr noundef nonnull %4) #44
+  %8 = call i32 @vsnprintf(ptr noundef nonnull %5, i64 noundef 64, ptr noundef %1, ptr noundef nonnull %4) #40
   call void @llvm.va_end(ptr nonnull %4)
   %9 = icmp slt i32 %8, 0
   br i1 %9, label %47, label %10
@@ -2966,7 +2966,7 @@ define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr 
   br i1 icmp ne (ptr @OPENSSL_memory_get_size, ptr null), label %15, label %17
 
 15:                                               ; preds = %12
-  %16 = call i64 @OPENSSL_memory_get_size(ptr noundef nonnull %5) #44
+  %16 = call i64 @OPENSSL_memory_get_size(ptr noundef nonnull %5) #40
   br label %20
 
 17:                                               ; preds = %12
@@ -2986,7 +2986,7 @@ define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr 
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %26, label %27
 
 26:                                               ; preds = %24
-  call void @OPENSSL_memory_free(ptr noundef nonnull %5) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %5) #40
   br label %36
 
 27:                                               ; preds = %24
@@ -3001,19 +3001,19 @@ define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr 
   br label %33
 
 33:                                               ; preds = %32, %27
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %28) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %28) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %34, label %35
 
 34:                                               ; preds = %33
-  call void @sdallocx(ptr noundef nonnull %28, i64 noundef %30, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %28, i64 noundef %30, i32 noundef 0) #40
   br label %36
 
 35:                                               ; preds = %33
-  call void @free(ptr noundef nonnull %28) #44
+  call void @free(ptr noundef nonnull %28) #40
   br label %36
 
 36:                                               ; preds = %26, %34, %35
-  %37 = call i32 @vsnprintf(ptr noundef nonnull %22, i64 noundef %14, ptr noundef %1, ptr noundef %2) #44
+  %37 = call i32 @vsnprintf(ptr noundef nonnull %22, i64 noundef %14, ptr noundef %1, ptr noundef %2) #40
   br label %38
 
 38:                                               ; preds = %36, %10
@@ -3035,7 +3035,7 @@ define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr 
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %49, label %50
 
 49:                                               ; preds = %47
-  call void @OPENSSL_memory_free(ptr noundef nonnull %48) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %48) #40
   br label %59
 
 50:                                               ; preds = %47
@@ -3050,20 +3050,20 @@ define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr 
   br label %56
 
 56:                                               ; preds = %55, %50
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %51) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %51) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %57, label %58
 
 57:                                               ; preds = %56
-  call void @sdallocx(ptr noundef nonnull %51, i64 noundef %53, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %51, i64 noundef %53, i32 noundef 0) #40
   br label %59
 
 58:                                               ; preds = %56
-  call void @free(ptr noundef nonnull %51) #44
+  call void @free(ptr noundef nonnull %51) #40
   br label %59
 
 59:                                               ; preds = %3, %49, %57, %58
   store ptr null, ptr %0, align 8, !tbaa !4
-  %60 = call ptr @__errno_location() #45
+  %60 = call ptr @__errno_location() #41
   store i32 12, ptr %60, align 4, !tbaa !18
   br label %61
 
@@ -3076,11 +3076,11 @@ define dso_local i32 @OPENSSL_vasprintf(ptr nocapture noundef writeonly %0, ptr 
 ; Function Attrs: nounwind
 define dso_local i32 @OPENSSL_asprintf(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1, ...) local_unnamed_addr #3 {
   %3 = alloca [1 x %struct.__va_list_tag], align 16
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %3) #40
   call void @llvm.va_start(ptr nonnull %3)
   %4 = call i32 @OPENSSL_vasprintf(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3)
   call void @llvm.va_end(ptr nonnull %3)
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %3) #40
   ret i32 %4
 }
 
@@ -3144,7 +3144,7 @@ define dso_local ptr @OPENSSL_strndup(ptr nocapture noundef readonly %0, i64 nou
   %37 = getelementptr inbounds [16 x %struct.err_error_st], ptr %24, i64 0, i64 %36
   %38 = getelementptr inbounds [16 x %struct.err_error_st], ptr %24, i64 0, i64 %36, i32 1
   %39 = load ptr, ptr %38, align 8, !tbaa !15
-  call void @free(ptr noundef %39) #44
+  call void @free(ptr noundef %39) #40
   %40 = getelementptr inbounds i8, ptr %37, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %40, i8 0, i64 16, i1 false)
   store ptr @.str.8, ptr %37, align 8, !tbaa !16
@@ -3217,7 +3217,7 @@ define dso_local i64 @OPENSSL_strlcpy(ptr nocapture noundef writeonly %0, ptr no
 24:                                               ; preds = %20, %18
   %25 = phi ptr [ %22, %20 ], [ %1, %18 ]
   %26 = phi i64 [ %23, %20 ], [ 0, %18 ]
-  %27 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %25) #46
+  %27 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %25) #42
   %28 = add i64 %27, %26
   ret i64 %28
 }
@@ -3277,7 +3277,7 @@ define dso_local i64 @OPENSSL_strlcat(ptr nocapture noundef %0, ptr nocapture no
   %36 = phi i64 [ %6, %31 ], [ 0, %3 ], [ %2, %11 ]
   %37 = phi ptr [ %33, %31 ], [ %1, %3 ], [ %1, %11 ]
   %38 = phi i64 [ %34, %31 ], [ 0, %3 ], [ 0, %11 ]
-  %39 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %37) #46
+  %39 = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %37) #42
   %40 = add i64 %38, %36
   %41 = add i64 %40, %39
   ret i64 %41
@@ -3323,7 +3323,7 @@ define dso_local void @CRYPTO_free(ptr noundef %0, ptr nocapture noundef readnon
   br i1 icmp ne (ptr @OPENSSL_memory_free, ptr null), label %6, label %7
 
 6:                                                ; preds = %5
-  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #44
+  call void @OPENSSL_memory_free(ptr noundef nonnull %0) #40
   br label %16
 
 7:                                                ; preds = %5
@@ -3338,15 +3338,15 @@ define dso_local void @CRYPTO_free(ptr noundef %0, ptr nocapture noundef readnon
   br label %13
 
 13:                                               ; preds = %12, %7
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %8) #44, !srcloc !32
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %8) #40, !srcloc !32
   br i1 icmp ne (ptr @sdallocx, ptr null), label %14, label %15
 
 14:                                               ; preds = %13
-  call void @sdallocx(ptr noundef nonnull %8, i64 noundef %10, i32 noundef 0) #44
+  call void @sdallocx(ptr noundef nonnull %8, i64 noundef %10, i32 noundef 0) #40
   br label %16
 
 15:                                               ; preds = %13
-  call void @free(ptr noundef nonnull %8) #44
+  call void @free(ptr noundef nonnull %8) #40
   br label %16
 
 16:                                               ; preds = %3, %6, %14, %15
@@ -3381,7 +3381,7 @@ define dso_local void @CRYPTO_once(ptr nocapture noundef %0, ptr nocapture nound
 
 5:                                                ; preds = %2
   store i32 1, ptr %0, align 4, !tbaa !18
-  call void %1() #44
+  call void %1() #40
   br label %6
 
 6:                                                ; preds = %2, %5
@@ -3411,35 +3411,35 @@ define dso_local void @x25519_ge_tobytes(ptr nocapture noundef %0, ptr nocapture
   %5 = alloca %struct.fe, align 8
   %6 = alloca %struct.fe, align 8
   %7 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
   %8 = getelementptr inbounds %struct.ge_p2, ptr %1, i64 0, i32 2
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %4, ptr noundef nonnull align 1 dereferenceable(40) %8, i64 40, i1 false)
   call fastcc void @fe_loose_invert(ptr noundef nonnull %5, ptr noundef nonnull %4)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
   call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef %1, ptr noundef nonnull %5)
   %9 = getelementptr inbounds %struct.ge_p2, ptr %1, i64 0, i32 1
   call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %9, ptr noundef nonnull %5)
   call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %7)
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #40
   call fastcc void @fe_tobytes(ptr noundef nonnull %3, ptr noundef nonnull %6)
   %10 = load i8, ptr %3, align 16, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #40
   %11 = getelementptr inbounds i8, ptr %0, i64 31
   %12 = load i8, ptr %11, align 1, !tbaa !23
   %13 = shl i8 %10, 7
   %14 = xor i8 %12, %13
   store i8 %14, ptr %11, align 1, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
   ret void
 }
 
-; Function Attrs: noinline nounwind memory(argmem: readwrite)
-define internal fastcc void @fe_tobytes(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) unnamed_addr #26 {
+; Function Attrs: nounwind memory(argmem: readwrite)
+define internal fastcc void @fe_tobytes(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) unnamed_addr #25 {
   %3 = load i64, ptr %1, align 8, !tbaa !30
   %4 = add i64 %3, -2251799813685229
   %5 = and i64 %4, 2251799813685247
@@ -3477,9 +3477,9 @@ define internal fastcc void @fe_tobytes(ptr nocapture noundef writeonly %0, ptr 
   %37 = and i64 %36, 574208952489738240
   %38 = icmp ne i64 %37, 0
   %39 = sext i1 %38 to i64
-  %40 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %39) #48, !srcloc !51
+  %40 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %39) #44, !srcloc !51
   %41 = xor i64 %39, -1
-  %42 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %41) #48, !srcloc !51
+  %42 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %41) #44, !srcloc !51
   %43 = and i64 %40, 2251799813685229
   %44 = add nuw nsw i64 %43, %5
   %45 = lshr i64 %44, 51
@@ -3648,11 +3648,11 @@ define dso_local i32 @x25519_ge_frombytes_vartime(ptr nocapture noundef %0, ptr 
   %9 = alloca %struct.fe, align 8
   %10 = alloca %struct.fe, align 8
   %11 = alloca %struct.fe_loose, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %10) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %10) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #40
   %12 = getelementptr inbounds %struct.ge_p3, ptr %0, i64 0, i32 1
   %13 = load i32, ptr %1, align 1
   %14 = getelementptr inbounds i8, ptr %1, i64 4
@@ -3907,9 +3907,9 @@ define dso_local i32 @x25519_ge_frombytes_vartime(ptr nocapture noundef %0, ptr 
   %243 = load <2 x i64>, ptr %240, align 8, !tbaa !30
   store <2 x i64> %243, ptr %209, align 8, !tbaa !30
   call fastcc void @fe_mul_impl(ptr noundef nonnull %9, ptr noundef nonnull %7, ptr noundef nonnull %8)
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
   %244 = load i64, ptr %202, align 8, !tbaa !30
   %245 = mul i64 %244, 19
   %246 = mul i64 %244, 38
@@ -5884,9 +5884,9 @@ define dso_local i32 @x25519_ge_frombytes_vartime(ptr nocapture noundef %0, ptr 
   store i64 %2131, ptr %328, align 8, !tbaa !30
   store <2 x i64> %2123, ptr %329, align 8, !tbaa !30
   call fastcc void @fe_mul_impl(ptr noundef %0, ptr noundef nonnull %4, ptr noundef nonnull %9)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
   call fastcc void @fe_mul_impl(ptr noundef %0, ptr noundef %0, ptr noundef nonnull %7)
   %2132 = getelementptr inbounds i64, ptr %0, i64 4
   %2133 = load i64, ptr %2132, align 8, !tbaa !30
@@ -6028,11 +6028,11 @@ define dso_local i32 @x25519_ge_frombytes_vartime(ptr nocapture noundef %0, ptr 
   br label %2249
 
 2249:                                             ; preds = %2248, %1974
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #40
   call fastcc void @fe_tobytes(ptr noundef nonnull %3, ptr noundef nonnull %0)
   %2250 = load i8, ptr %3, align 16, !tbaa !23
   %2251 = and i8 %2250, 1
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #40
   %2252 = getelementptr inbounds i8, ptr %1, i64 31
   %2253 = load i8, ptr %2252, align 1, !tbaa !23
   %2254 = lshr i8 %2253, 7
@@ -6086,11 +6086,11 @@ define dso_local i32 @x25519_ge_frombytes_vartime(ptr nocapture noundef %0, ptr 
 
 2291:                                             ; preds = %2240, %2289
   %2292 = phi i32 [ 1, %2289 ], [ 0, %2240 ]
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %10) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %10) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
   ret i32 %2292
 }
 
@@ -6098,7 +6098,7 @@ define dso_local i32 @x25519_ge_frombytes_vartime(ptr nocapture noundef %0, ptr 
 define internal fastcc i32 @fe_isnonzero(ptr nocapture noundef readonly %0) unnamed_addr #18 {
   %2 = alloca %struct.fe, align 8
   %3 = alloca [32 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %2) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %2) #40
   %4 = load i64, ptr %0, align 8, !tbaa !30
   %5 = lshr i64 %4, 51
   %6 = getelementptr inbounds i64, ptr %0, i64 1
@@ -6139,19 +6139,19 @@ define internal fastcc i32 @fe_isnonzero(ptr nocapture noundef readonly %0) unna
   store i64 %33, ptr %37, align 8, !tbaa !30
   %38 = getelementptr inbounds i64, ptr %2, i64 4
   store i64 %34, ptr %38, align 8, !tbaa !30
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #40
   call fastcc void @fe_tobytes(ptr noundef nonnull %3, ptr noundef nonnull %2)
   %39 = load <32 x i8>, ptr %3, align 16, !tbaa !23
   %40 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %39)
   %41 = icmp ne i8 %40, 0
   %42 = zext i1 %41 to i32
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %2) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %2) #40
   ret i32 %42
 }
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_p3_to_cached(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #27 {
+define dso_local void @x25519_ge_p3_to_cached(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #26 {
   %3 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1
   %4 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1, i32 0, i64 2
   %5 = getelementptr inbounds i64, ptr %1, i64 2
@@ -6199,7 +6199,7 @@ define dso_local void @x25519_ge_p3_to_cached(ptr nocapture noundef writeonly %0
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_p1p1_to_p2(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #28 {
+define dso_local void @x25519_ge_p1p1_to_p2(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #27 {
   %3 = getelementptr inbounds %struct.ge_p1p1, ptr %1, i64 0, i32 3
   call fastcc void @fe_mul_impl(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3)
   %4 = getelementptr inbounds %struct.ge_p2, ptr %0, i64 0, i32 1
@@ -6212,7 +6212,7 @@ define dso_local void @x25519_ge_p1p1_to_p2(ptr nocapture noundef writeonly %0, 
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_p1p1_to_p3(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #28 {
+define dso_local void @x25519_ge_p1p1_to_p3(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #27 {
   %3 = getelementptr inbounds %struct.ge_p1p1, ptr %1, i64 0, i32 3
   call fastcc void @fe_mul_impl(ptr noundef %0, ptr noundef %1, ptr noundef nonnull %3)
   %4 = getelementptr inbounds %struct.ge_p3, ptr %0, i64 0, i32 1
@@ -6227,15 +6227,15 @@ define dso_local void @x25519_ge_p1p1_to_p3(ptr nocapture noundef writeonly %0, 
 }
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_add(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #27 {
+define dso_local void @x25519_ge_add(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #26 {
   %4 = alloca %struct.fe, align 8
   %5 = alloca %struct.fe, align 8
   %6 = alloca %struct.fe, align 8
   %7 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
   %8 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1
   %9 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1, i32 0, i64 2
   %10 = getelementptr inbounds i64, ptr %1, i64 2
@@ -6409,23 +6409,23 @@ define dso_local void @x25519_ge_add(ptr nocapture noundef %0, ptr nocapture nou
   store i64 %146, ptr %64, align 8, !tbaa !30
   store i64 %148, ptr %65, align 8, !tbaa !30
   store i64 %150, ptr %66, align 8, !tbaa !30
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
   ret void
 }
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_sub(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #27 {
+define dso_local void @x25519_ge_sub(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #26 {
   %4 = alloca %struct.fe, align 8
   %5 = alloca %struct.fe, align 8
   %6 = alloca %struct.fe, align 8
   %7 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
   %8 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1
   %9 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1, i32 0, i64 2
   %10 = getelementptr inbounds i64, ptr %1, i64 2
@@ -6599,22 +6599,22 @@ define dso_local void @x25519_ge_sub(ptr nocapture noundef %0, ptr nocapture nou
   store i64 %148, ptr %64, align 8, !tbaa !30
   store i64 %149, ptr %65, align 8, !tbaa !30
   store i64 %150, ptr %66, align 8, !tbaa !30
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
   ret void
 }
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #27 {
+define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #26 {
   %4 = alloca [15 x %struct.ge_precomp], align 16
   %5 = alloca %struct.fe, align 8
   %6 = alloca %struct.fe, align 8
   %7 = alloca %struct.ge_precomp, align 16
   %8 = alloca %struct.ge_cached, align 8
   %9 = alloca %struct.ge_p1p1, align 8
-  call void @llvm.lifetime.start.p0(i64 1800, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 1800, ptr nonnull %4) #40
   %10 = getelementptr inbounds i64, ptr %5, i64 1
   %11 = getelementptr inbounds i64, ptr %5, i64 2
   %12 = getelementptr inbounds i64, ptr %5, i64 3
@@ -6629,8 +6629,8 @@ define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef 
   %19 = phi i64 [ 0, %3 ], [ %259, %18 ]
   %20 = shl nuw nsw i64 %19, 6
   %21 = getelementptr inbounds i8, ptr %2, i64 %20
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
   %22 = getelementptr inbounds i8, ptr %21, i64 28
   %23 = load i32, ptr %22, align 1
   %24 = zext i32 %23 to i64
@@ -6890,8 +6890,8 @@ define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef 
   %258 = getelementptr inbounds [15 x %struct.ge_precomp], ptr %4, i64 0, i64 %19, i32 2
   call fastcc void @fe_mul_impl(ptr noundef nonnull %258, ptr noundef nonnull %5, ptr noundef nonnull %6)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %258, ptr noundef nonnull %258, ptr noundef nonnull @d2)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
   %259 = add nuw nsw i64 %19, 1
   %260 = icmp eq i64 %259, 15
   br i1 %260, label %261, label %18, !llvm.loop !58
@@ -6973,7 +6973,7 @@ define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef 
   %327 = and i32 %326, 8
   %328 = or i32 %320, %327
   %329 = zext i32 %328 to i64
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %7) #44
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %7) #40
   br label %330
 
 330:                                              ; preds = %295, %330
@@ -7045,8 +7045,8 @@ define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef 
   store <2 x i64> %375, ptr %268, align 16, !tbaa !30
   store <2 x i64> %380, ptr %272, align 16, !tbaa !30
   store i64 %385, ptr %273, align 16, !tbaa !30
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %8) #44
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %9) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %8) #40
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %9) #40
   %389 = load i64, ptr %262, align 8, !tbaa !30
   %390 = load i64, ptr %0, align 8, !tbaa !30
   %391 = add i64 %390, %389
@@ -7094,26 +7094,26 @@ define dso_local void @x25519_ge_scalarmult_small_precomp(ptr nocapture noundef 
   call fastcc void @fe_mul_impl(ptr noundef nonnull %262, ptr noundef nonnull %293, ptr noundef nonnull %294)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %264, ptr noundef nonnull %294, ptr noundef nonnull %292)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %266, ptr noundef nonnull %9, ptr noundef nonnull %293)
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %9) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %7) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %9) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %7) #40
   %414 = add nsw i32 %296, -1
   %415 = icmp ult i32 %414, 64
   br i1 %415, label %295, label %416, !llvm.loop !60
 
 416:                                              ; preds = %388
-  call void @llvm.lifetime.end.p0(i64 1800, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 1800, ptr nonnull %4) #40
   ret void
 }
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define internal fastcc void @ge_madd(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) unnamed_addr #27 {
+define internal fastcc void @ge_madd(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) unnamed_addr #26 {
   %4 = alloca %struct.fe, align 8
   %5 = alloca %struct.fe, align 8
   %6 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
   %7 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1
   %8 = getelementptr inbounds %struct.ge_p3, ptr %1, i64 0, i32 1, i32 0, i64 2
   %9 = getelementptr inbounds i64, ptr %1, i64 2
@@ -7285,9 +7285,9 @@ define internal fastcc void @ge_madd(ptr nocapture noundef %0, ptr nocapture nou
   store i64 %144, ptr %62, align 8, !tbaa !30
   store i64 %146, ptr %63, align 8, !tbaa !30
   store i64 %148, ptr %64, align 8, !tbaa !30
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
   ret void
 }
 
@@ -7298,10 +7298,10 @@ define dso_local void @x25519_ge_scalarmult_base(ptr nocapture noundef %0, ptr n
   %5 = alloca %struct.ge_p1p1, align 8
   %6 = alloca %struct.ge_p2, align 8
   %7 = alloca %struct.ge_precomp, align 8
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %7) #44
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %7) #40
   %8 = load <8 x i8>, ptr %1, align 1, !tbaa !23
   %9 = and <8 x i8> %8, <i8 15, i8 15, i8 15, i8 15, i8 15, i8 15, i8 15, i8 15>
   %10 = lshr <8 x i8> %8, <i8 4, i8 4, i8 4, i8 4, i8 4, i8 4, i8 4, i8 4>
@@ -7395,14 +7395,14 @@ define dso_local void @x25519_ge_scalarmult_base(ptr nocapture noundef %0, ptr n
   br i1 %70, label %63, label %71, !llvm.loop !62
 
 71:                                               ; preds = %63
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %3) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %3, ptr noundef nonnull align 1 dereferenceable(40) %0, i64 40, i1 false)
   %72 = getelementptr inbounds %struct.ge_p2, ptr %3, i64 0, i32 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %72, ptr noundef nonnull align 1 dereferenceable(40) %55, i64 40, i1 false)
   %73 = getelementptr inbounds %struct.ge_p2, ptr %3, i64 0, i32 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %73, ptr noundef nonnull align 1 dereferenceable(40) %57, i64 40, i1 false)
   call fastcc void @ge_p2_dbl(ptr noundef nonnull %5, ptr noundef nonnull %3)
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %3) #40
   call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef nonnull %5, ptr noundef nonnull %60)
   %74 = getelementptr inbounds %struct.ge_p2, ptr %6, i64 0, i32 1
   call fastcc void @fe_mul_impl(ptr noundef nonnull %74, ptr noundef nonnull %61, ptr noundef nonnull %62)
@@ -7440,15 +7440,15 @@ define dso_local void @x25519_ge_scalarmult_base(ptr nocapture noundef %0, ptr n
   br i1 %83, label %76, label %84, !llvm.loop !63
 
 84:                                               ; preds = %76
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %4) #40
   ret void
 }
 
-; Function Attrs: noinline nounwind
-define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef %1, i8 noundef signext %2) unnamed_addr #29 {
+; Function Attrs: nounwind
+define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef %1, i8 noundef signext %2) unnamed_addr #3 {
   %4 = alloca [3 x [32 x i8]], align 16
   %5 = sext i8 %2 to i64
   %6 = ashr i64 %5, 63
@@ -7456,7 +7456,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %8 = and i8 %7, %2
   %9 = shl i8 %8, 1
   %10 = sub i8 %2, %9
-  call void @llvm.lifetime.start.p0(i64 96, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 96, ptr nonnull %4) #40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(96) %4, i8 0, i64 96, i1 false)
   %11 = xor i64 %5, -1
   %12 = add nsw i64 %5, -1
@@ -7466,14 +7466,14 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   store i8 %15, ptr %4, align 16, !tbaa !23
   %16 = getelementptr inbounds [32 x i8], ptr %4, i64 1
   store i8 %15, ptr %16, align 16, !tbaa !23
-  call void asm "", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype([3 x [32 x i8]]) %4, ptr nonnull elementtype([3 x [32 x i8]]) %4) #44, !srcloc !64
+  call void asm "", "=*m,*m,~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype([3 x [32 x i8]]) %4, ptr nonnull elementtype([3 x [32 x i8]]) %4) #40, !srcloc !64
   %17 = sext i32 %1 to i64
   %18 = zext i8 %10 to i32
   %19 = xor i32 %18, 1
   %20 = zext i32 %19 to i64
   %21 = add nsw i64 %20, -1
   %22 = ashr i64 %21, 63
-  %23 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %22) #48, !srcloc !65
+  %23 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %22) #44, !srcloc !65
   %24 = trunc i64 %23 to i8
   %25 = insertelement <16 x i8> poison, i8 %24, i64 0
   %26 = shufflevector <16 x i8> %25, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7522,7 +7522,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %63 = zext i32 %62 to i64
   %64 = add nsw i64 %63, -1
   %65 = ashr i64 %64, 63
-  %66 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %65) #48, !srcloc !65
+  %66 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %65) #44, !srcloc !65
   %67 = trunc i64 %66 to i8
   %68 = insertelement <16 x i8> poison, i8 %67, i64 0
   %69 = shufflevector <16 x i8> %68, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7571,7 +7571,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %106 = zext i32 %105 to i64
   %107 = add nsw i64 %106, -1
   %108 = ashr i64 %107, 63
-  %109 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %108) #48, !srcloc !65
+  %109 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %108) #44, !srcloc !65
   %110 = trunc i64 %109 to i8
   %111 = insertelement <16 x i8> poison, i8 %110, i64 0
   %112 = shufflevector <16 x i8> %111, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7620,7 +7620,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %149 = zext i32 %148 to i64
   %150 = add nsw i64 %149, -1
   %151 = ashr i64 %150, 63
-  %152 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %151) #48, !srcloc !65
+  %152 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %151) #44, !srcloc !65
   %153 = trunc i64 %152 to i8
   %154 = insertelement <16 x i8> poison, i8 %153, i64 0
   %155 = shufflevector <16 x i8> %154, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7669,7 +7669,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %192 = zext i32 %191 to i64
   %193 = add nsw i64 %192, -1
   %194 = ashr i64 %193, 63
-  %195 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %194) #48, !srcloc !65
+  %195 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %194) #44, !srcloc !65
   %196 = trunc i64 %195 to i8
   %197 = insertelement <16 x i8> poison, i8 %196, i64 0
   %198 = shufflevector <16 x i8> %197, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7718,7 +7718,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %235 = zext i32 %234 to i64
   %236 = add nsw i64 %235, -1
   %237 = ashr i64 %236, 63
-  %238 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %237) #48, !srcloc !65
+  %238 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %237) #44, !srcloc !65
   %239 = trunc i64 %238 to i8
   %240 = insertelement <16 x i8> poison, i8 %239, i64 0
   %241 = shufflevector <16 x i8> %240, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7767,7 +7767,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %278 = zext i32 %277 to i64
   %279 = add nsw i64 %278, -1
   %280 = ashr i64 %279, 63
-  %281 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %280) #48, !srcloc !65
+  %281 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %280) #44, !srcloc !65
   %282 = trunc i64 %281 to i8
   %283 = insertelement <16 x i8> poison, i8 %282, i64 0
   %284 = shufflevector <16 x i8> %283, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -7816,7 +7816,7 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %321 = zext i32 %320 to i64
   %322 = add nsw i64 %321, -1
   %323 = ashr i64 %322, 63
-  %324 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %323) #48, !srcloc !65
+  %324 = call i64 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 %323) #44, !srcloc !65
   %325 = trunc i64 %324 to i8
   %326 = insertelement <16 x i8> poison, i8 %325, i64 0
   %327 = shufflevector <16 x i8> %326, <16 x i8> poison, <16 x i32> zeroinitializer
@@ -8246,12 +8246,12 @@ define internal fastcc void @table_select(ptr nocapture noundef %0, i32 noundef 
   %731 = and i64 %730, %6
   %732 = xor i64 %731, %678
   store i64 %732, ptr %692, align 8, !tbaa !30
-  call void @llvm.lifetime.end.p0(i64 96, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 96, ptr nonnull %4) #40
   ret void
 }
 
 ; Function Attrs: mustprogress nofree nosync nounwind willreturn memory(argmem: readwrite)
-define internal fastcc void @ge_p2_dbl(ptr nocapture noundef %0, ptr nocapture noundef readonly %1) unnamed_addr #30 {
+define internal fastcc void @ge_p2_dbl(ptr nocapture noundef %0, ptr nocapture noundef readonly %1) unnamed_addr #28 {
   %3 = getelementptr inbounds i64, ptr %1, i64 4
   %4 = load i64, ptr %3, align 8, !tbaa !30
   %5 = mul i64 %4, 19
@@ -8744,7 +8744,7 @@ define internal fastcc void @ge_p2_dbl(ptr nocapture noundef %0, ptr nocapture n
 }
 
 ; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
-define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #27 {
+define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #26 {
   %4 = alloca %struct.ge_p3, align 8
   %5 = alloca %struct.ge_p3, align 8
   %6 = alloca [8 x %struct.ge_p2], align 16
@@ -8752,9 +8752,9 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   %8 = alloca %struct.ge_p1p1, align 8
   %9 = alloca %struct.ge_p3, align 8
   %10 = alloca %struct.ge_cached, align 16
-  call void @llvm.lifetime.start.p0(i64 960, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 2560, ptr nonnull %7) #44
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %8) #44
+  call void @llvm.lifetime.start.p0(i64 960, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 2560, ptr nonnull %7) #40
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %8) #40
   %11 = getelementptr inbounds i8, ptr %7, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %11, i8 0, i64 32, i1 false)
   store i64 1, ptr %7, align 16, !tbaa !30
@@ -8867,7 +8867,7 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   %96 = getelementptr inbounds [8 x %struct.ge_p2], ptr %6, i64 0, i64 %95
   call fastcc void @ge_p2_dbl(ptr noundef nonnull %8, ptr noundef nonnull %96)
   %97 = getelementptr inbounds [16 x %struct.ge_cached], ptr %7, i64 0, i64 %94
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %5) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %5) #40
   call fastcc void @fe_mul_impl(ptr noundef nonnull %5, ptr noundef nonnull %8, ptr noundef nonnull %68)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %69, ptr noundef nonnull %70, ptr noundef nonnull %71)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %72, ptr noundef nonnull %71, ptr noundef nonnull %68)
@@ -8920,7 +8920,7 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %132, ptr noundef nonnull align 8 dereferenceable(40) %72, i64 40, i1 false)
   %133 = getelementptr inbounds [16 x %struct.ge_cached], ptr %7, i64 0, i64 %94, i32 3
   call fastcc void @fe_mul_impl(ptr noundef nonnull %133, ptr noundef nonnull %73, ptr noundef nonnull @d2)
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %5) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %5) #40
   %134 = icmp ult i64 %94, 8
   br i1 %134, label %135, label %139
 
@@ -8937,7 +8937,7 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   call void @x25519_ge_add(ptr noundef nonnull %8, ptr noundef nonnull %2, ptr noundef nonnull %97)
   %140 = or i64 %94, 1
   %141 = getelementptr inbounds [16 x %struct.ge_cached], ptr %7, i64 0, i64 %140
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %4) #40
   call fastcc void @fe_mul_impl(ptr noundef nonnull %4, ptr noundef nonnull %8, ptr noundef nonnull %68)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %82, ptr noundef nonnull %70, ptr noundef nonnull %71)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %83, ptr noundef nonnull %71, ptr noundef nonnull %68)
@@ -8990,7 +8990,7 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %176, ptr noundef nonnull align 8 dereferenceable(40) %83, i64 40, i1 false)
   %177 = getelementptr inbounds [16 x %struct.ge_cached], ptr %7, i64 0, i64 %140, i32 3
   call fastcc void @fe_mul_impl(ptr noundef nonnull %177, ptr noundef nonnull %84, ptr noundef nonnull @d2)
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %4) #40
   %178 = icmp ult i64 %94, 7
   br i1 %178, label %179, label %183
 
@@ -9018,7 +9018,7 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   %190 = getelementptr inbounds %struct.ge_p2, ptr %0, i64 0, i32 2, i32 0, i64 1
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(40) %190, i8 0, i64 32, i1 false)
   store i64 1, ptr %189, align 8, !tbaa !30
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %9) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %9) #40
   %191 = getelementptr inbounds %struct.ge_p3, ptr %9, i64 0, i32 1
   %192 = getelementptr inbounds %struct.ge_p3, ptr %9, i64 0, i32 2
   %193 = getelementptr inbounds %struct.ge_p3, ptr %9, i64 0, i32 3
@@ -9062,7 +9062,7 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   %212 = zext i8 %209 to i32
   %213 = lshr i32 %212, %211
   %214 = and i32 %213, 15
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %10) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %10) #40
   br label %215
 
 215:                                              ; preds = %203, %215
@@ -9153,21 +9153,21 @@ define dso_local void @x25519_ge_scalarmult(ptr nocapture noundef %0, ptr nocapt
   call fastcc void @fe_mul_impl(ptr noundef %0, ptr noundef nonnull %8, ptr noundef nonnull %68)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %187, ptr noundef nonnull %70, ptr noundef nonnull %71)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %189, ptr noundef nonnull %71, ptr noundef nonnull %68)
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %10) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %10) #40
   %287 = add nuw nsw i32 %204, 4
   %288 = icmp ult i32 %204, 252
   br i1 %288, label %203, label %289, !llvm.loop !68
 
 289:                                              ; preds = %286
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %9) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 2560, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 960, ptr nonnull %6) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %9) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 2560, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 960, ptr nonnull %6) #40
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite)
-define dso_local void @x25519_sc_reduce(ptr noundef %0) local_unnamed_addr #31 {
+define dso_local void @x25519_sc_reduce(ptr noundef %0) local_unnamed_addr #29 {
   %2 = load i16, ptr %0, align 1
   %3 = zext i16 %2 to i64
   %4 = getelementptr inbounds i8, ptr %0, i64 2
@@ -9812,1602 +9812,1660 @@ define dso_local void @x25519_sc_reduce(ptr noundef %0) local_unnamed_addr #31 {
 }
 
 ; Function Attrs: noinline nounwind
-define dso_local i32 @ED25519_sign(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2, ptr nocapture noundef readonly %3) local_unnamed_addr #29 {
+define dso_local i32 @ED25519_sign(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2, ptr nocapture noundef readonly %3) local_unnamed_addr #30 {
   %5 = alloca [32 x i8], align 16
   %6 = alloca %struct.fe_loose, align 8
   %7 = alloca %struct.fe, align 8
   %8 = alloca %struct.fe, align 8
   %9 = alloca %struct.fe, align 8
-  %10 = alloca [64 x i8], align 16
-  %11 = alloca %struct.sha512_state_st, align 8
-  %12 = alloca [64 x i8], align 16
-  %13 = alloca %struct.ge_p3, align 8
-  %14 = alloca [64 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %10) #44
-  %15 = call ptr @SHA512(ptr noundef %3, i64 noundef 32, ptr noundef nonnull %10)
-  %16 = load i8, ptr %10, align 16, !tbaa !23
-  %17 = and i8 %16, -8
-  store i8 %17, ptr %10, align 16, !tbaa !23
-  %18 = getelementptr inbounds [64 x i8], ptr %10, i64 0, i64 31
-  %19 = load i8, ptr %18, align 1, !tbaa !23
-  %20 = and i8 %19, 63
-  %21 = or i8 %20, 64
-  store i8 %21, ptr %18, align 1, !tbaa !23
-  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %11) #44
-  store i64 7640891576956012808, ptr %11, align 8, !tbaa !30
-  %22 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 1
-  store i64 -4942790177534073029, ptr %22, align 8, !tbaa !30
-  %23 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 2
-  store i64 4354685564936845355, ptr %23, align 8, !tbaa !30
-  %24 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 3
-  store i64 -6534734903238641935, ptr %24, align 8, !tbaa !30
-  %25 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 4
-  store i64 5840696475078001361, ptr %25, align 8, !tbaa !30
-  %26 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 5
-  store i64 -7276294671716946913, ptr %26, align 8, !tbaa !30
-  %27 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 6
-  store i64 2270897969802886507, ptr %27, align 8, !tbaa !30
-  %28 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 7
-  store i64 6620516959819538809, ptr %28, align 8, !tbaa !30
-  %29 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 1
-  %30 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 4
-  %31 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 5
-  %32 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 2
-  store i64 0, ptr %32, align 8
-  store i32 64, ptr %31, align 4, !tbaa !69
-  %33 = getelementptr inbounds i8, ptr %10, i64 32
-  %34 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3
-  %35 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 2
-  store i64 256, ptr %29, align 8, !tbaa !71
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %34, ptr noundef nonnull align 16 dereferenceable(32) %33, i64 32, i1 false)
-  store i32 32, ptr %30, align 8, !tbaa !72
-  %36 = icmp eq i64 %2, 0
-  br i1 %36, label %37, label %39
+  %10 = alloca %struct.sha512_state_st, align 8
+  %11 = alloca [32 x i8], align 16
+  %12 = alloca %struct.sha512_state_st, align 8
+  %13 = alloca [64 x i8], align 16
+  %14 = alloca %struct.ge_p3, align 8
+  %15 = alloca [64 x i8], align 16
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %11)
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %10) #40
+  store i64 7640891576956012808, ptr %10, align 8, !tbaa !30
+  %16 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 1
+  store i64 -4942790177534073029, ptr %16, align 8, !tbaa !30
+  %17 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 2
+  store i64 4354685564936845355, ptr %17, align 8, !tbaa !30
+  %18 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 3
+  store i64 -6534734903238641935, ptr %18, align 8, !tbaa !30
+  %19 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 4
+  store i64 5840696475078001361, ptr %19, align 8, !tbaa !30
+  %20 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 5
+  store i64 -7276294671716946913, ptr %20, align 8, !tbaa !30
+  %21 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 6
+  store i64 2270897969802886507, ptr %21, align 8, !tbaa !30
+  %22 = getelementptr inbounds [8 x i64], ptr %10, i64 0, i64 7
+  store i64 6620516959819538809, ptr %22, align 8, !tbaa !30
+  %23 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 1
+  %24 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 4
+  %25 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 5
+  store i32 64, ptr %25, align 4, !tbaa !69
+  %26 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 3
+  %27 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 2
+  store i64 0, ptr %27, align 8, !tbaa !71
+  store i64 256, ptr %23, align 8, !tbaa !72
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %26, ptr noundef nonnull align 1 dereferenceable(32) %3, i64 32, i1 false)
+  store i32 32, ptr %24, align 8, !tbaa !73
+  %28 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 3, i64 32
+  store i8 -128, ptr %28, align 8, !tbaa !23
+  %29 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 3, i64 33
+  %30 = getelementptr inbounds %struct.sha512_state_st, ptr %10, i64 0, i32 3, i64 120
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %29, i8 0, i64 87, i1 false)
+  store i64 281474976710656, ptr %30, align 8
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %10, ptr noundef nonnull %26, i64 noundef 1)
+  %31 = load i64, ptr %10, align 8, !tbaa !30
+  %32 = call i64 @llvm.bswap.i64(i64 %31)
+  store i64 %32, ptr %11, align 16
+  %33 = load i64, ptr %16, align 8, !tbaa !30
+  %34 = call i64 @llvm.bswap.i64(i64 %33)
+  %35 = getelementptr inbounds i8, ptr %11, i64 8
+  store i64 %34, ptr %35, align 8
+  %36 = load i64, ptr %17, align 8, !tbaa !30
+  %37 = call i64 @llvm.bswap.i64(i64 %36)
+  %38 = getelementptr inbounds i8, ptr %11, i64 16
+  store i64 %37, ptr %38, align 16
+  %39 = load i64, ptr %18, align 8, !tbaa !30
+  %40 = call i64 @llvm.bswap.i64(i64 %39)
+  %41 = getelementptr inbounds i8, ptr %11, i64 24
+  store i64 %40, ptr %41, align 8
+  %42 = load i64, ptr %19, align 8, !tbaa !30
+  %43 = call i64 @llvm.bswap.i64(i64 %42)
+  %44 = load i64, ptr %20, align 8, !tbaa !30
+  %45 = call i64 @llvm.bswap.i64(i64 %44)
+  %46 = load i64, ptr %21, align 8, !tbaa !30
+  %47 = call i64 @llvm.bswap.i64(i64 %46)
+  %48 = load i64, ptr %22, align 8, !tbaa !30
+  %49 = call i64 @llvm.bswap.i64(i64 %48)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %10, i8 0, i64 216, i1 false)
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %10) #40, !srcloc !32
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %10) #40
+  %50 = trunc i64 %32 to i8
+  %51 = and i8 %50, -8
+  store i8 %51, ptr %11, align 16, !tbaa !23
+  %52 = lshr i64 %40, 56
+  %53 = trunc i64 %52 to i8
+  %54 = and i8 %53, 63
+  %55 = or i8 %54, 64
+  %56 = getelementptr inbounds i8, ptr %11, i64 31
+  store i8 %55, ptr %56, align 1, !tbaa !23
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %12) #40
+  store i64 7640891576956012808, ptr %12, align 8, !tbaa !30
+  %57 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 1
+  store i64 -4942790177534073029, ptr %57, align 8, !tbaa !30
+  %58 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 2
+  store i64 4354685564936845355, ptr %58, align 8, !tbaa !30
+  %59 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 3
+  store i64 -6534734903238641935, ptr %59, align 8, !tbaa !30
+  %60 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 4
+  store i64 5840696475078001361, ptr %60, align 8, !tbaa !30
+  %61 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 5
+  store i64 -7276294671716946913, ptr %61, align 8, !tbaa !30
+  %62 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 6
+  store i64 2270897969802886507, ptr %62, align 8, !tbaa !30
+  %63 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 7
+  store i64 6620516959819538809, ptr %63, align 8, !tbaa !30
+  %64 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 1
+  %65 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 4
+  %66 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 5
+  %67 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 2
+  store i64 0, ptr %67, align 8
+  store i32 64, ptr %66, align 4, !tbaa !69
+  %68 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3
+  %69 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 2
+  store i64 256, ptr %64, align 8, !tbaa !72
+  store i64 %43, ptr %68, align 8
+  %70 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 8
+  store i64 %45, ptr %70, align 8
+  %71 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 16
+  store i64 %47, ptr %71, align 8
+  %72 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 24
+  store i64 %49, ptr %72, align 8
+  store i32 32, ptr %65, align 8, !tbaa !73
+  %73 = icmp eq i64 %2, 0
+  br i1 %73, label %74, label %76
 
-37:                                               ; preds = %4
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %12) #44
-  %38 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 32
-  store i8 -128, ptr %38, align 8, !tbaa !23
-  br label %87
+74:                                               ; preds = %4
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %13) #40
+  %75 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 32
+  store i8 -128, ptr %75, align 8, !tbaa !23
+  br label %124
 
-39:                                               ; preds = %4
-  %40 = shl i64 %2, 3
-  %41 = add i64 %40, 256
-  %42 = icmp ugt i64 %40, -257
-  %43 = zext i1 %42 to i64
-  %44 = lshr i64 %2, 61
-  %45 = add nuw nsw i64 %44, %43
-  store i64 %45, ptr %35, align 8, !tbaa !73
-  store i64 %41, ptr %29, align 8, !tbaa !71
-  %46 = icmp ult i64 %2, 96
-  %47 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 32
-  br i1 %46, label %48, label %52
+76:                                               ; preds = %4
+  %77 = shl i64 %2, 3
+  %78 = add i64 %77, 256
+  %79 = icmp ugt i64 %77, -257
+  %80 = zext i1 %79 to i64
+  %81 = lshr i64 %2, 61
+  %82 = add nuw nsw i64 %81, %80
+  store i64 %82, ptr %69, align 8, !tbaa !71
+  store i64 %78, ptr %64, align 8, !tbaa !72
+  %83 = icmp ult i64 %2, 96
+  %84 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 32
+  br i1 %83, label %85, label %89
 
-48:                                               ; preds = %39
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %47, ptr align 1 %1, i64 %2, i1 false)
-  %49 = trunc i64 %2 to i32
-  %50 = load i32, ptr %30, align 8, !tbaa !72
-  %51 = add i32 %50, %49
-  br label %68
+85:                                               ; preds = %76
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %84, ptr align 1 %1, i64 %2, i1 false)
+  %86 = trunc i64 %2 to i32
+  %87 = load i32, ptr %65, align 8, !tbaa !73
+  %88 = add i32 %87, %86
+  br label %105
 
-52:                                               ; preds = %39
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %47, ptr noundef nonnull align 1 dereferenceable(96) %1, i64 96, i1 false)
-  store i32 0, ptr %30, align 8, !tbaa !72
-  %53 = add i64 %2, -96
-  %54 = getelementptr inbounds i8, ptr %1, i64 96
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %34, i64 noundef 1)
-  %55 = icmp ugt i64 %53, 127
-  br i1 %55, label %56, label %62
+89:                                               ; preds = %76
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %84, ptr noundef nonnull align 1 dereferenceable(96) %1, i64 96, i1 false)
+  store i32 0, ptr %65, align 8, !tbaa !73
+  %90 = add i64 %2, -96
+  %91 = getelementptr inbounds i8, ptr %1, i64 96
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %68, i64 noundef 1)
+  %92 = icmp ugt i64 %90, 127
+  br i1 %92, label %93, label %99
 
-56:                                               ; preds = %52
-  %57 = lshr i64 %53, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %54, i64 noundef %57)
-  %58 = getelementptr inbounds i8, ptr %1, i64 %2
-  %59 = and i64 %53, 127
-  %60 = sub nsw i64 0, %59
-  %61 = getelementptr inbounds i8, ptr %58, i64 %60
-  br label %62
+93:                                               ; preds = %89
+  %94 = lshr i64 %90, 7
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %91, i64 noundef %94)
+  %95 = getelementptr inbounds i8, ptr %1, i64 %2
+  %96 = and i64 %90, 127
+  %97 = sub nsw i64 0, %96
+  %98 = getelementptr inbounds i8, ptr %95, i64 %97
+  br label %99
 
-62:                                               ; preds = %56, %52
-  %63 = phi i64 [ %59, %56 ], [ %53, %52 ]
-  %64 = phi ptr [ %61, %56 ], [ %54, %52 ]
-  %65 = icmp eq i64 %63, 0
-  br i1 %65, label %70, label %66
+99:                                               ; preds = %93, %89
+  %100 = phi i64 [ %96, %93 ], [ %90, %89 ]
+  %101 = phi ptr [ %98, %93 ], [ %91, %89 ]
+  %102 = icmp eq i64 %100, 0
+  br i1 %102, label %107, label %103
 
-66:                                               ; preds = %62
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %34, ptr align 1 %64, i64 %63, i1 false)
-  %67 = trunc i64 %63 to i32
-  br label %68
+103:                                              ; preds = %99
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %68, ptr align 1 %101, i64 %100, i1 false)
+  %104 = trunc i64 %100 to i32
+  br label %105
 
-68:                                               ; preds = %66, %48
-  %69 = phi i32 [ %51, %48 ], [ %67, %66 ]
-  store i32 %69, ptr %30, align 8, !tbaa !72
-  br label %72
-
-70:                                               ; preds = %62
-  %71 = load i32, ptr %30, align 8, !tbaa !72
-  br label %72
-
-72:                                               ; preds = %70, %68
-  %73 = phi i32 [ %71, %70 ], [ %69, %68 ]
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %12) #44
-  %74 = load i32, ptr %31, align 4, !tbaa !69
-  %75 = zext i32 %73 to i64
-  %76 = getelementptr inbounds i8, ptr %34, i64 %75
-  store i8 -128, ptr %76, align 1, !tbaa !23
-  %77 = add nuw nsw i64 %75, 1
-  %78 = icmp ugt i32 %73, 111
-  br i1 %78, label %79, label %85
-
-79:                                               ; preds = %72
-  %80 = icmp eq i32 %73, 127
-  br i1 %80, label %84, label %81
-
-81:                                               ; preds = %79
-  %82 = sub nsw i64 127, %75
-  %83 = getelementptr inbounds i8, ptr %34, i64 %77
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %83, i8 0, i64 %82, i1 false)
-  br label %84
-
-84:                                               ; preds = %81, %79
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %34, i64 noundef 1)
-  br label %87
-
-85:                                               ; preds = %72
-  %86 = icmp eq i64 %77, 112
-  br i1 %86, label %92, label %87
-
-87:                                               ; preds = %37, %85, %84
-  %88 = phi i32 [ %74, %84 ], [ %74, %85 ], [ 64, %37 ]
-  %89 = phi i64 [ 0, %84 ], [ %77, %85 ], [ 33, %37 ]
-  %90 = sub nsw i64 112, %89
-  %91 = getelementptr inbounds i8, ptr %34, i64 %89
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %91, i8 0, i64 %90, i1 false)
-  br label %92
-
-92:                                               ; preds = %87, %85
-  %93 = phi i32 [ %88, %87 ], [ %74, %85 ]
-  %94 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 112
-  %95 = load i64, ptr %35, align 8, !tbaa !73
-  %96 = call i64 @llvm.bswap.i64(i64 %95)
-  store i64 %96, ptr %94, align 8
-  %97 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 120
-  %98 = load i64, ptr %29, align 8, !tbaa !71
-  %99 = call i64 @llvm.bswap.i64(i64 %98)
-  store i64 %99, ptr %97, align 8
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %34, i64 noundef 1)
-  %100 = icmp ult i32 %93, 8
-  br i1 %100, label %150, label %101
-
-101:                                              ; preds = %92
-  %102 = lshr i32 %93, 3
-  %103 = zext i32 %102 to i64
-  %104 = add nsw i64 %103, -1
-  %105 = and i64 %103, 3
-  %106 = icmp ult i64 %104, 3
-  br i1 %106, label %135, label %107
-
-107:                                              ; preds = %101
-  %108 = and i64 %103, 536870908
+105:                                              ; preds = %103, %85
+  %106 = phi i32 [ %88, %85 ], [ %104, %103 ]
+  store i32 %106, ptr %65, align 8, !tbaa !73
   br label %109
 
-109:                                              ; preds = %109, %107
-  %110 = phi i64 [ 0, %107 ], [ %132, %109 ]
-  %111 = phi ptr [ %12, %107 ], [ %131, %109 ]
-  %112 = phi i64 [ 0, %107 ], [ %133, %109 ]
-  %113 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %110
-  %114 = load i64, ptr %113, align 8, !tbaa !30
-  %115 = call i64 @llvm.bswap.i64(i64 %114)
-  store i64 %115, ptr %111, align 1
-  %116 = getelementptr inbounds i8, ptr %111, i64 8
-  %117 = or i64 %110, 1
-  %118 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %117
-  %119 = load i64, ptr %118, align 8, !tbaa !30
-  %120 = call i64 @llvm.bswap.i64(i64 %119)
-  store i64 %120, ptr %116, align 1
-  %121 = getelementptr inbounds i8, ptr %111, i64 16
-  %122 = or i64 %110, 2
-  %123 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %122
-  %124 = load i64, ptr %123, align 8, !tbaa !30
-  %125 = call i64 @llvm.bswap.i64(i64 %124)
-  store i64 %125, ptr %121, align 1
-  %126 = getelementptr inbounds i8, ptr %111, i64 24
-  %127 = or i64 %110, 3
-  %128 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %127
-  %129 = load i64, ptr %128, align 8, !tbaa !30
-  %130 = call i64 @llvm.bswap.i64(i64 %129)
-  store i64 %130, ptr %126, align 1
-  %131 = getelementptr inbounds i8, ptr %111, i64 32
-  %132 = add nuw nsw i64 %110, 4
-  %133 = add i64 %112, 4
-  %134 = icmp eq i64 %133, %108
-  br i1 %134, label %135, label %109, !llvm.loop !74
+107:                                              ; preds = %99
+  %108 = load i32, ptr %65, align 8, !tbaa !73
+  br label %109
 
-135:                                              ; preds = %109, %101
-  %136 = phi i64 [ 0, %101 ], [ %132, %109 ]
-  %137 = phi ptr [ %12, %101 ], [ %131, %109 ]
-  %138 = icmp eq i64 %105, 0
-  br i1 %138, label %150, label %139
+109:                                              ; preds = %107, %105
+  %110 = phi i32 [ %108, %107 ], [ %106, %105 ]
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %13) #40
+  %111 = load i32, ptr %66, align 4, !tbaa !69
+  %112 = zext i32 %110 to i64
+  %113 = getelementptr inbounds i8, ptr %68, i64 %112
+  store i8 -128, ptr %113, align 1, !tbaa !23
+  %114 = add nuw nsw i64 %112, 1
+  %115 = icmp ugt i32 %110, 111
+  br i1 %115, label %116, label %122
 
-139:                                              ; preds = %135, %139
-  %140 = phi i64 [ %147, %139 ], [ %136, %135 ]
-  %141 = phi ptr [ %146, %139 ], [ %137, %135 ]
-  %142 = phi i64 [ %148, %139 ], [ 0, %135 ]
-  %143 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %140
-  %144 = load i64, ptr %143, align 8, !tbaa !30
-  %145 = call i64 @llvm.bswap.i64(i64 %144)
-  store i64 %145, ptr %141, align 1
-  %146 = getelementptr inbounds i8, ptr %141, i64 8
-  %147 = add nuw nsw i64 %140, 1
-  %148 = add i64 %142, 1
-  %149 = icmp eq i64 %148, %105
-  br i1 %149, label %150, label %139, !llvm.loop !75
+116:                                              ; preds = %109
+  %117 = icmp eq i32 %110, 127
+  br i1 %117, label %121, label %118
 
-150:                                              ; preds = %135, %139, %92
-  call void @x25519_sc_reduce(ptr noundef nonnull %12)
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %13) #44
-  call void @x25519_ge_scalarmult_base(ptr noundef nonnull %13, ptr noundef nonnull %12)
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #44
-  %151 = getelementptr inbounds %struct.ge_p3, ptr %13, i64 0, i32 2
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %6, ptr noundef nonnull align 8 dereferenceable(40) %151, i64 40, i1 false)
+118:                                              ; preds = %116
+  %119 = sub nsw i64 127, %112
+  %120 = getelementptr inbounds i8, ptr %68, i64 %114
+  call void @llvm.memset.p0.i64(ptr nonnull align 1 %120, i8 0, i64 %119, i1 false)
+  br label %121
+
+121:                                              ; preds = %118, %116
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %68, i64 noundef 1)
+  br label %124
+
+122:                                              ; preds = %109
+  %123 = icmp eq i64 %114, 112
+  br i1 %123, label %129, label %124
+
+124:                                              ; preds = %74, %122, %121
+  %125 = phi i32 [ %111, %121 ], [ %111, %122 ], [ 64, %74 ]
+  %126 = phi i64 [ 0, %121 ], [ %114, %122 ], [ 33, %74 ]
+  %127 = sub nsw i64 112, %126
+  %128 = getelementptr inbounds i8, ptr %68, i64 %126
+  call void @llvm.memset.p0.i64(ptr nonnull align 1 %128, i8 0, i64 %127, i1 false)
+  br label %129
+
+129:                                              ; preds = %124, %122
+  %130 = phi i32 [ %125, %124 ], [ %111, %122 ]
+  %131 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 112
+  %132 = load i64, ptr %69, align 8, !tbaa !71
+  %133 = call i64 @llvm.bswap.i64(i64 %132)
+  store i64 %133, ptr %131, align 8
+  %134 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 120
+  %135 = load i64, ptr %64, align 8, !tbaa !72
+  %136 = call i64 @llvm.bswap.i64(i64 %135)
+  store i64 %136, ptr %134, align 8
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %68, i64 noundef 1)
+  %137 = icmp ult i32 %130, 8
+  br i1 %137, label %187, label %138
+
+138:                                              ; preds = %129
+  %139 = lshr i32 %130, 3
+  %140 = zext i32 %139 to i64
+  %141 = add nsw i64 %140, -1
+  %142 = and i64 %140, 3
+  %143 = icmp ult i64 %141, 3
+  br i1 %143, label %172, label %144
+
+144:                                              ; preds = %138
+  %145 = and i64 %140, 536870908
+  br label %146
+
+146:                                              ; preds = %146, %144
+  %147 = phi i64 [ 0, %144 ], [ %169, %146 ]
+  %148 = phi ptr [ %13, %144 ], [ %168, %146 ]
+  %149 = phi i64 [ 0, %144 ], [ %170, %146 ]
+  %150 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %147
+  %151 = load i64, ptr %150, align 8, !tbaa !30
+  %152 = call i64 @llvm.bswap.i64(i64 %151)
+  store i64 %152, ptr %148, align 1
+  %153 = getelementptr inbounds i8, ptr %148, i64 8
+  %154 = or i64 %147, 1
+  %155 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %154
+  %156 = load i64, ptr %155, align 8, !tbaa !30
+  %157 = call i64 @llvm.bswap.i64(i64 %156)
+  store i64 %157, ptr %153, align 1
+  %158 = getelementptr inbounds i8, ptr %148, i64 16
+  %159 = or i64 %147, 2
+  %160 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %159
+  %161 = load i64, ptr %160, align 8, !tbaa !30
+  %162 = call i64 @llvm.bswap.i64(i64 %161)
+  store i64 %162, ptr %158, align 1
+  %163 = getelementptr inbounds i8, ptr %148, i64 24
+  %164 = or i64 %147, 3
+  %165 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %164
+  %166 = load i64, ptr %165, align 8, !tbaa !30
+  %167 = call i64 @llvm.bswap.i64(i64 %166)
+  store i64 %167, ptr %163, align 1
+  %168 = getelementptr inbounds i8, ptr %148, i64 32
+  %169 = add nuw nsw i64 %147, 4
+  %170 = add i64 %149, 4
+  %171 = icmp eq i64 %170, %145
+  br i1 %171, label %172, label %146, !llvm.loop !74
+
+172:                                              ; preds = %146, %138
+  %173 = phi i64 [ 0, %138 ], [ %169, %146 ]
+  %174 = phi ptr [ %13, %138 ], [ %168, %146 ]
+  %175 = icmp eq i64 %142, 0
+  br i1 %175, label %187, label %176
+
+176:                                              ; preds = %172, %176
+  %177 = phi i64 [ %184, %176 ], [ %173, %172 ]
+  %178 = phi ptr [ %183, %176 ], [ %174, %172 ]
+  %179 = phi i64 [ %185, %176 ], [ 0, %172 ]
+  %180 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %177
+  %181 = load i64, ptr %180, align 8, !tbaa !30
+  %182 = call i64 @llvm.bswap.i64(i64 %181)
+  store i64 %182, ptr %178, align 1
+  %183 = getelementptr inbounds i8, ptr %178, i64 8
+  %184 = add nuw nsw i64 %177, 1
+  %185 = add i64 %179, 1
+  %186 = icmp eq i64 %185, %142
+  br i1 %186, label %187, label %176, !llvm.loop !75
+
+187:                                              ; preds = %172, %176, %129
+  call void @x25519_sc_reduce(ptr noundef nonnull %13)
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %14) #40
+  call void @x25519_ge_scalarmult_base(ptr noundef nonnull %14, ptr noundef nonnull %13)
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #40
+  %188 = getelementptr inbounds %struct.ge_p3, ptr %14, i64 0, i32 2
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %6, ptr noundef nonnull align 8 dereferenceable(40) %188, i64 40, i1 false)
   call fastcc void @fe_loose_invert(ptr noundef nonnull %7, ptr noundef nonnull %6)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %13, ptr noundef nonnull %7)
-  %152 = getelementptr inbounds %struct.ge_p3, ptr %13, i64 0, i32 1
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %9, ptr noundef nonnull %152, ptr noundef nonnull %7)
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %14, ptr noundef nonnull %7)
+  %189 = getelementptr inbounds %struct.ge_p3, ptr %14, i64 0, i32 1
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %9, ptr noundef nonnull %189, ptr noundef nonnull %7)
   call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %9)
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %5) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %5) #40
   call fastcc void @fe_tobytes(ptr noundef nonnull %5, ptr noundef nonnull %8)
-  %153 = load i8, ptr %5, align 16, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %5) #44
-  %154 = getelementptr inbounds i8, ptr %0, i64 31
-  %155 = load i8, ptr %154, align 1, !tbaa !23
-  %156 = shl i8 %153, 7
-  %157 = xor i8 %155, %156
-  store i8 %157, ptr %154, align 1, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  store i64 7640891576956012808, ptr %11, align 8, !tbaa !30
-  store i64 -4942790177534073029, ptr %22, align 8, !tbaa !30
-  store i64 4354685564936845355, ptr %23, align 8, !tbaa !30
-  store i64 -6534734903238641935, ptr %24, align 8, !tbaa !30
-  store i64 5840696475078001361, ptr %25, align 8, !tbaa !30
-  store i64 -7276294671716946913, ptr %26, align 8, !tbaa !30
-  store i64 2270897969802886507, ptr %27, align 8, !tbaa !30
-  store i64 6620516959819538809, ptr %28, align 8, !tbaa !30
-  %158 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 2
-  store i64 0, ptr %158, align 8
-  store i32 64, ptr %31, align 4, !tbaa !69
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %34, ptr noundef nonnull align 1 dereferenceable(32) %0, i64 32, i1 false)
-  %159 = getelementptr inbounds i8, ptr %3, i64 32
-  store i64 512, ptr %29, align 8, !tbaa !71
-  %160 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %160, ptr noundef nonnull align 1 dereferenceable(32) %159, i64 32, i1 false)
-  store i32 64, ptr %30, align 8, !tbaa !72
-  br i1 %36, label %161, label %164
+  %190 = load i8, ptr %5, align 16, !tbaa !23
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %5) #40
+  %191 = getelementptr inbounds i8, ptr %0, i64 31
+  %192 = load i8, ptr %191, align 1, !tbaa !23
+  %193 = shl i8 %190, 7
+  %194 = xor i8 %192, %193
+  store i8 %194, ptr %191, align 1, !tbaa !23
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  store i64 7640891576956012808, ptr %12, align 8, !tbaa !30
+  store i64 -4942790177534073029, ptr %57, align 8, !tbaa !30
+  store i64 4354685564936845355, ptr %58, align 8, !tbaa !30
+  store i64 -6534734903238641935, ptr %59, align 8, !tbaa !30
+  store i64 5840696475078001361, ptr %60, align 8, !tbaa !30
+  store i64 -7276294671716946913, ptr %61, align 8, !tbaa !30
+  store i64 2270897969802886507, ptr %62, align 8, !tbaa !30
+  store i64 6620516959819538809, ptr %63, align 8, !tbaa !30
+  %195 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 2
+  store i64 0, ptr %195, align 8
+  store i32 64, ptr %66, align 4, !tbaa !69
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %68, ptr noundef nonnull align 1 dereferenceable(32) %0, i64 32, i1 false)
+  %196 = getelementptr inbounds i8, ptr %3, i64 32
+  store i64 512, ptr %64, align 8, !tbaa !72
+  %197 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 32
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %197, ptr noundef nonnull align 1 dereferenceable(32) %196, i64 32, i1 false)
+  store i32 64, ptr %65, align 8, !tbaa !73
+  br i1 %73, label %198, label %201
 
-161:                                              ; preds = %150
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %14) #44
-  %162 = load i32, ptr %31, align 4, !tbaa !69
-  %163 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 64
-  store i8 -128, ptr %163, align 8, !tbaa !23
-  br label %212
+198:                                              ; preds = %187
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %15) #40
+  %199 = load i32, ptr %66, align 4, !tbaa !69
+  %200 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 64
+  store i8 -128, ptr %200, align 8, !tbaa !23
+  br label %249
 
-164:                                              ; preds = %150
-  %165 = shl i64 %2, 3
-  %166 = add i64 %165, 512
-  %167 = icmp ugt i64 %165, -513
-  %168 = zext i1 %167 to i64
-  %169 = lshr i64 %2, 61
-  %170 = add nuw nsw i64 %169, %168
-  store i64 %170, ptr %35, align 8, !tbaa !73
-  store i64 %166, ptr %29, align 8, !tbaa !71
-  %171 = icmp ult i64 %2, 64
-  %172 = getelementptr inbounds %struct.sha512_state_st, ptr %11, i64 0, i32 3, i64 64
-  br i1 %171, label %173, label %177
+201:                                              ; preds = %187
+  %202 = shl i64 %2, 3
+  %203 = add i64 %202, 512
+  %204 = icmp ugt i64 %202, -513
+  %205 = zext i1 %204 to i64
+  %206 = lshr i64 %2, 61
+  %207 = add nuw nsw i64 %206, %205
+  store i64 %207, ptr %69, align 8, !tbaa !71
+  store i64 %203, ptr %64, align 8, !tbaa !72
+  %208 = icmp ult i64 %2, 64
+  %209 = getelementptr inbounds %struct.sha512_state_st, ptr %12, i64 0, i32 3, i64 64
+  br i1 %208, label %210, label %214
 
-173:                                              ; preds = %164
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %172, ptr align 1 %1, i64 %2, i1 false)
-  %174 = trunc i64 %2 to i32
-  %175 = load i32, ptr %30, align 8, !tbaa !72
-  %176 = add i32 %175, %174
-  br label %195
-
-177:                                              ; preds = %164
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %172, ptr noundef nonnull align 1 dereferenceable(64) %1, i64 64, i1 false)
-  store i32 0, ptr %30, align 8, !tbaa !72
-  %178 = add i64 %2, -64
-  %179 = getelementptr inbounds i8, ptr %1, i64 64
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %34, i64 noundef 1)
-  %180 = icmp ugt i64 %178, 127
-  br i1 %180, label %181, label %187
-
-181:                                              ; preds = %177
-  %182 = lshr i64 %178, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %179, i64 noundef %182)
-  %183 = getelementptr inbounds i8, ptr %1, i64 %2
-  %184 = and i64 %178, 127
-  %185 = sub nsw i64 0, %184
-  %186 = getelementptr inbounds i8, ptr %183, i64 %185
-  br label %187
-
-187:                                              ; preds = %181, %177
-  %188 = phi i64 [ %184, %181 ], [ %178, %177 ]
-  %189 = phi ptr [ %186, %181 ], [ %179, %177 ]
-  %190 = icmp eq i64 %188, 0
-  br i1 %190, label %191, label %193
-
-191:                                              ; preds = %187
-  %192 = load i32, ptr %30, align 8, !tbaa !72
-  br label %197
-
-193:                                              ; preds = %187
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %34, ptr align 1 %189, i64 %188, i1 false)
-  %194 = trunc i64 %188 to i32
-  br label %195
-
-195:                                              ; preds = %193, %173
-  %196 = phi i32 [ %176, %173 ], [ %194, %193 ]
-  store i32 %196, ptr %30, align 8, !tbaa !72
-  br label %197
-
-197:                                              ; preds = %191, %195
-  %198 = phi i32 [ %196, %195 ], [ %192, %191 ]
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %14) #44
-  %199 = load i32, ptr %31, align 4, !tbaa !69
-  %200 = zext i32 %198 to i64
-  %201 = getelementptr inbounds i8, ptr %34, i64 %200
-  store i8 -128, ptr %201, align 1, !tbaa !23
-  %202 = add nuw nsw i64 %200, 1
-  %203 = icmp ugt i32 %198, 111
-  br i1 %203, label %204, label %210
-
-204:                                              ; preds = %197
-  %205 = icmp eq i32 %198, 127
-  br i1 %205, label %209, label %206
-
-206:                                              ; preds = %204
-  %207 = sub nsw i64 127, %200
-  %208 = getelementptr inbounds i8, ptr %34, i64 %202
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %208, i8 0, i64 %207, i1 false)
-  br label %209
-
-209:                                              ; preds = %206, %204
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %34, i64 noundef 1)
-  br label %212
-
-210:                                              ; preds = %197
-  %211 = icmp eq i64 %202, 112
-  br i1 %211, label %217, label %212
-
-212:                                              ; preds = %161, %210, %209
-  %213 = phi i32 [ %199, %209 ], [ %199, %210 ], [ %162, %161 ]
-  %214 = phi i64 [ 0, %209 ], [ %202, %210 ], [ 65, %161 ]
-  %215 = sub nsw i64 112, %214
-  %216 = getelementptr inbounds i8, ptr %34, i64 %214
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %216, i8 0, i64 %215, i1 false)
-  br label %217
-
-217:                                              ; preds = %212, %210
-  %218 = phi i32 [ %213, %212 ], [ %199, %210 ]
-  %219 = load i64, ptr %35, align 8, !tbaa !73
-  %220 = call i64 @llvm.bswap.i64(i64 %219)
-  store i64 %220, ptr %94, align 8
-  %221 = load i64, ptr %29, align 8, !tbaa !71
-  %222 = call i64 @llvm.bswap.i64(i64 %221)
-  store i64 %222, ptr %97, align 8
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %11, ptr noundef nonnull %34, i64 noundef 1)
-  %223 = icmp ult i32 %218, 8
-  br i1 %223, label %273, label %224
-
-224:                                              ; preds = %217
-  %225 = lshr i32 %218, 3
-  %226 = zext i32 %225 to i64
-  %227 = add nsw i64 %226, -1
-  %228 = and i64 %226, 3
-  %229 = icmp ult i64 %227, 3
-  br i1 %229, label %258, label %230
-
-230:                                              ; preds = %224
-  %231 = and i64 %226, 536870908
+210:                                              ; preds = %201
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %209, ptr align 1 %1, i64 %2, i1 false)
+  %211 = trunc i64 %2 to i32
+  %212 = load i32, ptr %65, align 8, !tbaa !73
+  %213 = add i32 %212, %211
   br label %232
 
-232:                                              ; preds = %232, %230
-  %233 = phi i64 [ 0, %230 ], [ %255, %232 ]
-  %234 = phi ptr [ %14, %230 ], [ %254, %232 ]
-  %235 = phi i64 [ 0, %230 ], [ %256, %232 ]
-  %236 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %233
-  %237 = load i64, ptr %236, align 8, !tbaa !30
-  %238 = call i64 @llvm.bswap.i64(i64 %237)
-  store i64 %238, ptr %234, align 1
-  %239 = getelementptr inbounds i8, ptr %234, i64 8
-  %240 = or i64 %233, 1
-  %241 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %240
-  %242 = load i64, ptr %241, align 8, !tbaa !30
-  %243 = call i64 @llvm.bswap.i64(i64 %242)
-  store i64 %243, ptr %239, align 1
-  %244 = getelementptr inbounds i8, ptr %234, i64 16
-  %245 = or i64 %233, 2
-  %246 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %245
-  %247 = load i64, ptr %246, align 8, !tbaa !30
-  %248 = call i64 @llvm.bswap.i64(i64 %247)
-  store i64 %248, ptr %244, align 1
-  %249 = getelementptr inbounds i8, ptr %234, i64 24
-  %250 = or i64 %233, 3
-  %251 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %250
-  %252 = load i64, ptr %251, align 8, !tbaa !30
-  %253 = call i64 @llvm.bswap.i64(i64 %252)
-  store i64 %253, ptr %249, align 1
-  %254 = getelementptr inbounds i8, ptr %234, i64 32
-  %255 = add nuw nsw i64 %233, 4
-  %256 = add i64 %235, 4
-  %257 = icmp eq i64 %256, %231
-  br i1 %257, label %258, label %232, !llvm.loop !74
+214:                                              ; preds = %201
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %209, ptr noundef nonnull align 1 dereferenceable(64) %1, i64 64, i1 false)
+  store i32 0, ptr %65, align 8, !tbaa !73
+  %215 = add i64 %2, -64
+  %216 = getelementptr inbounds i8, ptr %1, i64 64
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %68, i64 noundef 1)
+  %217 = icmp ugt i64 %215, 127
+  br i1 %217, label %218, label %224
 
-258:                                              ; preds = %232, %224
-  %259 = phi i64 [ 0, %224 ], [ %255, %232 ]
-  %260 = phi ptr [ %14, %224 ], [ %254, %232 ]
-  %261 = icmp eq i64 %228, 0
-  br i1 %261, label %273, label %262
+218:                                              ; preds = %214
+  %219 = lshr i64 %215, 7
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %216, i64 noundef %219)
+  %220 = getelementptr inbounds i8, ptr %1, i64 %2
+  %221 = and i64 %215, 127
+  %222 = sub nsw i64 0, %221
+  %223 = getelementptr inbounds i8, ptr %220, i64 %222
+  br label %224
 
-262:                                              ; preds = %258, %262
-  %263 = phi i64 [ %270, %262 ], [ %259, %258 ]
-  %264 = phi ptr [ %269, %262 ], [ %260, %258 ]
-  %265 = phi i64 [ %271, %262 ], [ 0, %258 ]
-  %266 = getelementptr inbounds [8 x i64], ptr %11, i64 0, i64 %263
-  %267 = load i64, ptr %266, align 8, !tbaa !30
-  %268 = call i64 @llvm.bswap.i64(i64 %267)
-  store i64 %268, ptr %264, align 1
-  %269 = getelementptr inbounds i8, ptr %264, i64 8
-  %270 = add nuw nsw i64 %263, 1
-  %271 = add i64 %265, 1
-  %272 = icmp eq i64 %271, %228
-  br i1 %272, label %273, label %262, !llvm.loop !76
+224:                                              ; preds = %218, %214
+  %225 = phi i64 [ %221, %218 ], [ %215, %214 ]
+  %226 = phi ptr [ %223, %218 ], [ %216, %214 ]
+  %227 = icmp eq i64 %225, 0
+  br i1 %227, label %228, label %230
 
-273:                                              ; preds = %258, %262, %217
-  call void @x25519_sc_reduce(ptr noundef nonnull %14)
-  %274 = getelementptr inbounds i8, ptr %0, i64 32
-  %275 = load i16, ptr %14, align 16
-  %276 = zext i16 %275 to i64
-  %277 = getelementptr inbounds i8, ptr %14, i64 2
-  %278 = load i8, ptr %277, align 2, !tbaa !23
-  %279 = zext i8 %278 to i64
-  %280 = shl nuw nsw i64 %279, 16
-  %281 = and i64 %280, 2031616
-  %282 = or i64 %281, %276
-  %283 = load i32, ptr %277, align 2
-  %284 = lshr i32 %283, 5
-  %285 = and i32 %284, 2097151
-  %286 = zext i32 %285 to i64
-  %287 = getelementptr inbounds i8, ptr %14, i64 5
-  %288 = load i16, ptr %287, align 1
-  %289 = zext i16 %288 to i64
-  %290 = getelementptr inbounds i8, ptr %14, i64 7
-  %291 = load i8, ptr %290, align 1, !tbaa !23
-  %292 = zext i8 %291 to i64
-  %293 = shl nuw nsw i64 %292, 16
-  %294 = or i64 %293, %289
-  %295 = lshr i64 %294, 2
-  %296 = and i64 %295, 2097151
-  %297 = load i32, ptr %290, align 1
-  %298 = lshr i32 %297, 7
-  %299 = and i32 %298, 2097151
-  %300 = zext i32 %299 to i64
-  %301 = getelementptr inbounds i8, ptr %14, i64 10
-  %302 = load i32, ptr %301, align 2
-  %303 = lshr i32 %302, 4
-  %304 = and i32 %303, 2097151
-  %305 = zext i32 %304 to i64
-  %306 = getelementptr inbounds i8, ptr %14, i64 13
-  %307 = load i16, ptr %306, align 1
-  %308 = zext i16 %307 to i64
-  %309 = getelementptr inbounds i8, ptr %14, i64 15
-  %310 = load i8, ptr %309, align 1, !tbaa !23
-  %311 = zext i8 %310 to i64
-  %312 = shl nuw nsw i64 %311, 16
-  %313 = or i64 %312, %308
-  %314 = lshr i64 %313, 1
-  %315 = and i64 %314, 2097151
-  %316 = load i32, ptr %309, align 1
-  %317 = lshr i32 %316, 6
-  %318 = and i32 %317, 2097151
-  %319 = zext i32 %318 to i64
-  %320 = getelementptr inbounds i8, ptr %14, i64 18
-  %321 = load i16, ptr %320, align 2
-  %322 = zext i16 %321 to i64
-  %323 = getelementptr inbounds i8, ptr %14, i64 20
-  %324 = load i8, ptr %323, align 4, !tbaa !23
-  %325 = zext i8 %324 to i64
-  %326 = shl nuw nsw i64 %325, 16
-  %327 = or i64 %326, %322
-  %328 = lshr i64 %327, 3
-  %329 = getelementptr inbounds i8, ptr %14, i64 21
-  %330 = load i16, ptr %329, align 1
-  %331 = zext i16 %330 to i64
-  %332 = getelementptr inbounds i8, ptr %14, i64 23
-  %333 = load i8, ptr %332, align 1, !tbaa !23
-  %334 = zext i8 %333 to i64
-  %335 = shl nuw nsw i64 %334, 16
-  %336 = and i64 %335, 2031616
-  %337 = or i64 %336, %331
-  %338 = load i32, ptr %332, align 1
-  %339 = lshr i32 %338, 5
-  %340 = and i32 %339, 2097151
-  %341 = zext i32 %340 to i64
-  %342 = getelementptr inbounds i8, ptr %14, i64 26
-  %343 = load i16, ptr %342, align 2
-  %344 = zext i16 %343 to i64
-  %345 = getelementptr inbounds i8, ptr %14, i64 28
-  %346 = load i8, ptr %345, align 4, !tbaa !23
-  %347 = zext i8 %346 to i64
-  %348 = shl nuw nsw i64 %347, 16
-  %349 = or i64 %348, %344
-  %350 = lshr i64 %349, 2
-  %351 = and i64 %350, 2097151
-  %352 = load i32, ptr %345, align 4
-  %353 = lshr i32 %352, 7
-  %354 = zext i32 %353 to i64
-  %355 = load i16, ptr %10, align 16
-  %356 = zext i16 %355 to i64
-  %357 = getelementptr inbounds i8, ptr %10, i64 2
-  %358 = load i8, ptr %357, align 2, !tbaa !23
-  %359 = zext i8 %358 to i64
-  %360 = shl nuw nsw i64 %359, 16
-  %361 = and i64 %360, 2031616
-  %362 = or i64 %361, %356
-  %363 = load i32, ptr %357, align 2
-  %364 = lshr i32 %363, 5
-  %365 = and i32 %364, 2097151
-  %366 = zext i32 %365 to i64
-  %367 = getelementptr inbounds i8, ptr %10, i64 5
+228:                                              ; preds = %224
+  %229 = load i32, ptr %65, align 8, !tbaa !73
+  br label %234
+
+230:                                              ; preds = %224
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %68, ptr align 1 %226, i64 %225, i1 false)
+  %231 = trunc i64 %225 to i32
+  br label %232
+
+232:                                              ; preds = %230, %210
+  %233 = phi i32 [ %213, %210 ], [ %231, %230 ]
+  store i32 %233, ptr %65, align 8, !tbaa !73
+  br label %234
+
+234:                                              ; preds = %228, %232
+  %235 = phi i32 [ %233, %232 ], [ %229, %228 ]
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %15) #40
+  %236 = load i32, ptr %66, align 4, !tbaa !69
+  %237 = zext i32 %235 to i64
+  %238 = getelementptr inbounds i8, ptr %68, i64 %237
+  store i8 -128, ptr %238, align 1, !tbaa !23
+  %239 = add nuw nsw i64 %237, 1
+  %240 = icmp ugt i32 %235, 111
+  br i1 %240, label %241, label %247
+
+241:                                              ; preds = %234
+  %242 = icmp eq i32 %235, 127
+  br i1 %242, label %246, label %243
+
+243:                                              ; preds = %241
+  %244 = sub nsw i64 127, %237
+  %245 = getelementptr inbounds i8, ptr %68, i64 %239
+  call void @llvm.memset.p0.i64(ptr nonnull align 1 %245, i8 0, i64 %244, i1 false)
+  br label %246
+
+246:                                              ; preds = %243, %241
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %68, i64 noundef 1)
+  br label %249
+
+247:                                              ; preds = %234
+  %248 = icmp eq i64 %239, 112
+  br i1 %248, label %254, label %249
+
+249:                                              ; preds = %198, %247, %246
+  %250 = phi i32 [ %236, %246 ], [ %236, %247 ], [ %199, %198 ]
+  %251 = phi i64 [ 0, %246 ], [ %239, %247 ], [ 65, %198 ]
+  %252 = sub nsw i64 112, %251
+  %253 = getelementptr inbounds i8, ptr %68, i64 %251
+  call void @llvm.memset.p0.i64(ptr nonnull align 1 %253, i8 0, i64 %252, i1 false)
+  br label %254
+
+254:                                              ; preds = %249, %247
+  %255 = phi i32 [ %250, %249 ], [ %236, %247 ]
+  %256 = load i64, ptr %69, align 8, !tbaa !71
+  %257 = call i64 @llvm.bswap.i64(i64 %256)
+  store i64 %257, ptr %131, align 8
+  %258 = load i64, ptr %64, align 8, !tbaa !72
+  %259 = call i64 @llvm.bswap.i64(i64 %258)
+  store i64 %259, ptr %134, align 8
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %12, ptr noundef nonnull %68, i64 noundef 1)
+  %260 = icmp ult i32 %255, 8
+  br i1 %260, label %310, label %261
+
+261:                                              ; preds = %254
+  %262 = lshr i32 %255, 3
+  %263 = zext i32 %262 to i64
+  %264 = add nsw i64 %263, -1
+  %265 = and i64 %263, 3
+  %266 = icmp ult i64 %264, 3
+  br i1 %266, label %295, label %267
+
+267:                                              ; preds = %261
+  %268 = and i64 %263, 536870908
+  br label %269
+
+269:                                              ; preds = %269, %267
+  %270 = phi i64 [ 0, %267 ], [ %292, %269 ]
+  %271 = phi ptr [ %15, %267 ], [ %291, %269 ]
+  %272 = phi i64 [ 0, %267 ], [ %293, %269 ]
+  %273 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %270
+  %274 = load i64, ptr %273, align 8, !tbaa !30
+  %275 = call i64 @llvm.bswap.i64(i64 %274)
+  store i64 %275, ptr %271, align 1
+  %276 = getelementptr inbounds i8, ptr %271, i64 8
+  %277 = or i64 %270, 1
+  %278 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %277
+  %279 = load i64, ptr %278, align 8, !tbaa !30
+  %280 = call i64 @llvm.bswap.i64(i64 %279)
+  store i64 %280, ptr %276, align 1
+  %281 = getelementptr inbounds i8, ptr %271, i64 16
+  %282 = or i64 %270, 2
+  %283 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %282
+  %284 = load i64, ptr %283, align 8, !tbaa !30
+  %285 = call i64 @llvm.bswap.i64(i64 %284)
+  store i64 %285, ptr %281, align 1
+  %286 = getelementptr inbounds i8, ptr %271, i64 24
+  %287 = or i64 %270, 3
+  %288 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %287
+  %289 = load i64, ptr %288, align 8, !tbaa !30
+  %290 = call i64 @llvm.bswap.i64(i64 %289)
+  store i64 %290, ptr %286, align 1
+  %291 = getelementptr inbounds i8, ptr %271, i64 32
+  %292 = add nuw nsw i64 %270, 4
+  %293 = add i64 %272, 4
+  %294 = icmp eq i64 %293, %268
+  br i1 %294, label %295, label %269, !llvm.loop !74
+
+295:                                              ; preds = %269, %261
+  %296 = phi i64 [ 0, %261 ], [ %292, %269 ]
+  %297 = phi ptr [ %15, %261 ], [ %291, %269 ]
+  %298 = icmp eq i64 %265, 0
+  br i1 %298, label %310, label %299
+
+299:                                              ; preds = %295, %299
+  %300 = phi i64 [ %307, %299 ], [ %296, %295 ]
+  %301 = phi ptr [ %306, %299 ], [ %297, %295 ]
+  %302 = phi i64 [ %308, %299 ], [ 0, %295 ]
+  %303 = getelementptr inbounds [8 x i64], ptr %12, i64 0, i64 %300
+  %304 = load i64, ptr %303, align 8, !tbaa !30
+  %305 = call i64 @llvm.bswap.i64(i64 %304)
+  store i64 %305, ptr %301, align 1
+  %306 = getelementptr inbounds i8, ptr %301, i64 8
+  %307 = add nuw nsw i64 %300, 1
+  %308 = add i64 %302, 1
+  %309 = icmp eq i64 %308, %265
+  br i1 %309, label %310, label %299, !llvm.loop !76
+
+310:                                              ; preds = %295, %299, %254
+  %311 = lshr i64 %32, 42
+  call void @x25519_sc_reduce(ptr noundef nonnull %15)
+  %312 = getelementptr inbounds i8, ptr %0, i64 32
+  %313 = load i16, ptr %15, align 16
+  %314 = zext i16 %313 to i64
+  %315 = getelementptr inbounds i8, ptr %15, i64 2
+  %316 = load i8, ptr %315, align 2, !tbaa !23
+  %317 = zext i8 %316 to i64
+  %318 = shl nuw nsw i64 %317, 16
+  %319 = and i64 %318, 2031616
+  %320 = or i64 %319, %314
+  %321 = load i32, ptr %315, align 2
+  %322 = lshr i32 %321, 5
+  %323 = and i32 %322, 2097151
+  %324 = zext i32 %323 to i64
+  %325 = getelementptr inbounds i8, ptr %15, i64 5
+  %326 = load i16, ptr %325, align 1
+  %327 = zext i16 %326 to i64
+  %328 = getelementptr inbounds i8, ptr %15, i64 7
+  %329 = load i8, ptr %328, align 1, !tbaa !23
+  %330 = zext i8 %329 to i64
+  %331 = shl nuw nsw i64 %330, 16
+  %332 = or i64 %331, %327
+  %333 = lshr i64 %332, 2
+  %334 = and i64 %333, 2097151
+  %335 = load i32, ptr %328, align 1
+  %336 = lshr i32 %335, 7
+  %337 = and i32 %336, 2097151
+  %338 = zext i32 %337 to i64
+  %339 = getelementptr inbounds i8, ptr %15, i64 10
+  %340 = load i32, ptr %339, align 2
+  %341 = lshr i32 %340, 4
+  %342 = and i32 %341, 2097151
+  %343 = zext i32 %342 to i64
+  %344 = getelementptr inbounds i8, ptr %15, i64 13
+  %345 = load i16, ptr %344, align 1
+  %346 = zext i16 %345 to i64
+  %347 = getelementptr inbounds i8, ptr %15, i64 15
+  %348 = load i8, ptr %347, align 1, !tbaa !23
+  %349 = zext i8 %348 to i64
+  %350 = shl nuw nsw i64 %349, 16
+  %351 = or i64 %350, %346
+  %352 = lshr i64 %351, 1
+  %353 = and i64 %352, 2097151
+  %354 = load i32, ptr %347, align 1
+  %355 = lshr i32 %354, 6
+  %356 = and i32 %355, 2097151
+  %357 = zext i32 %356 to i64
+  %358 = getelementptr inbounds i8, ptr %15, i64 18
+  %359 = load i16, ptr %358, align 2
+  %360 = zext i16 %359 to i64
+  %361 = getelementptr inbounds i8, ptr %15, i64 20
+  %362 = load i8, ptr %361, align 4, !tbaa !23
+  %363 = zext i8 %362 to i64
+  %364 = shl nuw nsw i64 %363, 16
+  %365 = or i64 %364, %360
+  %366 = lshr i64 %365, 3
+  %367 = getelementptr inbounds i8, ptr %15, i64 21
   %368 = load i16, ptr %367, align 1
   %369 = zext i16 %368 to i64
-  %370 = getelementptr inbounds i8, ptr %10, i64 7
+  %370 = getelementptr inbounds i8, ptr %15, i64 23
   %371 = load i8, ptr %370, align 1, !tbaa !23
   %372 = zext i8 %371 to i64
   %373 = shl nuw nsw i64 %372, 16
-  %374 = or i64 %373, %369
-  %375 = lshr i64 %374, 2
-  %376 = and i64 %375, 2097151
-  %377 = load i32, ptr %370, align 1
-  %378 = lshr i32 %377, 7
-  %379 = and i32 %378, 2097151
-  %380 = zext i32 %379 to i64
-  %381 = getelementptr inbounds i8, ptr %10, i64 10
-  %382 = load i32, ptr %381, align 2
-  %383 = lshr i32 %382, 4
-  %384 = and i32 %383, 2097151
-  %385 = zext i32 %384 to i64
-  %386 = getelementptr inbounds i8, ptr %10, i64 13
-  %387 = load i16, ptr %386, align 1
-  %388 = zext i16 %387 to i64
-  %389 = getelementptr inbounds i8, ptr %10, i64 15
-  %390 = load i8, ptr %389, align 1, !tbaa !23
-  %391 = zext i8 %390 to i64
-  %392 = shl nuw nsw i64 %391, 16
-  %393 = or i64 %392, %388
-  %394 = lshr i64 %393, 1
-  %395 = and i64 %394, 2097151
-  %396 = load i32, ptr %389, align 1
-  %397 = lshr i32 %396, 6
-  %398 = and i32 %397, 2097151
-  %399 = zext i32 %398 to i64
-  %400 = getelementptr inbounds i8, ptr %10, i64 18
-  %401 = load i16, ptr %400, align 2
-  %402 = zext i16 %401 to i64
-  %403 = getelementptr inbounds i8, ptr %10, i64 20
-  %404 = load i8, ptr %403, align 4, !tbaa !23
-  %405 = zext i8 %404 to i64
-  %406 = shl nuw nsw i64 %405, 16
-  %407 = or i64 %406, %402
-  %408 = lshr i64 %407, 3
-  %409 = getelementptr inbounds i8, ptr %10, i64 21
-  %410 = load i16, ptr %409, align 1
-  %411 = zext i16 %410 to i64
-  %412 = getelementptr inbounds i8, ptr %10, i64 23
-  %413 = load i8, ptr %412, align 1, !tbaa !23
-  %414 = zext i8 %413 to i64
-  %415 = shl nuw nsw i64 %414, 16
-  %416 = and i64 %415, 2031616
-  %417 = or i64 %416, %411
-  %418 = load i32, ptr %412, align 1
-  %419 = lshr i32 %418, 5
-  %420 = and i32 %419, 2097151
-  %421 = zext i32 %420 to i64
-  %422 = getelementptr inbounds i8, ptr %10, i64 26
-  %423 = load i16, ptr %422, align 2
-  %424 = zext i16 %423 to i64
-  %425 = getelementptr inbounds i8, ptr %10, i64 28
-  %426 = load i8, ptr %425, align 4, !tbaa !23
-  %427 = zext i8 %426 to i64
-  %428 = shl nuw nsw i64 %427, 16
-  %429 = or i64 %428, %424
-  %430 = lshr i64 %429, 2
-  %431 = and i64 %430, 2097151
-  %432 = load i32, ptr %425, align 4
-  %433 = lshr i32 %432, 7
-  %434 = zext i32 %433 to i64
-  %435 = load i16, ptr %12, align 16
-  %436 = zext i16 %435 to i64
-  %437 = getelementptr inbounds i8, ptr %12, i64 2
-  %438 = load i8, ptr %437, align 2, !tbaa !23
-  %439 = zext i8 %438 to i64
-  %440 = shl nuw nsw i64 %439, 16
-  %441 = and i64 %440, 2031616
-  %442 = or i64 %441, %436
-  %443 = load i32, ptr %437, align 2
-  %444 = lshr i32 %443, 5
-  %445 = and i32 %444, 2097151
-  %446 = zext i32 %445 to i64
-  %447 = getelementptr inbounds i8, ptr %12, i64 5
-  %448 = load i16, ptr %447, align 1
-  %449 = zext i16 %448 to i64
-  %450 = getelementptr inbounds i8, ptr %12, i64 7
-  %451 = load i8, ptr %450, align 1, !tbaa !23
-  %452 = zext i8 %451 to i64
-  %453 = shl nuw nsw i64 %452, 16
-  %454 = or i64 %453, %449
-  %455 = lshr i64 %454, 2
-  %456 = and i64 %455, 2097151
-  %457 = load i32, ptr %450, align 1
-  %458 = lshr i32 %457, 7
-  %459 = and i32 %458, 2097151
-  %460 = zext i32 %459 to i64
-  %461 = getelementptr inbounds i8, ptr %12, i64 10
-  %462 = load i32, ptr %461, align 2
-  %463 = lshr i32 %462, 4
-  %464 = and i32 %463, 2097151
-  %465 = zext i32 %464 to i64
-  %466 = getelementptr inbounds i8, ptr %12, i64 13
-  %467 = load i16, ptr %466, align 1
-  %468 = zext i16 %467 to i64
-  %469 = getelementptr inbounds i8, ptr %12, i64 15
-  %470 = load i8, ptr %469, align 1, !tbaa !23
-  %471 = zext i8 %470 to i64
-  %472 = shl nuw nsw i64 %471, 16
-  %473 = or i64 %472, %468
-  %474 = lshr i64 %473, 1
-  %475 = and i64 %474, 2097151
-  %476 = load i32, ptr %469, align 1
-  %477 = lshr i32 %476, 6
-  %478 = and i32 %477, 2097151
-  %479 = zext i32 %478 to i64
-  %480 = getelementptr inbounds i8, ptr %12, i64 18
-  %481 = load i16, ptr %480, align 2
-  %482 = zext i16 %481 to i64
-  %483 = getelementptr inbounds i8, ptr %12, i64 20
-  %484 = load i8, ptr %483, align 4, !tbaa !23
-  %485 = zext i8 %484 to i64
-  %486 = shl nuw nsw i64 %485, 16
-  %487 = or i64 %486, %482
-  %488 = lshr i64 %487, 3
-  %489 = getelementptr inbounds i8, ptr %12, i64 21
-  %490 = load i16, ptr %489, align 1
-  %491 = zext i16 %490 to i64
-  %492 = getelementptr inbounds i8, ptr %12, i64 23
-  %493 = load i8, ptr %492, align 1, !tbaa !23
-  %494 = zext i8 %493 to i64
-  %495 = shl nuw nsw i64 %494, 16
-  %496 = and i64 %495, 2031616
-  %497 = load i32, ptr %492, align 1
-  %498 = lshr i32 %497, 5
-  %499 = and i32 %498, 2097151
-  %500 = zext i32 %499 to i64
-  %501 = getelementptr inbounds i8, ptr %12, i64 26
-  %502 = load i16, ptr %501, align 2
-  %503 = zext i16 %502 to i64
-  %504 = getelementptr inbounds i8, ptr %12, i64 28
-  %505 = load i8, ptr %504, align 4, !tbaa !23
-  %506 = zext i8 %505 to i64
-  %507 = shl nuw nsw i64 %506, 16
-  %508 = or i64 %507, %503
-  %509 = lshr i64 %508, 2
-  %510 = and i64 %509, 2097151
-  %511 = load i32, ptr %504, align 4
-  %512 = lshr i32 %511, 7
-  %513 = zext i32 %512 to i64
-  %514 = mul nuw nsw i64 %362, %282
-  %515 = add nuw nsw i64 %442, %514
-  %516 = mul nuw nsw i64 %282, %366
-  %517 = mul nuw nsw i64 %362, %286
-  %518 = mul nuw nsw i64 %376, %282
-  %519 = mul nuw nsw i64 %366, %286
-  %520 = mul nuw nsw i64 %362, %296
-  %521 = add nuw nsw i64 %520, %519
-  %522 = add nuw nsw i64 %521, %518
-  %523 = add nuw nsw i64 %522, %456
-  %524 = mul nuw nsw i64 %282, %380
-  %525 = mul nuw nsw i64 %376, %286
-  %526 = mul nuw nsw i64 %296, %366
-  %527 = mul nuw nsw i64 %362, %300
-  %528 = mul nuw nsw i64 %282, %385
-  %529 = mul nuw nsw i64 %380, %286
-  %530 = mul nuw nsw i64 %376, %296
-  %531 = mul nuw nsw i64 %366, %300
-  %532 = mul nuw nsw i64 %362, %305
-  %533 = add nuw nsw i64 %532, %531
-  %534 = add nuw nsw i64 %533, %529
-  %535 = add nuw nsw i64 %534, %528
-  %536 = add nuw nsw i64 %535, %530
-  %537 = add nuw nsw i64 %536, %465
-  %538 = mul nuw nsw i64 %395, %282
-  %539 = mul nuw nsw i64 %385, %286
-  %540 = mul nuw nsw i64 %296, %380
-  %541 = mul nuw nsw i64 %376, %300
-  %542 = mul nuw nsw i64 %366, %305
-  %543 = mul nuw nsw i64 %362, %315
-  %544 = mul nuw nsw i64 %282, %399
-  %545 = mul nuw nsw i64 %395, %286
-  %546 = mul nuw nsw i64 %296, %385
-  %547 = mul nuw nsw i64 %380, %300
-  %548 = mul nuw nsw i64 %376, %305
-  %549 = mul nuw nsw i64 %315, %366
-  %550 = mul nuw nsw i64 %362, %319
+  %374 = and i64 %373, 2031616
+  %375 = or i64 %374, %369
+  %376 = load i32, ptr %370, align 1
+  %377 = lshr i32 %376, 5
+  %378 = and i32 %377, 2097151
+  %379 = zext i32 %378 to i64
+  %380 = getelementptr inbounds i8, ptr %15, i64 26
+  %381 = load i16, ptr %380, align 2
+  %382 = zext i16 %381 to i64
+  %383 = getelementptr inbounds i8, ptr %15, i64 28
+  %384 = load i8, ptr %383, align 4, !tbaa !23
+  %385 = zext i8 %384 to i64
+  %386 = shl nuw nsw i64 %385, 16
+  %387 = or i64 %386, %382
+  %388 = lshr i64 %387, 2
+  %389 = and i64 %388, 2097151
+  %390 = load i32, ptr %383, align 4
+  %391 = lshr i32 %390, 7
+  %392 = zext i32 %391 to i64
+  %393 = load i16, ptr %11, align 16
+  %394 = zext i16 %393 to i64
+  %395 = and i64 %32, 2031616
+  %396 = or i64 %395, %394
+  %397 = lshr i64 %32, 21
+  %398 = and i64 %397, 2097151
+  %399 = and i64 %311, 16383
+  %400 = lshr i64 %32, 42
+  %401 = and i64 %400, 2080768
+  %402 = or i64 %401, %399
+  %403 = getelementptr inbounds i8, ptr %11, i64 7
+  %404 = load i32, ptr %403, align 1
+  %405 = lshr i32 %404, 7
+  %406 = and i32 %405, 2097151
+  %407 = zext i32 %406 to i64
+  %408 = getelementptr inbounds i8, ptr %11, i64 10
+  %409 = load i32, ptr %408, align 2
+  %410 = lshr i32 %409, 4
+  %411 = and i32 %410, 2097151
+  %412 = zext i32 %411 to i64
+  %413 = getelementptr inbounds i8, ptr %11, i64 13
+  %414 = load i16, ptr %413, align 1
+  %415 = zext i16 %414 to i64
+  %416 = getelementptr inbounds i8, ptr %11, i64 15
+  %417 = load i8, ptr %416, align 1, !tbaa !23
+  %418 = zext i8 %417 to i64
+  %419 = shl nuw nsw i64 %418, 16
+  %420 = or i64 %419, %415
+  %421 = lshr i64 %420, 1
+  %422 = and i64 %421, 2097151
+  %423 = getelementptr inbounds i8, ptr %11, i64 15
+  %424 = load i32, ptr %423, align 1
+  %425 = lshr i32 %424, 6
+  %426 = and i32 %425, 2097151
+  %427 = zext i32 %426 to i64
+  %428 = getelementptr inbounds i8, ptr %11, i64 18
+  %429 = load i16, ptr %428, align 2
+  %430 = zext i16 %429 to i64
+  %431 = getelementptr inbounds i8, ptr %11, i64 20
+  %432 = load i8, ptr %431, align 4, !tbaa !23
+  %433 = zext i8 %432 to i64
+  %434 = shl nuw nsw i64 %433, 16
+  %435 = or i64 %434, %430
+  %436 = lshr i64 %435, 3
+  %437 = getelementptr inbounds i8, ptr %11, i64 21
+  %438 = load i16, ptr %437, align 1
+  %439 = zext i16 %438 to i64
+  %440 = getelementptr inbounds i8, ptr %11, i64 23
+  %441 = load i8, ptr %440, align 1, !tbaa !23
+  %442 = zext i8 %441 to i64
+  %443 = shl nuw nsw i64 %442, 16
+  %444 = and i64 %443, 2031616
+  %445 = or i64 %444, %439
+  %446 = getelementptr inbounds i8, ptr %11, i64 23
+  %447 = load i32, ptr %446, align 1
+  %448 = lshr i32 %447, 5
+  %449 = and i32 %448, 2097151
+  %450 = zext i32 %449 to i64
+  %451 = getelementptr inbounds i8, ptr %11, i64 26
+  %452 = load i16, ptr %451, align 2
+  %453 = zext i16 %452 to i64
+  %454 = getelementptr inbounds i8, ptr %11, i64 28
+  %455 = load i8, ptr %454, align 4, !tbaa !23
+  %456 = zext i8 %455 to i64
+  %457 = shl nuw nsw i64 %456, 16
+  %458 = or i64 %457, %453
+  %459 = lshr i64 %458, 2
+  %460 = and i64 %459, 2097151
+  %461 = getelementptr inbounds i8, ptr %11, i64 28
+  %462 = load i32, ptr %461, align 4
+  %463 = lshr i32 %462, 7
+  %464 = zext i32 %463 to i64
+  %465 = load i16, ptr %13, align 16
+  %466 = zext i16 %465 to i64
+  %467 = getelementptr inbounds i8, ptr %13, i64 2
+  %468 = load i8, ptr %467, align 2, !tbaa !23
+  %469 = zext i8 %468 to i64
+  %470 = shl nuw nsw i64 %469, 16
+  %471 = and i64 %470, 2031616
+  %472 = or i64 %471, %466
+  %473 = load i32, ptr %467, align 2
+  %474 = lshr i32 %473, 5
+  %475 = and i32 %474, 2097151
+  %476 = zext i32 %475 to i64
+  %477 = getelementptr inbounds i8, ptr %13, i64 5
+  %478 = load i16, ptr %477, align 1
+  %479 = zext i16 %478 to i64
+  %480 = getelementptr inbounds i8, ptr %13, i64 7
+  %481 = load i8, ptr %480, align 1, !tbaa !23
+  %482 = zext i8 %481 to i64
+  %483 = shl nuw nsw i64 %482, 16
+  %484 = or i64 %483, %479
+  %485 = lshr i64 %484, 2
+  %486 = and i64 %485, 2097151
+  %487 = load i32, ptr %480, align 1
+  %488 = lshr i32 %487, 7
+  %489 = and i32 %488, 2097151
+  %490 = zext i32 %489 to i64
+  %491 = getelementptr inbounds i8, ptr %13, i64 10
+  %492 = load i32, ptr %491, align 2
+  %493 = lshr i32 %492, 4
+  %494 = and i32 %493, 2097151
+  %495 = zext i32 %494 to i64
+  %496 = getelementptr inbounds i8, ptr %13, i64 13
+  %497 = load i16, ptr %496, align 1
+  %498 = zext i16 %497 to i64
+  %499 = getelementptr inbounds i8, ptr %13, i64 15
+  %500 = load i8, ptr %499, align 1, !tbaa !23
+  %501 = zext i8 %500 to i64
+  %502 = shl nuw nsw i64 %501, 16
+  %503 = or i64 %502, %498
+  %504 = lshr i64 %503, 1
+  %505 = and i64 %504, 2097151
+  %506 = load i32, ptr %499, align 1
+  %507 = lshr i32 %506, 6
+  %508 = and i32 %507, 2097151
+  %509 = zext i32 %508 to i64
+  %510 = getelementptr inbounds i8, ptr %13, i64 18
+  %511 = load i16, ptr %510, align 2
+  %512 = zext i16 %511 to i64
+  %513 = getelementptr inbounds i8, ptr %13, i64 20
+  %514 = load i8, ptr %513, align 4, !tbaa !23
+  %515 = zext i8 %514 to i64
+  %516 = shl nuw nsw i64 %515, 16
+  %517 = or i64 %516, %512
+  %518 = lshr i64 %517, 3
+  %519 = getelementptr inbounds i8, ptr %13, i64 21
+  %520 = load i16, ptr %519, align 1
+  %521 = zext i16 %520 to i64
+  %522 = getelementptr inbounds i8, ptr %13, i64 23
+  %523 = load i8, ptr %522, align 1, !tbaa !23
+  %524 = zext i8 %523 to i64
+  %525 = shl nuw nsw i64 %524, 16
+  %526 = and i64 %525, 2031616
+  %527 = load i32, ptr %522, align 1
+  %528 = lshr i32 %527, 5
+  %529 = and i32 %528, 2097151
+  %530 = zext i32 %529 to i64
+  %531 = getelementptr inbounds i8, ptr %13, i64 26
+  %532 = load i16, ptr %531, align 2
+  %533 = zext i16 %532 to i64
+  %534 = getelementptr inbounds i8, ptr %13, i64 28
+  %535 = load i8, ptr %534, align 4, !tbaa !23
+  %536 = zext i8 %535 to i64
+  %537 = shl nuw nsw i64 %536, 16
+  %538 = or i64 %537, %533
+  %539 = lshr i64 %538, 2
+  %540 = and i64 %539, 2097151
+  %541 = load i32, ptr %534, align 4
+  %542 = lshr i32 %541, 7
+  %543 = zext i32 %542 to i64
+  %544 = mul nuw nsw i64 %396, %320
+  %545 = add nuw nsw i64 %472, %544
+  %546 = mul nuw nsw i64 %320, %398
+  %547 = mul nuw nsw i64 %396, %324
+  %548 = mul nuw nsw i64 %402, %320
+  %549 = mul nuw nsw i64 %398, %324
+  %550 = mul nuw nsw i64 %396, %334
   %551 = add nuw nsw i64 %550, %549
-  %552 = add nuw nsw i64 %551, %547
-  %553 = add nuw nsw i64 %552, %546
-  %554 = add nuw nsw i64 %553, %548
-  %555 = add nuw nsw i64 %554, %544
-  %556 = add nuw nsw i64 %555, %545
-  %557 = add nuw nsw i64 %556, %479
-  %558 = mul nuw nsw i64 %408, %282
-  %559 = mul nuw nsw i64 %399, %286
-  %560 = mul nuw nsw i64 %395, %296
-  %561 = mul nuw nsw i64 %385, %300
-  %562 = mul nuw nsw i64 %380, %305
-  %563 = mul nuw nsw i64 %376, %315
-  %564 = mul nuw nsw i64 %366, %319
-  %565 = mul nuw nsw i64 %362, %328
-  %566 = mul nuw nsw i64 %417, %282
-  %567 = mul nuw nsw i64 %408, %286
-  %568 = mul nuw nsw i64 %296, %399
-  %569 = mul nuw nsw i64 %395, %300
-  %570 = mul nuw nsw i64 %385, %305
-  %571 = mul nuw nsw i64 %315, %380
-  %572 = mul nuw nsw i64 %376, %319
-  %573 = mul nuw nsw i64 %328, %366
-  %574 = mul nuw nsw i64 %362, %337
-  %575 = add nuw nsw i64 %574, %573
-  %576 = add nuw nsw i64 %575, %571
-  %577 = add nuw nsw i64 %576, %570
-  %578 = add nuw nsw i64 %577, %572
-  %579 = add nuw nsw i64 %578, %568
-  %580 = add nuw nsw i64 %579, %569
-  %581 = add nuw nsw i64 %580, %567
-  %582 = add nuw nsw i64 %581, %566
-  %583 = add nuw nsw i64 %582, %491
-  %584 = add nuw nsw i64 %583, %496
-  %585 = mul nuw nsw i64 %282, %421
-  %586 = mul nuw nsw i64 %417, %286
-  %587 = mul nuw nsw i64 %408, %296
-  %588 = mul nuw nsw i64 %399, %300
-  %589 = mul nuw nsw i64 %395, %305
-  %590 = mul nuw nsw i64 %315, %385
-  %591 = mul nuw nsw i64 %380, %319
-  %592 = mul nuw nsw i64 %376, %328
-  %593 = mul nuw nsw i64 %337, %366
-  %594 = mul nuw nsw i64 %362, %341
-  %595 = mul nuw nsw i64 %431, %282
-  %596 = mul nuw nsw i64 %421, %286
-  %597 = mul nuw nsw i64 %417, %296
-  %598 = mul nuw nsw i64 %408, %300
-  %599 = mul nuw nsw i64 %399, %305
-  %600 = mul nuw nsw i64 %395, %315
-  %601 = mul nuw nsw i64 %385, %319
-  %602 = mul nuw nsw i64 %328, %380
-  %603 = mul nuw nsw i64 %376, %337
-  %604 = mul nuw nsw i64 %366, %341
-  %605 = mul nuw nsw i64 %362, %351
-  %606 = add nuw nsw i64 %605, %604
-  %607 = add nuw nsw i64 %606, %602
-  %608 = add nuw nsw i64 %607, %601
-  %609 = add nuw nsw i64 %608, %603
+  %552 = add nuw nsw i64 %551, %548
+  %553 = add nuw nsw i64 %552, %486
+  %554 = mul nuw nsw i64 %320, %407
+  %555 = mul nuw nsw i64 %402, %324
+  %556 = mul nuw nsw i64 %334, %398
+  %557 = mul nuw nsw i64 %396, %338
+  %558 = mul nuw nsw i64 %320, %412
+  %559 = mul nuw nsw i64 %407, %324
+  %560 = mul nuw nsw i64 %402, %334
+  %561 = mul nuw nsw i64 %398, %338
+  %562 = mul nuw nsw i64 %396, %343
+  %563 = add nuw nsw i64 %562, %561
+  %564 = add nuw nsw i64 %563, %559
+  %565 = add nuw nsw i64 %564, %558
+  %566 = add nuw nsw i64 %565, %560
+  %567 = add nuw nsw i64 %566, %495
+  %568 = mul nuw nsw i64 %422, %320
+  %569 = mul nuw nsw i64 %412, %324
+  %570 = mul nuw nsw i64 %334, %407
+  %571 = mul nuw nsw i64 %402, %338
+  %572 = mul nuw nsw i64 %398, %343
+  %573 = mul nuw nsw i64 %396, %353
+  %574 = mul nuw nsw i64 %320, %427
+  %575 = mul nuw nsw i64 %422, %324
+  %576 = mul nuw nsw i64 %334, %412
+  %577 = mul nuw nsw i64 %407, %338
+  %578 = mul nuw nsw i64 %402, %343
+  %579 = mul nuw nsw i64 %353, %398
+  %580 = mul nuw nsw i64 %396, %357
+  %581 = add nuw nsw i64 %580, %579
+  %582 = add nuw nsw i64 %581, %577
+  %583 = add nuw nsw i64 %582, %576
+  %584 = add nuw nsw i64 %583, %578
+  %585 = add nuw nsw i64 %584, %574
+  %586 = add nuw nsw i64 %585, %575
+  %587 = add nuw nsw i64 %586, %509
+  %588 = mul nuw nsw i64 %436, %320
+  %589 = mul nuw nsw i64 %427, %324
+  %590 = mul nuw nsw i64 %422, %334
+  %591 = mul nuw nsw i64 %412, %338
+  %592 = mul nuw nsw i64 %407, %343
+  %593 = mul nuw nsw i64 %402, %353
+  %594 = mul nuw nsw i64 %398, %357
+  %595 = mul nuw nsw i64 %396, %366
+  %596 = mul nuw nsw i64 %445, %320
+  %597 = mul nuw nsw i64 %436, %324
+  %598 = mul nuw nsw i64 %334, %427
+  %599 = mul nuw nsw i64 %422, %338
+  %600 = mul nuw nsw i64 %412, %343
+  %601 = mul nuw nsw i64 %353, %407
+  %602 = mul nuw nsw i64 %402, %357
+  %603 = mul nuw nsw i64 %366, %398
+  %604 = mul nuw nsw i64 %396, %375
+  %605 = add nuw nsw i64 %604, %603
+  %606 = add nuw nsw i64 %605, %601
+  %607 = add nuw nsw i64 %606, %600
+  %608 = add nuw nsw i64 %607, %602
+  %609 = add nuw nsw i64 %608, %598
   %610 = add nuw nsw i64 %609, %599
-  %611 = add nuw nsw i64 %610, %600
-  %612 = add nuw nsw i64 %611, %598
-  %613 = add nuw nsw i64 %612, %596
-  %614 = add nuw nsw i64 %613, %597
-  %615 = add nuw nsw i64 %614, %595
-  %616 = add nuw nsw i64 %615, %510
-  %617 = mul nuw nsw i64 %282, %434
-  %618 = mul nuw nsw i64 %431, %286
-  %619 = mul nuw nsw i64 %296, %421
-  %620 = mul nuw nsw i64 %417, %300
-  %621 = mul nuw nsw i64 %408, %305
-  %622 = mul nuw nsw i64 %315, %399
-  %623 = mul nuw nsw i64 %395, %319
-  %624 = mul nuw nsw i64 %328, %385
-  %625 = mul nuw nsw i64 %337, %380
-  %626 = mul nuw nsw i64 %376, %341
-  %627 = mul nuw nsw i64 %351, %366
-  %628 = mul nuw nsw i64 %362, %354
-  %629 = mul nuw nsw i64 %434, %286
-  %630 = mul nuw nsw i64 %431, %296
-  %631 = mul nuw nsw i64 %421, %300
-  %632 = mul nuw nsw i64 %417, %305
-  %633 = mul nuw nsw i64 %408, %315
-  %634 = mul nuw nsw i64 %399, %319
-  %635 = mul nuw nsw i64 %395, %328
-  %636 = mul nuw nsw i64 %337, %385
-  %637 = mul nuw nsw i64 %380, %341
-  %638 = mul nuw nsw i64 %376, %351
-  %639 = mul nuw nsw i64 %366, %354
-  %640 = add nuw nsw i64 %637, %639
-  %641 = add nuw nsw i64 %640, %636
-  %642 = add nuw nsw i64 %641, %638
-  %643 = add nuw nsw i64 %642, %634
-  %644 = add nuw nsw i64 %643, %635
-  %645 = add nuw nsw i64 %644, %633
-  %646 = add nuw nsw i64 %645, %631
-  %647 = add nuw nsw i64 %646, %632
-  %648 = add nuw nsw i64 %647, %629
-  %649 = add nuw nsw i64 %648, %630
-  %650 = mul nuw nsw i64 %296, %434
-  %651 = mul nuw nsw i64 %431, %300
-  %652 = mul nuw nsw i64 %421, %305
-  %653 = mul nuw nsw i64 %417, %315
-  %654 = mul nuw nsw i64 %408, %319
-  %655 = mul nuw nsw i64 %328, %399
-  %656 = mul nuw nsw i64 %395, %337
-  %657 = mul nuw nsw i64 %385, %341
-  %658 = mul nuw nsw i64 %351, %380
-  %659 = mul nuw nsw i64 %376, %354
-  %660 = mul nuw nsw i64 %434, %300
-  %661 = mul nuw nsw i64 %431, %305
-  %662 = mul nuw nsw i64 %315, %421
-  %663 = mul nuw nsw i64 %417, %319
-  %664 = mul nuw nsw i64 %408, %328
-  %665 = mul nuw nsw i64 %337, %399
-  %666 = mul nuw nsw i64 %395, %341
-  %667 = mul nuw nsw i64 %351, %385
-  %668 = mul nuw nsw i64 %380, %354
-  %669 = add nuw nsw i64 %667, %668
-  %670 = add nuw nsw i64 %669, %665
+  %611 = add nuw nsw i64 %610, %597
+  %612 = add nuw nsw i64 %611, %596
+  %613 = add nuw nsw i64 %612, %521
+  %614 = add nuw nsw i64 %613, %526
+  %615 = mul nuw nsw i64 %320, %450
+  %616 = mul nuw nsw i64 %445, %324
+  %617 = mul nuw nsw i64 %436, %334
+  %618 = mul nuw nsw i64 %427, %338
+  %619 = mul nuw nsw i64 %422, %343
+  %620 = mul nuw nsw i64 %353, %412
+  %621 = mul nuw nsw i64 %407, %357
+  %622 = mul nuw nsw i64 %402, %366
+  %623 = mul nuw nsw i64 %375, %398
+  %624 = mul nuw nsw i64 %396, %379
+  %625 = mul nuw nsw i64 %460, %320
+  %626 = mul nuw nsw i64 %450, %324
+  %627 = mul nuw nsw i64 %445, %334
+  %628 = mul nuw nsw i64 %436, %338
+  %629 = mul nuw nsw i64 %427, %343
+  %630 = mul nuw nsw i64 %422, %353
+  %631 = mul nuw nsw i64 %412, %357
+  %632 = mul nuw nsw i64 %366, %407
+  %633 = mul nuw nsw i64 %402, %375
+  %634 = mul nuw nsw i64 %398, %379
+  %635 = mul nuw nsw i64 %396, %389
+  %636 = add nuw nsw i64 %635, %634
+  %637 = add nuw nsw i64 %636, %632
+  %638 = add nuw nsw i64 %637, %631
+  %639 = add nuw nsw i64 %638, %633
+  %640 = add nuw nsw i64 %639, %629
+  %641 = add nuw nsw i64 %640, %630
+  %642 = add nuw nsw i64 %641, %628
+  %643 = add nuw nsw i64 %642, %626
+  %644 = add nuw nsw i64 %643, %627
+  %645 = add nuw nsw i64 %644, %625
+  %646 = add nuw nsw i64 %645, %540
+  %647 = mul nuw nsw i64 %320, %464
+  %648 = mul nuw nsw i64 %460, %324
+  %649 = mul nuw nsw i64 %334, %450
+  %650 = mul nuw nsw i64 %445, %338
+  %651 = mul nuw nsw i64 %436, %343
+  %652 = mul nuw nsw i64 %353, %427
+  %653 = mul nuw nsw i64 %422, %357
+  %654 = mul nuw nsw i64 %366, %412
+  %655 = mul nuw nsw i64 %375, %407
+  %656 = mul nuw nsw i64 %402, %379
+  %657 = mul nuw nsw i64 %389, %398
+  %658 = mul nuw nsw i64 %396, %392
+  %659 = mul nuw nsw i64 %464, %324
+  %660 = mul nuw nsw i64 %460, %334
+  %661 = mul nuw nsw i64 %450, %338
+  %662 = mul nuw nsw i64 %445, %343
+  %663 = mul nuw nsw i64 %436, %353
+  %664 = mul nuw nsw i64 %427, %357
+  %665 = mul nuw nsw i64 %422, %366
+  %666 = mul nuw nsw i64 %375, %412
+  %667 = mul nuw nsw i64 %407, %379
+  %668 = mul nuw nsw i64 %402, %389
+  %669 = mul nuw nsw i64 %398, %392
+  %670 = add nuw nsw i64 %667, %669
   %671 = add nuw nsw i64 %670, %666
-  %672 = add nuw nsw i64 %671, %664
-  %673 = add nuw nsw i64 %672, %662
-  %674 = add nuw nsw i64 %673, %663
-  %675 = add nuw nsw i64 %674, %660
+  %672 = add nuw nsw i64 %671, %668
+  %673 = add nuw nsw i64 %672, %664
+  %674 = add nuw nsw i64 %673, %665
+  %675 = add nuw nsw i64 %674, %663
   %676 = add nuw nsw i64 %675, %661
-  %677 = mul nuw nsw i64 %434, %305
-  %678 = mul nuw nsw i64 %431, %315
-  %679 = mul nuw nsw i64 %421, %319
-  %680 = mul nuw nsw i64 %417, %328
-  %681 = mul nuw nsw i64 %408, %337
-  %682 = mul nuw nsw i64 %399, %341
-  %683 = mul nuw nsw i64 %395, %351
-  %684 = mul nuw nsw i64 %385, %354
-  %685 = mul nuw nsw i64 %315, %434
-  %686 = mul nuw nsw i64 %431, %319
-  %687 = mul nuw nsw i64 %328, %421
-  %688 = mul nuw nsw i64 %417, %337
-  %689 = mul nuw nsw i64 %408, %341
-  %690 = mul nuw nsw i64 %351, %399
-  %691 = mul nuw nsw i64 %395, %354
-  %692 = add nuw nsw i64 %691, %690
-  %693 = add nuw nsw i64 %692, %689
-  %694 = add nuw nsw i64 %693, %687
-  %695 = add nuw nsw i64 %694, %688
-  %696 = add nuw nsw i64 %695, %685
-  %697 = add nuw nsw i64 %696, %686
-  %698 = mul nuw nsw i64 %434, %319
-  %699 = mul nuw nsw i64 %431, %328
-  %700 = mul nuw nsw i64 %337, %421
-  %701 = mul nuw nsw i64 %417, %341
-  %702 = mul nuw nsw i64 %408, %351
-  %703 = mul nuw nsw i64 %399, %354
-  %704 = mul nuw nsw i64 %328, %434
-  %705 = mul nuw nsw i64 %431, %337
-  %706 = mul nuw nsw i64 %421, %341
-  %707 = mul nuw nsw i64 %417, %351
-  %708 = mul nuw nsw i64 %408, %354
-  %709 = add nuw nsw i64 %706, %708
-  %710 = add nuw nsw i64 %709, %707
-  %711 = add nuw nsw i64 %710, %704
-  %712 = add nuw nsw i64 %711, %705
-  %713 = mul nuw nsw i64 %337, %434
-  %714 = mul nuw nsw i64 %431, %341
-  %715 = mul nuw nsw i64 %351, %421
-  %716 = mul nuw nsw i64 %417, %354
-  %717 = mul nuw nsw i64 %434, %341
-  %718 = mul nuw nsw i64 %431, %351
-  %719 = mul nuw nsw i64 %421, %354
-  %720 = add nuw nsw i64 %717, %719
-  %721 = add nuw nsw i64 %720, %718
-  %722 = mul nuw nsw i64 %351, %434
-  %723 = mul nuw nsw i64 %431, %354
-  %724 = add nuw nsw i64 %723, %722
-  %725 = mul nuw nsw i64 %434, %354
-  %726 = add nuw nsw i64 %515, 1048576
-  %727 = lshr i64 %726, 21
-  %728 = add nuw nsw i64 %517, %516
-  %729 = add nuw nsw i64 %728, %446
-  %730 = add nuw nsw i64 %729, %727
-  %731 = and i64 %726, -2097152
-  %732 = sub nsw i64 %515, %731
-  %733 = add nuw nsw i64 %523, 1048576
-  %734 = lshr i64 %733, 21
-  %735 = add nuw nsw i64 %527, %526
-  %736 = add nuw nsw i64 %735, %524
-  %737 = add nuw nsw i64 %736, %525
-  %738 = add nuw nsw i64 %737, %460
-  %739 = add nuw nsw i64 %738, %734
-  %740 = and i64 %733, -2097152
-  %741 = add nuw nsw i64 %537, 1048576
-  %742 = lshr i64 %741, 21
-  %743 = add nuw nsw i64 %543, %542
-  %744 = add nuw nsw i64 %743, %540
-  %745 = add nuw nsw i64 %744, %539
-  %746 = add nuw nsw i64 %745, %541
-  %747 = add nuw nsw i64 %746, %538
-  %748 = add nuw nsw i64 %747, %742
-  %749 = add nuw nsw i64 %748, %475
-  %750 = and i64 %741, -2097152
-  %751 = sub nsw i64 %537, %750
-  %752 = add nuw nsw i64 %557, 1048576
-  %753 = lshr i64 %752, 21
-  %754 = add nuw nsw i64 %565, %564
-  %755 = add nuw nsw i64 %754, %562
-  %756 = add nuw nsw i64 %755, %561
-  %757 = add nuw nsw i64 %756, %563
-  %758 = add nuw nsw i64 %757, %559
-  %759 = add nuw nsw i64 %758, %560
-  %760 = add nuw nsw i64 %759, %558
-  %761 = add nuw nsw i64 %760, %488
-  %762 = add nuw nsw i64 %761, %753
-  %763 = and i64 %752, -2097152
-  %764 = add nuw nsw i64 %584, 1048576
-  %765 = lshr i64 %764, 21
-  %766 = add nuw nsw i64 %594, %593
-  %767 = add nuw nsw i64 %766, %591
-  %768 = add nuw nsw i64 %767, %590
-  %769 = add nuw nsw i64 %768, %592
-  %770 = add nuw nsw i64 %769, %588
-  %771 = add nuw nsw i64 %770, %589
-  %772 = add nuw nsw i64 %771, %587
-  %773 = add nuw nsw i64 %772, %585
-  %774 = add nuw nsw i64 %773, %586
-  %775 = add nuw nsw i64 %774, %500
-  %776 = add nuw nsw i64 %775, %765
-  %777 = and i64 %764, -2097152
-  %778 = add nuw nsw i64 %616, 1048576
-  %779 = lshr i64 %778, 21
-  %780 = add nuw nsw i64 %628, %627
-  %781 = add nuw nsw i64 %780, %625
-  %782 = add nuw nsw i64 %781, %624
-  %783 = add nuw nsw i64 %782, %626
-  %784 = add nuw nsw i64 %783, %622
-  %785 = add nuw nsw i64 %784, %623
-  %786 = add nuw nsw i64 %785, %621
-  %787 = add nuw nsw i64 %786, %619
-  %788 = add nuw nsw i64 %787, %620
-  %789 = add nuw nsw i64 %788, %617
-  %790 = add nuw nsw i64 %789, %618
-  %791 = add nuw nsw i64 %790, %513
-  %792 = add nuw nsw i64 %791, %779
-  %793 = and i64 %778, -2097152
-  %794 = add nuw nsw i64 %649, 1048576
+  %677 = add nuw nsw i64 %676, %662
+  %678 = add nuw nsw i64 %677, %659
+  %679 = add nuw nsw i64 %678, %660
+  %680 = mul nuw nsw i64 %334, %464
+  %681 = mul nuw nsw i64 %460, %338
+  %682 = mul nuw nsw i64 %450, %343
+  %683 = mul nuw nsw i64 %445, %353
+  %684 = mul nuw nsw i64 %436, %357
+  %685 = mul nuw nsw i64 %366, %427
+  %686 = mul nuw nsw i64 %422, %375
+  %687 = mul nuw nsw i64 %412, %379
+  %688 = mul nuw nsw i64 %389, %407
+  %689 = mul nuw nsw i64 %402, %392
+  %690 = mul nuw nsw i64 %464, %338
+  %691 = mul nuw nsw i64 %460, %343
+  %692 = mul nuw nsw i64 %353, %450
+  %693 = mul nuw nsw i64 %445, %357
+  %694 = mul nuw nsw i64 %436, %366
+  %695 = mul nuw nsw i64 %375, %427
+  %696 = mul nuw nsw i64 %422, %379
+  %697 = mul nuw nsw i64 %389, %412
+  %698 = mul nuw nsw i64 %407, %392
+  %699 = add nuw nsw i64 %697, %698
+  %700 = add nuw nsw i64 %699, %695
+  %701 = add nuw nsw i64 %700, %696
+  %702 = add nuw nsw i64 %701, %694
+  %703 = add nuw nsw i64 %702, %692
+  %704 = add nuw nsw i64 %703, %693
+  %705 = add nuw nsw i64 %704, %690
+  %706 = add nuw nsw i64 %705, %691
+  %707 = mul nuw nsw i64 %464, %343
+  %708 = mul nuw nsw i64 %460, %353
+  %709 = mul nuw nsw i64 %450, %357
+  %710 = mul nuw nsw i64 %445, %366
+  %711 = mul nuw nsw i64 %436, %375
+  %712 = mul nuw nsw i64 %427, %379
+  %713 = mul nuw nsw i64 %422, %389
+  %714 = mul nuw nsw i64 %412, %392
+  %715 = mul nuw nsw i64 %353, %464
+  %716 = mul nuw nsw i64 %460, %357
+  %717 = mul nuw nsw i64 %366, %450
+  %718 = mul nuw nsw i64 %445, %375
+  %719 = mul nuw nsw i64 %436, %379
+  %720 = mul nuw nsw i64 %389, %427
+  %721 = mul nuw nsw i64 %422, %392
+  %722 = add nuw nsw i64 %721, %720
+  %723 = add nuw nsw i64 %722, %719
+  %724 = add nuw nsw i64 %723, %717
+  %725 = add nuw nsw i64 %724, %718
+  %726 = add nuw nsw i64 %725, %715
+  %727 = add nuw nsw i64 %726, %716
+  %728 = mul nuw nsw i64 %464, %357
+  %729 = mul nuw nsw i64 %460, %366
+  %730 = mul nuw nsw i64 %375, %450
+  %731 = mul nuw nsw i64 %445, %379
+  %732 = mul nuw nsw i64 %436, %389
+  %733 = mul nuw nsw i64 %427, %392
+  %734 = mul nuw nsw i64 %366, %464
+  %735 = mul nuw nsw i64 %460, %375
+  %736 = mul nuw nsw i64 %450, %379
+  %737 = mul nuw nsw i64 %445, %389
+  %738 = mul nuw nsw i64 %436, %392
+  %739 = add nuw nsw i64 %736, %738
+  %740 = add nuw nsw i64 %739, %737
+  %741 = add nuw nsw i64 %740, %734
+  %742 = add nuw nsw i64 %741, %735
+  %743 = mul nuw nsw i64 %375, %464
+  %744 = mul nuw nsw i64 %460, %379
+  %745 = mul nuw nsw i64 %389, %450
+  %746 = mul nuw nsw i64 %445, %392
+  %747 = mul nuw nsw i64 %464, %379
+  %748 = mul nuw nsw i64 %460, %389
+  %749 = mul nuw nsw i64 %450, %392
+  %750 = add nuw nsw i64 %747, %749
+  %751 = add nuw nsw i64 %750, %748
+  %752 = mul nuw nsw i64 %389, %464
+  %753 = mul nuw nsw i64 %460, %392
+  %754 = add nuw nsw i64 %753, %752
+  %755 = mul nuw nsw i64 %464, %392
+  %756 = add nuw nsw i64 %545, 1048576
+  %757 = lshr i64 %756, 21
+  %758 = add nuw nsw i64 %547, %546
+  %759 = add nuw nsw i64 %758, %476
+  %760 = add nuw nsw i64 %759, %757
+  %761 = and i64 %756, -2097152
+  %762 = sub nsw i64 %545, %761
+  %763 = add nuw nsw i64 %553, 1048576
+  %764 = lshr i64 %763, 21
+  %765 = add nuw nsw i64 %557, %556
+  %766 = add nuw nsw i64 %765, %554
+  %767 = add nuw nsw i64 %766, %555
+  %768 = add nuw nsw i64 %767, %490
+  %769 = add nuw nsw i64 %768, %764
+  %770 = and i64 %763, -2097152
+  %771 = add nuw nsw i64 %567, 1048576
+  %772 = lshr i64 %771, 21
+  %773 = add nuw nsw i64 %573, %572
+  %774 = add nuw nsw i64 %773, %570
+  %775 = add nuw nsw i64 %774, %569
+  %776 = add nuw nsw i64 %775, %571
+  %777 = add nuw nsw i64 %776, %568
+  %778 = add nuw nsw i64 %777, %772
+  %779 = add nuw nsw i64 %778, %505
+  %780 = and i64 %771, -2097152
+  %781 = sub nsw i64 %567, %780
+  %782 = add nuw nsw i64 %587, 1048576
+  %783 = lshr i64 %782, 21
+  %784 = add nuw nsw i64 %595, %594
+  %785 = add nuw nsw i64 %784, %592
+  %786 = add nuw nsw i64 %785, %591
+  %787 = add nuw nsw i64 %786, %593
+  %788 = add nuw nsw i64 %787, %589
+  %789 = add nuw nsw i64 %788, %590
+  %790 = add nuw nsw i64 %789, %588
+  %791 = add nuw nsw i64 %790, %518
+  %792 = add nuw nsw i64 %791, %783
+  %793 = and i64 %782, -2097152
+  %794 = add nuw nsw i64 %614, 1048576
   %795 = lshr i64 %794, 21
-  %796 = add nuw nsw i64 %657, %658
-  %797 = add nuw nsw i64 %796, %659
-  %798 = add nuw nsw i64 %797, %655
-  %799 = add nuw nsw i64 %798, %656
-  %800 = add nuw nsw i64 %799, %654
-  %801 = add nuw nsw i64 %800, %652
-  %802 = add nuw nsw i64 %801, %653
-  %803 = add nuw nsw i64 %802, %650
-  %804 = add nuw nsw i64 %803, %651
-  %805 = add nuw nsw i64 %804, %795
-  %806 = and i64 %794, -2097152
-  %807 = add nuw nsw i64 %676, 1048576
-  %808 = lshr i64 %807, 21
-  %809 = add nuw nsw i64 %682, %684
-  %810 = add nuw nsw i64 %809, %683
-  %811 = add nuw nsw i64 %810, %681
-  %812 = add nuw nsw i64 %811, %679
-  %813 = add nuw nsw i64 %812, %680
-  %814 = add nuw nsw i64 %813, %677
-  %815 = add nuw nsw i64 %814, %678
-  %816 = add nuw nsw i64 %815, %808
-  %817 = and i64 %807, -2097152
-  %818 = add nuw nsw i64 %697, 1048576
-  %819 = lshr i64 %818, 21
-  %820 = add nuw nsw i64 %702, %703
-  %821 = add nuw nsw i64 %820, %700
-  %822 = add nuw nsw i64 %821, %701
-  %823 = add nuw nsw i64 %822, %698
-  %824 = add nuw nsw i64 %823, %699
-  %825 = add nuw nsw i64 %824, %819
-  %826 = and i64 %818, -2097152
-  %827 = add nuw nsw i64 %712, 1048576
-  %828 = lshr i64 %827, 21
-  %829 = add nuw nsw i64 %716, %715
-  %830 = add nuw nsw i64 %829, %713
-  %831 = add nuw nsw i64 %830, %714
-  %832 = add nuw nsw i64 %831, %828
-  %833 = and i64 %827, -2097152
-  %834 = sub nsw i64 %712, %833
-  %835 = add nuw nsw i64 %721, 1048576
-  %836 = lshr i64 %835, 21
-  %837 = add nuw nsw i64 %724, %836
-  %838 = and i64 %835, -2097152
-  %839 = sub nsw i64 %721, %838
-  %840 = add nuw nsw i64 %725, 1048576
-  %841 = lshr i64 %840, 21
-  %842 = and i64 %840, -2097152
-  %843 = sub nsw i64 %725, %842
-  %844 = add nuw nsw i64 %730, 1048576
-  %845 = lshr i64 %844, 21
-  %846 = and i64 %844, -2097152
-  %847 = sub nsw i64 %730, %846
-  %848 = add nuw nsw i64 %739, 1048576
+  %796 = add nuw nsw i64 %624, %623
+  %797 = add nuw nsw i64 %796, %621
+  %798 = add nuw nsw i64 %797, %620
+  %799 = add nuw nsw i64 %798, %622
+  %800 = add nuw nsw i64 %799, %618
+  %801 = add nuw nsw i64 %800, %619
+  %802 = add nuw nsw i64 %801, %617
+  %803 = add nuw nsw i64 %802, %615
+  %804 = add nuw nsw i64 %803, %616
+  %805 = add nuw nsw i64 %804, %530
+  %806 = add nuw nsw i64 %805, %795
+  %807 = and i64 %794, -2097152
+  %808 = add nuw nsw i64 %646, 1048576
+  %809 = lshr i64 %808, 21
+  %810 = add nuw nsw i64 %658, %657
+  %811 = add nuw nsw i64 %810, %655
+  %812 = add nuw nsw i64 %811, %654
+  %813 = add nuw nsw i64 %812, %656
+  %814 = add nuw nsw i64 %813, %652
+  %815 = add nuw nsw i64 %814, %653
+  %816 = add nuw nsw i64 %815, %651
+  %817 = add nuw nsw i64 %816, %649
+  %818 = add nuw nsw i64 %817, %650
+  %819 = add nuw nsw i64 %818, %647
+  %820 = add nuw nsw i64 %819, %648
+  %821 = add nuw nsw i64 %820, %543
+  %822 = add nuw nsw i64 %821, %809
+  %823 = and i64 %808, -2097152
+  %824 = add nuw nsw i64 %679, 1048576
+  %825 = lshr i64 %824, 21
+  %826 = add nuw nsw i64 %687, %688
+  %827 = add nuw nsw i64 %826, %689
+  %828 = add nuw nsw i64 %827, %685
+  %829 = add nuw nsw i64 %828, %686
+  %830 = add nuw nsw i64 %829, %684
+  %831 = add nuw nsw i64 %830, %682
+  %832 = add nuw nsw i64 %831, %683
+  %833 = add nuw nsw i64 %832, %680
+  %834 = add nuw nsw i64 %833, %681
+  %835 = add nuw nsw i64 %834, %825
+  %836 = and i64 %824, -2097152
+  %837 = add nuw nsw i64 %706, 1048576
+  %838 = lshr i64 %837, 21
+  %839 = add nuw nsw i64 %712, %714
+  %840 = add nuw nsw i64 %839, %713
+  %841 = add nuw nsw i64 %840, %711
+  %842 = add nuw nsw i64 %841, %709
+  %843 = add nuw nsw i64 %842, %710
+  %844 = add nuw nsw i64 %843, %707
+  %845 = add nuw nsw i64 %844, %708
+  %846 = add nuw nsw i64 %845, %838
+  %847 = and i64 %837, -2097152
+  %848 = add nuw nsw i64 %727, 1048576
   %849 = lshr i64 %848, 21
-  %850 = add nsw i64 %751, %849
-  %851 = and i64 %848, -2097152
-  %852 = sub nsw i64 %739, %851
-  %853 = add nuw nsw i64 %749, 1048576
-  %854 = lshr i64 %853, 21
-  %855 = and i64 %853, -2097152
-  %856 = add nuw nsw i64 %762, 1048576
-  %857 = lshr i64 %856, 21
-  %858 = and i64 %856, -2097152
-  %859 = add nuw nsw i64 %776, 1048576
-  %860 = lshr i64 %859, 21
-  %861 = and i64 %859, -2097152
-  %862 = add nuw nsw i64 %792, 1048576
-  %863 = lshr i64 %862, 21
-  %864 = and i64 %862, -2097152
-  %865 = add nuw nsw i64 %805, 1048576
+  %850 = add nuw nsw i64 %732, %733
+  %851 = add nuw nsw i64 %850, %730
+  %852 = add nuw nsw i64 %851, %731
+  %853 = add nuw nsw i64 %852, %728
+  %854 = add nuw nsw i64 %853, %729
+  %855 = add nuw nsw i64 %854, %849
+  %856 = and i64 %848, -2097152
+  %857 = add nuw nsw i64 %742, 1048576
+  %858 = lshr i64 %857, 21
+  %859 = add nuw nsw i64 %746, %745
+  %860 = add nuw nsw i64 %859, %743
+  %861 = add nuw nsw i64 %860, %744
+  %862 = add nuw nsw i64 %861, %858
+  %863 = and i64 %857, -2097152
+  %864 = sub nsw i64 %742, %863
+  %865 = add nuw nsw i64 %751, 1048576
   %866 = lshr i64 %865, 21
-  %867 = and i64 %865, -2097152
-  %868 = add nuw nsw i64 %816, 1048576
-  %869 = lshr i64 %868, 21
-  %870 = and i64 %868, -2097152
-  %871 = add nuw nsw i64 %825, 1048576
-  %872 = lshr i64 %871, 21
-  %873 = add nsw i64 %872, %834
-  %874 = and i64 %871, -2097152
-  %875 = sub nsw i64 %825, %874
-  %876 = add nuw nsw i64 %832, 1048576
-  %877 = lshr i64 %876, 21
-  %878 = add nsw i64 %877, %839
-  %879 = and i64 %876, -2097152
-  %880 = sub nsw i64 %832, %879
-  %881 = add nuw nsw i64 %837, 1048576
-  %882 = lshr i64 %881, 21
-  %883 = add nsw i64 %882, %843
-  %884 = and i64 %881, -2097152
-  %885 = sub nsw i64 %837, %884
-  %886 = mul nuw nsw i64 %841, 666643
-  %887 = mul nuw nsw i64 %841, 470296
-  %888 = mul nuw nsw i64 %841, 654183
-  %889 = mul nsw i64 %841, -997805
-  %890 = mul nuw nsw i64 %841, 136657
-  %891 = mul nsw i64 %841, -683901
-  %892 = add nsw i64 %697, %891
-  %893 = sub nsw i64 %892, %826
-  %894 = add nsw i64 %893, %869
-  %895 = mul nsw i64 %883, 666643
-  %896 = mul nsw i64 %883, 470296
-  %897 = mul nsw i64 %883, 654183
-  %898 = mul i64 %883, -997805
-  %899 = mul nsw i64 %883, 136657
-  %900 = mul i64 %883, -683901
-  %901 = mul nsw i64 %885, 666643
-  %902 = mul nsw i64 %885, 470296
-  %903 = mul nsw i64 %885, 654183
-  %904 = mul i64 %885, -997805
-  %905 = mul nsw i64 %885, 136657
-  %906 = mul i64 %885, -683901
-  %907 = add nsw i64 %676, %889
-  %908 = sub nsw i64 %907, %817
-  %909 = add nsw i64 %908, %866
-  %910 = add i64 %909, %899
-  %911 = add i64 %910, %906
-  %912 = mul nsw i64 %878, 666643
-  %913 = mul nsw i64 %878, 470296
-  %914 = mul nsw i64 %878, 654183
-  %915 = mul i64 %878, -997805
-  %916 = mul nsw i64 %878, 136657
-  %917 = mul i64 %878, -683901
-  %918 = mul nsw i64 %880, 666643
-  %919 = mul nsw i64 %880, 470296
-  %920 = mul nsw i64 %880, 654183
-  %921 = mul i64 %880, -997805
-  %922 = mul nsw i64 %880, 136657
-  %923 = mul i64 %880, -683901
-  %924 = add nuw nsw i64 %649, %887
-  %925 = sub nsw i64 %924, %806
-  %926 = add i64 %925, %897
-  %927 = add i64 %926, %904
-  %928 = add i64 %927, %916
-  %929 = add i64 %928, %923
-  %930 = add i64 %929, %863
-  %931 = mul nsw i64 %873, 666643
-  %932 = add i64 %557, %931
-  %933 = sub i64 %932, %763
-  %934 = add i64 %933, %854
-  %935 = mul nsw i64 %873, 470296
-  %936 = mul nsw i64 %873, 654183
-  %937 = add i64 %919, %912
-  %938 = add i64 %937, %936
-  %939 = add i64 %938, %584
-  %940 = add i64 %939, %857
-  %941 = sub i64 %940, %777
-  %942 = mul i64 %873, -997805
-  %943 = mul nsw i64 %873, 136657
-  %944 = add i64 %902, %895
-  %945 = add i64 %944, %914
-  %946 = add i64 %945, %921
-  %947 = add i64 %946, %943
-  %948 = add i64 %947, %860
-  %949 = add i64 %948, %616
-  %950 = sub i64 %949, %793
-  %951 = mul i64 %873, -683901
-  %952 = add nsw i64 %934, 1048576
-  %953 = ashr i64 %952, 21
-  %954 = add i64 %935, %918
-  %955 = add i64 %954, %762
-  %956 = sub i64 %955, %858
-  %957 = add i64 %956, %953
-  %958 = and i64 %952, -2097152
-  %959 = add nsw i64 %941, 1048576
-  %960 = ashr i64 %959, 21
-  %961 = add i64 %913, %901
-  %962 = add i64 %961, %920
-  %963 = add i64 %962, %942
-  %964 = add i64 %963, %776
-  %965 = sub i64 %964, %861
-  %966 = add i64 %965, %960
-  %967 = and i64 %959, -2097152
-  %968 = add nsw i64 %950, 1048576
-  %969 = ashr i64 %968, 21
-  %970 = add i64 %896, %886
-  %971 = add i64 %970, %903
-  %972 = add i64 %971, %915
-  %973 = add i64 %972, %922
-  %974 = add i64 %973, %951
-  %975 = add i64 %974, %792
-  %976 = sub i64 %975, %864
-  %977 = add i64 %976, %969
-  %978 = and i64 %968, -2097152
-  %979 = add nsw i64 %930, 1048576
-  %980 = ashr i64 %979, 21
-  %981 = add nuw nsw i64 %805, %888
-  %982 = sub nsw i64 %981, %867
-  %983 = add i64 %982, %898
-  %984 = add i64 %983, %905
-  %985 = add i64 %984, %917
-  %986 = add i64 %985, %980
-  %987 = and i64 %979, -2097152
-  %988 = sub nsw i64 %930, %987
-  %989 = add nsw i64 %911, 1048576
+  %867 = add nuw nsw i64 %754, %866
+  %868 = and i64 %865, -2097152
+  %869 = sub nsw i64 %751, %868
+  %870 = add nuw nsw i64 %755, 1048576
+  %871 = lshr i64 %870, 21
+  %872 = and i64 %870, -2097152
+  %873 = sub nsw i64 %755, %872
+  %874 = add nuw nsw i64 %760, 1048576
+  %875 = lshr i64 %874, 21
+  %876 = and i64 %874, -2097152
+  %877 = sub nsw i64 %760, %876
+  %878 = add nuw nsw i64 %769, 1048576
+  %879 = lshr i64 %878, 21
+  %880 = add nsw i64 %781, %879
+  %881 = and i64 %878, -2097152
+  %882 = sub nsw i64 %769, %881
+  %883 = add nuw nsw i64 %779, 1048576
+  %884 = lshr i64 %883, 21
+  %885 = and i64 %883, -2097152
+  %886 = add nuw nsw i64 %792, 1048576
+  %887 = lshr i64 %886, 21
+  %888 = and i64 %886, -2097152
+  %889 = add nuw nsw i64 %806, 1048576
+  %890 = lshr i64 %889, 21
+  %891 = and i64 %889, -2097152
+  %892 = add nuw nsw i64 %822, 1048576
+  %893 = lshr i64 %892, 21
+  %894 = and i64 %892, -2097152
+  %895 = add nuw nsw i64 %835, 1048576
+  %896 = lshr i64 %895, 21
+  %897 = and i64 %895, -2097152
+  %898 = add nuw nsw i64 %846, 1048576
+  %899 = lshr i64 %898, 21
+  %900 = and i64 %898, -2097152
+  %901 = add nuw nsw i64 %855, 1048576
+  %902 = lshr i64 %901, 21
+  %903 = add nsw i64 %902, %864
+  %904 = and i64 %901, -2097152
+  %905 = sub nsw i64 %855, %904
+  %906 = add nuw nsw i64 %862, 1048576
+  %907 = lshr i64 %906, 21
+  %908 = add nsw i64 %907, %869
+  %909 = and i64 %906, -2097152
+  %910 = sub nsw i64 %862, %909
+  %911 = add nuw nsw i64 %867, 1048576
+  %912 = lshr i64 %911, 21
+  %913 = add nsw i64 %912, %873
+  %914 = and i64 %911, -2097152
+  %915 = sub nsw i64 %867, %914
+  %916 = mul nuw nsw i64 %871, 666643
+  %917 = mul nuw nsw i64 %871, 470296
+  %918 = mul nuw nsw i64 %871, 654183
+  %919 = mul nsw i64 %871, -997805
+  %920 = mul nuw nsw i64 %871, 136657
+  %921 = mul nsw i64 %871, -683901
+  %922 = add nsw i64 %727, %921
+  %923 = sub nsw i64 %922, %856
+  %924 = add nsw i64 %923, %899
+  %925 = mul nsw i64 %913, 666643
+  %926 = mul nsw i64 %913, 470296
+  %927 = mul nsw i64 %913, 654183
+  %928 = mul i64 %913, -997805
+  %929 = mul nsw i64 %913, 136657
+  %930 = mul i64 %913, -683901
+  %931 = mul nsw i64 %915, 666643
+  %932 = mul nsw i64 %915, 470296
+  %933 = mul nsw i64 %915, 654183
+  %934 = mul i64 %915, -997805
+  %935 = mul nsw i64 %915, 136657
+  %936 = mul i64 %915, -683901
+  %937 = add nsw i64 %706, %919
+  %938 = sub nsw i64 %937, %847
+  %939 = add nsw i64 %938, %896
+  %940 = add i64 %939, %929
+  %941 = add i64 %940, %936
+  %942 = mul nsw i64 %908, 666643
+  %943 = mul nsw i64 %908, 470296
+  %944 = mul nsw i64 %908, 654183
+  %945 = mul i64 %908, -997805
+  %946 = mul nsw i64 %908, 136657
+  %947 = mul i64 %908, -683901
+  %948 = mul nsw i64 %910, 666643
+  %949 = mul nsw i64 %910, 470296
+  %950 = mul nsw i64 %910, 654183
+  %951 = mul i64 %910, -997805
+  %952 = mul nsw i64 %910, 136657
+  %953 = mul i64 %910, -683901
+  %954 = add nuw nsw i64 %679, %917
+  %955 = sub nsw i64 %954, %836
+  %956 = add i64 %955, %927
+  %957 = add i64 %956, %934
+  %958 = add i64 %957, %946
+  %959 = add i64 %958, %953
+  %960 = add i64 %959, %893
+  %961 = mul nsw i64 %903, 666643
+  %962 = add i64 %587, %961
+  %963 = sub i64 %962, %793
+  %964 = add i64 %963, %884
+  %965 = mul nsw i64 %903, 470296
+  %966 = mul nsw i64 %903, 654183
+  %967 = add i64 %949, %942
+  %968 = add i64 %967, %966
+  %969 = add i64 %968, %614
+  %970 = add i64 %969, %887
+  %971 = sub i64 %970, %807
+  %972 = mul i64 %903, -997805
+  %973 = mul nsw i64 %903, 136657
+  %974 = add i64 %932, %925
+  %975 = add i64 %974, %944
+  %976 = add i64 %975, %951
+  %977 = add i64 %976, %973
+  %978 = add i64 %977, %890
+  %979 = add i64 %978, %646
+  %980 = sub i64 %979, %823
+  %981 = mul i64 %903, -683901
+  %982 = add nsw i64 %964, 1048576
+  %983 = ashr i64 %982, 21
+  %984 = add i64 %965, %948
+  %985 = add i64 %984, %792
+  %986 = sub i64 %985, %888
+  %987 = add i64 %986, %983
+  %988 = and i64 %982, -2097152
+  %989 = add nsw i64 %971, 1048576
   %990 = ashr i64 %989, 21
-  %991 = add nuw nsw i64 %816, %890
-  %992 = sub nsw i64 %991, %870
-  %993 = add i64 %992, %900
-  %994 = add i64 %993, %990
-  %995 = and i64 %989, -2097152
-  %996 = sub nsw i64 %911, %995
-  %997 = add nsw i64 %894, 1048576
-  %998 = ashr i64 %997, 21
-  %999 = add nsw i64 %998, %875
-  %1000 = and i64 %997, -2097152
-  %1001 = sub nsw i64 %894, %1000
-  %1002 = add nsw i64 %957, 1048576
-  %1003 = ashr i64 %1002, 21
-  %1004 = and i64 %1002, -2097152
-  %1005 = add nsw i64 %966, 1048576
-  %1006 = ashr i64 %1005, 21
-  %1007 = and i64 %1005, -2097152
-  %1008 = add nsw i64 %977, 1048576
-  %1009 = ashr i64 %1008, 21
-  %1010 = add nsw i64 %1009, %988
-  %1011 = and i64 %1008, -2097152
-  %1012 = sub nsw i64 %977, %1011
-  %1013 = add nsw i64 %986, 1048576
-  %1014 = ashr i64 %1013, 21
-  %1015 = add nsw i64 %1014, %996
-  %1016 = and i64 %1013, -2097152
-  %1017 = sub nsw i64 %986, %1016
-  %1018 = add nsw i64 %994, 1048576
-  %1019 = ashr i64 %1018, 21
-  %1020 = add nsw i64 %1019, %1001
-  %1021 = and i64 %1018, -2097152
-  %1022 = sub nsw i64 %994, %1021
-  %1023 = mul nsw i64 %999, 666643
-  %1024 = mul nsw i64 %999, 470296
-  %1025 = mul nsw i64 %999, 654183
-  %1026 = mul i64 %999, -997805
-  %1027 = mul nsw i64 %999, 136657
-  %1028 = mul i64 %999, -683901
-  %1029 = add i64 %950, %1028
-  %1030 = add i64 %1029, %1006
-  %1031 = sub i64 %1030, %978
-  %1032 = mul nsw i64 %1020, 666643
-  %1033 = add nsw i64 %850, %1032
-  %1034 = mul nsw i64 %1020, 470296
-  %1035 = mul nsw i64 %1020, 654183
-  %1036 = mul i64 %1020, -997805
-  %1037 = mul nsw i64 %1020, 136657
-  %1038 = mul i64 %1020, -683901
-  %1039 = mul nsw i64 %1022, 666643
-  %1040 = add nsw i64 %852, %1039
-  %1041 = mul nsw i64 %1022, 470296
-  %1042 = add nsw i64 %1033, %1041
-  %1043 = mul nsw i64 %1022, 654183
-  %1044 = mul i64 %1022, -997805
-  %1045 = mul nsw i64 %1022, 136657
-  %1046 = mul i64 %1022, -683901
-  %1047 = add i64 %941, %1026
-  %1048 = add i64 %1047, %1037
-  %1049 = add i64 %1048, %1046
-  %1050 = add i64 %1049, %1003
-  %1051 = sub i64 %1050, %967
-  %1052 = mul nsw i64 %1015, 666643
-  %1053 = mul nsw i64 %1015, 470296
-  %1054 = mul nsw i64 %1015, 654183
-  %1055 = mul i64 %1015, -997805
-  %1056 = mul nsw i64 %1015, 136657
-  %1057 = mul i64 %1015, -683901
-  %1058 = mul nsw i64 %1017, 666643
-  %1059 = mul nsw i64 %1017, 470296
-  %1060 = mul nsw i64 %1017, 654183
-  %1061 = mul i64 %1017, -997805
-  %1062 = mul nsw i64 %1017, 136657
-  %1063 = mul i64 %1017, -683901
-  %1064 = add i64 %934, %1024
-  %1065 = sub i64 %1064, %958
-  %1066 = add i64 %1065, %1035
-  %1067 = add i64 %1066, %1044
-  %1068 = add i64 %1067, %1056
-  %1069 = add i64 %1068, %1063
-  %1070 = mul nsw i64 %1010, 666643
-  %1071 = add nsw i64 %1070, %732
-  %1072 = mul nsw i64 %1010, 470296
-  %1073 = mul nsw i64 %1010, 654183
-  %1074 = add nuw nsw i64 %845, %523
-  %1075 = sub nsw i64 %1074, %740
-  %1076 = add i64 %1075, %1073
-  %1077 = add i64 %1076, %1052
-  %1078 = add i64 %1077, %1059
-  %1079 = mul i64 %1010, -997805
-  %1080 = mul nsw i64 %1010, 136657
-  %1081 = add i64 %1042, %1080
-  %1082 = add i64 %1081, %1054
-  %1083 = add i64 %1082, %1061
-  %1084 = mul i64 %1010, -683901
-  %1085 = add nsw i64 %1071, 1048576
-  %1086 = ashr i64 %1085, 21
-  %1087 = add i64 %847, %1072
-  %1088 = add i64 %1087, %1058
-  %1089 = add i64 %1088, %1086
-  %1090 = and i64 %1085, -2097152
-  %1091 = sub nsw i64 %1071, %1090
-  %1092 = add nsw i64 %1078, 1048576
-  %1093 = ashr i64 %1092, 21
-  %1094 = add i64 %1040, %1079
-  %1095 = add i64 %1094, %1053
-  %1096 = add i64 %1095, %1060
-  %1097 = add i64 %1096, %1093
-  %1098 = and i64 %1092, -2097152
-  %1099 = add nsw i64 %1083, 1048576
-  %1100 = ashr i64 %1099, 21
-  %1101 = add i64 %1023, %749
-  %1102 = sub i64 %1101, %855
-  %1103 = add i64 %1102, %1034
-  %1104 = add i64 %1103, %1043
-  %1105 = add i64 %1104, %1084
-  %1106 = add i64 %1105, %1055
-  %1107 = add i64 %1106, %1062
-  %1108 = add i64 %1107, %1100
-  %1109 = and i64 %1099, -2097152
-  %1110 = add nsw i64 %1069, 1048576
-  %1111 = ashr i64 %1110, 21
-  %1112 = add i64 %957, %1025
-  %1113 = add i64 %1112, %1036
-  %1114 = add i64 %1113, %1045
-  %1115 = sub i64 %1114, %1004
-  %1116 = add i64 %1115, %1057
-  %1117 = add i64 %1116, %1111
-  %1118 = and i64 %1110, -2097152
-  %1119 = sub i64 %1069, %1118
-  %1120 = add nsw i64 %1051, 1048576
-  %1121 = ashr i64 %1120, 21
-  %1122 = add i64 %1038, %1027
-  %1123 = add i64 %1122, %966
-  %1124 = sub i64 %1123, %1007
-  %1125 = add i64 %1124, %1121
-  %1126 = and i64 %1120, -2097152
-  %1127 = sub i64 %1051, %1126
-  %1128 = add nsw i64 %1031, 1048576
-  %1129 = ashr i64 %1128, 21
-  %1130 = add nsw i64 %1012, %1129
-  %1131 = and i64 %1128, -2097152
-  %1132 = add nsw i64 %1089, 1048576
-  %1133 = ashr i64 %1132, 21
-  %1134 = and i64 %1132, -2097152
-  %1135 = add nsw i64 %1097, 1048576
-  %1136 = ashr i64 %1135, 21
-  %1137 = and i64 %1135, -2097152
-  %1138 = add nsw i64 %1108, 1048576
-  %1139 = ashr i64 %1138, 21
-  %1140 = add nsw i64 %1119, %1139
-  %1141 = and i64 %1138, -2097152
-  %1142 = add nsw i64 %1117, 1048576
-  %1143 = ashr i64 %1142, 21
-  %1144 = add nsw i64 %1127, %1143
-  %1145 = and i64 %1142, -2097152
-  %1146 = sub nsw i64 %1117, %1145
-  %1147 = add nsw i64 %1125, 1048576
-  %1148 = ashr i64 %1147, 21
-  %1149 = and i64 %1147, -2097152
-  %1150 = sub nsw i64 %1125, %1149
-  %1151 = add nsw i64 %1130, 1048576
-  %1152 = ashr i64 %1151, 21
-  %1153 = and i64 %1151, -2097152
-  %1154 = sub nsw i64 %1130, %1153
-  %1155 = mul nsw i64 %1152, 666643
-  %1156 = add nsw i64 %1091, %1155
-  %1157 = mul nsw i64 %1152, 470296
-  %1158 = mul nsw i64 %1152, 654183
-  %1159 = mul nsw i64 %1152, -997805
-  %1160 = mul nsw i64 %1152, 136657
-  %1161 = mul nsw i64 %1152, -683901
-  %1162 = ashr i64 %1156, 21
-  %1163 = add i64 %1089, %1157
-  %1164 = sub i64 %1163, %1134
-  %1165 = add i64 %1164, %1162
-  %1166 = and i64 %1156, 2097151
-  %1167 = ashr i64 %1165, 21
-  %1168 = add i64 %1078, %1158
-  %1169 = sub i64 %1168, %1098
-  %1170 = add i64 %1169, %1133
-  %1171 = add i64 %1170, %1167
-  %1172 = and i64 %1165, 2097151
-  %1173 = ashr i64 %1171, 21
-  %1174 = add i64 %1097, %1159
-  %1175 = sub i64 %1174, %1137
-  %1176 = add i64 %1175, %1173
-  %1177 = and i64 %1171, 2097151
-  %1178 = ashr i64 %1176, 21
-  %1179 = add i64 %1083, %1160
-  %1180 = sub i64 %1179, %1109
-  %1181 = add i64 %1180, %1136
-  %1182 = add i64 %1181, %1178
-  %1183 = and i64 %1176, 2097151
-  %1184 = ashr i64 %1182, 21
-  %1185 = add i64 %1108, %1161
-  %1186 = sub i64 %1185, %1141
-  %1187 = add i64 %1186, %1184
-  %1188 = and i64 %1182, 2097151
-  %1189 = ashr i64 %1187, 21
-  %1190 = add nsw i64 %1140, %1189
-  %1191 = and i64 %1187, 2097151
-  %1192 = ashr i64 %1190, 21
-  %1193 = add nsw i64 %1192, %1146
-  %1194 = and i64 %1190, 2097151
-  %1195 = ashr i64 %1193, 21
-  %1196 = add nsw i64 %1144, %1195
-  %1197 = and i64 %1193, 2097151
-  %1198 = ashr i64 %1196, 21
-  %1199 = add nsw i64 %1198, %1150
-  %1200 = and i64 %1196, 2097151
-  %1201 = ashr i64 %1199, 21
-  %1202 = sub i64 %1031, %1131
-  %1203 = add i64 %1202, %1148
-  %1204 = add i64 %1203, %1201
-  %1205 = and i64 %1199, 2097151
-  %1206 = ashr i64 %1204, 21
-  %1207 = add nsw i64 %1206, %1154
-  %1208 = and i64 %1204, 2097151
-  %1209 = ashr i64 %1207, 21
-  %1210 = and i64 %1207, 2097151
-  %1211 = mul nsw i64 %1209, 666643
-  %1212 = add nsw i64 %1211, %1166
-  %1213 = mul nsw i64 %1209, 470296
-  %1214 = add nsw i64 %1213, %1172
-  %1215 = mul nsw i64 %1209, 654183
-  %1216 = add nsw i64 %1215, %1177
-  %1217 = mul nsw i64 %1209, -997805
-  %1218 = add nsw i64 %1217, %1183
-  %1219 = mul nsw i64 %1209, 136657
-  %1220 = add nsw i64 %1219, %1188
-  %1221 = mul nsw i64 %1209, -683901
-  %1222 = add nsw i64 %1221, %1191
-  %1223 = ashr i64 %1212, 21
-  %1224 = add nsw i64 %1214, %1223
-  %1225 = ashr i64 %1224, 21
-  %1226 = add nsw i64 %1216, %1225
-  %1227 = and i64 %1224, 2097151
+  %991 = add i64 %943, %931
+  %992 = add i64 %991, %950
+  %993 = add i64 %992, %972
+  %994 = add i64 %993, %806
+  %995 = sub i64 %994, %891
+  %996 = add i64 %995, %990
+  %997 = and i64 %989, -2097152
+  %998 = add nsw i64 %980, 1048576
+  %999 = ashr i64 %998, 21
+  %1000 = add i64 %926, %916
+  %1001 = add i64 %1000, %933
+  %1002 = add i64 %1001, %945
+  %1003 = add i64 %1002, %952
+  %1004 = add i64 %1003, %981
+  %1005 = add i64 %1004, %822
+  %1006 = sub i64 %1005, %894
+  %1007 = add i64 %1006, %999
+  %1008 = and i64 %998, -2097152
+  %1009 = add nsw i64 %960, 1048576
+  %1010 = ashr i64 %1009, 21
+  %1011 = add nuw nsw i64 %835, %918
+  %1012 = sub nsw i64 %1011, %897
+  %1013 = add i64 %1012, %928
+  %1014 = add i64 %1013, %935
+  %1015 = add i64 %1014, %947
+  %1016 = add i64 %1015, %1010
+  %1017 = and i64 %1009, -2097152
+  %1018 = sub nsw i64 %960, %1017
+  %1019 = add nsw i64 %941, 1048576
+  %1020 = ashr i64 %1019, 21
+  %1021 = add nuw nsw i64 %846, %920
+  %1022 = sub nsw i64 %1021, %900
+  %1023 = add i64 %1022, %930
+  %1024 = add i64 %1023, %1020
+  %1025 = and i64 %1019, -2097152
+  %1026 = sub nsw i64 %941, %1025
+  %1027 = add nsw i64 %924, 1048576
+  %1028 = ashr i64 %1027, 21
+  %1029 = add nsw i64 %1028, %905
+  %1030 = and i64 %1027, -2097152
+  %1031 = sub nsw i64 %924, %1030
+  %1032 = add nsw i64 %987, 1048576
+  %1033 = ashr i64 %1032, 21
+  %1034 = and i64 %1032, -2097152
+  %1035 = add nsw i64 %996, 1048576
+  %1036 = ashr i64 %1035, 21
+  %1037 = and i64 %1035, -2097152
+  %1038 = add nsw i64 %1007, 1048576
+  %1039 = ashr i64 %1038, 21
+  %1040 = add nsw i64 %1039, %1018
+  %1041 = and i64 %1038, -2097152
+  %1042 = sub nsw i64 %1007, %1041
+  %1043 = add nsw i64 %1016, 1048576
+  %1044 = ashr i64 %1043, 21
+  %1045 = add nsw i64 %1044, %1026
+  %1046 = and i64 %1043, -2097152
+  %1047 = sub nsw i64 %1016, %1046
+  %1048 = add nsw i64 %1024, 1048576
+  %1049 = ashr i64 %1048, 21
+  %1050 = add nsw i64 %1049, %1031
+  %1051 = and i64 %1048, -2097152
+  %1052 = sub nsw i64 %1024, %1051
+  %1053 = mul nsw i64 %1029, 666643
+  %1054 = mul nsw i64 %1029, 470296
+  %1055 = mul nsw i64 %1029, 654183
+  %1056 = mul i64 %1029, -997805
+  %1057 = mul nsw i64 %1029, 136657
+  %1058 = mul i64 %1029, -683901
+  %1059 = add i64 %980, %1058
+  %1060 = add i64 %1059, %1036
+  %1061 = sub i64 %1060, %1008
+  %1062 = mul nsw i64 %1050, 666643
+  %1063 = add nsw i64 %880, %1062
+  %1064 = mul nsw i64 %1050, 470296
+  %1065 = mul nsw i64 %1050, 654183
+  %1066 = mul i64 %1050, -997805
+  %1067 = mul nsw i64 %1050, 136657
+  %1068 = mul i64 %1050, -683901
+  %1069 = mul nsw i64 %1052, 666643
+  %1070 = add nsw i64 %882, %1069
+  %1071 = mul nsw i64 %1052, 470296
+  %1072 = add nsw i64 %1063, %1071
+  %1073 = mul nsw i64 %1052, 654183
+  %1074 = mul i64 %1052, -997805
+  %1075 = mul nsw i64 %1052, 136657
+  %1076 = mul i64 %1052, -683901
+  %1077 = add i64 %971, %1056
+  %1078 = add i64 %1077, %1067
+  %1079 = add i64 %1078, %1076
+  %1080 = add i64 %1079, %1033
+  %1081 = sub i64 %1080, %997
+  %1082 = mul nsw i64 %1045, 666643
+  %1083 = mul nsw i64 %1045, 470296
+  %1084 = mul nsw i64 %1045, 654183
+  %1085 = mul i64 %1045, -997805
+  %1086 = mul nsw i64 %1045, 136657
+  %1087 = mul i64 %1045, -683901
+  %1088 = mul nsw i64 %1047, 666643
+  %1089 = mul nsw i64 %1047, 470296
+  %1090 = mul nsw i64 %1047, 654183
+  %1091 = mul i64 %1047, -997805
+  %1092 = mul nsw i64 %1047, 136657
+  %1093 = mul i64 %1047, -683901
+  %1094 = add i64 %964, %1054
+  %1095 = sub i64 %1094, %988
+  %1096 = add i64 %1095, %1065
+  %1097 = add i64 %1096, %1074
+  %1098 = add i64 %1097, %1086
+  %1099 = add i64 %1098, %1093
+  %1100 = mul nsw i64 %1040, 666643
+  %1101 = add nsw i64 %1100, %762
+  %1102 = mul nsw i64 %1040, 470296
+  %1103 = mul nsw i64 %1040, 654183
+  %1104 = add nuw nsw i64 %875, %553
+  %1105 = sub nsw i64 %1104, %770
+  %1106 = add i64 %1105, %1103
+  %1107 = add i64 %1106, %1082
+  %1108 = add i64 %1107, %1089
+  %1109 = mul i64 %1040, -997805
+  %1110 = mul nsw i64 %1040, 136657
+  %1111 = add i64 %1072, %1110
+  %1112 = add i64 %1111, %1084
+  %1113 = add i64 %1112, %1091
+  %1114 = mul i64 %1040, -683901
+  %1115 = add nsw i64 %1101, 1048576
+  %1116 = ashr i64 %1115, 21
+  %1117 = add i64 %877, %1102
+  %1118 = add i64 %1117, %1088
+  %1119 = add i64 %1118, %1116
+  %1120 = and i64 %1115, -2097152
+  %1121 = sub nsw i64 %1101, %1120
+  %1122 = add nsw i64 %1108, 1048576
+  %1123 = ashr i64 %1122, 21
+  %1124 = add i64 %1070, %1109
+  %1125 = add i64 %1124, %1083
+  %1126 = add i64 %1125, %1090
+  %1127 = add i64 %1126, %1123
+  %1128 = and i64 %1122, -2097152
+  %1129 = add nsw i64 %1113, 1048576
+  %1130 = ashr i64 %1129, 21
+  %1131 = add i64 %1053, %779
+  %1132 = sub i64 %1131, %885
+  %1133 = add i64 %1132, %1064
+  %1134 = add i64 %1133, %1073
+  %1135 = add i64 %1134, %1114
+  %1136 = add i64 %1135, %1085
+  %1137 = add i64 %1136, %1092
+  %1138 = add i64 %1137, %1130
+  %1139 = and i64 %1129, -2097152
+  %1140 = add nsw i64 %1099, 1048576
+  %1141 = ashr i64 %1140, 21
+  %1142 = add i64 %987, %1055
+  %1143 = add i64 %1142, %1066
+  %1144 = add i64 %1143, %1075
+  %1145 = sub i64 %1144, %1034
+  %1146 = add i64 %1145, %1087
+  %1147 = add i64 %1146, %1141
+  %1148 = and i64 %1140, -2097152
+  %1149 = sub i64 %1099, %1148
+  %1150 = add nsw i64 %1081, 1048576
+  %1151 = ashr i64 %1150, 21
+  %1152 = add i64 %1068, %1057
+  %1153 = add i64 %1152, %996
+  %1154 = sub i64 %1153, %1037
+  %1155 = add i64 %1154, %1151
+  %1156 = and i64 %1150, -2097152
+  %1157 = sub i64 %1081, %1156
+  %1158 = add nsw i64 %1061, 1048576
+  %1159 = ashr i64 %1158, 21
+  %1160 = add nsw i64 %1042, %1159
+  %1161 = and i64 %1158, -2097152
+  %1162 = add nsw i64 %1119, 1048576
+  %1163 = ashr i64 %1162, 21
+  %1164 = and i64 %1162, -2097152
+  %1165 = add nsw i64 %1127, 1048576
+  %1166 = ashr i64 %1165, 21
+  %1167 = and i64 %1165, -2097152
+  %1168 = add nsw i64 %1138, 1048576
+  %1169 = ashr i64 %1168, 21
+  %1170 = add nsw i64 %1149, %1169
+  %1171 = and i64 %1168, -2097152
+  %1172 = add nsw i64 %1147, 1048576
+  %1173 = ashr i64 %1172, 21
+  %1174 = add nsw i64 %1157, %1173
+  %1175 = and i64 %1172, -2097152
+  %1176 = sub nsw i64 %1147, %1175
+  %1177 = add nsw i64 %1155, 1048576
+  %1178 = ashr i64 %1177, 21
+  %1179 = and i64 %1177, -2097152
+  %1180 = sub nsw i64 %1155, %1179
+  %1181 = add nsw i64 %1160, 1048576
+  %1182 = ashr i64 %1181, 21
+  %1183 = and i64 %1181, -2097152
+  %1184 = sub nsw i64 %1160, %1183
+  %1185 = mul nsw i64 %1182, 666643
+  %1186 = add nsw i64 %1121, %1185
+  %1187 = mul nsw i64 %1182, 470296
+  %1188 = mul nsw i64 %1182, 654183
+  %1189 = mul nsw i64 %1182, -997805
+  %1190 = mul nsw i64 %1182, 136657
+  %1191 = mul nsw i64 %1182, -683901
+  %1192 = ashr i64 %1186, 21
+  %1193 = add i64 %1119, %1187
+  %1194 = sub i64 %1193, %1164
+  %1195 = add i64 %1194, %1192
+  %1196 = and i64 %1186, 2097151
+  %1197 = ashr i64 %1195, 21
+  %1198 = add i64 %1108, %1188
+  %1199 = sub i64 %1198, %1128
+  %1200 = add i64 %1199, %1163
+  %1201 = add i64 %1200, %1197
+  %1202 = and i64 %1195, 2097151
+  %1203 = ashr i64 %1201, 21
+  %1204 = add i64 %1127, %1189
+  %1205 = sub i64 %1204, %1167
+  %1206 = add i64 %1205, %1203
+  %1207 = and i64 %1201, 2097151
+  %1208 = ashr i64 %1206, 21
+  %1209 = add i64 %1113, %1190
+  %1210 = sub i64 %1209, %1139
+  %1211 = add i64 %1210, %1166
+  %1212 = add i64 %1211, %1208
+  %1213 = and i64 %1206, 2097151
+  %1214 = ashr i64 %1212, 21
+  %1215 = add i64 %1138, %1191
+  %1216 = sub i64 %1215, %1171
+  %1217 = add i64 %1216, %1214
+  %1218 = and i64 %1212, 2097151
+  %1219 = ashr i64 %1217, 21
+  %1220 = add nsw i64 %1170, %1219
+  %1221 = and i64 %1217, 2097151
+  %1222 = ashr i64 %1220, 21
+  %1223 = add nsw i64 %1222, %1176
+  %1224 = and i64 %1220, 2097151
+  %1225 = ashr i64 %1223, 21
+  %1226 = add nsw i64 %1174, %1225
+  %1227 = and i64 %1223, 2097151
   %1228 = ashr i64 %1226, 21
-  %1229 = add nsw i64 %1218, %1228
+  %1229 = add nsw i64 %1228, %1180
   %1230 = and i64 %1226, 2097151
   %1231 = ashr i64 %1229, 21
-  %1232 = add nsw i64 %1220, %1231
-  %1233 = and i64 %1229, 2097151
-  %1234 = ashr i64 %1232, 21
-  %1235 = add nsw i64 %1222, %1234
-  %1236 = and i64 %1232, 2097151
-  %1237 = ashr i64 %1235, 21
-  %1238 = add nsw i64 %1237, %1194
-  %1239 = and i64 %1235, 2097151
-  %1240 = ashr i64 %1238, 21
-  %1241 = add nsw i64 %1240, %1197
-  %1242 = and i64 %1238, 2097151
-  %1243 = ashr i64 %1241, 21
-  %1244 = add nsw i64 %1243, %1200
-  %1245 = ashr i64 %1244, 21
-  %1246 = add nsw i64 %1245, %1205
-  %1247 = ashr i64 %1246, 21
-  %1248 = add nsw i64 %1247, %1208
-  %1249 = and i64 %1246, 2097151
-  %1250 = ashr i64 %1248, 21
-  %1251 = add nsw i64 %1250, %1210
-  %1252 = and i64 %1248, 2097151
-  %1253 = trunc i64 %1212 to i8
-  store i8 %1253, ptr %274, align 1, !tbaa !23
-  %1254 = lshr i64 %1212, 8
-  %1255 = trunc i64 %1254 to i8
-  %1256 = getelementptr inbounds i8, ptr %0, i64 33
-  store i8 %1255, ptr %1256, align 1, !tbaa !23
-  %1257 = lshr i64 %1212, 16
-  %1258 = and i64 %1257, 31
-  %1259 = shl nuw nsw i64 %1227, 5
-  %1260 = or i64 %1259, %1258
-  %1261 = trunc i64 %1260 to i8
-  %1262 = getelementptr inbounds i8, ptr %0, i64 34
-  store i8 %1261, ptr %1262, align 1, !tbaa !23
-  %1263 = lshr i64 %1224, 3
-  %1264 = trunc i64 %1263 to i8
-  %1265 = getelementptr inbounds i8, ptr %0, i64 35
-  store i8 %1264, ptr %1265, align 1, !tbaa !23
-  %1266 = lshr i64 %1224, 11
-  %1267 = trunc i64 %1266 to i8
-  %1268 = getelementptr inbounds i8, ptr %0, i64 36
-  store i8 %1267, ptr %1268, align 1, !tbaa !23
-  %1269 = lshr i64 %1227, 19
-  %1270 = shl nuw nsw i64 %1230, 2
-  %1271 = or i64 %1270, %1269
-  %1272 = trunc i64 %1271 to i8
-  %1273 = getelementptr inbounds i8, ptr %0, i64 37
-  store i8 %1272, ptr %1273, align 1, !tbaa !23
-  %1274 = lshr i64 %1226, 6
-  %1275 = trunc i64 %1274 to i8
-  %1276 = getelementptr inbounds i8, ptr %0, i64 38
-  store i8 %1275, ptr %1276, align 1, !tbaa !23
-  %1277 = lshr i64 %1230, 14
-  %1278 = shl nuw nsw i64 %1233, 7
-  %1279 = or i64 %1278, %1277
-  %1280 = trunc i64 %1279 to i8
-  %1281 = getelementptr inbounds i8, ptr %0, i64 39
-  store i8 %1280, ptr %1281, align 1, !tbaa !23
-  %1282 = lshr i64 %1229, 1
-  %1283 = trunc i64 %1282 to i8
-  %1284 = getelementptr inbounds i8, ptr %0, i64 40
-  store i8 %1283, ptr %1284, align 1, !tbaa !23
-  %1285 = lshr i64 %1229, 9
-  %1286 = trunc i64 %1285 to i8
-  %1287 = getelementptr inbounds i8, ptr %0, i64 41
-  store i8 %1286, ptr %1287, align 1, !tbaa !23
-  %1288 = lshr i64 %1233, 17
-  %1289 = shl nuw nsw i64 %1236, 4
+  %1232 = sub i64 %1061, %1161
+  %1233 = add i64 %1232, %1178
+  %1234 = add i64 %1233, %1231
+  %1235 = and i64 %1229, 2097151
+  %1236 = ashr i64 %1234, 21
+  %1237 = add nsw i64 %1236, %1184
+  %1238 = and i64 %1234, 2097151
+  %1239 = ashr i64 %1237, 21
+  %1240 = and i64 %1237, 2097151
+  %1241 = mul nsw i64 %1239, 666643
+  %1242 = add nsw i64 %1241, %1196
+  %1243 = mul nsw i64 %1239, 470296
+  %1244 = add nsw i64 %1243, %1202
+  %1245 = mul nsw i64 %1239, 654183
+  %1246 = add nsw i64 %1245, %1207
+  %1247 = mul nsw i64 %1239, -997805
+  %1248 = add nsw i64 %1247, %1213
+  %1249 = mul nsw i64 %1239, 136657
+  %1250 = add nsw i64 %1249, %1218
+  %1251 = mul nsw i64 %1239, -683901
+  %1252 = add nsw i64 %1251, %1221
+  %1253 = ashr i64 %1242, 21
+  %1254 = add nsw i64 %1244, %1253
+  %1255 = ashr i64 %1254, 21
+  %1256 = add nsw i64 %1246, %1255
+  %1257 = and i64 %1254, 2097151
+  %1258 = ashr i64 %1256, 21
+  %1259 = add nsw i64 %1248, %1258
+  %1260 = and i64 %1256, 2097151
+  %1261 = ashr i64 %1259, 21
+  %1262 = add nsw i64 %1250, %1261
+  %1263 = and i64 %1259, 2097151
+  %1264 = ashr i64 %1262, 21
+  %1265 = add nsw i64 %1252, %1264
+  %1266 = and i64 %1262, 2097151
+  %1267 = ashr i64 %1265, 21
+  %1268 = add nsw i64 %1267, %1224
+  %1269 = and i64 %1265, 2097151
+  %1270 = ashr i64 %1268, 21
+  %1271 = add nsw i64 %1270, %1227
+  %1272 = and i64 %1268, 2097151
+  %1273 = ashr i64 %1271, 21
+  %1274 = add nsw i64 %1273, %1230
+  %1275 = ashr i64 %1274, 21
+  %1276 = add nsw i64 %1275, %1235
+  %1277 = ashr i64 %1276, 21
+  %1278 = add nsw i64 %1277, %1238
+  %1279 = and i64 %1276, 2097151
+  %1280 = ashr i64 %1278, 21
+  %1281 = add nsw i64 %1280, %1240
+  %1282 = and i64 %1278, 2097151
+  %1283 = trunc i64 %1242 to i8
+  store i8 %1283, ptr %312, align 1, !tbaa !23
+  %1284 = lshr i64 %1242, 8
+  %1285 = trunc i64 %1284 to i8
+  %1286 = getelementptr inbounds i8, ptr %0, i64 33
+  store i8 %1285, ptr %1286, align 1, !tbaa !23
+  %1287 = lshr i64 %1242, 16
+  %1288 = and i64 %1287, 31
+  %1289 = shl nuw nsw i64 %1257, 5
   %1290 = or i64 %1289, %1288
   %1291 = trunc i64 %1290 to i8
-  %1292 = getelementptr inbounds i8, ptr %0, i64 42
+  %1292 = getelementptr inbounds i8, ptr %0, i64 34
   store i8 %1291, ptr %1292, align 1, !tbaa !23
-  %1293 = lshr i64 %1232, 4
+  %1293 = lshr i64 %1254, 3
   %1294 = trunc i64 %1293 to i8
-  %1295 = getelementptr inbounds i8, ptr %0, i64 43
+  %1295 = getelementptr inbounds i8, ptr %0, i64 35
   store i8 %1294, ptr %1295, align 1, !tbaa !23
-  %1296 = lshr i64 %1232, 12
+  %1296 = lshr i64 %1254, 11
   %1297 = trunc i64 %1296 to i8
-  %1298 = getelementptr inbounds i8, ptr %0, i64 44
+  %1298 = getelementptr inbounds i8, ptr %0, i64 36
   store i8 %1297, ptr %1298, align 1, !tbaa !23
-  %1299 = lshr i64 %1236, 20
-  %1300 = shl nuw nsw i64 %1239, 1
+  %1299 = lshr i64 %1257, 19
+  %1300 = shl nuw nsw i64 %1260, 2
   %1301 = or i64 %1300, %1299
   %1302 = trunc i64 %1301 to i8
-  %1303 = getelementptr inbounds i8, ptr %0, i64 45
+  %1303 = getelementptr inbounds i8, ptr %0, i64 37
   store i8 %1302, ptr %1303, align 1, !tbaa !23
-  %1304 = lshr i64 %1235, 7
+  %1304 = lshr i64 %1256, 6
   %1305 = trunc i64 %1304 to i8
-  %1306 = getelementptr inbounds i8, ptr %0, i64 46
+  %1306 = getelementptr inbounds i8, ptr %0, i64 38
   store i8 %1305, ptr %1306, align 1, !tbaa !23
-  %1307 = lshr i64 %1239, 15
-  %1308 = shl nuw nsw i64 %1242, 6
+  %1307 = lshr i64 %1260, 14
+  %1308 = shl nuw nsw i64 %1263, 7
   %1309 = or i64 %1308, %1307
   %1310 = trunc i64 %1309 to i8
-  %1311 = getelementptr inbounds i8, ptr %0, i64 47
+  %1311 = getelementptr inbounds i8, ptr %0, i64 39
   store i8 %1310, ptr %1311, align 1, !tbaa !23
-  %1312 = lshr i64 %1238, 2
+  %1312 = lshr i64 %1259, 1
   %1313 = trunc i64 %1312 to i8
-  %1314 = getelementptr inbounds i8, ptr %0, i64 48
+  %1314 = getelementptr inbounds i8, ptr %0, i64 40
   store i8 %1313, ptr %1314, align 1, !tbaa !23
-  %1315 = lshr i64 %1238, 10
+  %1315 = lshr i64 %1259, 9
   %1316 = trunc i64 %1315 to i8
-  %1317 = getelementptr inbounds i8, ptr %0, i64 49
+  %1317 = getelementptr inbounds i8, ptr %0, i64 41
   store i8 %1316, ptr %1317, align 1, !tbaa !23
-  %1318 = lshr i64 %1242, 18
-  %1319 = shl nsw i64 %1241, 3
+  %1318 = lshr i64 %1263, 17
+  %1319 = shl nuw nsw i64 %1266, 4
   %1320 = or i64 %1319, %1318
   %1321 = trunc i64 %1320 to i8
-  %1322 = getelementptr inbounds i8, ptr %0, i64 50
+  %1322 = getelementptr inbounds i8, ptr %0, i64 42
   store i8 %1321, ptr %1322, align 1, !tbaa !23
-  %1323 = lshr i64 %1241, 5
+  %1323 = lshr i64 %1262, 4
   %1324 = trunc i64 %1323 to i8
-  %1325 = getelementptr inbounds i8, ptr %0, i64 51
+  %1325 = getelementptr inbounds i8, ptr %0, i64 43
   store i8 %1324, ptr %1325, align 1, !tbaa !23
-  %1326 = lshr i64 %1241, 13
+  %1326 = lshr i64 %1262, 12
   %1327 = trunc i64 %1326 to i8
-  %1328 = getelementptr inbounds i8, ptr %0, i64 52
+  %1328 = getelementptr inbounds i8, ptr %0, i64 44
   store i8 %1327, ptr %1328, align 1, !tbaa !23
-  %1329 = trunc i64 %1244 to i8
-  %1330 = getelementptr inbounds i8, ptr %0, i64 53
-  store i8 %1329, ptr %1330, align 1, !tbaa !23
-  %1331 = lshr i64 %1244, 8
+  %1329 = lshr i64 %1266, 20
+  %1330 = shl nuw nsw i64 %1269, 1
+  %1331 = or i64 %1330, %1329
   %1332 = trunc i64 %1331 to i8
-  %1333 = getelementptr inbounds i8, ptr %0, i64 54
+  %1333 = getelementptr inbounds i8, ptr %0, i64 45
   store i8 %1332, ptr %1333, align 1, !tbaa !23
-  %1334 = lshr i64 %1244, 16
-  %1335 = and i64 %1334, 31
-  %1336 = shl nuw nsw i64 %1249, 5
-  %1337 = or i64 %1336, %1335
-  %1338 = trunc i64 %1337 to i8
-  %1339 = getelementptr inbounds i8, ptr %0, i64 55
-  store i8 %1338, ptr %1339, align 1, !tbaa !23
-  %1340 = lshr i64 %1246, 3
-  %1341 = trunc i64 %1340 to i8
-  %1342 = getelementptr inbounds i8, ptr %0, i64 56
-  store i8 %1341, ptr %1342, align 1, !tbaa !23
-  %1343 = lshr i64 %1246, 11
-  %1344 = trunc i64 %1343 to i8
-  %1345 = getelementptr inbounds i8, ptr %0, i64 57
-  store i8 %1344, ptr %1345, align 1, !tbaa !23
-  %1346 = lshr i64 %1249, 19
-  %1347 = shl nuw nsw i64 %1252, 2
-  %1348 = or i64 %1347, %1346
-  %1349 = trunc i64 %1348 to i8
-  %1350 = getelementptr inbounds i8, ptr %0, i64 58
-  store i8 %1349, ptr %1350, align 1, !tbaa !23
-  %1351 = lshr i64 %1248, 6
-  %1352 = trunc i64 %1351 to i8
-  %1353 = getelementptr inbounds i8, ptr %0, i64 59
-  store i8 %1352, ptr %1353, align 1, !tbaa !23
-  %1354 = lshr i64 %1252, 14
-  %1355 = shl nsw i64 %1251, 7
-  %1356 = or i64 %1355, %1354
+  %1334 = lshr i64 %1265, 7
+  %1335 = trunc i64 %1334 to i8
+  %1336 = getelementptr inbounds i8, ptr %0, i64 46
+  store i8 %1335, ptr %1336, align 1, !tbaa !23
+  %1337 = lshr i64 %1269, 15
+  %1338 = shl nuw nsw i64 %1272, 6
+  %1339 = or i64 %1338, %1337
+  %1340 = trunc i64 %1339 to i8
+  %1341 = getelementptr inbounds i8, ptr %0, i64 47
+  store i8 %1340, ptr %1341, align 1, !tbaa !23
+  %1342 = lshr i64 %1268, 2
+  %1343 = trunc i64 %1342 to i8
+  %1344 = getelementptr inbounds i8, ptr %0, i64 48
+  store i8 %1343, ptr %1344, align 1, !tbaa !23
+  %1345 = lshr i64 %1268, 10
+  %1346 = trunc i64 %1345 to i8
+  %1347 = getelementptr inbounds i8, ptr %0, i64 49
+  store i8 %1346, ptr %1347, align 1, !tbaa !23
+  %1348 = lshr i64 %1272, 18
+  %1349 = shl nsw i64 %1271, 3
+  %1350 = or i64 %1349, %1348
+  %1351 = trunc i64 %1350 to i8
+  %1352 = getelementptr inbounds i8, ptr %0, i64 50
+  store i8 %1351, ptr %1352, align 1, !tbaa !23
+  %1353 = lshr i64 %1271, 5
+  %1354 = trunc i64 %1353 to i8
+  %1355 = getelementptr inbounds i8, ptr %0, i64 51
+  store i8 %1354, ptr %1355, align 1, !tbaa !23
+  %1356 = lshr i64 %1271, 13
   %1357 = trunc i64 %1356 to i8
-  %1358 = getelementptr inbounds i8, ptr %0, i64 60
+  %1358 = getelementptr inbounds i8, ptr %0, i64 52
   store i8 %1357, ptr %1358, align 1, !tbaa !23
-  %1359 = lshr i64 %1251, 1
-  %1360 = trunc i64 %1359 to i8
-  %1361 = getelementptr inbounds i8, ptr %0, i64 61
-  store i8 %1360, ptr %1361, align 1, !tbaa !23
-  %1362 = lshr i64 %1251, 9
-  %1363 = trunc i64 %1362 to i8
-  %1364 = getelementptr inbounds i8, ptr %0, i64 62
-  store i8 %1363, ptr %1364, align 1, !tbaa !23
-  %1365 = lshr i64 %1251, 17
-  %1366 = trunc i64 %1365 to i8
-  %1367 = getelementptr inbounds i8, ptr %0, i64 63
-  store i8 %1366, ptr %1367, align 1, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %14) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %13) #44
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %12) #44
-  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %11) #44
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %10) #44
+  %1359 = trunc i64 %1274 to i8
+  %1360 = getelementptr inbounds i8, ptr %0, i64 53
+  store i8 %1359, ptr %1360, align 1, !tbaa !23
+  %1361 = lshr i64 %1274, 8
+  %1362 = trunc i64 %1361 to i8
+  %1363 = getelementptr inbounds i8, ptr %0, i64 54
+  store i8 %1362, ptr %1363, align 1, !tbaa !23
+  %1364 = lshr i64 %1274, 16
+  %1365 = and i64 %1364, 31
+  %1366 = shl nuw nsw i64 %1279, 5
+  %1367 = or i64 %1366, %1365
+  %1368 = trunc i64 %1367 to i8
+  %1369 = getelementptr inbounds i8, ptr %0, i64 55
+  store i8 %1368, ptr %1369, align 1, !tbaa !23
+  %1370 = lshr i64 %1276, 3
+  %1371 = trunc i64 %1370 to i8
+  %1372 = getelementptr inbounds i8, ptr %0, i64 56
+  store i8 %1371, ptr %1372, align 1, !tbaa !23
+  %1373 = lshr i64 %1276, 11
+  %1374 = trunc i64 %1373 to i8
+  %1375 = getelementptr inbounds i8, ptr %0, i64 57
+  store i8 %1374, ptr %1375, align 1, !tbaa !23
+  %1376 = lshr i64 %1279, 19
+  %1377 = shl nuw nsw i64 %1282, 2
+  %1378 = or i64 %1377, %1376
+  %1379 = trunc i64 %1378 to i8
+  %1380 = getelementptr inbounds i8, ptr %0, i64 58
+  store i8 %1379, ptr %1380, align 1, !tbaa !23
+  %1381 = lshr i64 %1278, 6
+  %1382 = trunc i64 %1381 to i8
+  %1383 = getelementptr inbounds i8, ptr %0, i64 59
+  store i8 %1382, ptr %1383, align 1, !tbaa !23
+  %1384 = lshr i64 %1282, 14
+  %1385 = shl nsw i64 %1281, 7
+  %1386 = or i64 %1385, %1384
+  %1387 = trunc i64 %1386 to i8
+  %1388 = getelementptr inbounds i8, ptr %0, i64 60
+  store i8 %1387, ptr %1388, align 1, !tbaa !23
+  %1389 = lshr i64 %1281, 1
+  %1390 = trunc i64 %1389 to i8
+  %1391 = getelementptr inbounds i8, ptr %0, i64 61
+  store i8 %1390, ptr %1391, align 1, !tbaa !23
+  %1392 = lshr i64 %1281, 9
+  %1393 = trunc i64 %1392 to i8
+  %1394 = getelementptr inbounds i8, ptr %0, i64 62
+  store i8 %1393, ptr %1394, align 1, !tbaa !23
+  %1395 = lshr i64 %1281, 17
+  %1396 = trunc i64 %1395 to i8
+  %1397 = getelementptr inbounds i8, ptr %0, i64 63
+  store i8 %1396, ptr %1397, align 1, !tbaa !23
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %15) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %14) #40
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %13) #40
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %12) #40
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %11)
   ret i32 1
 }
 
-; Function Attrs: noinline nounwind
-define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #29 {
+; Function Attrs: nounwind
+define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
   %4 = alloca %struct.sha512_state_st, align 8
-  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #40
   store i64 7640891576956012808, ptr %4, align 8, !tbaa !30
   %5 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 1
   store i64 -4942790177534073029, ptr %5, align 8, !tbaa !30
@@ -11425,7 +11483,7 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
   store i64 6620516959819538809, ptr %11, align 8, !tbaa !30
   %12 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 1
   %13 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 4
-  store i32 0, ptr %13, align 8, !tbaa !72
+  store i32 0, ptr %13, align 8, !tbaa !73
   %14 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
   store i32 64, ptr %14, align 4, !tbaa !69
@@ -11442,8 +11500,8 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %20 = shl i64 %1, 3
   %21 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
   %22 = lshr i64 %1, 61
-  store i64 %22, ptr %21, align 8, !tbaa !73
-  store i64 %20, ptr %12, align 8, !tbaa !71
+  store i64 %22, ptr %21, align 8, !tbaa !71
+  store i64 %20, ptr %12, align 8, !tbaa !72
   %23 = icmp ugt i64 %1, 127
   br i1 %23, label %24, label %33
 
@@ -11458,7 +11516,7 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
   br i1 %30, label %31, label %33
 
 31:                                               ; preds = %24
-  %32 = load i32, ptr %13, align 8, !tbaa !72
+  %32 = load i32, ptr %13, align 8, !tbaa !73
   br label %37
 
 33:                                               ; preds = %19, %24
@@ -11466,7 +11524,7 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %35 = phi i64 [ %27, %24 ], [ %1, %19 ]
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %15, ptr align 1 %34, i64 %35, i1 false)
   %36 = trunc i64 %35 to i32
-  store i32 %36, ptr %13, align 8, !tbaa !72
+  store i32 %36, ptr %13, align 8, !tbaa !73
   br label %37
 
 37:                                               ; preds = %31, %33
@@ -11509,11 +11567,11 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %58 = phi i32 [ %53, %52 ], [ %39, %50 ]
   %59 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 112
   %60 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %61 = load i64, ptr %60, align 8, !tbaa !73
+  %61 = load i64, ptr %60, align 8, !tbaa !71
   %62 = call i64 @llvm.bswap.i64(i64 %61)
   store i64 %62, ptr %59, align 8
   %63 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 120
-  %64 = load i64, ptr %12, align 8, !tbaa !71
+  %64 = load i64, ptr %12, align 8, !tbaa !72
   %65 = call i64 @llvm.bswap.i64(i64 %64)
   store i64 %65, ptr %63, align 8
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
@@ -11588,8 +11646,8 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
 
 118:                                              ; preds = %103, %107, %57
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %4, i8 0, i64 216, i1 false)
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #44, !srcloc !32
-  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #44
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #40, !srcloc !32
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #40
   ret ptr %2
 }
 
@@ -11612,7 +11670,7 @@ define dso_local i32 @SHA512_Init(ptr nocapture noundef writeonly %0) local_unna
   store i64 6620516959819538809, ptr %8, align 8, !tbaa !30
   %9 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
   %10 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  store i32 0, ptr %10, align 8, !tbaa !72
+  store i32 0, ptr %10, align 8, !tbaa !73
   %11 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %9, i8 0, i64 16, i1 false)
   store i32 64, ptr %11, align 4, !tbaa !69
@@ -11620,28 +11678,28 @@ define dso_local i32 @SHA512_Init(ptr nocapture noundef writeonly %0) local_unna
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #32 {
+define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #31 {
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 3
   %5 = icmp eq i64 %2, 0
   br i1 %5, label %56, label %6
 
 6:                                                ; preds = %3
   %7 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
-  %8 = load i64, ptr %7, align 8, !tbaa !71
+  %8 = load i64, ptr %7, align 8, !tbaa !72
   %9 = shl i64 %2, 3
   %10 = add i64 %8, %9
   %11 = icmp ult i64 %10, %8
   %12 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 2
-  %13 = load i64, ptr %12, align 8, !tbaa !73
+  %13 = load i64, ptr %12, align 8, !tbaa !71
   %14 = zext i1 %11 to i64
   %15 = add i64 %13, %14
   %16 = lshr i64 %2, 61
   %17 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 2
   %18 = add i64 %15, %16
-  store i64 %18, ptr %17, align 8, !tbaa !73
-  store i64 %10, ptr %7, align 8, !tbaa !71
+  store i64 %18, ptr %17, align 8, !tbaa !71
+  store i64 %10, ptr %7, align 8, !tbaa !72
   %19 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  %20 = load i32, ptr %19, align 8, !tbaa !72
+  %20 = load i32, ptr %19, align 8, !tbaa !73
   %21 = icmp eq i32 %20, 0
   br i1 %21, label %38, label %22
 
@@ -11655,7 +11713,7 @@ define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noun
   %27 = getelementptr inbounds i8, ptr %4, i64 %23
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %27, ptr align 1 %1, i64 %2, i1 false)
   %28 = trunc i64 %2 to i32
-  %29 = load i32, ptr %19, align 8, !tbaa !72
+  %29 = load i32, ptr %19, align 8, !tbaa !73
   %30 = add i32 %29, %28
   br label %54
 
@@ -11669,7 +11727,7 @@ define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noun
   br label %35
 
 35:                                               ; preds = %33, %31
-  store i32 0, ptr %19, align 8, !tbaa !72
+  store i32 0, ptr %19, align 8, !tbaa !73
   %36 = sub i64 %2, %24
   %37 = getelementptr inbounds i8, ptr %1, i64 %24
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef nonnull %4, i64 noundef 1)
@@ -11703,7 +11761,7 @@ define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noun
 
 54:                                               ; preds = %52, %26
   %55 = phi i32 [ %30, %26 ], [ %53, %52 ]
-  store i32 %55, ptr %19, align 8, !tbaa !72
+  store i32 %55, ptr %19, align 8, !tbaa !73
   br label %56
 
 56:                                               ; preds = %54, %48, %3
@@ -11711,12 +11769,12 @@ define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noun
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #32 {
+define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #31 {
   %3 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 5
   %4 = load i32, ptr %3, align 4, !tbaa !69
   %5 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3
   %6 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 4
-  %7 = load i32, ptr %6, align 8, !tbaa !72
+  %7 = load i32, ptr %6, align 8, !tbaa !73
   %8 = zext i32 %7 to i64
   %9 = getelementptr inbounds i8, ptr %5, i64 %8
   store i8 -128, ptr %9, align 1, !tbaa !23
@@ -11752,12 +11810,12 @@ define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr nocapture nound
 24:                                               ; preds = %20, %18
   %25 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 112
   %26 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
-  %27 = load i64, ptr %26, align 8, !tbaa !73
+  %27 = load i64, ptr %26, align 8, !tbaa !71
   %28 = call i64 @llvm.bswap.i64(i64 %27)
   store i64 %28, ptr %25, align 1
   %29 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 120
   %30 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
-  %31 = load i64, ptr %30, align 8, !tbaa !71
+  %31 = load i64, ptr %30, align 8, !tbaa !72
   %32 = call i64 @llvm.bswap.i64(i64 %31)
   store i64 %32, ptr %29, align 1
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %5, i64 noundef 1)
@@ -11838,7 +11896,7 @@ define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr nocapture nound
 }
 
 ; Function Attrs: nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noundef %1, ptr nocapture noundef readonly %2, ptr nocapture noundef readonly %3) local_unnamed_addr #33 {
+define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noundef %1, ptr nocapture noundef readonly %2, ptr nocapture noundef readonly %3) local_unnamed_addr #32 {
   %5 = alloca [32 x i8], align 16
   %6 = alloca %struct.fe_loose, align 8
   %7 = alloca %struct.fe, align 8
@@ -11860,7 +11918,7 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   %23 = alloca [64 x i8], align 16
   %24 = alloca %struct.ge_p2, align 8
   %25 = alloca [32 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %20) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %20) #40
   %26 = getelementptr inbounds i8, ptr %2, i64 63
   %27 = load i8, ptr %26, align 1, !tbaa !23
   %28 = icmp ult i8 %27, 32
@@ -11956,7 +12014,7 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   store i64 %104, ptr %78, align 8, !tbaa !30
   store i64 %105, ptr %81, align 8, !tbaa !30
   %106 = load <32 x i8>, ptr %2, align 1
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %21) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %21) #40
   %107 = getelementptr inbounds i8, ptr %2, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %21, ptr noundef nonnull align 1 dereferenceable(32) %107, i64 32, i1 false)
   %108 = getelementptr inbounds i8, ptr %21, i64 24
@@ -11988,7 +12046,7 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   br i1 %125, label %113, label %1215
 
 126:                                              ; preds = %117, %111
-  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %22) #44
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %22) #40
   store i64 7640891576956012808, ptr %22, align 8, !tbaa !30
   %127 = getelementptr inbounds [8 x i64], ptr %22, i64 0, i64 1
   store i64 -4942790177534073029, ptr %127, align 8, !tbaa !30
@@ -12013,15 +12071,15 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   %138 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 3
   %139 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %138, ptr noundef nonnull align 1 dereferenceable(32) %2, i64 32, i1 false)
-  store i64 512, ptr %134, align 8, !tbaa !71
+  store i64 512, ptr %134, align 8, !tbaa !72
   %140 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 3, i64 32
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %140, ptr noundef nonnull align 1 dereferenceable(32) %3, i64 32, i1 false)
-  store i32 64, ptr %135, align 8, !tbaa !72
+  store i32 64, ptr %135, align 8, !tbaa !73
   %141 = icmp eq i64 %1, 0
   br i1 %141, label %142, label %145
 
 142:                                              ; preds = %126
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %23) #44
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %23) #40
   %143 = load i32, ptr %136, align 4, !tbaa !69
   %144 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 3, i64 64
   store i8 -128, ptr %144, align 8, !tbaa !23
@@ -12034,8 +12092,8 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   %149 = zext i1 %148 to i64
   %150 = lshr i64 %1, 61
   %151 = add nuw nsw i64 %150, %149
-  store i64 %151, ptr %139, align 8, !tbaa !73
-  store i64 %147, ptr %134, align 8, !tbaa !71
+  store i64 %151, ptr %139, align 8, !tbaa !71
+  store i64 %147, ptr %134, align 8, !tbaa !72
   %152 = icmp ult i64 %1, 64
   %153 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 3, i64 64
   br i1 %152, label %154, label %158
@@ -12043,13 +12101,13 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
 154:                                              ; preds = %145
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %153, ptr align 1 %0, i64 %1, i1 false)
   %155 = trunc i64 %1 to i32
-  %156 = load i32, ptr %135, align 8, !tbaa !72
+  %156 = load i32, ptr %135, align 8, !tbaa !73
   %157 = add i32 %156, %155
   br label %176
 
 158:                                              ; preds = %145
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %153, ptr noundef nonnull align 1 dereferenceable(64) %0, i64 64, i1 false)
-  store i32 0, ptr %135, align 8, !tbaa !72
+  store i32 0, ptr %135, align 8, !tbaa !73
   %159 = add i64 %1, -64
   %160 = getelementptr inbounds i8, ptr %0, i64 64
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %22, ptr noundef nonnull %138, i64 noundef 1)
@@ -12072,7 +12130,7 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   br i1 %171, label %172, label %174
 
 172:                                              ; preds = %168
-  %173 = load i32, ptr %135, align 8, !tbaa !72
+  %173 = load i32, ptr %135, align 8, !tbaa !73
   br label %178
 
 174:                                              ; preds = %168
@@ -12082,12 +12140,12 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
 
 176:                                              ; preds = %174, %154
   %177 = phi i32 [ %157, %154 ], [ %175, %174 ]
-  store i32 %177, ptr %135, align 8, !tbaa !72
+  store i32 %177, ptr %135, align 8, !tbaa !73
   br label %178
 
 178:                                              ; preds = %172, %176
   %179 = phi i32 [ %177, %176 ], [ %173, %172 ]
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %23) #44
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %23) #40
   %180 = load i32, ptr %136, align 4, !tbaa !69
   %181 = zext i32 %179 to i64
   %182 = getelementptr inbounds i8, ptr %138, i64 %181
@@ -12125,11 +12183,11 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
 198:                                              ; preds = %193, %191
   %199 = phi i32 [ %194, %193 ], [ %180, %191 ]
   %200 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 3, i64 112
-  %201 = load i64, ptr %139, align 8, !tbaa !73
+  %201 = load i64, ptr %139, align 8, !tbaa !71
   %202 = call i64 @llvm.bswap.i64(i64 %201)
   store i64 %202, ptr %200, align 8
   %203 = getelementptr inbounds %struct.sha512_state_st, ptr %22, i64 0, i32 3, i64 120
-  %204 = load i64, ptr %134, align 8, !tbaa !71
+  %204 = load i64, ptr %134, align 8, !tbaa !72
   %205 = call i64 @llvm.bswap.i64(i64 %204)
   store i64 %205, ptr %203, align 8
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %22, ptr noundef nonnull %138, i64 noundef 1)
@@ -12202,13 +12260,13 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
 
 256:                                              ; preds = %241, %245, %198
   call void @x25519_sc_reduce(ptr noundef nonnull %23)
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %24) #44
-  call void @llvm.lifetime.start.p0(i64 256, ptr nonnull %14) #44
-  call void @llvm.lifetime.start.p0(i64 256, ptr nonnull %15) #44
-  call void @llvm.lifetime.start.p0(i64 1280, ptr nonnull %16) #44
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %17) #44
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %18) #44
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %19) #44
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %24) #40
+  call void @llvm.lifetime.start.p0(i64 256, ptr nonnull %14) #40
+  call void @llvm.lifetime.start.p0(i64 256, ptr nonnull %15) #40
+  call void @llvm.lifetime.start.p0(i64 1280, ptr nonnull %16) #40
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %17) #40
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %18) #40
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %19) #40
   br label %257
 
 257:                                              ; preds = %257, %256
@@ -12978,14 +13036,14 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %721, ptr noundef nonnull align 8 dereferenceable(40) %722, i64 40, i1 false)
   %723 = getelementptr inbounds %struct.ge_cached, ptr %16, i64 0, i32 3
   call fastcc void @fe_mul_impl(ptr noundef nonnull %723, ptr noundef nonnull %69, ptr noundef nonnull @d2)
-  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %13) #44
+  call void @llvm.lifetime.start.p0(i64 120, ptr nonnull %13) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %13, ptr noundef nonnull align 8 dereferenceable(40) %20, i64 40, i1 false)
   %724 = getelementptr inbounds %struct.ge_p2, ptr %13, i64 0, i32 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %724, ptr noundef nonnull align 8 dereferenceable(40) %682, i64 40, i1 false)
   %725 = getelementptr inbounds %struct.ge_p2, ptr %13, i64 0, i32 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %725, ptr noundef nonnull align 8 dereferenceable(40) %722, i64 40, i1 false)
   call fastcc void @ge_p2_dbl(ptr noundef nonnull %17, ptr noundef nonnull %13)
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %13) #44
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %13) #40
   %726 = getelementptr inbounds %struct.ge_p1p1, ptr %17, i64 0, i32 3
   call fastcc void @fe_mul_impl(ptr noundef nonnull %19, ptr noundef nonnull %17, ptr noundef nonnull %726)
   %727 = getelementptr inbounds %struct.ge_p3, ptr %19, i64 0, i32 1
@@ -13535,9 +13593,9 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   %1094 = lshr i8 %1093, 1
   %1095 = zext i8 %1094 to i64
   %1096 = getelementptr inbounds [8 x %struct.ge_precomp], ptr @Bi, i64 0, i64 %1095
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %10) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %12) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %10) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %12) #40
   %1097 = load i64, ptr %732, align 8, !tbaa !30
   %1098 = load i64, ptr %18, align 8, !tbaa !30
   %1099 = add i64 %1098, %1097
@@ -13675,9 +13733,9 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   store i64 %1198, ptr %1047, align 8, !tbaa !30
   store i64 %1199, ptr %1048, align 8, !tbaa !30
   store i64 %1200, ptr %1049, align 8, !tbaa !30
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %12) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %10) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %12) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %10) #40
   br label %1201
 
 1201:                                             ; preds = %1092, %1090, %1086
@@ -13689,54 +13747,54 @@ define dso_local i32 @ED25519_verify(ptr nocapture noundef readonly %0, i64 noun
   br i1 %1203, label %1066, label %1204, !llvm.loop !85
 
 1204:                                             ; preds = %1026, %1201, %1029
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %19) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %18) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %17) #44
-  call void @llvm.lifetime.end.p0(i64 1280, ptr nonnull %16) #44
-  call void @llvm.lifetime.end.p0(i64 256, ptr nonnull %15) #44
-  call void @llvm.lifetime.end.p0(i64 256, ptr nonnull %14) #44
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %25) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %19) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %18) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %17) #40
+  call void @llvm.lifetime.end.p0(i64 1280, ptr nonnull %16) #40
+  call void @llvm.lifetime.end.p0(i64 256, ptr nonnull %15) #40
+  call void @llvm.lifetime.end.p0(i64 256, ptr nonnull %14) #40
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %25) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %6, ptr noundef nonnull align 8 dereferenceable(40) %1004, i64 40, i1 false)
   call fastcc void @fe_loose_invert(ptr noundef nonnull %7, ptr noundef nonnull %6)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
   call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %24, ptr noundef nonnull %7)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %9, ptr noundef nonnull %1002, ptr noundef nonnull %7)
   call fastcc void @fe_tobytes(ptr noundef nonnull %25, ptr noundef nonnull %9)
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %5) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %5) #40
   call fastcc void @fe_tobytes(ptr noundef nonnull %5, ptr noundef nonnull %8)
   %1205 = load i8, ptr %5, align 16, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %5) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %5) #40
   %1206 = getelementptr inbounds i8, ptr %25, i64 31
   %1207 = load i8, ptr %1206, align 1, !tbaa !23
   %1208 = shl i8 %1205, 7
   %1209 = xor i8 %1207, %1208
   store i8 %1209, ptr %1206, align 1, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
   %1210 = load <32 x i8>, ptr %25, align 16, !tbaa !23
   %1211 = xor <32 x i8> %106, %1210
   %1212 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %1211)
   %1213 = icmp eq i8 %1212, 0
   %1214 = zext i1 %1213 to i32
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %25) #44
-  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %24) #44
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %23) #44
-  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %22) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %25) #40
+  call void @llvm.lifetime.end.p0(i64 120, ptr nonnull %24) #40
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %23) #40
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %22) #40
   br label %1215
 
 1215:                                             ; preds = %117, %122, %113, %32, %1204
   %1216 = phi i32 [ %1214, %1204 ], [ 0, %32 ], [ 0, %113 ], [ 0, %122 ], [ 0, %117 ]
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %21) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %21) #40
   br label %1217
 
 1217:                                             ; preds = %4, %29, %1215
   %1218 = phi i32 [ %1216, %1215 ], [ 0, %29 ], [ 0, %4 ]
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %20) #44
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %20) #40
   ret i32 %1218
 }
 
@@ -13747,49 +13805,117 @@ define dso_local void @ED25519_keypair_from_seed(ptr nocapture noundef %0, ptr n
   %6 = alloca %struct.fe, align 8
   %7 = alloca %struct.fe, align 8
   %8 = alloca %struct.fe, align 8
-  %9 = alloca [64 x i8], align 16
-  %10 = alloca %struct.ge_p3, align 8
-  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %9) #44
-  %11 = call ptr @SHA512(ptr noundef %2, i64 noundef 32, ptr noundef nonnull %9)
-  %12 = load i8, ptr %9, align 16, !tbaa !23
-  %13 = and i8 %12, -8
-  store i8 %13, ptr %9, align 16, !tbaa !23
-  %14 = getelementptr inbounds [64 x i8], ptr %9, i64 0, i64 31
-  %15 = load i8, ptr %14, align 1, !tbaa !23
-  %16 = and i8 %15, 63
-  %17 = or i8 %16, 64
-  store i8 %17, ptr %14, align 1, !tbaa !23
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %10) #44
-  call void @x25519_ge_scalarmult_base(ptr noundef nonnull %10, ptr noundef nonnull %9)
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #44
-  %18 = getelementptr inbounds %struct.ge_p3, ptr %10, i64 0, i32 2
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %5, ptr noundef nonnull align 8 dereferenceable(40) %18, i64 40, i1 false)
+  %9 = alloca %struct.sha512_state_st, align 8
+  %10 = alloca [64 x i8], align 16
+  %11 = alloca %struct.ge_p3, align 8
+  call void @llvm.lifetime.start.p0(i64 64, ptr nonnull %10) #40
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %9) #40
+  store i64 7640891576956012808, ptr %9, align 8, !tbaa !30
+  %12 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 1
+  store i64 -4942790177534073029, ptr %12, align 8, !tbaa !30
+  %13 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 2
+  store i64 4354685564936845355, ptr %13, align 8, !tbaa !30
+  %14 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 3
+  store i64 -6534734903238641935, ptr %14, align 8, !tbaa !30
+  %15 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 4
+  store i64 5840696475078001361, ptr %15, align 8, !tbaa !30
+  %16 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 5
+  store i64 -7276294671716946913, ptr %16, align 8, !tbaa !30
+  %17 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 6
+  store i64 2270897969802886507, ptr %17, align 8, !tbaa !30
+  %18 = getelementptr inbounds [8 x i64], ptr %9, i64 0, i64 7
+  store i64 6620516959819538809, ptr %18, align 8, !tbaa !30
+  %19 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 1
+  %20 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 4
+  %21 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 5
+  store i32 64, ptr %21, align 4, !tbaa !69
+  %22 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 3
+  %23 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 2
+  store i64 0, ptr %23, align 8, !tbaa !71
+  store i64 256, ptr %19, align 8, !tbaa !72
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %22, ptr noundef nonnull align 1 dereferenceable(32) %2, i64 32, i1 false)
+  store i32 32, ptr %20, align 8, !tbaa !73
+  %24 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 3, i64 32
+  store i8 -128, ptr %24, align 8, !tbaa !23
+  %25 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 3, i64 33
+  %26 = getelementptr inbounds %struct.sha512_state_st, ptr %9, i64 0, i32 3, i64 120
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %25, i8 0, i64 87, i1 false)
+  store i64 281474976710656, ptr %26, align 8
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %9, ptr noundef nonnull %22, i64 noundef 1)
+  %27 = load i64, ptr %9, align 8, !tbaa !30
+  %28 = call i64 @llvm.bswap.i64(i64 %27)
+  store i64 %28, ptr %10, align 16
+  %29 = getelementptr inbounds i8, ptr %10, i64 8
+  %30 = load i64, ptr %12, align 8, !tbaa !30
+  %31 = call i64 @llvm.bswap.i64(i64 %30)
+  store i64 %31, ptr %29, align 8
+  %32 = getelementptr inbounds i8, ptr %10, i64 16
+  %33 = load i64, ptr %13, align 8, !tbaa !30
+  %34 = call i64 @llvm.bswap.i64(i64 %33)
+  store i64 %34, ptr %32, align 16
+  %35 = getelementptr inbounds i8, ptr %10, i64 24
+  %36 = load i64, ptr %14, align 8, !tbaa !30
+  %37 = call i64 @llvm.bswap.i64(i64 %36)
+  store i64 %37, ptr %35, align 8
+  %38 = getelementptr inbounds i8, ptr %10, i64 32
+  %39 = load i64, ptr %15, align 8, !tbaa !30
+  %40 = call i64 @llvm.bswap.i64(i64 %39)
+  store i64 %40, ptr %38, align 16
+  %41 = getelementptr inbounds i8, ptr %10, i64 40
+  %42 = load i64, ptr %16, align 8, !tbaa !30
+  %43 = call i64 @llvm.bswap.i64(i64 %42)
+  store i64 %43, ptr %41, align 8
+  %44 = getelementptr inbounds i8, ptr %10, i64 48
+  %45 = load i64, ptr %17, align 8, !tbaa !30
+  %46 = call i64 @llvm.bswap.i64(i64 %45)
+  store i64 %46, ptr %44, align 16
+  %47 = getelementptr inbounds i8, ptr %10, i64 56
+  %48 = load i64, ptr %18, align 8, !tbaa !30
+  %49 = call i64 @llvm.bswap.i64(i64 %48)
+  store i64 %49, ptr %47, align 8
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %9, i8 0, i64 216, i1 false)
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %9) #40, !srcloc !32
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %9) #40
+  %50 = trunc i64 %28 to i8
+  %51 = and i8 %50, -8
+  store i8 %51, ptr %10, align 16, !tbaa !23
+  %52 = getelementptr inbounds [64 x i8], ptr %10, i64 0, i64 31
+  %53 = lshr i64 %37, 56
+  %54 = trunc i64 %53 to i8
+  %55 = and i8 %54, 63
+  %56 = or i8 %55, 64
+  store i8 %56, ptr %52, align 1, !tbaa !23
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %11) #40
+  call void @x25519_ge_scalarmult_base(ptr noundef nonnull %11, ptr noundef nonnull %10)
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #40
+  %57 = getelementptr inbounds %struct.ge_p3, ptr %11, i64 0, i32 2
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %5, ptr noundef nonnull align 8 dereferenceable(40) %57, i64 40, i1 false)
   call fastcc void @fe_loose_invert(ptr noundef nonnull %6, ptr noundef nonnull %5)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %10, ptr noundef nonnull %6)
-  %19 = getelementptr inbounds %struct.ge_p3, ptr %10, i64 0, i32 1
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %19, ptr noundef nonnull %6)
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %11, ptr noundef nonnull %6)
+  %58 = getelementptr inbounds %struct.ge_p3, ptr %11, i64 0, i32 1
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %58, ptr noundef nonnull %6)
   call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %8)
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %4) #40
   call fastcc void @fe_tobytes(ptr noundef nonnull %4, ptr noundef nonnull %7)
-  %20 = load i8, ptr %4, align 16, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %4) #44
-  %21 = getelementptr inbounds i8, ptr %0, i64 31
-  %22 = load i8, ptr %21, align 1, !tbaa !23
-  %23 = shl i8 %20, 7
-  %24 = xor i8 %22, %23
-  store i8 %24, ptr %21, align 1, !tbaa !23
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
+  %59 = load i8, ptr %4, align 16, !tbaa !23
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %4) #40
+  %60 = getelementptr inbounds i8, ptr %0, i64 31
+  %61 = load i8, ptr %60, align 1, !tbaa !23
+  %62 = shl i8 %59, 7
+  %63 = xor i8 %61, %62
+  store i8 %63, ptr %60, align 1, !tbaa !23
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %1, ptr noundef nonnull align 1 dereferenceable(32) %2, i64 32, i1 false)
-  %25 = getelementptr inbounds i8, ptr %1, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %25, ptr noundef nonnull align 1 dereferenceable(32) %0, i64 32, i1 false)
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %10) #44
-  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %9) #44
+  %64 = getelementptr inbounds i8, ptr %1, i64 32
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %64, ptr noundef nonnull align 1 dereferenceable(32) %0, i64 32, i1 false)
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %11) #40
+  call void @llvm.lifetime.end.p0(i64 64, ptr nonnull %10) #40
   ret void
 }
 
@@ -13807,17 +13933,17 @@ define dso_local i32 @X25519(ptr nocapture noundef %0, ptr nocapture noundef rea
   %13 = alloca %struct.fe_loose, align 8
   %14 = alloca %struct.fe_loose, align 8
   %15 = alloca [32 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %10) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %12) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %13) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %14) #44
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %15) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %10) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %12) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %13) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %14) #40
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %15) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %15, ptr noundef nonnull align 1 dereferenceable(32) %1, i64 32, i1 false)
   %16 = load i8, ptr %15, align 16, !tbaa !23
   %17 = and i8 %16, -8
@@ -14605,34 +14731,34 @@ define dso_local i32 @X25519(ptr nocapture noundef %0, ptr nocapture noundef rea
   %702 = and i64 %701, %666
   %703 = xor i64 %702, %699
   store i64 %703, ptr %142, align 16, !tbaa !30
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %4, ptr noundef nonnull align 16 dereferenceable(40) %7, i64 40, i1 false)
   call fastcc void @fe_loose_invert(ptr noundef nonnull %7, ptr noundef nonnull %4)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
   call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef nonnull %6, ptr noundef nonnull %7)
   call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %6)
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %15) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %14) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %13) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %12) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %10) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %15) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %14) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %13) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %12) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %10) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %9) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %8) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
   %704 = load <32 x i8>, ptr %0, align 1, !tbaa !23
   %705 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %704)
   %706 = zext i8 %705 to i32
-  %707 = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %706) #48, !srcloc !87
+  %707 = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %706) #44, !srcloc !87
   %708 = icmp ne i32 %707, 0
   %709 = zext i1 %708 to i32
   ret i32 %709
 }
 
 ; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #34
+declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #33
 
 ; Function Attrs: nounwind
 define dso_local void @X25519_public_from_private(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) local_unnamed_addr #3 {
@@ -14641,7 +14767,7 @@ define dso_local void @X25519_public_from_private(ptr nocapture noundef writeonl
   %5 = alloca %struct.fe_loose, align 8
   %6 = alloca %struct.fe_loose, align 8
   %7 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %3) #40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %3, ptr noundef nonnull align 1 dereferenceable(32) %1, i64 32, i1 false)
   %8 = load i8, ptr %3, align 16, !tbaa !23
   %9 = and i8 %8, -8
@@ -14651,11 +14777,11 @@ define dso_local void @X25519_public_from_private(ptr nocapture noundef writeonl
   %12 = and i8 %11, 63
   %13 = or i8 %12, 64
   store i8 %13, ptr %10, align 1, !tbaa !23
-  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 160, ptr nonnull %4) #40
   call void @x25519_ge_scalarmult_base(ptr noundef nonnull %4, ptr noundef nonnull %3)
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
   %14 = getelementptr inbounds %struct.ge_p3, ptr %4, i64 0, i32 2
   %15 = getelementptr inbounds %struct.ge_p3, ptr %4, i64 0, i32 1
   %16 = load i64, ptr %14, align 8, !tbaa !30
@@ -14712,24 +14838,24 @@ define dso_local void @X25519_public_from_private(ptr nocapture noundef writeonl
   call fastcc void @fe_loose_invert(ptr noundef nonnull %7, ptr noundef nonnull %6)
   call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %5, ptr noundef nonnull %7)
   call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %7)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %4) #44
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %7) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 160, ptr nonnull %4) #40
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %3) #40
   ret void
 }
 
-; Function Attrs: nofree noinline nosync nounwind memory(argmem: readwrite)
-define internal fastcc void @fe_loose_invert(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) unnamed_addr #35 {
+; Function Attrs: nofree nosync nounwind memory(argmem: readwrite)
+define internal fastcc void @fe_loose_invert(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1) unnamed_addr #26 {
   %3 = alloca %struct.fe, align 8
   %4 = alloca %struct.fe, align 8
   %5 = alloca %struct.fe, align 8
   %6 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %3) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #44
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %3) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
   %7 = getelementptr inbounds i64, ptr %1, i64 4
   %8 = load i64, ptr %7, align 8, !tbaa !30
   %9 = mul i64 %8, 19
@@ -16934,10 +17060,10 @@ define internal fastcc void @fe_loose_invert(ptr nocapture noundef writeonly %0,
   store i64 %2123, ptr %172, align 8, !tbaa !30
   store i64 %2120, ptr %4, align 8, !tbaa !30
   call fastcc void @fe_mul_impl(ptr noundef %0, ptr noundef nonnull %4, ptr noundef nonnull %3)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #44
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %3) #44
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %3) #40
   ret void
 }
 
@@ -16960,7 +17086,7 @@ define dso_local i32 @SHA384_Init(ptr nocapture noundef writeonly %0) local_unna
   store i64 5167115440072839076, ptr %8, align 8, !tbaa !30
   %9 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
   %10 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  store i32 0, ptr %10, align 8, !tbaa !72
+  store i32 0, ptr %10, align 8, !tbaa !73
   %11 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %9, i8 0, i64 16, i1 false)
   store i32 48, ptr %11, align 4, !tbaa !69
@@ -16986,7 +17112,7 @@ define dso_local i32 @SHA512_256_Init(ptr nocapture noundef writeonly %0) local_
   store i64 1060366662362279074, ptr %8, align 8, !tbaa !30
   %9 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
   %10 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  store i32 0, ptr %10, align 8, !tbaa !72
+  store i32 0, ptr %10, align 8, !tbaa !73
   %11 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %9, i8 0, i64 16, i1 false)
   store i32 32, ptr %11, align 4, !tbaa !69
@@ -16996,7 +17122,7 @@ define dso_local i32 @SHA512_256_Init(ptr nocapture noundef writeonly %0) local_
 ; Function Attrs: nounwind
 define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
   %4 = alloca %struct.sha512_state_st, align 8
-  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #40
   store i64 -3766243637369397544, ptr %4, align 8, !tbaa !30
   %5 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 1
   store i64 7105036623409894663, ptr %5, align 8, !tbaa !30
@@ -17014,7 +17140,7 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
   store i64 5167115440072839076, ptr %11, align 8, !tbaa !30
   %12 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 1
   %13 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 4
-  store i32 0, ptr %13, align 8, !tbaa !72
+  store i32 0, ptr %13, align 8, !tbaa !73
   %14 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
   store i32 48, ptr %14, align 4, !tbaa !69
@@ -17030,8 +17156,8 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %19 = shl i64 %1, 3
   %20 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
   %21 = lshr i64 %1, 61
-  store i64 %21, ptr %20, align 8, !tbaa !73
-  store i64 %19, ptr %12, align 8, !tbaa !71
+  store i64 %21, ptr %20, align 8, !tbaa !71
+  store i64 %19, ptr %12, align 8, !tbaa !72
   %22 = icmp ugt i64 %1, 127
   br i1 %22, label %23, label %32
 
@@ -17046,7 +17172,7 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
   br i1 %29, label %30, label %32
 
 30:                                               ; preds = %23
-  %31 = load i32, ptr %13, align 8, !tbaa !72
+  %31 = load i32, ptr %13, align 8, !tbaa !73
   br label %36
 
 32:                                               ; preds = %18, %23
@@ -17054,7 +17180,7 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %34 = phi i64 [ %26, %23 ], [ %1, %18 ]
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %15, ptr align 1 %33, i64 %34, i1 false)
   %35 = trunc i64 %34 to i32
-  store i32 %35, ptr %13, align 8, !tbaa !72
+  store i32 %35, ptr %13, align 8, !tbaa !73
   br label %36
 
 36:                                               ; preds = %30, %32
@@ -17094,11 +17220,11 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
 54:                                               ; preds = %50, %48
   %55 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 112
   %56 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %57 = load i64, ptr %56, align 8, !tbaa !73
+  %57 = load i64, ptr %56, align 8, !tbaa !71
   %58 = call i64 @llvm.bswap.i64(i64 %57)
   store i64 %58, ptr %55, align 8
   %59 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 120
-  %60 = load i64, ptr %12, align 8, !tbaa !71
+  %60 = load i64, ptr %12, align 8, !tbaa !72
   %61 = call i64 @llvm.bswap.i64(i64 %60)
   store i64 %61, ptr %59, align 8
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
@@ -17133,33 +17259,33 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
 
 81:                                               ; preds = %54, %63
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %4, i8 0, i64 216, i1 false)
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #44, !srcloc !32
-  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #44
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #40, !srcloc !32
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #40
   ret ptr %2
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #32 {
+define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #31 {
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 3
   %5 = icmp eq i64 %2, 0
   br i1 %5, label %55, label %6
 
 6:                                                ; preds = %3
   %7 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
-  %8 = load i64, ptr %7, align 8, !tbaa !71
+  %8 = load i64, ptr %7, align 8, !tbaa !72
   %9 = shl i64 %2, 3
   %10 = add i64 %8, %9
   %11 = icmp ult i64 %10, %8
   %12 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 2
-  %13 = load i64, ptr %12, align 8, !tbaa !73
+  %13 = load i64, ptr %12, align 8, !tbaa !71
   %14 = zext i1 %11 to i64
   %15 = lshr i64 %2, 61
   %16 = add i64 %13, %15
   %17 = add i64 %16, %14
-  store i64 %17, ptr %12, align 8, !tbaa !73
-  store i64 %10, ptr %7, align 8, !tbaa !71
+  store i64 %17, ptr %12, align 8, !tbaa !71
+  store i64 %10, ptr %7, align 8, !tbaa !72
   %18 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  %19 = load i32, ptr %18, align 8, !tbaa !72
+  %19 = load i32, ptr %18, align 8, !tbaa !73
   %20 = icmp eq i32 %19, 0
   br i1 %20, label %37, label %21
 
@@ -17173,7 +17299,7 @@ define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noun
   %26 = getelementptr inbounds i8, ptr %4, i64 %22
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %26, ptr align 1 %1, i64 %2, i1 false)
   %27 = trunc i64 %2 to i32
-  %28 = load i32, ptr %18, align 8, !tbaa !72
+  %28 = load i32, ptr %18, align 8, !tbaa !73
   %29 = add i32 %28, %27
   br label %53
 
@@ -17187,7 +17313,7 @@ define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noun
   br label %34
 
 34:                                               ; preds = %32, %30
-  store i32 0, ptr %18, align 8, !tbaa !72
+  store i32 0, ptr %18, align 8, !tbaa !73
   %35 = sub i64 %2, %23
   %36 = getelementptr inbounds i8, ptr %1, i64 %23
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef nonnull %4, i64 noundef 1)
@@ -17221,7 +17347,7 @@ define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noun
 
 53:                                               ; preds = %51, %25
   %54 = phi i32 [ %29, %25 ], [ %52, %51 ]
-  store i32 %54, ptr %18, align 8, !tbaa !72
+  store i32 %54, ptr %18, align 8, !tbaa !73
   br label %55
 
 55:                                               ; preds = %3, %47, %53
@@ -17229,10 +17355,10 @@ define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noun
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #32 {
+define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #31 {
   %3 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 4
-  %5 = load i32, ptr %4, align 8, !tbaa !72
+  %5 = load i32, ptr %4, align 8, !tbaa !73
   %6 = zext i32 %5 to i64
   %7 = getelementptr inbounds i8, ptr %3, i64 %6
   store i8 -128, ptr %7, align 1, !tbaa !23
@@ -17268,12 +17394,12 @@ define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr nocapture nound
 22:                                               ; preds = %18, %16
   %23 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 112
   %24 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
-  %25 = load i64, ptr %24, align 8, !tbaa !73
+  %25 = load i64, ptr %24, align 8, !tbaa !71
   %26 = call i64 @llvm.bswap.i64(i64 %25)
   store i64 %26, ptr %23, align 1
   %27 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 120
   %28 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
-  %29 = load i64, ptr %28, align 8, !tbaa !71
+  %29 = load i64, ptr %28, align 8, !tbaa !72
   %30 = call i64 @llvm.bswap.i64(i64 %29)
   store i64 %30, ptr %27, align 1
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %3, i64 noundef 1)
@@ -17319,7 +17445,7 @@ define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr nocapture nound
 ; Function Attrs: nounwind
 define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
   %4 = alloca %struct.sha512_state_st, align 8
-  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #44
+  call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #40
   store i64 2463787394917988140, ptr %4, align 8, !tbaa !30
   %5 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 1
   store i64 -6965556091613846334, ptr %5, align 8, !tbaa !30
@@ -17337,7 +17463,7 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
   store i64 1060366662362279074, ptr %11, align 8, !tbaa !30
   %12 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 1
   %13 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 4
-  store i32 0, ptr %13, align 8, !tbaa !72
+  store i32 0, ptr %13, align 8, !tbaa !73
   %14 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
   store i32 32, ptr %14, align 4, !tbaa !69
@@ -17353,8 +17479,8 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
   %19 = shl i64 %1, 3
   %20 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
   %21 = lshr i64 %1, 61
-  store i64 %21, ptr %20, align 8, !tbaa !73
-  store i64 %19, ptr %12, align 8, !tbaa !71
+  store i64 %21, ptr %20, align 8, !tbaa !71
+  store i64 %19, ptr %12, align 8, !tbaa !72
   %22 = icmp ugt i64 %1, 127
   br i1 %22, label %23, label %32
 
@@ -17369,7 +17495,7 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
   br i1 %29, label %30, label %32
 
 30:                                               ; preds = %23
-  %31 = load i32, ptr %13, align 8, !tbaa !72
+  %31 = load i32, ptr %13, align 8, !tbaa !73
   br label %36
 
 32:                                               ; preds = %18, %23
@@ -17377,7 +17503,7 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
   %34 = phi i64 [ %26, %23 ], [ %1, %18 ]
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %15, ptr align 1 %33, i64 %34, i1 false)
   %35 = trunc i64 %34 to i32
-  store i32 %35, ptr %13, align 8, !tbaa !72
+  store i32 %35, ptr %13, align 8, !tbaa !73
   br label %36
 
 36:                                               ; preds = %30, %32
@@ -17417,11 +17543,11 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
 54:                                               ; preds = %50, %48
   %55 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 112
   %56 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %57 = load i64, ptr %56, align 8, !tbaa !73
+  %57 = load i64, ptr %56, align 8, !tbaa !71
   %58 = call i64 @llvm.bswap.i64(i64 %57)
   store i64 %58, ptr %55, align 8
   %59 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 120
-  %60 = load i64, ptr %12, align 8, !tbaa !71
+  %60 = load i64, ptr %12, align 8, !tbaa !72
   %61 = call i64 @llvm.bswap.i64(i64 %60)
   store i64 %61, ptr %59, align 8
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
@@ -17448,33 +17574,33 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
 
 75:                                               ; preds = %54, %63
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %4, i8 0, i64 216, i1 false)
-  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #44, !srcloc !32
-  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #44
+  call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #40, !srcloc !32
+  call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #40
   ret ptr %2
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #32 {
+define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #31 {
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 3
   %5 = icmp eq i64 %2, 0
   br i1 %5, label %55, label %6
 
 6:                                                ; preds = %3
   %7 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
-  %8 = load i64, ptr %7, align 8, !tbaa !71
+  %8 = load i64, ptr %7, align 8, !tbaa !72
   %9 = shl i64 %2, 3
   %10 = add i64 %8, %9
   %11 = icmp ult i64 %10, %8
   %12 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 2
-  %13 = load i64, ptr %12, align 8, !tbaa !73
+  %13 = load i64, ptr %12, align 8, !tbaa !71
   %14 = zext i1 %11 to i64
   %15 = lshr i64 %2, 61
   %16 = add i64 %13, %15
   %17 = add i64 %16, %14
-  store i64 %17, ptr %12, align 8, !tbaa !73
-  store i64 %10, ptr %7, align 8, !tbaa !71
+  store i64 %17, ptr %12, align 8, !tbaa !71
+  store i64 %10, ptr %7, align 8, !tbaa !72
   %18 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  %19 = load i32, ptr %18, align 8, !tbaa !72
+  %19 = load i32, ptr %18, align 8, !tbaa !73
   %20 = icmp eq i32 %19, 0
   br i1 %20, label %37, label %21
 
@@ -17488,7 +17614,7 @@ define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture 
   %26 = getelementptr inbounds i8, ptr %4, i64 %22
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %26, ptr align 1 %1, i64 %2, i1 false)
   %27 = trunc i64 %2 to i32
-  %28 = load i32, ptr %18, align 8, !tbaa !72
+  %28 = load i32, ptr %18, align 8, !tbaa !73
   %29 = add i32 %28, %27
   br label %53
 
@@ -17502,7 +17628,7 @@ define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture 
   br label %34
 
 34:                                               ; preds = %32, %30
-  store i32 0, ptr %18, align 8, !tbaa !72
+  store i32 0, ptr %18, align 8, !tbaa !73
   %35 = sub i64 %2, %23
   %36 = getelementptr inbounds i8, ptr %1, i64 %23
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef nonnull %4, i64 noundef 1)
@@ -17536,7 +17662,7 @@ define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture 
 
 53:                                               ; preds = %51, %25
   %54 = phi i32 [ %29, %25 ], [ %52, %51 ]
-  store i32 %54, ptr %18, align 8, !tbaa !72
+  store i32 %54, ptr %18, align 8, !tbaa !73
   br label %55
 
 55:                                               ; preds = %3, %47, %53
@@ -17544,10 +17670,10 @@ define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture 
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #32 {
+define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #31 {
   %3 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 4
-  %5 = load i32, ptr %4, align 8, !tbaa !72
+  %5 = load i32, ptr %4, align 8, !tbaa !73
   %6 = zext i32 %5 to i64
   %7 = getelementptr inbounds i8, ptr %3, i64 %6
   store i8 -128, ptr %7, align 1, !tbaa !23
@@ -17583,12 +17709,12 @@ define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr nocapture n
 22:                                               ; preds = %18, %16
   %23 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 112
   %24 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
-  %25 = load i64, ptr %24, align 8, !tbaa !73
+  %25 = load i64, ptr %24, align 8, !tbaa !71
   %26 = call i64 @llvm.bswap.i64(i64 %25)
   store i64 %26, ptr %23, align 1
   %27 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 120
   %28 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
-  %29 = load i64, ptr %28, align 8, !tbaa !71
+  %29 = load i64, ptr %28, align 8, !tbaa !72
   %30 = call i64 @llvm.bswap.i64(i64 %29)
   store i64 %30, ptr %27, align 1
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %3, i64 noundef 1)
@@ -17622,13 +17748,13 @@ define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr nocapture n
 }
 
 ; Function Attrs: nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
-define dso_local void @SHA512_Transform(ptr nocapture noundef %0, ptr nocapture noundef readonly %1) local_unnamed_addr #36 {
+define dso_local void @SHA512_Transform(ptr nocapture noundef %0, ptr nocapture noundef readonly %1) local_unnamed_addr #34 {
   call fastcc void @sha512_block_data_order(ptr noundef %0, ptr noundef %1, i64 noundef 1)
   ret void
 }
 
-; Function Attrs: nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
-define internal fastcc void @sha512_block_data_order(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #37 {
+; Function Attrs: nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
+define internal fastcc void @sha512_block_data_order(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #34 {
   %4 = icmp eq i64 %2, 0
   br i1 %4, label %1174, label %5
 
@@ -18840,13 +18966,13 @@ define dso_local i32 @main() local_unnamed_addr #3 {
 }
 
 ; Function Attrs: nounwind
-declare ptr @strerror(i32 noundef) local_unnamed_addr #38
+declare ptr @strerror(i32 noundef) local_unnamed_addr #35
 
 ; Function Attrs: nofree nounwind
 declare noundef i32 @fputs(ptr nocapture noundef readonly, ptr nocapture noundef) local_unnamed_addr #20
 
-; Function Attrs: nofree noinline norecurse nosync nounwind memory(argmem: readwrite)
-define internal fastcc void @fe_mul_impl(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) unnamed_addr #39 {
+; Function Attrs: nofree norecurse nosync nounwind memory(argmem: readwrite)
+define internal fastcc void @fe_mul_impl(ptr nocapture noundef writeonly %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) unnamed_addr #27 {
   %4 = getelementptr inbounds i64, ptr %1, i64 4
   %5 = load i64, ptr %4, align 8, !tbaa !30
   %6 = zext i64 %5 to i128
@@ -18974,28 +19100,28 @@ define internal fastcc void @fe_mul_impl(ptr nocapture noundef writeonly %0, ptr
 declare void @llvm.memmove.p0.p0.i64(ptr nocapture writeonly, ptr nocapture readonly, i64, i1 immarg) #16
 
 ; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.bswap.i64(i64) #40
+declare i64 @llvm.bswap.i64(i64) #36
 
 ; Function Attrs: nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite)
-declare noalias noundef ptr @calloc(i64 noundef, i64 noundef) local_unnamed_addr #41
+declare noalias noundef ptr @calloc(i64 noundef, i64 noundef) local_unnamed_addr #37
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #42
+declare i64 @llvm.umin.i64(i64, i64) #38
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #42
+declare i64 @llvm.umax.i64(i64, i64) #38
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.fshl.i64(i64, i64, i64) #42
+declare i64 @llvm.fshl.i64(i64, i64, i64) #38
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare i8 @llvm.vector.reduce.or.v16i8(<16 x i8>) #43
+declare i8 @llvm.vector.reduce.or.v16i8(<16 x i8>) #39
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare i8 @llvm.vector.reduce.or.v8i8(<8 x i8>) #43
+declare i8 @llvm.vector.reduce.or.v8i8(<8 x i8>) #39
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
-declare i8 @llvm.vector.reduce.or.v32i8(<32 x i8>) #43
+declare i8 @llvm.vector.reduce.or.v32i8(<32 x i8>) #39
 
 attributes #0 = { mustprogress nounwind willreturn "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree nounwind willreturn memory(readwrite, argmem: read) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -19023,29 +19149,25 @@ attributes #22 = { nofree nounwind memory(readwrite, inaccessiblemem: none) "dis
 attributes #23 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, argmem: none, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #24 = { mustprogress nofree norecurse nosync nounwind willreturn memory(write, argmem: none, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #25 = { nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #26 = { noinline nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #27 = { nofree nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #28 = { nofree norecurse nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #29 = { noinline nounwind "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #30 = { mustprogress nofree nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #31 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #32 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #33 = { nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #34 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: write) }
-attributes #35 = { nofree noinline nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #36 = { nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #37 = { nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #38 = { nounwind "disable-tail-calls"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #39 = { nofree noinline norecurse nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #40 = { mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #41 = { nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite) "alloc-family"="malloc" }
-attributes #42 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #43 = { nocallback nofree nosync nounwind willreturn memory(none) }
-attributes #44 = { nounwind }
-attributes #45 = { nounwind willreturn memory(none) }
-attributes #46 = { nounwind willreturn memory(read) }
-attributes #47 = { nounwind allocsize(0) }
-attributes #48 = { nounwind memory(none) }
+attributes #26 = { nofree nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #27 = { nofree norecurse nosync nounwind memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #28 = { mustprogress nofree nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #29 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #30 = { noinline nounwind "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #31 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #32 = { nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #33 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: write) }
+attributes #34 = { nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #35 = { nounwind "disable-tail-calls"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #36 = { mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #37 = { nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite) "alloc-family"="malloc" }
+attributes #38 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #39 = { nocallback nofree nosync nounwind willreturn memory(none) }
+attributes #40 = { nounwind }
+attributes #41 = { nounwind willreturn memory(none) }
+attributes #42 = { nounwind willreturn memory(read) }
+attributes #43 = { nounwind allocsize(0) }
+attributes #44 = { nounwind memory(none) }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -19101,7 +19223,7 @@ attributes #48 = { nounwind memory(none) }
 !48 = distinct !{!48, !46}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !21}
-!51 = !{i64 1201528}
+!51 = !{i64 1201492}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = distinct !{!54, !21}
@@ -19114,16 +19236,16 @@ attributes #48 = { nounwind memory(none) }
 !61 = distinct !{!61, !21}
 !62 = distinct !{!62, !21}
 !63 = distinct !{!63, !21}
-!64 = !{i64 929821}
+!64 = !{i64 929785}
 !65 = !{i64 572813}
 !66 = distinct !{!66, !21}
 !67 = distinct !{!67, !21}
 !68 = distinct !{!68, !21}
 !69 = !{!70, !10, i64 212}
 !70 = !{!"sha512_state_st", !6, i64 0, !31, i64 64, !31, i64 72, !6, i64 80, !10, i64 208, !10, i64 212}
-!71 = !{!70, !31, i64 64}
-!72 = !{!70, !10, i64 208}
-!73 = !{!70, !31, i64 72}
+!71 = !{!70, !31, i64 72}
+!72 = !{!70, !31, i64 64}
+!73 = !{!70, !10, i64 208}
 !74 = distinct !{!74, !21}
 !75 = distinct !{!75, !46}
 !76 = distinct !{!76, !46}

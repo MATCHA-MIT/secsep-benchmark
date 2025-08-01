@@ -161,7 +161,6 @@ static void fe_frombytes(fe *h, const uint8_t s[32]) {
 /**
  * @scale f->v : @valid(0, 5);
  */
-NOINLINE
 static void fe_tobytes(uint8_t s[32], const fe *f) {
   assert_fe(f->v);
   fiat_25519_to_bytes(s, f->v);
@@ -220,7 +219,6 @@ static void fe_carry(fe *h, const fe_loose *f) {
  * @scale in1 : @valid(0, 5), @const, @overlap(out);
  * @scale in2 : @valid(0, 5), @const, @overlap(out);
  */
-NOINLINE
 static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
                         const fe_limb_t in1[FE_NUM_LIMBS],
                         const fe_limb_t in2[FE_NUM_LIMBS]) {
@@ -330,7 +328,6 @@ static void fe_copy_lt(fe_loose *h, const fe *f) {
 /**
  * @scale z->v : @valid(0, 5);
  */
-NOINLINE
 static void fe_loose_invert(fe *out, const fe_loose *z) {
   SECRET_VAR fe t0;
   SECRET_VAR fe t1;
@@ -827,7 +824,6 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 /**
  * @scale pos : @taint[0];
  */
-NOINLINE
 static void table_select(ge_precomp *t, const int pos, const signed char b) {
   SECRET_VAR uint8_t bnegative;
   SECRET_VAR uint8_t babs;
