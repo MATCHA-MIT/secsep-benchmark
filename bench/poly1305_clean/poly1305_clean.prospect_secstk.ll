@@ -246,8 +246,8 @@ define dso_local void @CRYPTO_poly1305_update(ptr nocapture noundef %0, ptr noca
   ret void
 }
 
-; Function Attrs: nofree noinline nosync nounwind memory(readwrite, inaccessiblemem: none)
-define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #2 {
+; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
+define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #3 {
   %4 = alloca [16 x i8], align 16
   %5 = ptrtoint ptr %4 to i64
   %6 = icmp ugt i64 %2, 15

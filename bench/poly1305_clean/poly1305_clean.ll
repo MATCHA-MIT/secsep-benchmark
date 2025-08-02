@@ -242,7 +242,7 @@ define dso_local void @CRYPTO_poly1305_update(ptr nocapture noundef %0, ptr noca
   ret void
 }
 
-; Function Attrs: nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
+; Function Attrs: nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
 define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) unnamed_addr #3 {
   %4 = alloca [16 x i8], align 16
   %5 = ptrtoint ptr %4 to i64
@@ -307,7 +307,7 @@ define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocap
 
 54:                                               ; preds = %50
   %55 = ptrtoint ptr %51 to i64
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %4) #9
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %4) #10
   %56 = icmp ult i64 %52, 8
   %57 = sub i64 %5, %55
   %58 = icmp ult i64 %57, 32
@@ -434,7 +434,7 @@ define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocap
   %150 = add i32 %149, %147
   store i32 %150, ptr %148, align 4, !tbaa !27
   call fastcc void @poly1305_donna_mul(ptr noundef %0)
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %4) #9
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %4) #10
   br label %151
 
 151:                                              ; preds = %50, %115
@@ -442,7 +442,7 @@ define internal fastcc void @poly1305_update(ptr nocapture noundef %0, ptr nocap
 }
 
 ; Function Attrs: nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none)
-define dso_local void @CRYPTO_poly1305_finish(ptr nocapture noundef %0, ptr nocapture noundef writeonly %1) local_unnamed_addr #3 {
+define dso_local void @CRYPTO_poly1305_finish(ptr nocapture noundef %0, ptr nocapture noundef writeonly %1) local_unnamed_addr #4 {
   %3 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 15
   %4 = load i64, ptr %3, align 8, !tbaa !18
   %5 = icmp eq i64 %4, 0
@@ -567,8 +567,8 @@ define dso_local void @CRYPTO_poly1305_finish(ptr nocapture noundef %0, ptr noca
 define dso_local void @benchmark() local_unnamed_addr #2 {
   %1 = alloca %struct.poly1305_state_st, align 8
   %2 = alloca [16 x i8], align 16
-  call void @llvm.lifetime.start.p0(i64 96, ptr nonnull %1) #9
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %2) #9
+  call void @llvm.lifetime.start.p0(i64 96, ptr nonnull %1) #10
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %2) #10
   call void @CRYPTO_poly1305_init(ptr noundef nonnull %1, ptr noundef nonnull @key)
   call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull @message, i64 noundef 13)
   call void @CRYPTO_poly1305_finish(ptr noundef nonnull %1, ptr noundef nonnull %2)
@@ -602,13 +602,13 @@ define dso_local void @benchmark() local_unnamed_addr #2 {
   call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 14), i64 noundef 1)
   call void @CRYPTO_poly1305_update(ptr noundef nonnull %1, ptr noundef nonnull getelementptr inbounds ([2048 x i8], ptr @message, i64 0, i64 15), i64 noundef 1)
   call void @CRYPTO_poly1305_finish(ptr noundef nonnull %1, ptr noundef nonnull %2)
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %2) #9
-  call void @llvm.lifetime.end.p0(i64 96, ptr nonnull %1) #9
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %2) #10
+  call void @llvm.lifetime.end.p0(i64 96, ptr nonnull %1) #10
   ret void
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @main() local_unnamed_addr #4 {
+define dso_local i32 @main() local_unnamed_addr #5 {
   call void @benchmark()
   call void @benchmark()
   call void @benchmark()
@@ -713,10 +713,10 @@ define dso_local i32 @main() local_unnamed_addr #4 {
 }
 
 ; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #5
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #6
 
 ; Function Attrs: mustprogress nofree noinline norecurse nosync nounwind willreturn memory(argmem: readwrite)
-define internal fastcc void @poly1305_donna_mul(ptr nocapture noundef %0) unnamed_addr #6 {
+define internal fastcc void @poly1305_donna_mul(ptr nocapture noundef %0) unnamed_addr #7 {
   %2 = getelementptr inbounds %struct.poly1305_state_st, ptr %0, i64 0, i32 9
   %3 = load i32, ptr %2, align 4, !tbaa !34
   %4 = load i32, ptr %0, align 8, !tbaa !4
@@ -837,24 +837,25 @@ define internal fastcc void @poly1305_donna_mul(ptr nocapture noundef %0) unname
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.fshl.i32(i32, i32, i32) #7
+declare i32 @llvm.fshl.i32(i32, i32, i32) #8
 
 ; Function Attrs: nocallback nofree nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #8
+declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #7
+declare i64 @llvm.umin.i64(i64, i64) #8
 
 attributes #0 = { mustprogress nofree noinline nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { nofree noinline nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite) }
-attributes #6 = { mustprogress nofree noinline norecurse nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nocallback nofree nounwind willreturn memory(argmem: write) }
-attributes #9 = { nounwind }
+attributes #3 = { nofree nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { nofree noinline nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nofree nosync nounwind memory(readwrite, inaccessiblemem: none) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { mustprogress nocallback nofree nounwind willreturn memory(argmem: readwrite) }
+attributes #7 = { mustprogress nofree noinline norecurse nosync nounwind willreturn memory(argmem: readwrite) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #9 = { nocallback nofree nounwind willreturn memory(argmem: write) }
+attributes #10 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}

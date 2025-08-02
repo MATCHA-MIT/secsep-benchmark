@@ -130,7 +130,6 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
  * @scale in : @size(len), @valid(0, len), @overlap(state->buf);
  * @scale len : @taint[0];
  */
-NOINLINE
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
   SECRET_VAR uint32_t t0, t1, t2, t3;
