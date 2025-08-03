@@ -237,12 +237,12 @@ def analyze_benchmark(
 
     scale_cmd = [
         str(SCALE_BIN),
-        "loc",
+        "stat",
         "-w",
         funcs,
         *scale_include_para,
         "-o",
-        str(output_dir / f"{name}.loc"),
+        str(output_dir / f"{name}.stat"),
         src_name,
     ]
     run_command(scale_cmd)
