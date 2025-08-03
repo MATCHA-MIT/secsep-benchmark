@@ -1,0 +1,7 @@
+CRYPTO_chacha_20
+CRYPTO_load_u32_le
+CRYPTO_rotl_u32
+CRYPTO_store_u32_le
+OPENSSL_memcpy
+chacha_core
+main

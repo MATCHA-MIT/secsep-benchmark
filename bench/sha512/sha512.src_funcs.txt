@@ -1,0 +1,14 @@
+CRYPTO_bswap8
+CRYPTO_load_u64_be
+CRYPTO_rotr_u64
+CRYPTO_store_u64_be
+OPENSSL_cleanse
+OPENSSL_memcpy
+OPENSSL_memset
+SHA512
+SHA512_Final
+SHA512_Init
+SHA512_Update
+main
+sha512_block_data_order
+sha512_final_impl

@@ -96,8 +96,8 @@ def run_command_stderr(command: List[str]):
     return result.stderr.decode()
 
 
-def get_call_graphs(output_dir: Path, name: str):
-    opt_callgraph = ["opt", "-p=print-callgraph", str(output_dir / f"{name}.ll")]
+def get_call_graphs(file: Path):
+    opt_callgraph = ["opt", "-p=print-callgraph", str(file)]
     call_graph = parse_llvm_call_graph(run_command_stderr(opt_callgraph))
     func_list = bfs_call_graph(call_graph, "main", blacklist=["__assert_fail"])
     func_list.sort()
@@ -143,7 +143,7 @@ def analyze_benchmark(
             ]
             run_command(clang_cmd)
 
-            func_list = get_call_graphs(output_dir, f"{name}.{suf}")
+            func_list = get_call_graphs(output_dir / f"{name}.{suf}.ll")
             with open(str(output_dir / f"{name}.{suf}.funcs.txt"), mode="w") as f:
                 for func in func_list:
                     f.write(func + "\n")
@@ -157,6 +157,26 @@ def analyze_benchmark(
                 str(output_dir / f"{name}.{suf}.s"),
             ]
             run_command(llc_s_cmd)
+
+    # without optimization and inline, to extract source level call graph
+    clang_cmd = [
+        CC,
+        *include_para,
+        *define_para,
+        "-O0",
+        *cflags,
+        "-fno-inline",
+        "-emit-llvm",
+        "-c",
+        src_name,
+        "-o",
+        str(output_dir / f"{name}.bc"),
+    ]
+    run_command(clang_cmd)
+    src_func_list = get_call_graphs(output_dir / f"{name}.bc")
+    with open(str(output_dir / f"{name}.src_funcs.txt"), mode="w") as f:
+        for func in src_func_list:
+            f.write(func + "\n")
 
     clang_cmd = [
         CC,
@@ -172,7 +192,7 @@ def analyze_benchmark(
     ]
     run_command(clang_cmd)
 
-    func_list = get_call_graphs(output_dir, name)
+    func_list = get_call_graphs(output_dir / f"{name}.ll")
     with open(str(output_dir / f"{name}.funcs.txt"), mode="w") as f:
         for func in func_list:
             f.write(func + "\n")

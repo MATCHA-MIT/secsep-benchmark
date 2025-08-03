@@ -1,0 +1,11 @@
+CRYPTO_load_u32_le
+CRYPTO_poly1305_finish
+CRYPTO_poly1305_init
+CRYPTO_poly1305_update
+CRYPTO_store_u32_le
+OPENSSL_memcpy
+benchmark
+main
+mul32x32_64
+poly1305_donna_mul
+poly1305_update

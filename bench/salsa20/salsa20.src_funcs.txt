@@ -1,0 +1,4 @@
+main
+salsa20
+salsa20_block
+salsa20_words
