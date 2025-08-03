@@ -173,10 +173,12 @@ def analyze_benchmark(
         str(output_dir / f"{name}.bc"),
     ]
     run_command(clang_cmd)
-    src_func_list = get_call_graphs(output_dir / f"{name}.bc")
-    with open(str(output_dir / f"{name}.src_funcs.txt"), mode="w") as f:
-        for func in src_func_list:
+
+    func_list_noopt = get_call_graphs(output_dir / f"{name}.bc")
+    with open(str(output_dir / f"{name}.funcs_noopt.txt"), mode="w") as f:
+        for func in func_list_noopt:
             f.write(func + "\n")
+    funcs_noopt = ",".join(func_list_noopt)
 
     clang_cmd = [
         CC,
@@ -196,8 +198,8 @@ def analyze_benchmark(
     with open(str(output_dir / f"{name}.funcs.txt"), mode="w") as f:
         for func in func_list:
             f.write(func + "\n")
-
     funcs = ",".join(func_list)
+
     llc_s_cmd = [
         LLC,
         f"-filter-print-funcs={funcs}",
@@ -243,6 +245,20 @@ def analyze_benchmark(
     )
 
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
+
+    for f, suffix in zip([funcs, funcs_noopt], ["stat", "stat_noopt"]):
+        scale_cmd = [
+            str(SCALE_BIN),
+            "stat",
+            "-w",
+            f,
+            *scale_include_para,
+            "-o",
+            str(output_dir / f"{name}.{suffix}"),
+            src_name,
+        ]
+        run_command(scale_cmd)
+
     scale_cmd = [
         str(SCALE_BIN),
         "build",
@@ -255,17 +271,6 @@ def analyze_benchmark(
     ]
     run_command(scale_cmd)
 
-    scale_cmd = [
-        str(SCALE_BIN),
-        "stat",
-        "-w",
-        funcs,
-        *scale_include_para,
-        "-o",
-        str(output_dir / f"{name}.stat"),
-        src_name,
-    ]
-    run_command(scale_cmd)
     scale_cmd = [
         str(SCALE_BIN),
         "struct",
