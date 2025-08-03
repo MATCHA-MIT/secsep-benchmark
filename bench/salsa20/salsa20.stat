@@ -1,5 +1,6 @@
 {
 	"loc": 37,
+	"num_funcs": 3,
 	"num_args": 6,
 	"num_local_vars": 5,
 	"num_public_var_anno": 0,

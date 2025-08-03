@@ -1,5 +1,6 @@
 {
 	"loc": 2208,
+	"num_funcs": 70,
 	"num_args": 157,
 	"num_local_vars": 512,
 	"num_public_var_anno": 0,
