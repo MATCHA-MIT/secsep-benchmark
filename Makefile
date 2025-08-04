@@ -12,6 +12,8 @@ INCLUDES := -I $(SRC)/ \
 
 all: clean ed25519_sign ed25519_verify poly1305 poly1305_clean sha512 x25519 chacha20 salsa20 djbsort djbsort_simple
 
+paper: salsa20 sha512 chacha20 poly1305_clean x25519 ed25519_sign
+
 chacha20: $(BENCH)/bench_chacha20.c
 	$(CC) -O 3 $(INCLUDES) $(FLAGS) -p -o $(OUT)/$@/ $@ $^
 

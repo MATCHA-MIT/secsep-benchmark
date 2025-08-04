@@ -1,3 +1,0 @@
-CRYPTO_poly1305_finish
-main
-poly1305_update
