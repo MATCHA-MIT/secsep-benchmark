@@ -3993,13 +3993,12 @@ SHA512_256_Init:                        # @SHA512_256_Init
 	.type	SHA384,@function
 SHA384:                                 # @SHA384
 # %bb.0:
-	pushq	%r15
 	pushq	%r14
-	pushq	%r13
-	pushq	%r12
 	pushq	%rbx
-	subq	$224, %rsp
+	subq	$216, %rsp
 	movq	%rdx, %rbx
+	movq	%rsi, %rdx
+	movq	%rdi, %rsi
 	movabsq	$-3766243637369397544, %rax     # imm = 0xCBBB9D5DC1059ED8
 	movq	%rax, (%rsp)
 	movabsq	$7105036623409894663, %rax      # imm = 0x629A292A367CD507
@@ -4019,137 +4018,34 @@ SHA384:                                 # @SHA384
 	movabsq	$206158430208, %rax             # imm = 0x3000000000
 	movq	%rax, 208(%rsp)
 	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rsp)
-	leaq	80(%rsp), %r14
-	testq	%rsi, %rsi
-	je	.LBB85_1
-# %bb.2:
-	movq	%rsi, %r12
-	movq	%rdi, %r15
-	leaq	(,%rsi,8), %rax
-	movq	%rsi, %rcx
-	shrq	$61, %rcx
-	movq	%rcx, 72(%rsp)
-	movq	%rax, 64(%rsp)
-	cmpq	$128, %rsi
-	jb	.LBB85_3
-# %bb.4:
-	movq	%r12, %rdx
-	shrq	$7, %rdx
-	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	movl	%r12d, %r13d
-	andl	$127, %r13d
-	je	.LBB85_16
-# %bb.5:
-	addq	%r12, %r15
-	subq	%r13, %r15
-	jmp	.LBB85_6
-.LBB85_1:
-	movb	$-128, 80(%rsp)
-	movl	$1, %edi
-	jmp	.LBB85_12
-.LBB85_3:
-	movq	%r12, %r13
-.LBB85_6:
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-	movl	%r13d, 208(%rsp)
-	jmp	.LBB85_7
-.LBB85_16:
-	movl	208(%rsp), %r13d
-.LBB85_7:
-	movl	%r13d, %eax
-	movb	$-128, 80(%rsp,%rax)
-	leaq	1(%rax), %rdi
-	cmpl	$112, %r13d
-	jb	.LBB85_11
-# %bb.8:
-	cmpl	$127, %eax
-	je	.LBB85_10
-# %bb.9:
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB85_10:
-	movq	%rsp, %rdi
-	movl	$1, %edx
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB85_12
-.LBB85_11:
-	cmpq	$112, %rdi
-	je	.LBB85_13
-.LBB85_12:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB85_13:
-	movq	64(%rsp), %rax
-	movq	72(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%rsp)
-	bswapq	%rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r15
-	movl	$1, %edx
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB85_15
-# %bb.14:
-	movq	(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, (%rbx)
-	movq	8(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 8(%rbx)
-	movq	16(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 16(%rbx)
-	movq	24(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 24(%rbx)
-	movq	32(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 32(%rbx)
-	movq	40(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 40(%rbx)
-.LBB85_15:
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 80(%rsp)
 	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 16(%rsp)
+	movq	%rsp, %r14
+	movq	%r14, %rdi
+	callq	SHA512_Update
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	SHA384_Final
+	xorps	%xmm0, %xmm0
 	movaps	%xmm0, (%rsp)
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm0, 32(%rsp)
+	movaps	%xmm0, 48(%rsp)
+	movaps	%xmm0, 64(%rsp)
+	movaps	%xmm0, 80(%rsp)
+	movaps	%xmm0, 96(%rsp)
+	movaps	%xmm0, 112(%rsp)
+	movaps	%xmm0, 128(%rsp)
+	movaps	%xmm0, 144(%rsp)
+	movaps	%xmm0, 160(%rsp)
+	movaps	%xmm0, 176(%rsp)
+	movaps	%xmm0, 192(%rsp)
 	movq	$0, 208(%rsp)
 	#APP
 	#NO_APP
 	movq	%rbx, %rax
-	addq	$224, %rsp
+	addq	$216, %rsp
 	popq	%rbx
-	popq	%r12
-	popq	%r13
 	popq	%r14
-	popq	%r15
 	retq
 .Lfunc_end85:
 	.size	SHA384, .Lfunc_end85-SHA384
@@ -4159,84 +4055,10 @@ SHA384:                                 # @SHA384
 	.type	SHA384_Update,@function
 SHA384_Update:                          # @SHA384_Update
 # %bb.0:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	testq	%rdx, %rdx
-	je	.LBB86_12
-# %bb.1:
-	movq	%rdx, %rbx
-	movq	%rsi, %r15
-	movq	%rdi, %r14
-	leaq	(,%rdx,8), %rax
-	movq	%rdx, %rcx
-	shrq	$61, %rcx
-	addq	%rax, 64(%rdi)
-	adcq	%rcx, 72(%rdi)
-	leaq	80(%rdi), %r12
-	movl	208(%rdi), %edi
-	testq	%rdi, %rdi
-	je	.LBB86_7
-# %bb.2:
-	movl	$128, %r13d
-	subq	%rdi, %r13
-	cmpq	%rbx, %r13
-	jbe	.LBB86_4
-# %bb.3:
-	addq	%rdi, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-	addl	208(%r14), %ebx
-	jmp	.LBB86_11
-.LBB86_4:
-	cmpl	$128, %edi
-	je	.LBB86_6
-# %bb.5:
-	addq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-.LBB86_6:
-	movl	$0, 208(%r14)
-	subq	%r13, %rbx
-	addq	%r13, %r15
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-.LBB86_7:
-	cmpq	$128, %rbx
-	jb	.LBB86_9
-# %bb.8:
-	movq	%rbx, %rdx
-	shrq	$7, %rdx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	addq	%rbx, %r15
-	andl	$127, %ebx
-	subq	%rbx, %r15
-.LBB86_9:
-	testq	%rbx, %rbx
-	je	.LBB86_12
-# %bb.10:
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-.LBB86_11:
-	movl	%ebx, 208(%r14)
-.LBB86_12:
+	pushq	%rax
+	callq	SHA512_Update
 	movl	$1, %eax
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
+	popq	%rcx
 	retq
 .Lfunc_end86:
 	.size	SHA384_Update, .Lfunc_end86-SHA384_Update
@@ -4252,9 +4074,11 @@ SHA384_Final:                           # @SHA384_Final
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
 	leaq	80(%rsi), %r15
+	movq	%r15, sha512_final_impl.p(%rip)
 	movl	208(%rsi), %eax
 	leaq	1(%rax), %rdi
 	movb	$-128, 80(%rsi,%rax)
+	movq	%rdi, sha512_final_impl.n(%rip)
 	cmpq	$112, %rax
 	jb	.LBB87_4
 # %bb.1:
@@ -4267,28 +4091,29 @@ SHA384_Final:                           # @SHA384_Final
 	xorl	%esi, %esi
 	callq	memset@PLT
 .LBB87_3:
+	movq	$0, sha512_final_impl.n(%rip)
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB87_5
+	movq	sha512_final_impl.p(%rip), %r15
+	movq	sha512_final_impl.n(%rip), %rdi
 .LBB87_4:
 	cmpq	$112, %rdi
 	je	.LBB87_6
-.LBB87_5:
+# %bb.5:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
 .LBB87_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
+	movq	72(%r14), %rax
 	bswapq	%rax
-	movq	%rax, 200(%r14)
+	movq	%rax, 112(%r15)
+	movq	64(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 120(%r15)
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
@@ -4331,13 +4156,14 @@ SHA384_Final:                           # @SHA384_Final
 	.type	SHA512,@function
 SHA512:                                 # @SHA512
 # %bb.0:
+	pushq	%rbp
 	pushq	%r15
 	pushq	%r14
-	pushq	%r13
-	pushq	%r12
 	pushq	%rbx
-	subq	$224, %rsp
+	subq	$216, %rsp
 	movq	%rdx, %rbx
+	movq	%rsi, %rdx
+	movq	%rdi, %rsi
 	movabsq	$7640891576956012808, %rax      # imm = 0x6A09E667F3BCC908
 	movq	%rax, (%rsp)
 	movabsq	$-4942790177534073029, %rax     # imm = 0xBB67AE8584CAA73B
@@ -4358,145 +4184,111 @@ SHA512:                                 # @SHA512
 	movq	%rax, 208(%rsp)
 	xorps	%xmm0, %xmm0
 	movups	%xmm0, 64(%rsp)
-	leaq	80(%rsp), %r14
-	testq	%rsi, %rsi
-	je	.LBB88_1
-# %bb.2:
-	movq	%rsi, %r12
-	movq	%rdi, %r15
-	leaq	(,%rsi,8), %rax
-	movq	%rsi, %rcx
-	shrq	$61, %rcx
-	movq	%rcx, 72(%rsp)
-	movq	%rax, 64(%rsp)
-	cmpq	$128, %rsi
-	jb	.LBB88_3
-# %bb.4:
-	movq	%r12, %rdx
-	shrq	$7, %rdx
 	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	movl	%r12d, %r13d
-	andl	$127, %r13d
-	je	.LBB88_23
-# %bb.5:
-	addq	%r12, %r15
-	subq	%r13, %r15
-	jmp	.LBB88_6
-.LBB88_1:
-	movl	212(%rsp), %r12d
-	movb	$-128, 80(%rsp)
-	movl	$1, %edi
-	jmp	.LBB88_12
-.LBB88_3:
-	movq	%r12, %r13
-.LBB88_6:
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-	movl	%r13d, 208(%rsp)
-	jmp	.LBB88_7
-.LBB88_23:
-	movl	208(%rsp), %r13d
-.LBB88_7:
-	movl	212(%rsp), %r12d
-	movl	%r13d, %eax
-	movb	$-128, 80(%rsp,%rax)
+	callq	SHA512_Update
+	movl	208(%rsp), %eax
+	movl	212(%rsp), %ebp
+	leaq	80(%rsp), %r15
+	movq	%r15, sha512_final_impl.p(%rip)
 	leaq	1(%rax), %rdi
-	cmpl	$112, %r13d
-	jb	.LBB88_11
-# %bb.8:
+	movb	$-128, 80(%rsp,%rax)
+	movq	%rdi, sha512_final_impl.n(%rip)
+	cmpq	$112, %rax
+	jb	.LBB88_4
+# %bb.1:
 	cmpl	$127, %eax
-	je	.LBB88_10
-# %bb.9:
+	je	.LBB88_3
+# %bb.2:
 	movl	$127, %edx
 	subq	%rax, %rdx
-	addq	%r14, %rdi
+	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB88_10:
+.LBB88_3:
+	movq	$0, sha512_final_impl.n(%rip)
 	movq	%rsp, %rdi
 	movl	$1, %edx
-	movq	%r14, %rsi
+	movq	%r15, %rsi
 	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB88_12
-.LBB88_11:
+	movq	sha512_final_impl.p(%rip), %r15
+	movq	sha512_final_impl.n(%rip), %rdi
+.LBB88_4:
 	cmpq	$112, %rdi
-	je	.LBB88_13
-.LBB88_12:
+	je	.LBB88_6
+# %bb.5:
 	movl	$112, %edx
 	subq	%rdi, %rdx
-	addq	%r14, %rdi
+	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB88_13:
-	movq	64(%rsp), %rax
-	movq	72(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%rsp)
+.LBB88_6:
+	movq	72(%rsp), %rax
 	bswapq	%rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r15
+	movq	%rax, 112(%r15)
+	movq	64(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 120(%r15)
+	movq	%rsp, %r14
 	movl	$1, %edx
-	movq	%r15, %rdi
-	movq	%r14, %rsi
+	movq	%r14, %rdi
+	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	testq	%rbx, %rbx
-	je	.LBB88_22
-# %bb.14:
-	cmpl	$8, %r12d
-	jb	.LBB88_22
-# %bb.15:
-	shrl	$3, %r12d
-	leaq	-1(%r12), %rcx
-	movl	%r12d, %eax
+	je	.LBB88_15
+# %bb.7:
+	cmpl	$8, %ebp
+	jb	.LBB88_15
+# %bb.8:
+	shrl	$3, %ebp
+	cmpl	$2, %ebp
+	movl	$1, %edx
+	cmovael	%ebp, %edx
+	leaq	-1(%rdx), %rcx
+	movl	%edx, %eax
 	andl	$3, %eax
 	cmpq	$3, %rcx
-	jae	.LBB88_17
-# %bb.16:
-	xorl	%edx, %edx
+	jae	.LBB88_10
+# %bb.9:
+	xorl	%esi, %esi
 	movq	%rbx, %rcx
-	jmp	.LBB88_19
-.LBB88_17:
-	andl	$-4, %r12d
-	xorl	%edx, %edx
+	jmp	.LBB88_12
+.LBB88_10:
+	andl	$-4, %edx
+	xorl	%esi, %esi
 	movq	%rbx, %rcx
 	.p2align	4, 0x90
-.LBB88_18:                              # =>This Inner Loop Header: Depth=1
-	movq	(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, (%rcx)
-	movq	8(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 8(%rcx)
-	movq	16(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 16(%rcx)
-	movq	24(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 24(%rcx)
+.LBB88_11:                              # =>This Inner Loop Header: Depth=1
+	movq	(%rsp,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rcx)
+	movq	8(%rsp,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, 8(%rcx)
+	movq	16(%rsp,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, 16(%rcx)
+	movq	24(%rsp,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, 24(%rcx)
 	addq	$32, %rcx
-	addq	$4, %rdx
-	cmpq	%rdx, %r12
-	jne	.LBB88_18
-.LBB88_19:
+	addq	$4, %rsi
+	cmpq	%rsi, %rdx
+	jne	.LBB88_11
+.LBB88_12:
 	testq	%rax, %rax
-	je	.LBB88_22
-# %bb.20:                               # %.preheader
-	leaq	(%rsp,%rdx,8), %rdx
+	je	.LBB88_15
+# %bb.13:                               # %.preheader
+	leaq	(%rsp,%rsi,8), %rdx
 	xorl	%esi, %esi
 	.p2align	4, 0x90
-.LBB88_21:                              # =>This Inner Loop Header: Depth=1
+.LBB88_14:                              # =>This Inner Loop Header: Depth=1
 	movq	(%rdx,%rsi,8), %rdi
 	bswapq	%rdi
 	movq	%rdi, (%rcx,%rsi,8)
 	incq	%rsi
 	cmpq	%rsi, %rax
-	jne	.LBB88_21
-.LBB88_22:
+	jne	.LBB88_14
+.LBB88_15:
 	xorps	%xmm0, %xmm0
 	movaps	%xmm0, 192(%rsp)
 	movaps	%xmm0, 176(%rsp)
@@ -4515,12 +4307,11 @@ SHA512:                                 # @SHA512
 	#APP
 	#NO_APP
 	movq	%rbx, %rax
-	addq	$224, %rsp
+	addq	$216, %rsp
 	popq	%rbx
-	popq	%r12
-	popq	%r13
 	popq	%r14
 	popq	%r15
+	popq	%rbp
 	retq
 .Lfunc_end88:
 	.size	SHA512, .Lfunc_end88-SHA512
@@ -4535,30 +4326,32 @@ SHA512_Update:                          # @SHA512_Update
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
+	leaq	80(%rdi), %r15
+	movq	%r15, SHA512_Update.p(%rip)
+	movq	%rsi, SHA512_Update.data(%rip)
 	testq	%rdx, %rdx
 	je	.LBB89_12
 # %bb.1:
 	movq	%rdx, %rbx
-	movq	%rsi, %r15
 	movq	%rdi, %r14
 	leaq	(,%rdx,8), %rax
 	movq	%rdx, %rcx
 	shrq	$61, %rcx
 	addq	%rax, 64(%rdi)
 	adcq	%rcx, 72(%rdi)
-	leaq	80(%rdi), %r12
 	movl	208(%rdi), %edi
 	testq	%rdi, %rdi
 	je	.LBB89_7
 # %bb.2:
+	movq	%rsi, %r12
 	movl	$128, %r13d
 	subq	%rdi, %r13
 	cmpq	%rbx, %r13
 	jbe	.LBB89_4
 # %bb.3:
-	addq	%rdi, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
+	addq	%rdi, %r15
+	movq	%r15, %rdi
+	movq	%r12, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
 	addl	208(%r14), %ebx
@@ -4567,36 +4360,39 @@ SHA512_Update:                          # @SHA512_Update
 	cmpl	$128, %edi
 	je	.LBB89_6
 # %bb.5:
-	addq	%r12, %rdi
-	movq	%r15, %rsi
+	addq	%r15, %rdi
+	movq	%r12, %rsi
 	movq	%r13, %rdx
 	callq	memcpy@PLT
 .LBB89_6:
 	movl	$0, 208(%r14)
 	subq	%r13, %rbx
-	addq	%r13, %r15
+	addq	%r13, %r12
+	movq	%r12, SHA512_Update.data(%rip)
 	movl	$1, %edx
 	movq	%r14, %rdi
-	movq	%r12, %rsi
+	movq	%r15, %rsi
 	callq	sha512_block_data_order
 .LBB89_7:
 	cmpq	$128, %rbx
 	jb	.LBB89_9
 # %bb.8:
+	movq	SHA512_Update.data(%rip), %rsi
 	movq	%rbx, %rdx
 	shrq	$7, %rdx
 	movq	%r14, %rdi
-	movq	%r15, %rsi
 	callq	sha512_block_data_order
-	addq	%rbx, %r15
+	movq	SHA512_Update.data(%rip), %rax
+	addq	%rbx, %rax
 	andl	$127, %ebx
-	subq	%rbx, %r15
+	subq	%rbx, %rax
+	movq	%rax, SHA512_Update.data(%rip)
 .LBB89_9:
 	testq	%rbx, %rbx
 	je	.LBB89_12
 # %bb.10:
-	movq	%r12, %rdi
-	movq	%r15, %rsi
+	movq	SHA512_Update.p(%rip), %rdi
+	movq	SHA512_Update.data(%rip), %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
 .LBB89_11:
@@ -4624,11 +4420,13 @@ SHA512_Final:                           # @SHA512_Final
 	pushq	%rax
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
-	movl	208(%rsi), %eax
 	movl	212(%rsi), %r12d
 	leaq	80(%rsi), %r15
+	movq	%r15, sha512_final_impl.p(%rip)
+	movl	208(%rsi), %eax
 	leaq	1(%rax), %rdi
 	movb	$-128, 80(%rsi,%rax)
+	movq	%rdi, sha512_final_impl.n(%rip)
 	cmpq	$112, %rax
 	jb	.LBB90_4
 # %bb.1:
@@ -4641,28 +4439,29 @@ SHA512_Final:                           # @SHA512_Final
 	xorl	%esi, %esi
 	callq	memset@PLT
 .LBB90_3:
+	movq	$0, sha512_final_impl.n(%rip)
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB90_5
+	movq	sha512_final_impl.p(%rip), %r15
+	movq	sha512_final_impl.n(%rip), %rdi
 .LBB90_4:
 	cmpq	$112, %rdi
 	je	.LBB90_6
-.LBB90_5:
+# %bb.5:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
 .LBB90_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
+	movq	72(%r14), %rax
 	bswapq	%rax
-	movq	%rax, 200(%r14)
+	movq	%rax, 112(%r15)
+	movq	64(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 120(%r15)
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
@@ -4674,7 +4473,9 @@ SHA512_Final:                           # @SHA512_Final
 	cmpl	$8, %r12d
 	jb	.LBB90_16
 # %bb.9:
-	shrq	$3, %r12
+	shrl	$3, %r12d
+	cmpl	$2, %r12d
+	cmovbl	%eax, %r12d
 	leaq	-1(%r12), %rdx
 	movl	%r12d, %ecx
 	andl	$3, %ecx
@@ -4736,13 +4537,12 @@ SHA512_Final:                           # @SHA512_Final
 	.type	SHA512_256,@function
 SHA512_256:                             # @SHA512_256
 # %bb.0:
-	pushq	%r15
 	pushq	%r14
-	pushq	%r13
-	pushq	%r12
 	pushq	%rbx
-	subq	$224, %rsp
+	subq	$216, %rsp
 	movq	%rdx, %rbx
+	movq	%rsi, %rdx
+	movq	%rdi, %rsi
 	movabsq	$2463787394917988140, %rax      # imm = 0x22312194FC2BF72C
 	movq	%rax, (%rsp)
 	movabsq	$-6965556091613846334, %rax     # imm = 0x9F555FA3C84C64C2
@@ -4762,131 +4562,34 @@ SHA512_256:                             # @SHA512_256
 	movabsq	$137438953472, %rax             # imm = 0x2000000000
 	movq	%rax, 208(%rsp)
 	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rsp)
-	leaq	80(%rsp), %r14
-	testq	%rsi, %rsi
-	je	.LBB91_1
-# %bb.2:
-	movq	%rsi, %r12
-	movq	%rdi, %r15
-	leaq	(,%rsi,8), %rax
-	movq	%rsi, %rcx
-	shrq	$61, %rcx
-	movq	%rcx, 72(%rsp)
-	movq	%rax, 64(%rsp)
-	cmpq	$128, %rsi
-	jb	.LBB91_3
-# %bb.4:
-	movq	%r12, %rdx
-	shrq	$7, %rdx
-	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	movl	%r12d, %r13d
-	andl	$127, %r13d
-	je	.LBB91_16
-# %bb.5:
-	addq	%r12, %r15
-	subq	%r13, %r15
-	jmp	.LBB91_6
-.LBB91_1:
-	movb	$-128, 80(%rsp)
-	movl	$1, %edi
-	jmp	.LBB91_12
-.LBB91_3:
-	movq	%r12, %r13
-.LBB91_6:
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-	movl	%r13d, 208(%rsp)
-	jmp	.LBB91_7
-.LBB91_16:
-	movl	208(%rsp), %r13d
-.LBB91_7:
-	movl	%r13d, %eax
-	movb	$-128, 80(%rsp,%rax)
-	leaq	1(%rax), %rdi
-	cmpl	$112, %r13d
-	jb	.LBB91_11
-# %bb.8:
-	cmpl	$127, %eax
-	je	.LBB91_10
-# %bb.9:
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB91_10:
-	movq	%rsp, %rdi
-	movl	$1, %edx
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB91_12
-.LBB91_11:
-	cmpq	$112, %rdi
-	je	.LBB91_13
-.LBB91_12:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB91_13:
-	movq	64(%rsp), %rax
-	movq	72(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%rsp)
-	bswapq	%rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r15
-	movl	$1, %edx
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB91_15
-# %bb.14:
-	movq	(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, (%rbx)
-	movq	8(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 8(%rbx)
-	movq	16(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 16(%rbx)
-	movq	24(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 24(%rbx)
-.LBB91_15:
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 80(%rsp)
 	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 16(%rsp)
+	movq	%rsp, %r14
+	movq	%r14, %rdi
+	callq	SHA512_Update
+	movq	%rbx, %rdi
+	movq	%r14, %rsi
+	callq	SHA512_256_Final
+	xorps	%xmm0, %xmm0
 	movaps	%xmm0, (%rsp)
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm0, 32(%rsp)
+	movaps	%xmm0, 48(%rsp)
+	movaps	%xmm0, 64(%rsp)
+	movaps	%xmm0, 80(%rsp)
+	movaps	%xmm0, 96(%rsp)
+	movaps	%xmm0, 112(%rsp)
+	movaps	%xmm0, 128(%rsp)
+	movaps	%xmm0, 144(%rsp)
+	movaps	%xmm0, 160(%rsp)
+	movaps	%xmm0, 176(%rsp)
+	movaps	%xmm0, 192(%rsp)
 	movq	$0, 208(%rsp)
 	#APP
 	#NO_APP
 	movq	%rbx, %rax
-	addq	$224, %rsp
+	addq	$216, %rsp
 	popq	%rbx
-	popq	%r12
-	popq	%r13
 	popq	%r14
-	popq	%r15
 	retq
 .Lfunc_end91:
 	.size	SHA512_256, .Lfunc_end91-SHA512_256
@@ -4896,84 +4599,10 @@ SHA512_256:                             # @SHA512_256
 	.type	SHA512_256_Update,@function
 SHA512_256_Update:                      # @SHA512_256_Update
 # %bb.0:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	testq	%rdx, %rdx
-	je	.LBB92_12
-# %bb.1:
-	movq	%rdx, %rbx
-	movq	%rsi, %r15
-	movq	%rdi, %r14
-	leaq	(,%rdx,8), %rax
-	movq	%rdx, %rcx
-	shrq	$61, %rcx
-	addq	%rax, 64(%rdi)
-	adcq	%rcx, 72(%rdi)
-	leaq	80(%rdi), %r12
-	movl	208(%rdi), %edi
-	testq	%rdi, %rdi
-	je	.LBB92_7
-# %bb.2:
-	movl	$128, %r13d
-	subq	%rdi, %r13
-	cmpq	%rbx, %r13
-	jbe	.LBB92_4
-# %bb.3:
-	addq	%rdi, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-	addl	208(%r14), %ebx
-	jmp	.LBB92_11
-.LBB92_4:
-	cmpl	$128, %edi
-	je	.LBB92_6
-# %bb.5:
-	addq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-.LBB92_6:
-	movl	$0, 208(%r14)
-	subq	%r13, %rbx
-	addq	%r13, %r15
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-.LBB92_7:
-	cmpq	$128, %rbx
-	jb	.LBB92_9
-# %bb.8:
-	movq	%rbx, %rdx
-	shrq	$7, %rdx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	addq	%rbx, %r15
-	andl	$127, %ebx
-	subq	%rbx, %r15
-.LBB92_9:
-	testq	%rbx, %rbx
-	je	.LBB92_12
-# %bb.10:
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-.LBB92_11:
-	movl	%ebx, 208(%r14)
-.LBB92_12:
+	pushq	%rax
+	callq	SHA512_Update
 	movl	$1, %eax
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
+	popq	%rcx
 	retq
 .Lfunc_end92:
 	.size	SHA512_256_Update, .Lfunc_end92-SHA512_256_Update
@@ -4989,9 +4618,11 @@ SHA512_256_Final:                       # @SHA512_256_Final
 	movq	%rsi, %r14
 	movq	%rdi, %rbx
 	leaq	80(%rsi), %r15
+	movq	%r15, sha512_final_impl.p(%rip)
 	movl	208(%rsi), %eax
 	leaq	1(%rax), %rdi
 	movb	$-128, 80(%rsi,%rax)
+	movq	%rdi, sha512_final_impl.n(%rip)
 	cmpq	$112, %rax
 	jb	.LBB93_4
 # %bb.1:
@@ -5004,28 +4635,29 @@ SHA512_256_Final:                       # @SHA512_256_Final
 	xorl	%esi, %esi
 	callq	memset@PLT
 .LBB93_3:
+	movq	$0, sha512_final_impl.n(%rip)
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB93_5
+	movq	sha512_final_impl.p(%rip), %r15
+	movq	sha512_final_impl.n(%rip), %rdi
 .LBB93_4:
 	cmpq	$112, %rdi
 	je	.LBB93_6
-.LBB93_5:
+# %bb.5:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
 .LBB93_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
+	movq	72(%r14), %rax
 	bswapq	%rax
-	movq	%rax, 200(%r14)
+	movq	%rax, 112(%r15)
+	movq	64(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 120(%r15)
 	movl	$1, %edx
 	movq	%r14, %rdi
 	movq	%r15, %rsi
@@ -7695,6 +7327,19 @@ kBoringSSLBinaryTag:
 	.type	g_thread_locals,@object         # @g_thread_locals
 	.local	g_thread_locals
 	.comm	g_thread_locals,40,16
+	.type	SHA512_Update.p,@object         # @SHA512_Update.p
+	.section	.secsep.public,"aw",@progbits
+	.p2align	3, 0x90
+SHA512_Update.p:
+	.quad	0
+	.size	SHA512_Update.p, 8
+
+	.type	SHA512_Update.data,@object      # @SHA512_Update.data
+	.p2align	3, 0x90
+SHA512_Update.data:
+	.quad	0
+	.size	SHA512_Update.data, 8
+
 	.type	message,@object                 # @message
 	.section	.secsep.secret,"aw",@progbits
 	.globl	message
@@ -7955,6 +7600,19 @@ kLibraryNames:
 .L.str.47:
 	.asciz	"overflow"
 	.size	.L.str.47, 9
+
+	.type	sha512_final_impl.p,@object     # @sha512_final_impl.p
+	.section	.secsep.public,"aw",@progbits
+	.p2align	3, 0x90
+sha512_final_impl.p:
+	.quad	0
+	.size	sha512_final_impl.p, 8
+
+	.type	sha512_final_impl.n,@object     # @sha512_final_impl.n
+	.p2align	3, 0x90
+sha512_final_impl.n:
+	.quad	0                               # 0x0
+	.size	sha512_final_impl.n, 8
 
 	.type	K512,@object                    # @K512
 	.section	.secsep.public.ro,"a",@progbits

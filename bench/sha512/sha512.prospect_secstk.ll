@@ -25,6 +25,8 @@ target triple = "x86_64-pc-linux-gnu"
 @kBoringSSLBinaryTag = internal constant [18 x i8] c"\8Cb \0B\D2\A0rXD\A8\96i\ADU~\EC\03\00", align 16
 @.str.8 = private unnamed_addr constant [17 x i8] c"src/crypto/mem.c\00", align 1
 @g_thread_locals = internal unnamed_addr global [5 x ptr] zeroinitializer, align 16
+@SHA512_Update.p = internal unnamed_addr global ptr null, section ".secsep.public", align 8
+@SHA512_Update.data = internal unnamed_addr global ptr null, section ".secsep.public", align 8
 @message = dso_local global <{ [128 x i8], [128 x i8] }> <{ [128 x i8] c"\06\E3\14\81\0F\EB`\9B\D9\11\FAX\FEm\E7H\F4\EE\D8|\05\18\FD\E9\89\12\A0\13\E0\EB\B83\F4\EE\D8|\05\18\FD\E9x+`\ADD\D6`\17\D9\11\FAX\FEm\E7H\F4\EE\D8|\05\18\FD\E9\89\12\A0\13\E0\EB\B83<\08\1D\B7\F8\AD\9D\AB\F1\BE\E2\153)\F0\86^\02c\AA\05\B4\F4\E1^\02c\AA\05\B4\F4\E1x+`\ADD\D6`\17\D9\11\FAX\FEm\E7H<\08\1D\B7\F8\AD\9D\AB", [128 x i8] zeroinitializer }>, section ".secsep.secret", align 16
 @main.t = internal unnamed_addr global i32 0, section ".secsep.public", align 4
 @out = dso_local global [64 x i8] zeroinitializer, section ".secsep.secret", align 16
@@ -68,6 +70,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.45 = private unnamed_addr constant [24 x i8] c"passed a null parameter\00", align 1
 @.str.46 = private unnamed_addr constant [15 x i8] c"internal error\00", align 1
 @.str.47 = private unnamed_addr constant [9 x i8] c"overflow\00", align 1
+@sha512_final_impl.p = internal unnamed_addr global ptr null, section ".secsep.public", align 8
+@sha512_final_impl.n = internal unnamed_addr global i64 0, section ".secsep.public", align 8
 @K512 = internal unnamed_addr constant [80 x i64] [i64 4794697086780616226, i64 8158064640168781261, i64 -5349999486874862801, i64 -1606136188198331460, i64 4131703408338449720, i64 6480981068601479193, i64 -7908458776815382629, i64 -6116909921290321640, i64 -2880145864133508542, i64 1334009975649890238, i64 2608012711638119052, i64 6128411473006802146, i64 8268148722764581231, i64 -9160688886553864527, i64 -7215885187991268811, i64 -4495734319001033068, i64 -1973867731355612462, i64 -1171420211273849373, i64 1135362057144423861, i64 2597628984639134821, i64 3308224258029322869, i64 5365058923640841347, i64 6679025012923562964, i64 8573033837759648693, i64 -7476448914759557205, i64 -6327057829258317296, i64 -5763719355590565569, i64 -4658551843659510044, i64 -4116276920077217854, i64 -3051310485924567259, i64 489312712824947311, i64 1452737877330783856, i64 2861767655752347644, i64 3322285676063803686, i64 5560940570517711597, i64 5996557281743188959, i64 7280758554555802590, i64 8532644243296465576, i64 -9096487096722542874, i64 -7894198246740708037, i64 -6719396339535248540, i64 -6333637450476146687, i64 -4446306890439682159, i64 -4076793802049405392, i64 -3345356375505022440, i64 -2983346525034927856, i64 -860691631967231958, i64 1182934255886127544, i64 1847814050463011016, i64 2177327727835720531, i64 2830643537854262169, i64 3796741975233480872, i64 4115178125766777443, i64 5681478168544905931, i64 6601373596472566643, i64 7507060721942968483, i64 8399075790359081724, i64 8693463985226723168, i64 -8878714635349349518, i64 -8302665154208450068, i64 -8016688836872298968, i64 -6606660893046293015, i64 -4685533653050689259, i64 -4147400797238176981, i64 -3880063495543823972, i64 -3348786107499101689, i64 -1523767162380948706, i64 -757361751448694408, i64 500013540394364858, i64 748580250866718886, i64 1242879168328830382, i64 1977374033974150939, i64 2944078676154940804, i64 3659926193048069267, i64 4368137639120453308, i64 4836135668995329356, i64 5532061633213252278, i64 6448918945643986474, i64 6902733635092675308, i64 7801388544844847127], section ".secsep.public.ro", align 16
 @switch.table.ERR_error_string_n = private unnamed_addr constant [5 x ptr] [ptr @.str.43, ptr @.str.44, ptr @.str.45, ptr @.str.46, ptr @.str.47], align 8
 
@@ -3471,7 +3475,7 @@ define dso_local i32 @SHA512_256_Init(ptr nocapture noundef writeonly %0) local_
 }
 
 ; Function Attrs: nounwind
-define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
+define dso_local ptr @SHA384(ptr noundef %0, i64 noundef %1, ptr noundef returned %2) local_unnamed_addr #3 {
   %4 = alloca %struct.sha512_state_st, align 8
   call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #32
   store i64 -3766243637369397544, ptr %4, align 8, !tbaa !30
@@ -3495,120 +3499,8 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %14 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
   store i32 48, ptr %14, align 4, !tbaa !53
-  %15 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3
-  %16 = icmp eq i64 %1, 0
-  br i1 %16, label %17, label %18
-
-17:                                               ; preds = %3
-  store i8 -128, ptr %15, align 8, !tbaa !23
-  br label %50
-
-18:                                               ; preds = %3
-  %19 = shl i64 %1, 3
-  %20 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %21 = lshr i64 %1, 61
-  store i64 %21, ptr %20, align 8, !tbaa !54
-  store i64 %19, ptr %12, align 8, !tbaa !55
-  %22 = icmp ugt i64 %1, 127
-  br i1 %22, label %23, label %32
-
-23:                                               ; preds = %18
-  %24 = lshr i64 %1, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef %0, i64 noundef %24)
-  %25 = getelementptr inbounds i8, ptr %0, i64 %1
-  %26 = and i64 %1, 127
-  %27 = sub nsw i64 0, %26
-  %28 = getelementptr inbounds i8, ptr %25, i64 %27
-  %29 = icmp eq i64 %26, 0
-  br i1 %29, label %30, label %32
-
-30:                                               ; preds = %23
-  %31 = load i32, ptr %13, align 8, !tbaa !51
-  br label %36
-
-32:                                               ; preds = %18, %23
-  %33 = phi ptr [ %28, %23 ], [ %0, %18 ]
-  %34 = phi i64 [ %26, %23 ], [ %1, %18 ]
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %15, ptr align 1 %33, i64 %34, i1 false)
-  %35 = trunc i64 %34 to i32
-  store i32 %35, ptr %13, align 8, !tbaa !51
-  br label %36
-
-36:                                               ; preds = %30, %32
-  %37 = phi i32 [ %35, %32 ], [ %31, %30 ]
-  %38 = zext i32 %37 to i64
-  %39 = getelementptr inbounds i8, ptr %15, i64 %38
-  store i8 -128, ptr %39, align 1, !tbaa !23
-  %40 = add nuw nsw i64 %38, 1
-  %41 = icmp ugt i32 %37, 111
-  br i1 %41, label %42, label %48
-
-42:                                               ; preds = %36
-  %43 = icmp eq i32 %37, 127
-  br i1 %43, label %47, label %44
-
-44:                                               ; preds = %42
-  %45 = sub nsw i64 127, %38
-  %46 = getelementptr inbounds i8, ptr %15, i64 %40
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %46, i8 0, i64 %45, i1 false)
-  br label %47
-
-47:                                               ; preds = %44, %42
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
-  br label %50
-
-48:                                               ; preds = %36
-  %49 = icmp eq i64 %40, 112
-  br i1 %49, label %54, label %50
-
-50:                                               ; preds = %17, %48, %47
-  %51 = phi i64 [ 0, %47 ], [ %40, %48 ], [ 1, %17 ]
-  %52 = sub nsw i64 112, %51
-  %53 = getelementptr inbounds i8, ptr %15, i64 %51
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %53, i8 0, i64 %52, i1 false)
-  br label %54
-
-54:                                               ; preds = %50, %48
-  %55 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 112
-  %56 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %57 = load i64, ptr %56, align 8, !tbaa !54
-  %58 = call i64 @llvm.bswap.i64(i64 %57)
-  store i64 %58, ptr %55, align 8
-  %59 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 120
-  %60 = load i64, ptr %12, align 8, !tbaa !55
-  %61 = call i64 @llvm.bswap.i64(i64 %60)
-  store i64 %61, ptr %59, align 8
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
-  %62 = icmp eq ptr %2, null
-  br i1 %62, label %81, label %63
-
-63:                                               ; preds = %54
-  %64 = load i64, ptr %4, align 8, !tbaa !30
-  %65 = call i64 @llvm.bswap.i64(i64 %64)
-  store i64 %65, ptr %2, align 1
-  %66 = getelementptr inbounds i8, ptr %2, i64 8
-  %67 = load i64, ptr %5, align 8, !tbaa !30
-  %68 = call i64 @llvm.bswap.i64(i64 %67)
-  store i64 %68, ptr %66, align 1
-  %69 = getelementptr inbounds i8, ptr %2, i64 16
-  %70 = load i64, ptr %6, align 8, !tbaa !30
-  %71 = call i64 @llvm.bswap.i64(i64 %70)
-  store i64 %71, ptr %69, align 1
-  %72 = getelementptr inbounds i8, ptr %2, i64 24
-  %73 = load i64, ptr %7, align 8, !tbaa !30
-  %74 = call i64 @llvm.bswap.i64(i64 %73)
-  store i64 %74, ptr %72, align 1
-  %75 = getelementptr inbounds i8, ptr %2, i64 32
-  %76 = load i64, ptr %8, align 8, !tbaa !30
-  %77 = call i64 @llvm.bswap.i64(i64 %76)
-  store i64 %77, ptr %75, align 1
-  %78 = getelementptr inbounds i8, ptr %2, i64 40
-  %79 = load i64, ptr %9, align 8, !tbaa !30
-  %80 = call i64 @llvm.bswap.i64(i64 %79)
-  store i64 %80, ptr %78, align 1
-  br label %81
-
-81:                                               ; preds = %54, %63
+  %15 = call i32 @SHA512_Update(ptr noundef nonnull %4, ptr noundef %0, i64 noundef %1)
+  %16 = call i32 @SHA384_Final(ptr noundef %2, ptr noundef nonnull %4)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %4, i8 0, i64 216, i1 false)
   call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #32, !srcloc !32
   call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #32
@@ -3616,106 +3508,24 @@ define dso_local ptr @SHA384(ptr nocapture noundef readonly %0, i64 noundef %1, 
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA384_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #25 {
-  %4 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 3
-  %5 = icmp eq i64 %2, 0
-  br i1 %5, label %55, label %6
-
-6:                                                ; preds = %3
-  %7 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
-  %8 = load i64, ptr %7, align 8, !tbaa !55
-  %9 = shl i64 %2, 3
-  %10 = add i64 %8, %9
-  %11 = icmp ult i64 %10, %8
-  %12 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 2
-  %13 = load i64, ptr %12, align 8, !tbaa !54
-  %14 = zext i1 %11 to i64
-  %15 = lshr i64 %2, 61
-  %16 = add i64 %13, %15
-  %17 = add i64 %16, %14
-  store i64 %17, ptr %12, align 8, !tbaa !54
-  store i64 %10, ptr %7, align 8, !tbaa !55
-  %18 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  %19 = load i32, ptr %18, align 8, !tbaa !51
-  %20 = icmp eq i32 %19, 0
-  br i1 %20, label %37, label %21
-
-21:                                               ; preds = %6
-  %22 = zext i32 %19 to i64
-  %23 = sub nsw i64 128, %22
-  %24 = icmp ugt i64 %23, %2
-  br i1 %24, label %25, label %30
-
-25:                                               ; preds = %21
-  %26 = getelementptr inbounds i8, ptr %4, i64 %22
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %26, ptr align 1 %1, i64 %2, i1 false)
-  %27 = trunc i64 %2 to i32
-  %28 = load i32, ptr %18, align 8, !tbaa !51
-  %29 = add i32 %28, %27
-  br label %53
-
-30:                                               ; preds = %21
-  %31 = icmp eq i32 %19, 128
-  br i1 %31, label %34, label %32
-
-32:                                               ; preds = %30
-  %33 = getelementptr inbounds i8, ptr %4, i64 %22
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %33, ptr align 1 %1, i64 %23, i1 false)
-  br label %34
-
-34:                                               ; preds = %32, %30
-  store i32 0, ptr %18, align 8, !tbaa !51
-  %35 = sub i64 %2, %23
-  %36 = getelementptr inbounds i8, ptr %1, i64 %23
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef nonnull %4, i64 noundef 1)
-  br label %37
-
-37:                                               ; preds = %34, %6
-  %38 = phi i64 [ %35, %34 ], [ %2, %6 ]
-  %39 = phi ptr [ %36, %34 ], [ %1, %6 ]
-  %40 = icmp ugt i64 %38, 127
-  br i1 %40, label %41, label %47
-
-41:                                               ; preds = %37
-  %42 = lshr i64 %38, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef %39, i64 noundef %42)
-  %43 = getelementptr inbounds i8, ptr %39, i64 %38
-  %44 = and i64 %38, 127
-  %45 = sub nsw i64 0, %44
-  %46 = getelementptr inbounds i8, ptr %43, i64 %45
-  br label %47
-
-47:                                               ; preds = %41, %37
-  %48 = phi i64 [ %44, %41 ], [ %38, %37 ]
-  %49 = phi ptr [ %46, %41 ], [ %39, %37 ]
-  %50 = icmp eq i64 %48, 0
-  br i1 %50, label %55, label %51
-
-51:                                               ; preds = %47
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %4, ptr align 1 %49, i64 %48, i1 false)
-  %52 = trunc i64 %48 to i32
-  br label %53
-
-53:                                               ; preds = %51, %25
-  %54 = phi i32 [ %29, %25 ], [ %52, %51 ]
-  store i32 %54, ptr %18, align 8, !tbaa !51
-  br label %55
-
-55:                                               ; preds = %3, %47, %53
+define dso_local i32 @SHA384_Update(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #25 {
+  %4 = call i32 @SHA512_Update(ptr noundef %0, ptr noundef %1, i64 noundef %2)
   ret i32 1
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #25 {
+define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr noundef %1) local_unnamed_addr #25 {
   %3 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3
+  store ptr %3, ptr @sha512_final_impl.p, align 8, !tbaa !4
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 4
   %5 = load i32, ptr %4, align 8, !tbaa !51
   %6 = zext i32 %5 to i64
   %7 = getelementptr inbounds i8, ptr %3, i64 %6
   store i8 -128, ptr %7, align 1, !tbaa !23
   %8 = add nuw nsw i64 %6, 1
+  store i64 %8, ptr @sha512_final_impl.n, align 8, !tbaa !30
   %9 = icmp ugt i32 %5, 111
-  br i1 %9, label %10, label %16
+  br i1 %9, label %10, label %18
 
 10:                                               ; preds = %2
   %11 = icmp eq i32 %5, 127
@@ -3728,73 +3538,77 @@ define dso_local i32 @SHA384_Final(ptr noundef writeonly %0, ptr nocapture nound
   br label %15
 
 15:                                               ; preds = %12, %10
+  store i64 0, ptr @sha512_final_impl.n, align 8, !tbaa !30
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %3, i64 noundef 1)
+  %16 = load ptr, ptr @sha512_final_impl.p, align 8, !tbaa !4
+  %17 = load i64, ptr @sha512_final_impl.n, align 8, !tbaa !30
   br label %18
 
-16:                                               ; preds = %2
-  %17 = icmp eq i64 %8, 112
-  br i1 %17, label %22, label %18
+18:                                               ; preds = %15, %2
+  %19 = phi i64 [ %17, %15 ], [ %8, %2 ]
+  %20 = phi ptr [ %16, %15 ], [ %3, %2 ]
+  %21 = icmp eq i64 %19, 112
+  br i1 %21, label %25, label %22
 
-18:                                               ; preds = %16, %15
-  %19 = phi i64 [ 0, %15 ], [ %8, %16 ]
-  %20 = sub nsw i64 112, %19
-  %21 = getelementptr inbounds i8, ptr %3, i64 %19
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %21, i8 0, i64 %20, i1 false)
-  br label %22
+22:                                               ; preds = %18
+  %23 = sub i64 112, %19
+  %24 = getelementptr inbounds i8, ptr %20, i64 %19
+  call void @llvm.memset.p0.i64(ptr align 1 %24, i8 0, i64 %23, i1 false)
+  br label %25
 
-22:                                               ; preds = %18, %16
-  %23 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 112
-  %24 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
-  %25 = load i64, ptr %24, align 8, !tbaa !54
-  %26 = call i64 @llvm.bswap.i64(i64 %25)
-  store i64 %26, ptr %23, align 1
-  %27 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 120
-  %28 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
-  %29 = load i64, ptr %28, align 8, !tbaa !55
-  %30 = call i64 @llvm.bswap.i64(i64 %29)
-  store i64 %30, ptr %27, align 1
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %3, i64 noundef 1)
-  %31 = icmp eq ptr %0, null
-  br i1 %31, label %55, label %32
+25:                                               ; preds = %22, %18
+  %26 = getelementptr inbounds i8, ptr %20, i64 112
+  %27 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
+  %28 = load i64, ptr %27, align 8, !tbaa !54
+  %29 = call i64 @llvm.bswap.i64(i64 %28)
+  store i64 %29, ptr %26, align 1
+  %30 = getelementptr inbounds i8, ptr %20, i64 120
+  %31 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
+  %32 = load i64, ptr %31, align 8, !tbaa !55
+  %33 = call i64 @llvm.bswap.i64(i64 %32)
+  store i64 %33, ptr %30, align 1
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef %20, i64 noundef 1)
+  %34 = icmp eq ptr %0, null
+  br i1 %34, label %58, label %35
 
-32:                                               ; preds = %22
-  %33 = load i64, ptr %1, align 8, !tbaa !30
-  %34 = call i64 @llvm.bswap.i64(i64 %33)
-  store i64 %34, ptr %0, align 1
-  %35 = getelementptr inbounds i8, ptr %0, i64 8
-  %36 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 1
-  %37 = load i64, ptr %36, align 8, !tbaa !30
-  %38 = call i64 @llvm.bswap.i64(i64 %37)
-  store i64 %38, ptr %35, align 1
-  %39 = getelementptr inbounds i8, ptr %0, i64 16
-  %40 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 2
-  %41 = load i64, ptr %40, align 8, !tbaa !30
-  %42 = call i64 @llvm.bswap.i64(i64 %41)
-  store i64 %42, ptr %39, align 1
-  %43 = getelementptr inbounds i8, ptr %0, i64 24
-  %44 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 3
-  %45 = load i64, ptr %44, align 8, !tbaa !30
-  %46 = call i64 @llvm.bswap.i64(i64 %45)
-  store i64 %46, ptr %43, align 1
-  %47 = getelementptr inbounds i8, ptr %0, i64 32
-  %48 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 4
-  %49 = load i64, ptr %48, align 8, !tbaa !30
-  %50 = call i64 @llvm.bswap.i64(i64 %49)
-  store i64 %50, ptr %47, align 1
-  %51 = getelementptr inbounds i8, ptr %0, i64 40
-  %52 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 5
-  %53 = load i64, ptr %52, align 8, !tbaa !30
-  %54 = call i64 @llvm.bswap.i64(i64 %53)
-  store i64 %54, ptr %51, align 1
-  br label %55
+35:                                               ; preds = %25
+  %36 = load i64, ptr %1, align 8, !tbaa !30
+  %37 = call i64 @llvm.bswap.i64(i64 %36)
+  store i64 %37, ptr %0, align 1
+  %38 = getelementptr inbounds i8, ptr %0, i64 8
+  %39 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 1
+  %40 = load i64, ptr %39, align 8, !tbaa !30
+  %41 = call i64 @llvm.bswap.i64(i64 %40)
+  store i64 %41, ptr %38, align 1
+  %42 = getelementptr inbounds i8, ptr %0, i64 16
+  %43 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 2
+  %44 = load i64, ptr %43, align 8, !tbaa !30
+  %45 = call i64 @llvm.bswap.i64(i64 %44)
+  store i64 %45, ptr %42, align 1
+  %46 = getelementptr inbounds i8, ptr %0, i64 24
+  %47 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 3
+  %48 = load i64, ptr %47, align 8, !tbaa !30
+  %49 = call i64 @llvm.bswap.i64(i64 %48)
+  store i64 %49, ptr %46, align 1
+  %50 = getelementptr inbounds i8, ptr %0, i64 32
+  %51 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 4
+  %52 = load i64, ptr %51, align 8, !tbaa !30
+  %53 = call i64 @llvm.bswap.i64(i64 %52)
+  store i64 %53, ptr %50, align 1
+  %54 = getelementptr inbounds i8, ptr %0, i64 40
+  %55 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 5
+  %56 = load i64, ptr %55, align 8, !tbaa !30
+  %57 = call i64 @llvm.bswap.i64(i64 %56)
+  store i64 %57, ptr %54, align 1
+  br label %58
 
-55:                                               ; preds = %32, %22
-  %56 = phi i32 [ 0, %22 ], [ 1, %32 ]
-  ret i32 %56
+58:                                               ; preds = %25, %35
+  %59 = phi i32 [ 0, %25 ], [ 1, %35 ]
+  ret i32 %59
 }
 
 ; Function Attrs: nounwind
-define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
+define dso_local ptr @SHA512(ptr noundef %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
   %4 = alloca %struct.sha512_state_st, align 8
   call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #32
   store i64 7640891576956012808, ptr %4, align 8, !tbaa !30
@@ -3818,164 +3632,130 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
   %14 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
   store i32 64, ptr %14, align 4, !tbaa !53
-  %15 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3
-  %16 = icmp eq i64 %1, 0
-  br i1 %16, label %17, label %19
+  %15 = call i32 @SHA512_Update(ptr noundef nonnull %4, ptr noundef %0, i64 noundef %1)
+  %16 = load i32, ptr %14, align 4, !tbaa !53
+  %17 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3
+  store ptr %17, ptr @sha512_final_impl.p, align 8, !tbaa !4
+  %18 = load i32, ptr %13, align 8, !tbaa !51
+  %19 = zext i32 %18 to i64
+  %20 = getelementptr inbounds i8, ptr %17, i64 %19
+  store i8 -128, ptr %20, align 1, !tbaa !23
+  %21 = add nuw nsw i64 %19, 1
+  store i64 %21, ptr @sha512_final_impl.n, align 8, !tbaa !30
+  %22 = icmp ugt i32 %18, 111
+  br i1 %22, label %23, label %31
 
-17:                                               ; preds = %3
-  %18 = load i32, ptr %14, align 4, !tbaa !53
-  store i8 -128, ptr %15, align 8, !tbaa !23
-  br label %52
+23:                                               ; preds = %3
+  %24 = icmp eq i32 %18, 127
+  br i1 %24, label %28, label %25
 
-19:                                               ; preds = %3
-  %20 = shl i64 %1, 3
-  %21 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %22 = lshr i64 %1, 61
-  store i64 %22, ptr %21, align 8, !tbaa !54
-  store i64 %20, ptr %12, align 8, !tbaa !55
-  %23 = icmp ugt i64 %1, 127
-  br i1 %23, label %24, label %33
+25:                                               ; preds = %23
+  %26 = sub nsw i64 127, %19
+  %27 = getelementptr inbounds i8, ptr %17, i64 %21
+  call void @llvm.memset.p0.i64(ptr nonnull align 1 %27, i8 0, i64 %26, i1 false)
+  br label %28
 
-24:                                               ; preds = %19
-  %25 = lshr i64 %1, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef %0, i64 noundef %25)
-  %26 = getelementptr inbounds i8, ptr %0, i64 %1
-  %27 = and i64 %1, 127
-  %28 = sub nsw i64 0, %27
-  %29 = getelementptr inbounds i8, ptr %26, i64 %28
-  %30 = icmp eq i64 %27, 0
-  br i1 %30, label %31, label %33
+28:                                               ; preds = %25, %23
+  store i64 0, ptr @sha512_final_impl.n, align 8, !tbaa !30
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %17, i64 noundef 1)
+  %29 = load ptr, ptr @sha512_final_impl.p, align 8, !tbaa !4
+  %30 = load i64, ptr @sha512_final_impl.n, align 8, !tbaa !30
+  br label %31
 
-31:                                               ; preds = %24
-  %32 = load i32, ptr %13, align 8, !tbaa !51
-  br label %37
+31:                                               ; preds = %28, %3
+  %32 = phi i64 [ %30, %28 ], [ %21, %3 ]
+  %33 = phi ptr [ %29, %28 ], [ %17, %3 ]
+  %34 = icmp eq i64 %32, 112
+  br i1 %34, label %38, label %35
 
-33:                                               ; preds = %19, %24
-  %34 = phi ptr [ %29, %24 ], [ %0, %19 ]
-  %35 = phi i64 [ %27, %24 ], [ %1, %19 ]
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %15, ptr align 1 %34, i64 %35, i1 false)
-  %36 = trunc i64 %35 to i32
-  store i32 %36, ptr %13, align 8, !tbaa !51
-  br label %37
+35:                                               ; preds = %31
+  %36 = sub i64 112, %32
+  %37 = getelementptr inbounds i8, ptr %33, i64 %32
+  call void @llvm.memset.p0.i64(ptr align 1 %37, i8 0, i64 %36, i1 false)
+  br label %38
 
-37:                                               ; preds = %31, %33
-  %38 = phi i32 [ %36, %33 ], [ %32, %31 ]
-  %39 = load i32, ptr %14, align 4, !tbaa !53
-  %40 = zext i32 %38 to i64
-  %41 = getelementptr inbounds i8, ptr %15, i64 %40
-  store i8 -128, ptr %41, align 1, !tbaa !23
-  %42 = add nuw nsw i64 %40, 1
-  %43 = icmp ugt i32 %38, 111
-  br i1 %43, label %44, label %50
+38:                                               ; preds = %35, %31
+  %39 = getelementptr inbounds i8, ptr %33, i64 112
+  %40 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
+  %41 = load i64, ptr %40, align 8, !tbaa !54
+  %42 = call i64 @llvm.bswap.i64(i64 %41)
+  store i64 %42, ptr %39, align 1
+  %43 = getelementptr inbounds i8, ptr %33, i64 120
+  %44 = load i64, ptr %12, align 8, !tbaa !55
+  %45 = call i64 @llvm.bswap.i64(i64 %44)
+  store i64 %45, ptr %43, align 1
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef %33, i64 noundef 1)
+  %46 = icmp eq ptr %2, null
+  %47 = icmp ult i32 %16, 8
+  %48 = select i1 %46, i1 true, i1 %47
+  br i1 %48, label %99, label %49
 
-44:                                               ; preds = %37
-  %45 = icmp eq i32 %38, 127
-  br i1 %45, label %49, label %46
+49:                                               ; preds = %38
+  %50 = lshr i32 %16, 3
+  %51 = call i32 @llvm.umax.i32(i32 %50, i32 1)
+  %52 = zext i32 %51 to i64
+  %53 = add nsw i64 %52, -1
+  %54 = and i64 %52, 3
+  %55 = icmp ult i64 %53, 3
+  br i1 %55, label %84, label %56
 
-46:                                               ; preds = %44
-  %47 = sub nsw i64 127, %40
-  %48 = getelementptr inbounds i8, ptr %15, i64 %42
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %48, i8 0, i64 %47, i1 false)
-  br label %49
+56:                                               ; preds = %49
+  %57 = and i64 %52, 536870908
+  br label %58
 
-49:                                               ; preds = %46, %44
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
-  br label %52
+58:                                               ; preds = %58, %56
+  %59 = phi ptr [ %2, %56 ], [ %80, %58 ]
+  %60 = phi i64 [ 0, %56 ], [ %81, %58 ]
+  %61 = phi i64 [ 0, %56 ], [ %82, %58 ]
+  %62 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %60
+  %63 = load i64, ptr %62, align 8, !tbaa !30
+  %64 = call i64 @llvm.bswap.i64(i64 %63)
+  store i64 %64, ptr %59, align 1
+  %65 = getelementptr inbounds i8, ptr %59, i64 8
+  %66 = or i64 %60, 1
+  %67 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %66
+  %68 = load i64, ptr %67, align 8, !tbaa !30
+  %69 = call i64 @llvm.bswap.i64(i64 %68)
+  store i64 %69, ptr %65, align 1
+  %70 = getelementptr inbounds i8, ptr %59, i64 16
+  %71 = or i64 %60, 2
+  %72 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %71
+  %73 = load i64, ptr %72, align 8, !tbaa !30
+  %74 = call i64 @llvm.bswap.i64(i64 %73)
+  store i64 %74, ptr %70, align 1
+  %75 = getelementptr inbounds i8, ptr %59, i64 24
+  %76 = or i64 %60, 3
+  %77 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %76
+  %78 = load i64, ptr %77, align 8, !tbaa !30
+  %79 = call i64 @llvm.bswap.i64(i64 %78)
+  store i64 %79, ptr %75, align 1
+  %80 = getelementptr inbounds i8, ptr %59, i64 32
+  %81 = add nuw nsw i64 %60, 4
+  %82 = add i64 %61, 4
+  %83 = icmp eq i64 %82, %57
+  br i1 %83, label %84, label %58, !llvm.loop !56
 
-50:                                               ; preds = %37
-  %51 = icmp eq i64 %42, 112
-  br i1 %51, label %57, label %52
+84:                                               ; preds = %58, %49
+  %85 = phi ptr [ %2, %49 ], [ %80, %58 ]
+  %86 = phi i64 [ 0, %49 ], [ %81, %58 ]
+  %87 = icmp eq i64 %54, 0
+  br i1 %87, label %99, label %88
 
-52:                                               ; preds = %17, %50, %49
-  %53 = phi i32 [ %39, %49 ], [ %39, %50 ], [ %18, %17 ]
-  %54 = phi i64 [ 0, %49 ], [ %42, %50 ], [ 1, %17 ]
-  %55 = sub nsw i64 112, %54
-  %56 = getelementptr inbounds i8, ptr %15, i64 %54
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %56, i8 0, i64 %55, i1 false)
-  br label %57
+88:                                               ; preds = %84, %88
+  %89 = phi ptr [ %95, %88 ], [ %85, %84 ]
+  %90 = phi i64 [ %96, %88 ], [ %86, %84 ]
+  %91 = phi i64 [ %97, %88 ], [ 0, %84 ]
+  %92 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %90
+  %93 = load i64, ptr %92, align 8, !tbaa !30
+  %94 = call i64 @llvm.bswap.i64(i64 %93)
+  store i64 %94, ptr %89, align 1
+  %95 = getelementptr inbounds i8, ptr %89, i64 8
+  %96 = add nuw nsw i64 %90, 1
+  %97 = add i64 %91, 1
+  %98 = icmp eq i64 %97, %54
+  br i1 %98, label %99, label %88, !llvm.loop !57
 
-57:                                               ; preds = %52, %50
-  %58 = phi i32 [ %53, %52 ], [ %39, %50 ]
-  %59 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 112
-  %60 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %61 = load i64, ptr %60, align 8, !tbaa !54
-  %62 = call i64 @llvm.bswap.i64(i64 %61)
-  store i64 %62, ptr %59, align 8
-  %63 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 120
-  %64 = load i64, ptr %12, align 8, !tbaa !55
-  %65 = call i64 @llvm.bswap.i64(i64 %64)
-  store i64 %65, ptr %63, align 8
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
-  %66 = icmp eq ptr %2, null
-  %67 = icmp ult i32 %58, 8
-  %68 = select i1 %66, i1 true, i1 %67
-  br i1 %68, label %118, label %69
-
-69:                                               ; preds = %57
-  %70 = lshr i32 %58, 3
-  %71 = zext i32 %70 to i64
-  %72 = add nsw i64 %71, -1
-  %73 = and i64 %71, 3
-  %74 = icmp ult i64 %72, 3
-  br i1 %74, label %103, label %75
-
-75:                                               ; preds = %69
-  %76 = and i64 %71, 536870908
-  br label %77
-
-77:                                               ; preds = %77, %75
-  %78 = phi i64 [ 0, %75 ], [ %100, %77 ]
-  %79 = phi ptr [ %2, %75 ], [ %99, %77 ]
-  %80 = phi i64 [ 0, %75 ], [ %101, %77 ]
-  %81 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %78
-  %82 = load i64, ptr %81, align 8, !tbaa !30
-  %83 = call i64 @llvm.bswap.i64(i64 %82)
-  store i64 %83, ptr %79, align 1
-  %84 = getelementptr inbounds i8, ptr %79, i64 8
-  %85 = or i64 %78, 1
-  %86 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %85
-  %87 = load i64, ptr %86, align 8, !tbaa !30
-  %88 = call i64 @llvm.bswap.i64(i64 %87)
-  store i64 %88, ptr %84, align 1
-  %89 = getelementptr inbounds i8, ptr %79, i64 16
-  %90 = or i64 %78, 2
-  %91 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %90
-  %92 = load i64, ptr %91, align 8, !tbaa !30
-  %93 = call i64 @llvm.bswap.i64(i64 %92)
-  store i64 %93, ptr %89, align 1
-  %94 = getelementptr inbounds i8, ptr %79, i64 24
-  %95 = or i64 %78, 3
-  %96 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %95
-  %97 = load i64, ptr %96, align 8, !tbaa !30
-  %98 = call i64 @llvm.bswap.i64(i64 %97)
-  store i64 %98, ptr %94, align 1
-  %99 = getelementptr inbounds i8, ptr %79, i64 32
-  %100 = add nuw nsw i64 %78, 4
-  %101 = add i64 %80, 4
-  %102 = icmp eq i64 %101, %76
-  br i1 %102, label %103, label %77, !llvm.loop !56
-
-103:                                              ; preds = %77, %69
-  %104 = phi i64 [ 0, %69 ], [ %100, %77 ]
-  %105 = phi ptr [ %2, %69 ], [ %99, %77 ]
-  %106 = icmp eq i64 %73, 0
-  br i1 %106, label %118, label %107
-
-107:                                              ; preds = %103, %107
-  %108 = phi i64 [ %115, %107 ], [ %104, %103 ]
-  %109 = phi ptr [ %114, %107 ], [ %105, %103 ]
-  %110 = phi i64 [ %116, %107 ], [ 0, %103 ]
-  %111 = getelementptr inbounds [8 x i64], ptr %4, i64 0, i64 %108
-  %112 = load i64, ptr %111, align 8, !tbaa !30
-  %113 = call i64 @llvm.bswap.i64(i64 %112)
-  store i64 %113, ptr %109, align 1
-  %114 = getelementptr inbounds i8, ptr %109, i64 8
-  %115 = add nuw nsw i64 %108, 1
-  %116 = add i64 %110, 1
-  %117 = icmp eq i64 %116, %73
-  br i1 %117, label %118, label %107, !llvm.loop !57
-
-118:                                              ; preds = %103, %107, %57
+99:                                               ; preds = %84, %88, %38
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %4, i8 0, i64 216, i1 false)
   call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #32, !srcloc !32
   call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #32
@@ -3983,10 +3763,12 @@ define dso_local ptr @SHA512(ptr nocapture noundef readonly %0, i64 noundef %1, 
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #25 {
+define dso_local i32 @SHA512_Update(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #25 {
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 3
+  store ptr %4, ptr @SHA512_Update.p, align 8, !tbaa !4
+  store ptr %1, ptr @SHA512_Update.data, align 8, !tbaa !4
   %5 = icmp eq i64 %2, 0
-  br i1 %5, label %56, label %6
+  br i1 %5, label %58, label %6
 
 6:                                                ; preds = %3
   %7 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
@@ -4020,7 +3802,7 @@ define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noun
   %28 = trunc i64 %2 to i32
   %29 = load i32, ptr %19, align 8, !tbaa !51
   %30 = add i32 %29, %28
-  br label %54
+  br label %56
 
 31:                                               ; preds = %22
   %32 = icmp eq i32 %20, 128
@@ -4031,61 +3813,67 @@ define dso_local i32 @SHA512_Update(ptr nocapture noundef %0, ptr nocapture noun
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %34, ptr align 1 %1, i64 %24, i1 false)
   br label %35
 
-35:                                               ; preds = %33, %31
+35:                                               ; preds = %31, %33
   store i32 0, ptr %19, align 8, !tbaa !51
   %36 = sub i64 %2, %24
   %37 = getelementptr inbounds i8, ptr %1, i64 %24
+  store ptr %37, ptr @SHA512_Update.data, align 8, !tbaa !4
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef nonnull %4, i64 noundef 1)
   br label %38
 
 38:                                               ; preds = %35, %6
   %39 = phi i64 [ %36, %35 ], [ %2, %6 ]
-  %40 = phi ptr [ %37, %35 ], [ %1, %6 ]
-  %41 = icmp ugt i64 %39, 127
-  br i1 %41, label %42, label %48
+  %40 = icmp ugt i64 %39, 127
+  br i1 %40, label %41, label %49
 
-42:                                               ; preds = %38
+41:                                               ; preds = %38
+  %42 = load ptr, ptr @SHA512_Update.data, align 8, !tbaa !4
   %43 = lshr i64 %39, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef %40, i64 noundef %43)
-  %44 = getelementptr inbounds i8, ptr %40, i64 %39
-  %45 = and i64 %39, 127
-  %46 = sub nsw i64 0, %45
-  %47 = getelementptr inbounds i8, ptr %44, i64 %46
-  br label %48
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef %42, i64 noundef %43)
+  %44 = load ptr, ptr @SHA512_Update.data, align 8, !tbaa !4
+  %45 = getelementptr inbounds i8, ptr %44, i64 %39
+  %46 = and i64 %39, 127
+  %47 = sub nsw i64 0, %46
+  %48 = getelementptr inbounds i8, ptr %45, i64 %47
+  store ptr %48, ptr @SHA512_Update.data, align 8, !tbaa !4
+  br label %49
 
-48:                                               ; preds = %42, %38
-  %49 = phi i64 [ %45, %42 ], [ %39, %38 ]
-  %50 = phi ptr [ %47, %42 ], [ %40, %38 ]
-  %51 = icmp eq i64 %49, 0
-  br i1 %51, label %56, label %52
+49:                                               ; preds = %41, %38
+  %50 = phi i64 [ %46, %41 ], [ %39, %38 ]
+  %51 = icmp eq i64 %50, 0
+  br i1 %51, label %58, label %52
 
-52:                                               ; preds = %48
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %4, ptr align 1 %50, i64 %49, i1 false)
-  %53 = trunc i64 %49 to i32
-  br label %54
-
-54:                                               ; preds = %52, %26
-  %55 = phi i32 [ %30, %26 ], [ %53, %52 ]
-  store i32 %55, ptr %19, align 8, !tbaa !51
+52:                                               ; preds = %49
+  %53 = load ptr, ptr @SHA512_Update.p, align 8, !tbaa !4
+  %54 = load ptr, ptr @SHA512_Update.data, align 8, !tbaa !4
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %53, ptr align 1 %54, i64 %50, i1 false)
+  %55 = trunc i64 %50 to i32
   br label %56
 
-56:                                               ; preds = %54, %48, %3
+56:                                               ; preds = %26, %52
+  %57 = phi i32 [ %55, %52 ], [ %30, %26 ]
+  store i32 %57, ptr %19, align 8, !tbaa !51
+  br label %58
+
+58:                                               ; preds = %56, %49, %3
   ret i32 1
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #25 {
+define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr noundef %1) local_unnamed_addr #25 {
   %3 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 5
   %4 = load i32, ptr %3, align 4, !tbaa !53
   %5 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3
+  store ptr %5, ptr @sha512_final_impl.p, align 8, !tbaa !4
   %6 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 4
   %7 = load i32, ptr %6, align 8, !tbaa !51
   %8 = zext i32 %7 to i64
   %9 = getelementptr inbounds i8, ptr %5, i64 %8
   store i8 -128, ptr %9, align 1, !tbaa !23
   %10 = add nuw nsw i64 %8, 1
+  store i64 %10, ptr @sha512_final_impl.n, align 8, !tbaa !30
   %11 = icmp ugt i32 %7, 111
-  br i1 %11, label %12, label %18
+  br i1 %11, label %12, label %20
 
 12:                                               ; preds = %2
   %13 = icmp eq i32 %7, 127
@@ -4098,110 +3886,115 @@ define dso_local i32 @SHA512_Final(ptr noundef writeonly %0, ptr nocapture nound
   br label %17
 
 17:                                               ; preds = %14, %12
+  store i64 0, ptr @sha512_final_impl.n, align 8, !tbaa !30
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %5, i64 noundef 1)
+  %18 = load ptr, ptr @sha512_final_impl.p, align 8, !tbaa !4
+  %19 = load i64, ptr @sha512_final_impl.n, align 8, !tbaa !30
   br label %20
 
-18:                                               ; preds = %2
-  %19 = icmp eq i64 %10, 112
-  br i1 %19, label %24, label %20
+20:                                               ; preds = %17, %2
+  %21 = phi i64 [ %19, %17 ], [ %10, %2 ]
+  %22 = phi ptr [ %18, %17 ], [ %5, %2 ]
+  %23 = icmp eq i64 %21, 112
+  br i1 %23, label %27, label %24
 
-20:                                               ; preds = %18, %17
-  %21 = phi i64 [ 0, %17 ], [ %10, %18 ]
-  %22 = sub nsw i64 112, %21
-  %23 = getelementptr inbounds i8, ptr %5, i64 %21
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %23, i8 0, i64 %22, i1 false)
-  br label %24
+24:                                               ; preds = %20
+  %25 = sub i64 112, %21
+  %26 = getelementptr inbounds i8, ptr %22, i64 %21
+  call void @llvm.memset.p0.i64(ptr align 1 %26, i8 0, i64 %25, i1 false)
+  br label %27
 
-24:                                               ; preds = %20, %18
-  %25 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 112
-  %26 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
-  %27 = load i64, ptr %26, align 8, !tbaa !54
-  %28 = call i64 @llvm.bswap.i64(i64 %27)
-  store i64 %28, ptr %25, align 1
-  %29 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 120
-  %30 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
-  %31 = load i64, ptr %30, align 8, !tbaa !55
-  %32 = call i64 @llvm.bswap.i64(i64 %31)
-  store i64 %32, ptr %29, align 1
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %5, i64 noundef 1)
-  %33 = icmp eq ptr %0, null
-  br i1 %33, label %85, label %34
+27:                                               ; preds = %24, %20
+  %28 = getelementptr inbounds i8, ptr %22, i64 112
+  %29 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
+  %30 = load i64, ptr %29, align 8, !tbaa !54
+  %31 = call i64 @llvm.bswap.i64(i64 %30)
+  store i64 %31, ptr %28, align 1
+  %32 = getelementptr inbounds i8, ptr %22, i64 120
+  %33 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
+  %34 = load i64, ptr %33, align 8, !tbaa !55
+  %35 = call i64 @llvm.bswap.i64(i64 %34)
+  store i64 %35, ptr %32, align 1
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef %22, i64 noundef 1)
+  %36 = icmp eq ptr %0, null
+  br i1 %36, label %89, label %37
 
-34:                                               ; preds = %24
-  %35 = icmp ult i32 %4, 8
-  br i1 %35, label %85, label %36
+37:                                               ; preds = %27
+  %38 = icmp ult i32 %4, 8
+  br i1 %38, label %89, label %39
 
-36:                                               ; preds = %34
-  %37 = lshr i32 %4, 3
-  %38 = zext i32 %37 to i64
-  %39 = add nsw i64 %38, -1
-  %40 = and i64 %38, 3
-  %41 = icmp ult i64 %39, 3
-  br i1 %41, label %70, label %42
+39:                                               ; preds = %37
+  %40 = lshr i32 %4, 3
+  %41 = call i32 @llvm.umax.i32(i32 %40, i32 1)
+  %42 = zext i32 %41 to i64
+  %43 = add nsw i64 %42, -1
+  %44 = and i64 %42, 3
+  %45 = icmp ult i64 %43, 3
+  br i1 %45, label %74, label %46
 
-42:                                               ; preds = %36
-  %43 = and i64 %38, 536870908
-  br label %44
+46:                                               ; preds = %39
+  %47 = and i64 %42, 536870908
+  br label %48
 
-44:                                               ; preds = %44, %42
-  %45 = phi i64 [ 0, %42 ], [ %67, %44 ]
-  %46 = phi ptr [ %0, %42 ], [ %66, %44 ]
-  %47 = phi i64 [ 0, %42 ], [ %68, %44 ]
-  %48 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %45
-  %49 = load i64, ptr %48, align 8, !tbaa !30
-  %50 = call i64 @llvm.bswap.i64(i64 %49)
-  store i64 %50, ptr %46, align 1
-  %51 = getelementptr inbounds i8, ptr %46, i64 8
-  %52 = or i64 %45, 1
-  %53 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %52
-  %54 = load i64, ptr %53, align 8, !tbaa !30
-  %55 = call i64 @llvm.bswap.i64(i64 %54)
-  store i64 %55, ptr %51, align 1
-  %56 = getelementptr inbounds i8, ptr %46, i64 16
-  %57 = or i64 %45, 2
-  %58 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %57
-  %59 = load i64, ptr %58, align 8, !tbaa !30
-  %60 = call i64 @llvm.bswap.i64(i64 %59)
-  store i64 %60, ptr %56, align 1
-  %61 = getelementptr inbounds i8, ptr %46, i64 24
-  %62 = or i64 %45, 3
-  %63 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %62
-  %64 = load i64, ptr %63, align 8, !tbaa !30
-  %65 = call i64 @llvm.bswap.i64(i64 %64)
-  store i64 %65, ptr %61, align 1
-  %66 = getelementptr inbounds i8, ptr %46, i64 32
-  %67 = add nuw nsw i64 %45, 4
-  %68 = add i64 %47, 4
-  %69 = icmp eq i64 %68, %43
-  br i1 %69, label %70, label %44, !llvm.loop !56
+48:                                               ; preds = %48, %46
+  %49 = phi ptr [ %0, %46 ], [ %70, %48 ]
+  %50 = phi i64 [ 0, %46 ], [ %71, %48 ]
+  %51 = phi i64 [ 0, %46 ], [ %72, %48 ]
+  %52 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %50
+  %53 = load i64, ptr %52, align 8, !tbaa !30
+  %54 = call i64 @llvm.bswap.i64(i64 %53)
+  store i64 %54, ptr %49, align 1
+  %55 = getelementptr inbounds i8, ptr %49, i64 8
+  %56 = or i64 %50, 1
+  %57 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %56
+  %58 = load i64, ptr %57, align 8, !tbaa !30
+  %59 = call i64 @llvm.bswap.i64(i64 %58)
+  store i64 %59, ptr %55, align 1
+  %60 = getelementptr inbounds i8, ptr %49, i64 16
+  %61 = or i64 %50, 2
+  %62 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %61
+  %63 = load i64, ptr %62, align 8, !tbaa !30
+  %64 = call i64 @llvm.bswap.i64(i64 %63)
+  store i64 %64, ptr %60, align 1
+  %65 = getelementptr inbounds i8, ptr %49, i64 24
+  %66 = or i64 %50, 3
+  %67 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %66
+  %68 = load i64, ptr %67, align 8, !tbaa !30
+  %69 = call i64 @llvm.bswap.i64(i64 %68)
+  store i64 %69, ptr %65, align 1
+  %70 = getelementptr inbounds i8, ptr %49, i64 32
+  %71 = add nuw nsw i64 %50, 4
+  %72 = add i64 %51, 4
+  %73 = icmp eq i64 %72, %47
+  br i1 %73, label %74, label %48, !llvm.loop !56
 
-70:                                               ; preds = %44, %36
-  %71 = phi i64 [ 0, %36 ], [ %67, %44 ]
-  %72 = phi ptr [ %0, %36 ], [ %66, %44 ]
-  %73 = icmp eq i64 %40, 0
-  br i1 %73, label %85, label %74
+74:                                               ; preds = %48, %39
+  %75 = phi ptr [ %0, %39 ], [ %70, %48 ]
+  %76 = phi i64 [ 0, %39 ], [ %71, %48 ]
+  %77 = icmp eq i64 %44, 0
+  br i1 %77, label %89, label %78
 
-74:                                               ; preds = %70, %74
-  %75 = phi i64 [ %82, %74 ], [ %71, %70 ]
-  %76 = phi ptr [ %81, %74 ], [ %72, %70 ]
-  %77 = phi i64 [ %83, %74 ], [ 0, %70 ]
-  %78 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %75
-  %79 = load i64, ptr %78, align 8, !tbaa !30
-  %80 = call i64 @llvm.bswap.i64(i64 %79)
-  store i64 %80, ptr %76, align 1
-  %81 = getelementptr inbounds i8, ptr %76, i64 8
-  %82 = add nuw nsw i64 %75, 1
-  %83 = add i64 %77, 1
-  %84 = icmp eq i64 %83, %40
-  br i1 %84, label %85, label %74, !llvm.loop !58
+78:                                               ; preds = %74, %78
+  %79 = phi ptr [ %85, %78 ], [ %75, %74 ]
+  %80 = phi i64 [ %86, %78 ], [ %76, %74 ]
+  %81 = phi i64 [ %87, %78 ], [ 0, %74 ]
+  %82 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 %80
+  %83 = load i64, ptr %82, align 8, !tbaa !30
+  %84 = call i64 @llvm.bswap.i64(i64 %83)
+  store i64 %84, ptr %79, align 1
+  %85 = getelementptr inbounds i8, ptr %79, i64 8
+  %86 = add nuw nsw i64 %80, 1
+  %87 = add i64 %81, 1
+  %88 = icmp eq i64 %87, %44
+  br i1 %88, label %89, label %78, !llvm.loop !58
 
-85:                                               ; preds = %70, %74, %24, %34
-  %86 = phi i32 [ 0, %24 ], [ 1, %34 ], [ 1, %74 ], [ 1, %70 ]
-  ret i32 %86
+89:                                               ; preds = %74, %78, %37, %27
+  %90 = phi i32 [ 0, %27 ], [ 1, %37 ], [ 1, %78 ], [ 1, %74 ]
+  ret i32 %90
 }
 
 ; Function Attrs: nounwind
-define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef %1, ptr noundef returned writeonly %2) local_unnamed_addr #3 {
+define dso_local ptr @SHA512_256(ptr noundef %0, i64 noundef %1, ptr noundef returned %2) local_unnamed_addr #3 {
   %4 = alloca %struct.sha512_state_st, align 8
   call void @llvm.lifetime.start.p0(i64 216, ptr nonnull %4) #32
   store i64 2463787394917988140, ptr %4, align 8, !tbaa !30
@@ -4225,112 +4018,8 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
   %14 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, i8 0, i64 16, i1 false)
   store i32 32, ptr %14, align 4, !tbaa !53
-  %15 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3
-  %16 = icmp eq i64 %1, 0
-  br i1 %16, label %17, label %18
-
-17:                                               ; preds = %3
-  store i8 -128, ptr %15, align 8, !tbaa !23
-  br label %50
-
-18:                                               ; preds = %3
-  %19 = shl i64 %1, 3
-  %20 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %21 = lshr i64 %1, 61
-  store i64 %21, ptr %20, align 8, !tbaa !54
-  store i64 %19, ptr %12, align 8, !tbaa !55
-  %22 = icmp ugt i64 %1, 127
-  br i1 %22, label %23, label %32
-
-23:                                               ; preds = %18
-  %24 = lshr i64 %1, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef %0, i64 noundef %24)
-  %25 = getelementptr inbounds i8, ptr %0, i64 %1
-  %26 = and i64 %1, 127
-  %27 = sub nsw i64 0, %26
-  %28 = getelementptr inbounds i8, ptr %25, i64 %27
-  %29 = icmp eq i64 %26, 0
-  br i1 %29, label %30, label %32
-
-30:                                               ; preds = %23
-  %31 = load i32, ptr %13, align 8, !tbaa !51
-  br label %36
-
-32:                                               ; preds = %18, %23
-  %33 = phi ptr [ %28, %23 ], [ %0, %18 ]
-  %34 = phi i64 [ %26, %23 ], [ %1, %18 ]
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %15, ptr align 1 %33, i64 %34, i1 false)
-  %35 = trunc i64 %34 to i32
-  store i32 %35, ptr %13, align 8, !tbaa !51
-  br label %36
-
-36:                                               ; preds = %30, %32
-  %37 = phi i32 [ %35, %32 ], [ %31, %30 ]
-  %38 = zext i32 %37 to i64
-  %39 = getelementptr inbounds i8, ptr %15, i64 %38
-  store i8 -128, ptr %39, align 1, !tbaa !23
-  %40 = add nuw nsw i64 %38, 1
-  %41 = icmp ugt i32 %37, 111
-  br i1 %41, label %42, label %48
-
-42:                                               ; preds = %36
-  %43 = icmp eq i32 %37, 127
-  br i1 %43, label %47, label %44
-
-44:                                               ; preds = %42
-  %45 = sub nsw i64 127, %38
-  %46 = getelementptr inbounds i8, ptr %15, i64 %40
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %46, i8 0, i64 %45, i1 false)
-  br label %47
-
-47:                                               ; preds = %44, %42
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
-  br label %50
-
-48:                                               ; preds = %36
-  %49 = icmp eq i64 %40, 112
-  br i1 %49, label %54, label %50
-
-50:                                               ; preds = %17, %48, %47
-  %51 = phi i64 [ 0, %47 ], [ %40, %48 ], [ 1, %17 ]
-  %52 = sub nsw i64 112, %51
-  %53 = getelementptr inbounds i8, ptr %15, i64 %51
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %53, i8 0, i64 %52, i1 false)
-  br label %54
-
-54:                                               ; preds = %50, %48
-  %55 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 112
-  %56 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 2
-  %57 = load i64, ptr %56, align 8, !tbaa !54
-  %58 = call i64 @llvm.bswap.i64(i64 %57)
-  store i64 %58, ptr %55, align 8
-  %59 = getelementptr inbounds %struct.sha512_state_st, ptr %4, i64 0, i32 3, i64 120
-  %60 = load i64, ptr %12, align 8, !tbaa !55
-  %61 = call i64 @llvm.bswap.i64(i64 %60)
-  store i64 %61, ptr %59, align 8
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %4, ptr noundef nonnull %15, i64 noundef 1)
-  %62 = icmp eq ptr %2, null
-  br i1 %62, label %75, label %63
-
-63:                                               ; preds = %54
-  %64 = load i64, ptr %4, align 8, !tbaa !30
-  %65 = call i64 @llvm.bswap.i64(i64 %64)
-  store i64 %65, ptr %2, align 1
-  %66 = getelementptr inbounds i8, ptr %2, i64 8
-  %67 = load i64, ptr %5, align 8, !tbaa !30
-  %68 = call i64 @llvm.bswap.i64(i64 %67)
-  store i64 %68, ptr %66, align 1
-  %69 = getelementptr inbounds i8, ptr %2, i64 16
-  %70 = load i64, ptr %6, align 8, !tbaa !30
-  %71 = call i64 @llvm.bswap.i64(i64 %70)
-  store i64 %71, ptr %69, align 1
-  %72 = getelementptr inbounds i8, ptr %2, i64 24
-  %73 = load i64, ptr %7, align 8, !tbaa !30
-  %74 = call i64 @llvm.bswap.i64(i64 %73)
-  store i64 %74, ptr %72, align 1
-  br label %75
-
-75:                                               ; preds = %54, %63
+  %15 = call i32 @SHA512_Update(ptr noundef nonnull %4, ptr noundef %0, i64 noundef %1)
+  %16 = call i32 @SHA512_256_Final(ptr noundef %2, ptr noundef nonnull %4)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(216) %4, i8 0, i64 216, i1 false)
   call void asm sideeffect "", "r,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull %4) #32, !srcloc !32
   call void @llvm.lifetime.end.p0(i64 216, ptr nonnull %4) #32
@@ -4338,106 +4027,24 @@ define dso_local ptr @SHA512_256(ptr nocapture noundef readonly %0, i64 noundef 
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_256_Update(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #25 {
-  %4 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 3
-  %5 = icmp eq i64 %2, 0
-  br i1 %5, label %55, label %6
-
-6:                                                ; preds = %3
-  %7 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 1
-  %8 = load i64, ptr %7, align 8, !tbaa !55
-  %9 = shl i64 %2, 3
-  %10 = add i64 %8, %9
-  %11 = icmp ult i64 %10, %8
-  %12 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 2
-  %13 = load i64, ptr %12, align 8, !tbaa !54
-  %14 = zext i1 %11 to i64
-  %15 = lshr i64 %2, 61
-  %16 = add i64 %13, %15
-  %17 = add i64 %16, %14
-  store i64 %17, ptr %12, align 8, !tbaa !54
-  store i64 %10, ptr %7, align 8, !tbaa !55
-  %18 = getelementptr inbounds %struct.sha512_state_st, ptr %0, i64 0, i32 4
-  %19 = load i32, ptr %18, align 8, !tbaa !51
-  %20 = icmp eq i32 %19, 0
-  br i1 %20, label %37, label %21
-
-21:                                               ; preds = %6
-  %22 = zext i32 %19 to i64
-  %23 = sub nsw i64 128, %22
-  %24 = icmp ugt i64 %23, %2
-  br i1 %24, label %25, label %30
-
-25:                                               ; preds = %21
-  %26 = getelementptr inbounds i8, ptr %4, i64 %22
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %26, ptr align 1 %1, i64 %2, i1 false)
-  %27 = trunc i64 %2 to i32
-  %28 = load i32, ptr %18, align 8, !tbaa !51
-  %29 = add i32 %28, %27
-  br label %53
-
-30:                                               ; preds = %21
-  %31 = icmp eq i32 %19, 128
-  br i1 %31, label %34, label %32
-
-32:                                               ; preds = %30
-  %33 = getelementptr inbounds i8, ptr %4, i64 %22
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %33, ptr align 1 %1, i64 %23, i1 false)
-  br label %34
-
-34:                                               ; preds = %32, %30
-  store i32 0, ptr %18, align 8, !tbaa !51
-  %35 = sub i64 %2, %23
-  %36 = getelementptr inbounds i8, ptr %1, i64 %23
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef nonnull %4, i64 noundef 1)
-  br label %37
-
-37:                                               ; preds = %34, %6
-  %38 = phi i64 [ %35, %34 ], [ %2, %6 ]
-  %39 = phi ptr [ %36, %34 ], [ %1, %6 ]
-  %40 = icmp ugt i64 %38, 127
-  br i1 %40, label %41, label %47
-
-41:                                               ; preds = %37
-  %42 = lshr i64 %38, 7
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %0, ptr noundef %39, i64 noundef %42)
-  %43 = getelementptr inbounds i8, ptr %39, i64 %38
-  %44 = and i64 %38, 127
-  %45 = sub nsw i64 0, %44
-  %46 = getelementptr inbounds i8, ptr %43, i64 %45
-  br label %47
-
-47:                                               ; preds = %41, %37
-  %48 = phi i64 [ %44, %41 ], [ %38, %37 ]
-  %49 = phi ptr [ %46, %41 ], [ %39, %37 ]
-  %50 = icmp eq i64 %48, 0
-  br i1 %50, label %55, label %51
-
-51:                                               ; preds = %47
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %4, ptr align 1 %49, i64 %48, i1 false)
-  %52 = trunc i64 %48 to i32
-  br label %53
-
-53:                                               ; preds = %51, %25
-  %54 = phi i32 [ %29, %25 ], [ %52, %51 ]
-  store i32 %54, ptr %18, align 8, !tbaa !51
-  br label %55
-
-55:                                               ; preds = %3, %47, %53
+define dso_local i32 @SHA512_256_Update(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #25 {
+  %4 = call i32 @SHA512_Update(ptr noundef %0, ptr noundef %1, i64 noundef %2)
   ret i32 1
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
-define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr nocapture noundef %1) local_unnamed_addr #25 {
+define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr noundef %1) local_unnamed_addr #25 {
   %3 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3
+  store ptr %3, ptr @sha512_final_impl.p, align 8, !tbaa !4
   %4 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 4
   %5 = load i32, ptr %4, align 8, !tbaa !51
   %6 = zext i32 %5 to i64
   %7 = getelementptr inbounds i8, ptr %3, i64 %6
   store i8 -128, ptr %7, align 1, !tbaa !23
   %8 = add nuw nsw i64 %6, 1
+  store i64 %8, ptr @sha512_final_impl.n, align 8, !tbaa !30
   %9 = icmp ugt i32 %5, 111
-  br i1 %9, label %10, label %16
+  br i1 %9, label %10, label %18
 
 10:                                               ; preds = %2
   %11 = icmp eq i32 %5, 127
@@ -4450,59 +4057,63 @@ define dso_local i32 @SHA512_256_Final(ptr noundef writeonly %0, ptr nocapture n
   br label %15
 
 15:                                               ; preds = %12, %10
+  store i64 0, ptr @sha512_final_impl.n, align 8, !tbaa !30
   call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %3, i64 noundef 1)
+  %16 = load ptr, ptr @sha512_final_impl.p, align 8, !tbaa !4
+  %17 = load i64, ptr @sha512_final_impl.n, align 8, !tbaa !30
   br label %18
 
-16:                                               ; preds = %2
-  %17 = icmp eq i64 %8, 112
-  br i1 %17, label %22, label %18
+18:                                               ; preds = %15, %2
+  %19 = phi i64 [ %17, %15 ], [ %8, %2 ]
+  %20 = phi ptr [ %16, %15 ], [ %3, %2 ]
+  %21 = icmp eq i64 %19, 112
+  br i1 %21, label %25, label %22
 
-18:                                               ; preds = %16, %15
-  %19 = phi i64 [ 0, %15 ], [ %8, %16 ]
-  %20 = sub nsw i64 112, %19
-  %21 = getelementptr inbounds i8, ptr %3, i64 %19
-  call void @llvm.memset.p0.i64(ptr nonnull align 1 %21, i8 0, i64 %20, i1 false)
-  br label %22
+22:                                               ; preds = %18
+  %23 = sub i64 112, %19
+  %24 = getelementptr inbounds i8, ptr %20, i64 %19
+  call void @llvm.memset.p0.i64(ptr align 1 %24, i8 0, i64 %23, i1 false)
+  br label %25
 
-22:                                               ; preds = %18, %16
-  %23 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 112
-  %24 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
-  %25 = load i64, ptr %24, align 8, !tbaa !54
-  %26 = call i64 @llvm.bswap.i64(i64 %25)
-  store i64 %26, ptr %23, align 1
-  %27 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 3, i64 120
-  %28 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
-  %29 = load i64, ptr %28, align 8, !tbaa !55
-  %30 = call i64 @llvm.bswap.i64(i64 %29)
-  store i64 %30, ptr %27, align 1
-  call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef nonnull %3, i64 noundef 1)
-  %31 = icmp eq ptr %0, null
-  br i1 %31, label %47, label %32
+25:                                               ; preds = %22, %18
+  %26 = getelementptr inbounds i8, ptr %20, i64 112
+  %27 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 2
+  %28 = load i64, ptr %27, align 8, !tbaa !54
+  %29 = call i64 @llvm.bswap.i64(i64 %28)
+  store i64 %29, ptr %26, align 1
+  %30 = getelementptr inbounds i8, ptr %20, i64 120
+  %31 = getelementptr inbounds %struct.sha512_state_st, ptr %1, i64 0, i32 1
+  %32 = load i64, ptr %31, align 8, !tbaa !55
+  %33 = call i64 @llvm.bswap.i64(i64 %32)
+  store i64 %33, ptr %30, align 1
+  call fastcc void @sha512_block_data_order(ptr noundef nonnull %1, ptr noundef %20, i64 noundef 1)
+  %34 = icmp eq ptr %0, null
+  br i1 %34, label %50, label %35
 
-32:                                               ; preds = %22
-  %33 = load i64, ptr %1, align 8, !tbaa !30
-  %34 = call i64 @llvm.bswap.i64(i64 %33)
-  store i64 %34, ptr %0, align 1
-  %35 = getelementptr inbounds i8, ptr %0, i64 8
-  %36 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 1
-  %37 = load i64, ptr %36, align 8, !tbaa !30
-  %38 = call i64 @llvm.bswap.i64(i64 %37)
-  store i64 %38, ptr %35, align 1
-  %39 = getelementptr inbounds i8, ptr %0, i64 16
-  %40 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 2
-  %41 = load i64, ptr %40, align 8, !tbaa !30
-  %42 = call i64 @llvm.bswap.i64(i64 %41)
-  store i64 %42, ptr %39, align 1
-  %43 = getelementptr inbounds i8, ptr %0, i64 24
-  %44 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 3
-  %45 = load i64, ptr %44, align 8, !tbaa !30
-  %46 = call i64 @llvm.bswap.i64(i64 %45)
-  store i64 %46, ptr %43, align 1
-  br label %47
+35:                                               ; preds = %25
+  %36 = load i64, ptr %1, align 8, !tbaa !30
+  %37 = call i64 @llvm.bswap.i64(i64 %36)
+  store i64 %37, ptr %0, align 1
+  %38 = getelementptr inbounds i8, ptr %0, i64 8
+  %39 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 1
+  %40 = load i64, ptr %39, align 8, !tbaa !30
+  %41 = call i64 @llvm.bswap.i64(i64 %40)
+  store i64 %41, ptr %38, align 1
+  %42 = getelementptr inbounds i8, ptr %0, i64 16
+  %43 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 2
+  %44 = load i64, ptr %43, align 8, !tbaa !30
+  %45 = call i64 @llvm.bswap.i64(i64 %44)
+  store i64 %45, ptr %42, align 1
+  %46 = getelementptr inbounds i8, ptr %0, i64 24
+  %47 = getelementptr inbounds [8 x i64], ptr %1, i64 0, i64 3
+  %48 = load i64, ptr %47, align 8, !tbaa !30
+  %49 = call i64 @llvm.bswap.i64(i64 %48)
+  store i64 %49, ptr %46, align 1
+  br label %50
 
-47:                                               ; preds = %32, %22
-  %48 = phi i32 [ 0, %22 ], [ 1, %32 ]
-  ret i32 %48
+50:                                               ; preds = %25, %35
+  %51 = phi i32 [ 0, %25 ], [ 1, %35 ]
+  ret i32 %51
 }
 
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
@@ -5756,6 +5367,9 @@ declare i8 @llvm.vector.reduce.or.v16i8(<16 x i8>) #31
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(none)
 declare i8 @llvm.vector.reduce.or.v8i8(<8 x i8>) #31
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umax.i32(i32, i32) #30
+
 attributes #0 = { mustprogress nounwind willreturn "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nofree nounwind willreturn memory(readwrite, argmem: read) "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { mustprogress nofree nounwind willreturn "disable-tail-calls"="true" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -5828,7 +5442,7 @@ attributes #35 = { nounwind allocsize(0) }
 !29 = !{ptr @OPENSSL_free, ptr @free}
 !30 = !{!31, !31, i64 0}
 !31 = !{!"long", !6, i64 0}
-!32 = !{i64 889471}
+!32 = !{i64 897031}
 !33 = distinct !{!33, !21}
 !34 = !{!35, !31, i64 8}
 !35 = !{!"err_save_state_st", !5, i64 0, !31, i64 8}

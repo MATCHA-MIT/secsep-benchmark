@@ -1,3 +1,4 @@
 SHA512
+SHA512_Update
 main
 sha512_block_data_order
