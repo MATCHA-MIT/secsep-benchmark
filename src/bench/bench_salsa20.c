@@ -1,5 +1,7 @@
 #include <stdint.h>
 
+#include "crypto/internal.h"
+
 #include "secsep.h"
 
 #define R(x, n) (((x) << (n)) | ((x) >> (32 - (n))))
@@ -78,7 +80,8 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
 NOINLINE
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
   PUBLIC_VAR int i;
-  SECRET_VAR uint8_t block[64] = {0};
+  SECRET_VAR uint8_t block[64];
+  OPENSSL_memset(block, 0, sizeof(block));
   for (i = 0; i < mlen; i++) {
     if (i % 64 == 0)
       salsa20_block(block, key, nonce, i / 64);

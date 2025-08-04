@@ -1,7 +1,7 @@
 {
-	"loc": 64,
-	"num_funcs": 4,
-	"num_args": 10,
+	"loc": 72,
+	"num_funcs": 5,
+	"num_args": 13,
 	"num_local_vars": 9,
 	"num_public_var_anno": 5,
 	"num_secret_var_anno": 4,

@@ -3,7 +3,7 @@
 	"num_funcs": 41,
 	"num_args": 101,
 	"num_local_vars": 361,
-	"num_public_var_anno": 27,
-	"num_secret_var_anno": 334,
+	"num_public_var_anno": 26,
+	"num_secret_var_anno": 335,
 	"num_scale_anno": 16
 }

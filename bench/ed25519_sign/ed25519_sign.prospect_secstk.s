@@ -16102,7 +16102,7 @@ X25519:                                 # @X25519
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$744, %rsp                      # imm = 0x2E8
+	subq	$776, %rsp                      # imm = 0x308
 	movq	%rdi, 512(%rsp)                 # 8-byte Spill
 	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
 	movdqu	(%rsi), %xmm0
@@ -16186,11 +16186,11 @@ X25519:                                 # @X25519
 	orq	%rax, %r14
 	shrq	$28, %rbp
 	orq	%r11, %rbp
-	movq	%r15, x25519_scalar_mult_generic.x1(%rip)
-	movq	%rbx, x25519_scalar_mult_generic.x1+8(%rip)
-	movq	%r12, x25519_scalar_mult_generic.x1+16(%rip)
-	movq	%r14, x25519_scalar_mult_generic.x1+24(%rip)
-	movq	%rbp, x25519_scalar_mult_generic.x1+32(%rip)
+	movq	%r15, 696(%rsp)
+	movq	%rbx, 704(%rsp)
+	movq	%r12, 712(%rsp)
+	movq	%r14, 720(%rsp)
+	movq	%rbp, 728(%rsp)
 	pxor	%xmm0, %xmm0
 	movdqu	%xmm0, 304(%rsp)
 	movdqu	%xmm0, 320(%rsp)
@@ -16379,17 +16379,17 @@ X25519:                                 # @X25519
 	movq	%r13, 408(%rsp)
 	movq	%rbx, 416(%rsp)
 	movq	32(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 584(%rsp)
+	movq	%rax, 576(%rsp)
 	movq	%rbp, 424(%rsp)
 	movq	16(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 592(%rsp)
-	movq	%rdi, 600(%rsp)
+	movq	%rax, 584(%rsp)
+	movq	%rdi, 592(%rsp)
 	movq	40(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 608(%rsp)
-	movq	%r12, 616(%rsp)
+	movq	%rax, 600(%rsp)
+	movq	%r12, 608(%rsp)
 	leaq	256(%rsp), %rdi
 	leaq	432(%rsp), %rsi
-	leaq	584(%rsp), %rdx
+	leaq	576(%rsp), %rdx
 	callq	fe_mul_impl
 	leaq	192(%rsp), %rdi
 	leaq	472(%rsp), %rsi
@@ -16685,34 +16685,34 @@ X25519:                                 # @X25519
 	addq	%rsi, %r15
 	subq	%rax, %r15
 	movq	184(%rsp), %r13                 # 8-byte Reload
-	movq	%r13, 664(%rsp)
+	movq	%r13, 656(%rsp)
 	movq	40(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 672(%rsp)
+	movq	%rax, 664(%rsp)
 	movq	168(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, 680(%rsp)
+	movq	%rax, 672(%rsp)
 	movq	160(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, 688(%rsp)
+	movq	%rax, 680(%rsp)
 	movq	176(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, 696(%rsp)
+	movq	%rax, 688(%rsp)
 	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
 	andq	%rax, %r8
 	movq	%r8, 8(%rsp)                    # 8-byte Spill
 	andq	%rax, %rbx
 	andq	%rax, %r10
 	movq	%r10, 32(%rsp)                  # 8-byte Spill
-	movq	%rbx, 624(%rsp)
-	movq	%r10, 632(%rsp)
-	movq	%r9, 640(%rsp)
-	movq	%r11, 648(%rsp)
-	movq	%r8, 656(%rsp)
+	movq	%rbx, 616(%rsp)
+	movq	%r10, 624(%rsp)
+	movq	%r9, 632(%rsp)
+	movq	%r11, 640(%rsp)
+	movq	%r8, 648(%rsp)
 	movq	%rdi, 472(%rsp)
 	movq	%rbp, 480(%rsp)
 	movq	%r14, 488(%rsp)
 	movq	%r12, 496(%rsp)
 	movq	%r15, 504(%rsp)
 	leaq	296(%rsp), %rdi
-	leaq	624(%rsp), %rsi
-	leaq	664(%rsp), %rdx
+	leaq	616(%rsp), %rsi
+	leaq	656(%rsp), %rdx
 	callq	fe_mul_impl
 	movabsq	$4503599627370494, %rdx         # imm = 0xFFFFFFFFFFFFE
 	leaq	(%rbx,%rdx), %rax
@@ -17073,7 +17073,7 @@ X25519:                                 # @X25519
 	andq	%rdi, %r15
 	andq	%rdi, %rbx
 	leaq	256(%rsp), %rdi
-	leaq	x25519_scalar_mult_generic.x1(%rip), %rsi
+	leaq	696(%rsp), %rsi
 	leaq	192(%rsp), %r13
 	movq	%r13, %rdx
 	callq	fe_mul_impl
@@ -17131,13 +17131,13 @@ X25519:                                 # @X25519
 	andq	%rdx, %rcx
 	xorq	%rax, %rcx
 	movq	%rcx, 224(%rsp)
-	movq	%rcx, 736(%rsp)
+	movq	%rcx, 768(%rsp)
 	movaps	208(%rsp), %xmm0
-	movaps	%xmm0, 720(%rsp)
+	movaps	%xmm0, 752(%rsp)
 	movaps	192(%rsp), %xmm0
-	movaps	%xmm0, 704(%rsp)
+	movaps	%xmm0, 736(%rsp)
 	leaq	192(%rsp), %rbx
-	leaq	704(%rsp), %rsi
+	leaq	736(%rsp), %rsi
 	movq	%rbx, %rdi
 	callq	fe_loose_invert
 	leaq	296(%rsp), %r14
@@ -17170,7 +17170,7 @@ X25519:                                 # @X25519
 	xorl	%eax, %eax
 	testl	%ecx, %ecx
 	setne	%al
-	addq	$744, %rsp                      # imm = 0x2E8
+	addq	$776, %rsp                      # imm = 0x308
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -25409,14 +25409,8 @@ Bi:
 	.quad	1426986007309901                # 0x511d61210ae4d
 	.size	Bi, 960
 
-	.type	x25519_scalar_mult_generic.x1,@object # @x25519_scalar_mult_generic.x1
-	.section	.secsep.public,"aw",@progbits
-	.p2align	3, 0x90
-x25519_scalar_mult_generic.x1:
-	.zero	40
-	.size	x25519_scalar_mult_generic.x1, 40
-
 	.type	sha512_final_impl.p,@object     # @sha512_final_impl.p
+	.section	.secsep.public,"aw",@progbits
 	.p2align	3, 0x90
 sha512_final_impl.p:
 	.quad	0

@@ -2153,10 +2153,10 @@ void ED25519_keypair_from_seed(uint8_t out_public_key[32],
   OPENSSL_memcpy(out_private_key + 32, out_public_key, 32);
 }
 
-static void x25519_scalar_mult_generic(/* secret */uint8_t out[32],
-                                       /* secret */const uint8_t scalar[32],
-                                       /* public */const uint8_t point[32]) {
-  PUBLIC_VAR fe x1;
+static void x25519_scalar_mult_generic(uint8_t out[32],
+                                       const uint8_t scalar[32],
+                                       const uint8_t point[32]) {
+  SECRET_VAR fe x1;
   SECRET_VAR fe x2;
   SECRET_VAR fe z2;
   SECRET_VAR fe x3;

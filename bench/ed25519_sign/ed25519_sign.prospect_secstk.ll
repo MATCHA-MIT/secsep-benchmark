@@ -88,7 +88,6 @@ target triple = "x86_64-pc-linux-gnu"
 @constant_time_conditional_memxor.out = internal unnamed_addr global ptr null, section ".secsep.public", align 8
 @constant_time_conditional_memxor.in = internal unnamed_addr global ptr null, section ".secsep.public", align 8
 @Bi = internal constant [8 x %struct.ge_precomp] [%struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1288382639258501, i64 245678601348599, i64 269427782077623, i64 1462984067271730, i64 137412439391563] }, %struct.fe_loose { [5 x i64] [i64 62697248952638, i64 204681361388450, i64 631292143396476, i64 338455783676468, i64 1213667448819585] }, %struct.fe_loose { [5 x i64] [i64 301289933810280, i64 1259582250014073, i64 1422107436869536, i64 796239922652654, i64 1953934009299142] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1601611775252272, i64 1720807796594148, i64 1132070835939856, i64 1260455018889551, i64 2147779492816911] }, %struct.fe_loose { [5 x i64] [i64 316559037616741, i64 2177824224946892, i64 1459442586438991, i64 1461528397712656, i64 751590696113597] }, %struct.fe_loose { [5 x i64] [i64 1850748884277385, i64 1200145853858453, i64 1068094770532492, i64 672251375690438, i64 1586055907191707] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 769950342298419, i64 132954430919746, i64 844085933195555, i64 974092374476333, i64 726076285546016] }, %struct.fe_loose { [5 x i64] [i64 425251763115706, i64 608463272472562, i64 442562545713235, i64 837766094556764, i64 374555092627893] }, %struct.fe_loose { [5 x i64] [i64 1086255230780037, i64 274979815921559, i64 1960002765731872, i64 929474102396301, i64 1190409889297339] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 665000864555967, i64 2065379846933859, i64 370231110385876, i64 350988370788628, i64 1233371373142985] }, %struct.fe_loose { [5 x i64] [i64 2019367628972465, i64 676711900706637, i64 110710997811333, i64 1108646842542025, i64 517791959672113] }, %struct.fe_loose { [5 x i64] [i64 965130719900578, i64 247011430587952, i64 526356006571389, i64 91986625355052, i64 2157223321444601] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1802695059465007, i64 1664899123557221, i64 593559490740857, i64 2160434469266659, i64 927570450755031] }, %struct.fe_loose { [5 x i64] [i64 1725674970513508, i64 1933645953859181, i64 1542344539275782, i64 1767788773573747, i64 1297447965928905] }, %struct.fe_loose { [5 x i64] [i64 1381809363726107, i64 1430341051343062, i64 2061843536018959, i64 1551778050872521, i64 2036394857967624] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1970894096313054, i64 528066325833207, i64 1619374932191227, i64 2207306624415883, i64 1169170329061080] }, %struct.fe_loose { [5 x i64] [i64 2070390218572616, i64 1458919061857835, i64 624171843017421, i64 1055332792707765, i64 433987520732508] }, %struct.fe_loose { [5 x i64] [i64 893653801273833, i64 1168026499324677, i64 1242553501121234, i64 1306366254304474, i64 1086752658510815] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 213454002618221, i64 939771523987438, i64 1159882208056014, i64 317388369627517, i64 621213314200687] }, %struct.fe_loose { [5 x i64] [i64 1971678598905747, i64 338026507889165, i64 762398079972271, i64 655096486107477, i64 42299032696322] }, %struct.fe_loose { [5 x i64] [i64 177130678690680, i64 1754759263300204, i64 1864311296286618, i64 1180675631479880, i64 1292726903152791] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1913163449625248, i64 460779200291993, i64 2193883288642314, i64 1008900146920800, i64 1721983679009502] }, %struct.fe_loose { [5 x i64] [i64 1070401523076875, i64 1272492007800961, i64 1910153608563310, i64 2075579521696771, i64 1191169788841221] }, %struct.fe_loose { [5 x i64] [i64 692896803108118, i64 500174642072499, i64 2068223309439677, i64 1162190621851337, i64 1426986007309901] } }], align 16
-@x25519_scalar_mult_generic.x1 = internal global %struct.fe zeroinitializer, section ".secsep.public", align 8
 @sha512_final_impl.p = internal unnamed_addr global ptr null, section ".secsep.public", align 8
 @sha512_final_impl.n = internal unnamed_addr global i64 0, section ".secsep.public", align 8
 @K512 = internal unnamed_addr constant [80 x i64] [i64 4794697086780616226, i64 8158064640168781261, i64 -5349999486874862801, i64 -1606136188198331460, i64 4131703408338449720, i64 6480981068601479193, i64 -7908458776815382629, i64 -6116909921290321640, i64 -2880145864133508542, i64 1334009975649890238, i64 2608012711638119052, i64 6128411473006802146, i64 8268148722764581231, i64 -9160688886553864527, i64 -7215885187991268811, i64 -4495734319001033068, i64 -1973867731355612462, i64 -1171420211273849373, i64 1135362057144423861, i64 2597628984639134821, i64 3308224258029322869, i64 5365058923640841347, i64 6679025012923562964, i64 8573033837759648693, i64 -7476448914759557205, i64 -6327057829258317296, i64 -5763719355590565569, i64 -4658551843659510044, i64 -4116276920077217854, i64 -3051310485924567259, i64 489312712824947311, i64 1452737877330783856, i64 2861767655752347644, i64 3322285676063803686, i64 5560940570517711597, i64 5996557281743188959, i64 7280758554555802590, i64 8532644243296465576, i64 -9096487096722542874, i64 -7894198246740708037, i64 -6719396339535248540, i64 -6333637450476146687, i64 -4446306890439682159, i64 -4076793802049405392, i64 -3345356375505022440, i64 -2983346525034927856, i64 -860691631967231958, i64 1182934255886127544, i64 1847814050463011016, i64 2177327727835720531, i64 2830643537854262169, i64 3796741975233480872, i64 4115178125766777443, i64 5681478168544905931, i64 6601373596472566643, i64 7507060721942968483, i64 8399075790359081724, i64 8693463985226723168, i64 -8878714635349349518, i64 -8302665154208450068, i64 -8016688836872298968, i64 -6606660893046293015, i64 -4685533653050689259, i64 -4147400797238176981, i64 -3880063495543823972, i64 -3348786107499101689, i64 -1523767162380948706, i64 -757361751448694408, i64 500013540394364858, i64 748580250866718886, i64 1242879168328830382, i64 1977374033974150939, i64 2944078676154940804, i64 3659926193048069267, i64 4368137639120453308, i64 4836135668995329356, i64 5532061633213252278, i64 6448918945643986474, i64 6902733635092675308, i64 7801388544844847127], section ".secsep.public.ro", align 16
@@ -13613,15 +13612,16 @@ define dso_local void @ED25519_keypair_from_seed(ptr nocapture noundef %0, ptr n
 define dso_local i32 @X25519(ptr noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #26 {
   %4 = alloca %struct.fe_loose, align 8
   %5 = alloca %struct.fe, align 8
-  %6 = alloca %struct.fe, align 16
+  %6 = alloca %struct.fe, align 8
   %7 = alloca %struct.fe, align 16
-  %8 = alloca %struct.fe, align 8
+  %8 = alloca %struct.fe, align 16
   %9 = alloca %struct.fe, align 8
-  %10 = alloca %struct.fe_loose, align 8
+  %10 = alloca %struct.fe, align 8
   %11 = alloca %struct.fe_loose, align 8
   %12 = alloca %struct.fe_loose, align 8
   %13 = alloca %struct.fe_loose, align 8
-  %14 = alloca [32 x i8], align 16
+  %14 = alloca %struct.fe_loose, align 8
+  %15 = alloca [32 x i8], align 16
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %5) #40
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %6) #40
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %7) #40
@@ -13631,797 +13631,803 @@ define dso_local i32 @X25519(ptr noundef %0, ptr nocapture noundef readonly %1, 
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %11) #40
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %12) #40
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %13) #40
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %14) #40
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %14, ptr noundef nonnull align 1 dereferenceable(32) %1, i64 32, i1 false)
-  %15 = load i8, ptr %14, align 16, !tbaa !23
-  %16 = and i8 %15, -8
-  store i8 %16, ptr %14, align 16, !tbaa !23
-  %17 = getelementptr inbounds [32 x i8], ptr %14, i64 0, i64 31
-  %18 = load i8, ptr %17, align 1, !tbaa !23
-  %19 = and i8 %18, 63
-  %20 = or i8 %19, 64
-  store i8 %20, ptr %17, align 1, !tbaa !23
-  %21 = load i32, ptr %2, align 1
-  %22 = getelementptr inbounds i8, ptr %2, i64 4
-  %23 = load i8, ptr %22, align 1
-  %24 = getelementptr inbounds i8, ptr %2, i64 5
-  %25 = load i8, ptr %24, align 1
-  %26 = getelementptr inbounds i8, ptr %2, i64 6
-  %27 = load i8, ptr %26, align 1
-  %28 = getelementptr inbounds i8, ptr %2, i64 7
-  %29 = load i8, ptr %28, align 1
-  %30 = getelementptr inbounds i8, ptr %2, i64 8
-  %31 = load i8, ptr %30, align 1
-  %32 = getelementptr inbounds i8, ptr %2, i64 9
-  %33 = load i8, ptr %32, align 1
-  %34 = getelementptr inbounds i8, ptr %2, i64 10
-  %35 = load i8, ptr %34, align 1
-  %36 = getelementptr inbounds i8, ptr %2, i64 11
-  %37 = load i8, ptr %36, align 1
-  %38 = getelementptr inbounds i8, ptr %2, i64 12
-  %39 = load i8, ptr %38, align 1
-  %40 = getelementptr inbounds i8, ptr %2, i64 13
-  %41 = load i8, ptr %40, align 1
-  %42 = getelementptr inbounds i8, ptr %2, i64 14
-  %43 = load i8, ptr %42, align 1
-  %44 = getelementptr inbounds i8, ptr %2, i64 15
-  %45 = load i8, ptr %44, align 1
-  %46 = getelementptr inbounds i8, ptr %2, i64 16
-  %47 = load i32, ptr %46, align 1
-  %48 = getelementptr inbounds i8, ptr %2, i64 20
-  %49 = load i8, ptr %48, align 1
-  %50 = getelementptr inbounds i8, ptr %2, i64 21
-  %51 = load i8, ptr %50, align 1
-  %52 = getelementptr inbounds i8, ptr %2, i64 22
-  %53 = load i32, ptr %52, align 1
-  %54 = getelementptr inbounds i8, ptr %2, i64 26
-  %55 = load i8, ptr %54, align 1
-  %56 = getelementptr inbounds i8, ptr %2, i64 27
-  %57 = load i8, ptr %56, align 1
-  %58 = getelementptr inbounds i8, ptr %2, i64 28
-  %59 = load i32, ptr %58, align 1
-  %60 = and i32 %59, 2147483647
-  %61 = zext i32 %60 to i64
-  %62 = shl nuw nsw i64 %61, 20
-  %63 = zext i8 %57 to i64
-  %64 = shl nuw nsw i64 %63, 12
-  %65 = zext i8 %55 to i64
-  %66 = shl nuw nsw i64 %65, 4
-  %67 = zext i32 %53 to i64
-  %68 = shl nuw nsw i64 %67, 23
-  %69 = zext i8 %51 to i64
-  %70 = shl nuw nsw i64 %69, 15
-  %71 = zext i8 %49 to i64
-  %72 = shl nuw nsw i64 %71, 7
-  %73 = zext i32 %47 to i64
-  %74 = shl nuw nsw i64 %73, 26
-  %75 = zext i8 %45 to i64
-  %76 = shl nuw nsw i64 %75, 18
-  %77 = zext i8 %43 to i64
-  %78 = shl nuw nsw i64 %77, 10
-  %79 = zext i8 %41 to i64
-  %80 = shl nuw nsw i64 %79, 2
-  %81 = zext i8 %39 to i64
-  %82 = shl nuw nsw i64 %81, 45
-  %83 = zext i8 %37 to i64
-  %84 = shl nuw nsw i64 %83, 37
-  %85 = zext i8 %35 to i64
-  %86 = shl nuw nsw i64 %85, 29
-  %87 = zext i8 %33 to i64
-  %88 = shl nuw nsw i64 %87, 21
-  %89 = zext i8 %31 to i64
-  %90 = shl nuw nsw i64 %89, 13
-  %91 = zext i8 %29 to i64
-  %92 = shl nuw nsw i64 %91, 5
-  %93 = zext i8 %27 to i64
-  %94 = shl nuw nsw i64 %93, 48
-  %95 = zext i8 %25 to i64
-  %96 = shl nuw nsw i64 %95, 40
-  %97 = zext i8 %23 to i64
-  %98 = shl nuw nsw i64 %97, 32
-  %99 = zext i32 %21 to i64
-  %100 = and i64 %94, 1970324836974592
-  %101 = or i64 %100, %96
-  %102 = or i64 %101, %99
-  %103 = or i64 %102, %98
-  %104 = lshr i64 %93, 3
-  %105 = and i64 %82, 2216615441596416
-  %106 = or i64 %105, %84
-  %107 = or i64 %106, %86
-  %108 = or i64 %107, %88
-  %109 = or i64 %108, %90
-  %110 = or i64 %109, %92
-  %111 = or i64 %110, %104
-  %112 = lshr i64 %81, 6
-  %113 = and i64 %74, 2251799746576384
-  %114 = or i64 %113, %76
-  %115 = or i64 %114, %78
-  %116 = or i64 %115, %80
-  %117 = or i64 %116, %112
-  %118 = lshr i64 %73, 25
-  %119 = and i64 %68, 2251799805296640
-  %120 = or i64 %119, %70
-  %121 = or i64 %120, %72
-  %122 = or i64 %121, %118
-  %123 = lshr i64 %67, 28
-  %124 = or i64 %62, %64
-  %125 = or i64 %124, %66
-  %126 = or i64 %125, %123
-  store i64 %103, ptr @x25519_scalar_mult_generic.x1, align 8, !tbaa !30
-  store i64 %111, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x1, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %117, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x1, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %122, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x1, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %126, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x1, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %127 = getelementptr inbounds i8, ptr %5, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %127, i8 0, i64 32, i1 false)
-  store i64 1, ptr %5, align 8, !tbaa !30
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %6, i8 0, i64 40, i1 false)
-  %128 = getelementptr inbounds i8, ptr %7, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %128, i8 0, i64 32, i1 false)
-  store i64 1, ptr %7, align 16, !tbaa !30
-  %129 = getelementptr inbounds [5 x i64], ptr %5, i64 0, i64 2
-  %130 = getelementptr inbounds [5 x i64], ptr %5, i64 0, i64 3
-  %131 = getelementptr inbounds [5 x i64], ptr %5, i64 0, i64 4
-  %132 = getelementptr inbounds [5 x i64], ptr %6, i64 0, i64 1
-  %133 = getelementptr inbounds [5 x i64], ptr %6, i64 0, i64 2
-  %134 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 2
+  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %14) #40
+  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %15) #40
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %15, ptr noundef nonnull align 1 dereferenceable(32) %1, i64 32, i1 false)
+  %16 = load i8, ptr %15, align 16, !tbaa !23
+  %17 = and i8 %16, -8
+  store i8 %17, ptr %15, align 16, !tbaa !23
+  %18 = getelementptr inbounds [32 x i8], ptr %15, i64 0, i64 31
+  %19 = load i8, ptr %18, align 1, !tbaa !23
+  %20 = and i8 %19, 63
+  %21 = or i8 %20, 64
+  store i8 %21, ptr %18, align 1, !tbaa !23
+  %22 = load i32, ptr %2, align 1
+  %23 = getelementptr inbounds i8, ptr %2, i64 4
+  %24 = load i8, ptr %23, align 1
+  %25 = getelementptr inbounds i8, ptr %2, i64 5
+  %26 = load i8, ptr %25, align 1
+  %27 = getelementptr inbounds i8, ptr %2, i64 6
+  %28 = load i8, ptr %27, align 1
+  %29 = getelementptr inbounds i8, ptr %2, i64 7
+  %30 = load i8, ptr %29, align 1
+  %31 = getelementptr inbounds i8, ptr %2, i64 8
+  %32 = load i8, ptr %31, align 1
+  %33 = getelementptr inbounds i8, ptr %2, i64 9
+  %34 = load i8, ptr %33, align 1
+  %35 = getelementptr inbounds i8, ptr %2, i64 10
+  %36 = load i8, ptr %35, align 1
+  %37 = getelementptr inbounds i8, ptr %2, i64 11
+  %38 = load i8, ptr %37, align 1
+  %39 = getelementptr inbounds i8, ptr %2, i64 12
+  %40 = load i8, ptr %39, align 1
+  %41 = getelementptr inbounds i8, ptr %2, i64 13
+  %42 = load i8, ptr %41, align 1
+  %43 = getelementptr inbounds i8, ptr %2, i64 14
+  %44 = load i8, ptr %43, align 1
+  %45 = getelementptr inbounds i8, ptr %2, i64 15
+  %46 = load i8, ptr %45, align 1
+  %47 = getelementptr inbounds i8, ptr %2, i64 16
+  %48 = load i32, ptr %47, align 1
+  %49 = getelementptr inbounds i8, ptr %2, i64 20
+  %50 = load i8, ptr %49, align 1
+  %51 = getelementptr inbounds i8, ptr %2, i64 21
+  %52 = load i8, ptr %51, align 1
+  %53 = getelementptr inbounds i8, ptr %2, i64 22
+  %54 = load i32, ptr %53, align 1
+  %55 = getelementptr inbounds i8, ptr %2, i64 26
+  %56 = load i8, ptr %55, align 1
+  %57 = getelementptr inbounds i8, ptr %2, i64 27
+  %58 = load i8, ptr %57, align 1
+  %59 = getelementptr inbounds i8, ptr %2, i64 28
+  %60 = load i32, ptr %59, align 1
+  %61 = and i32 %60, 2147483647
+  %62 = zext i32 %61 to i64
+  %63 = shl nuw nsw i64 %62, 20
+  %64 = zext i8 %58 to i64
+  %65 = shl nuw nsw i64 %64, 12
+  %66 = zext i8 %56 to i64
+  %67 = shl nuw nsw i64 %66, 4
+  %68 = zext i32 %54 to i64
+  %69 = shl nuw nsw i64 %68, 23
+  %70 = zext i8 %52 to i64
+  %71 = shl nuw nsw i64 %70, 15
+  %72 = zext i8 %50 to i64
+  %73 = shl nuw nsw i64 %72, 7
+  %74 = zext i32 %48 to i64
+  %75 = shl nuw nsw i64 %74, 26
+  %76 = zext i8 %46 to i64
+  %77 = shl nuw nsw i64 %76, 18
+  %78 = zext i8 %44 to i64
+  %79 = shl nuw nsw i64 %78, 10
+  %80 = zext i8 %42 to i64
+  %81 = shl nuw nsw i64 %80, 2
+  %82 = zext i8 %40 to i64
+  %83 = shl nuw nsw i64 %82, 45
+  %84 = zext i8 %38 to i64
+  %85 = shl nuw nsw i64 %84, 37
+  %86 = zext i8 %36 to i64
+  %87 = shl nuw nsw i64 %86, 29
+  %88 = zext i8 %34 to i64
+  %89 = shl nuw nsw i64 %88, 21
+  %90 = zext i8 %32 to i64
+  %91 = shl nuw nsw i64 %90, 13
+  %92 = zext i8 %30 to i64
+  %93 = shl nuw nsw i64 %92, 5
+  %94 = zext i8 %28 to i64
+  %95 = shl nuw nsw i64 %94, 48
+  %96 = zext i8 %26 to i64
+  %97 = shl nuw nsw i64 %96, 40
+  %98 = zext i8 %24 to i64
+  %99 = shl nuw nsw i64 %98, 32
+  %100 = zext i32 %22 to i64
+  %101 = and i64 %95, 1970324836974592
+  %102 = or i64 %101, %97
+  %103 = or i64 %102, %100
+  %104 = or i64 %103, %99
+  %105 = lshr i64 %94, 3
+  %106 = and i64 %83, 2216615441596416
+  %107 = or i64 %106, %85
+  %108 = or i64 %107, %87
+  %109 = or i64 %108, %89
+  %110 = or i64 %109, %91
+  %111 = or i64 %110, %93
+  %112 = or i64 %111, %105
+  %113 = lshr i64 %82, 6
+  %114 = and i64 %75, 2251799746576384
+  %115 = or i64 %114, %77
+  %116 = or i64 %115, %79
+  %117 = or i64 %116, %81
+  %118 = or i64 %117, %113
+  %119 = lshr i64 %74, 25
+  %120 = and i64 %69, 2251799805296640
+  %121 = or i64 %120, %71
+  %122 = or i64 %121, %73
+  %123 = or i64 %122, %119
+  %124 = lshr i64 %68, 28
+  %125 = or i64 %63, %65
+  %126 = or i64 %125, %67
+  %127 = or i64 %126, %124
+  store i64 %104, ptr %5, align 8, !tbaa !30
+  %128 = getelementptr inbounds i64, ptr %5, i64 1
+  store i64 %112, ptr %128, align 8, !tbaa !30
+  %129 = getelementptr inbounds i64, ptr %5, i64 2
+  store i64 %118, ptr %129, align 8, !tbaa !30
+  %130 = getelementptr inbounds i64, ptr %5, i64 3
+  store i64 %123, ptr %130, align 8, !tbaa !30
+  %131 = getelementptr inbounds i64, ptr %5, i64 4
+  store i64 %127, ptr %131, align 8, !tbaa !30
+  %132 = getelementptr inbounds i8, ptr %6, i64 8
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %132, i8 0, i64 32, i1 false)
+  store i64 1, ptr %6, align 8, !tbaa !30
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(40) %7, i8 0, i64 40, i1 false)
+  %133 = getelementptr inbounds i8, ptr %8, i64 8
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %133, i8 0, i64 32, i1 false)
+  store i64 1, ptr %8, align 16, !tbaa !30
+  %134 = getelementptr inbounds [5 x i64], ptr %6, i64 0, i64 2
   %135 = getelementptr inbounds [5 x i64], ptr %6, i64 0, i64 3
-  %136 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 3
-  %137 = getelementptr inbounds [5 x i64], ptr %6, i64 0, i64 4
-  %138 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 4
-  %139 = getelementptr inbounds i64, ptr %12, i64 1
-  %140 = getelementptr inbounds i64, ptr %12, i64 2
-  %141 = getelementptr inbounds i64, ptr %12, i64 3
-  %142 = getelementptr inbounds i64, ptr %12, i64 4
-  %143 = getelementptr inbounds i64, ptr %13, i64 1
-  %144 = getelementptr inbounds i64, ptr %13, i64 2
-  %145 = getelementptr inbounds i64, ptr %13, i64 3
-  %146 = getelementptr inbounds i64, ptr %13, i64 4
-  %147 = getelementptr inbounds i64, ptr %10, i64 1
-  %148 = getelementptr inbounds i64, ptr %10, i64 2
-  %149 = getelementptr inbounds i64, ptr %10, i64 3
-  %150 = getelementptr inbounds i64, ptr %10, i64 4
-  %151 = getelementptr inbounds i64, ptr %11, i64 1
-  %152 = getelementptr inbounds i64, ptr %11, i64 2
-  %153 = getelementptr inbounds i64, ptr %11, i64 3
-  %154 = getelementptr inbounds i64, ptr %11, i64 4
-  %155 = getelementptr inbounds i64, ptr %8, i64 1
-  %156 = getelementptr inbounds i64, ptr %8, i64 2
-  %157 = getelementptr inbounds i64, ptr %8, i64 3
-  %158 = getelementptr inbounds i64, ptr %8, i64 4
-  %159 = getelementptr inbounds i64, ptr %9, i64 1
-  %160 = getelementptr inbounds i64, ptr %9, i64 2
-  %161 = getelementptr inbounds i64, ptr %9, i64 3
-  %162 = getelementptr inbounds i64, ptr %9, i64 4
-  br label %163
+  %136 = getelementptr inbounds [5 x i64], ptr %6, i64 0, i64 4
+  %137 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 1
+  %138 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 2
+  %139 = getelementptr inbounds [5 x i64], ptr %8, i64 0, i64 2
+  %140 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 3
+  %141 = getelementptr inbounds [5 x i64], ptr %8, i64 0, i64 3
+  %142 = getelementptr inbounds [5 x i64], ptr %7, i64 0, i64 4
+  %143 = getelementptr inbounds [5 x i64], ptr %8, i64 0, i64 4
+  %144 = getelementptr inbounds i64, ptr %13, i64 1
+  %145 = getelementptr inbounds i64, ptr %13, i64 2
+  %146 = getelementptr inbounds i64, ptr %13, i64 3
+  %147 = getelementptr inbounds i64, ptr %13, i64 4
+  %148 = getelementptr inbounds i64, ptr %14, i64 1
+  %149 = getelementptr inbounds i64, ptr %14, i64 2
+  %150 = getelementptr inbounds i64, ptr %14, i64 3
+  %151 = getelementptr inbounds i64, ptr %14, i64 4
+  %152 = getelementptr inbounds i64, ptr %11, i64 1
+  %153 = getelementptr inbounds i64, ptr %11, i64 2
+  %154 = getelementptr inbounds i64, ptr %11, i64 3
+  %155 = getelementptr inbounds i64, ptr %11, i64 4
+  %156 = getelementptr inbounds i64, ptr %12, i64 1
+  %157 = getelementptr inbounds i64, ptr %12, i64 2
+  %158 = getelementptr inbounds i64, ptr %12, i64 3
+  %159 = getelementptr inbounds i64, ptr %12, i64 4
+  %160 = getelementptr inbounds i64, ptr %9, i64 1
+  %161 = getelementptr inbounds i64, ptr %9, i64 2
+  %162 = getelementptr inbounds i64, ptr %9, i64 3
+  %163 = getelementptr inbounds i64, ptr %9, i64 4
+  %164 = getelementptr inbounds i64, ptr %10, i64 1
+  %165 = getelementptr inbounds i64, ptr %10, i64 2
+  %166 = getelementptr inbounds i64, ptr %10, i64 3
+  %167 = getelementptr inbounds i64, ptr %10, i64 4
+  br label %168
 
-163:                                              ; preds = %163, %3
-  %164 = phi i32 [ 0, %3 ], [ %178, %163 ]
-  %165 = phi i32 [ 254, %3 ], [ %657, %163 ]
-  %166 = phi i64 [ %126, %3 ], [ %643, %163 ]
-  %167 = phi i64 [ %122, %3 ], [ %637, %163 ]
-  %168 = phi i64 [ %117, %3 ], [ %651, %163 ]
-  %169 = phi i64 [ %111, %3 ], [ %650, %163 ]
-  %170 = phi i64 [ %103, %3 ], [ %647, %163 ]
-  %171 = lshr i32 %165, 3
-  %172 = zext i32 %171 to i64
-  %173 = getelementptr inbounds [32 x i8], ptr %14, i64 0, i64 %172
-  %174 = load i8, ptr %173, align 1, !tbaa !23
-  %175 = zext i8 %174 to i32
-  %176 = and i32 %165, 7
-  %177 = lshr i32 %175, %176
-  %178 = and i32 %177, 1
-  %179 = xor i32 %178, %164
-  %180 = zext i32 %179 to i64
-  %181 = sub nsw i64 0, %180
-  %182 = load i64, ptr %5, align 8, !tbaa !30
-  %183 = xor i64 %182, %170
-  %184 = and i64 %183, %181
-  %185 = xor i64 %184, %182
-  store i64 %185, ptr %5, align 8, !tbaa !30
-  %186 = xor i64 %184, %170
-  %187 = load i64, ptr %127, align 8, !tbaa !30
-  %188 = xor i64 %187, %169
-  %189 = and i64 %188, %181
+168:                                              ; preds = %168, %3
+  %169 = phi i32 [ 0, %3 ], [ %183, %168 ]
+  %170 = phi i32 [ 254, %3 ], [ %662, %168 ]
+  %171 = phi i64 [ %127, %3 ], [ %648, %168 ]
+  %172 = phi i64 [ %123, %3 ], [ %642, %168 ]
+  %173 = phi i64 [ %118, %3 ], [ %656, %168 ]
+  %174 = phi i64 [ %112, %3 ], [ %655, %168 ]
+  %175 = phi i64 [ %104, %3 ], [ %652, %168 ]
+  %176 = lshr i32 %170, 3
+  %177 = zext i32 %176 to i64
+  %178 = getelementptr inbounds [32 x i8], ptr %15, i64 0, i64 %177
+  %179 = load i8, ptr %178, align 1, !tbaa !23
+  %180 = zext i8 %179 to i32
+  %181 = and i32 %170, 7
+  %182 = lshr i32 %180, %181
+  %183 = and i32 %182, 1
+  %184 = xor i32 %183, %169
+  %185 = zext i32 %184 to i64
+  %186 = sub nsw i64 0, %185
+  %187 = load i64, ptr %6, align 8, !tbaa !30
+  %188 = xor i64 %187, %175
+  %189 = and i64 %188, %186
   %190 = xor i64 %189, %187
-  store i64 %190, ptr %127, align 8, !tbaa !30
-  %191 = xor i64 %189, %169
-  %192 = load i64, ptr %129, align 8, !tbaa !30
-  %193 = xor i64 %192, %168
-  %194 = and i64 %193, %181
+  store i64 %190, ptr %6, align 8, !tbaa !30
+  %191 = xor i64 %189, %175
+  %192 = load i64, ptr %132, align 8, !tbaa !30
+  %193 = xor i64 %192, %174
+  %194 = and i64 %193, %186
   %195 = xor i64 %194, %192
-  store i64 %195, ptr %129, align 8, !tbaa !30
-  %196 = xor i64 %194, %168
-  %197 = load i64, ptr %130, align 8, !tbaa !30
-  %198 = xor i64 %197, %167
-  %199 = and i64 %198, %181
+  store i64 %195, ptr %132, align 8, !tbaa !30
+  %196 = xor i64 %194, %174
+  %197 = load i64, ptr %134, align 8, !tbaa !30
+  %198 = xor i64 %197, %173
+  %199 = and i64 %198, %186
   %200 = xor i64 %199, %197
-  store i64 %200, ptr %130, align 8, !tbaa !30
-  %201 = xor i64 %199, %167
-  %202 = load i64, ptr %131, align 8, !tbaa !30
-  %203 = xor i64 %202, %166
-  %204 = and i64 %203, %181
+  store i64 %200, ptr %134, align 8, !tbaa !30
+  %201 = xor i64 %199, %173
+  %202 = load i64, ptr %135, align 8, !tbaa !30
+  %203 = xor i64 %202, %172
+  %204 = and i64 %203, %186
   %205 = xor i64 %204, %202
-  store i64 %205, ptr %131, align 8, !tbaa !30
-  %206 = xor i64 %204, %166
-  %207 = load i64, ptr %6, align 16, !tbaa !30
-  %208 = load i64, ptr %7, align 16, !tbaa !30
-  %209 = xor i64 %208, %207
-  %210 = and i64 %209, %181
-  %211 = xor i64 %210, %207
-  store i64 %211, ptr %6, align 16, !tbaa !30
-  %212 = xor i64 %210, %208
-  store i64 %212, ptr %7, align 16, !tbaa !30
-  %213 = load i64, ptr %132, align 8, !tbaa !30
-  %214 = load i64, ptr %128, align 8, !tbaa !30
-  %215 = xor i64 %214, %213
-  %216 = and i64 %215, %181
-  %217 = xor i64 %216, %213
-  store i64 %217, ptr %132, align 8, !tbaa !30
-  %218 = xor i64 %216, %214
-  store i64 %218, ptr %128, align 8, !tbaa !30
-  %219 = load i64, ptr %133, align 16, !tbaa !30
-  %220 = load i64, ptr %134, align 16, !tbaa !30
-  %221 = xor i64 %220, %219
-  %222 = and i64 %221, %181
-  %223 = xor i64 %222, %219
-  store i64 %223, ptr %133, align 16, !tbaa !30
-  %224 = xor i64 %222, %220
-  store i64 %224, ptr %134, align 16, !tbaa !30
-  %225 = load i64, ptr %135, align 8, !tbaa !30
-  %226 = load i64, ptr %136, align 8, !tbaa !30
-  %227 = xor i64 %226, %225
-  %228 = and i64 %227, %181
-  %229 = xor i64 %228, %225
-  store i64 %229, ptr %135, align 8, !tbaa !30
-  %230 = xor i64 %228, %226
-  store i64 %230, ptr %136, align 8, !tbaa !30
-  %231 = load i64, ptr %137, align 16, !tbaa !30
-  %232 = load i64, ptr %138, align 16, !tbaa !30
-  %233 = xor i64 %232, %231
-  %234 = and i64 %233, %181
-  %235 = xor i64 %234, %231
-  store i64 %235, ptr %137, align 16, !tbaa !30
-  %236 = xor i64 %234, %232
-  store i64 %236, ptr %138, align 16, !tbaa !30
-  %237 = add i64 %186, 4503599627370458
-  %238 = sub i64 %237, %212
-  %239 = add i64 %191, 4503599627370494
-  %240 = sub i64 %239, %218
-  %241 = add i64 %196, 4503599627370494
-  %242 = sub i64 %241, %224
-  %243 = add i64 %201, 4503599627370494
-  %244 = sub i64 %243, %230
-  %245 = add i64 %206, 4503599627370494
-  %246 = sub i64 %245, %236
-  store i64 %238, ptr %12, align 8, !tbaa !30
-  store i64 %240, ptr %139, align 8, !tbaa !30
-  store i64 %242, ptr %140, align 8, !tbaa !30
-  store i64 %244, ptr %141, align 8, !tbaa !30
-  store i64 %246, ptr %142, align 8, !tbaa !30
-  %247 = add i64 %185, 4503599627370458
-  %248 = sub i64 %247, %211
-  %249 = add i64 %190, 4503599627370494
-  %250 = sub i64 %249, %217
-  %251 = add i64 %195, 4503599627370494
-  %252 = sub i64 %251, %223
-  %253 = add i64 %200, 4503599627370494
-  %254 = sub i64 %253, %229
-  %255 = add i64 %205, 4503599627370494
-  %256 = sub i64 %255, %235
-  store i64 %248, ptr %13, align 8, !tbaa !30
-  store i64 %250, ptr %143, align 8, !tbaa !30
-  store i64 %252, ptr %144, align 8, !tbaa !30
-  store i64 %254, ptr %145, align 8, !tbaa !30
-  store i64 %256, ptr %146, align 8, !tbaa !30
-  %257 = add i64 %211, %185
-  %258 = add i64 %217, %190
-  %259 = add i64 %223, %195
-  %260 = add i64 %229, %200
-  %261 = add i64 %235, %205
-  store i64 %257, ptr %10, align 8, !tbaa !30
-  store i64 %258, ptr %147, align 8, !tbaa !30
-  store i64 %259, ptr %148, align 8, !tbaa !30
-  store i64 %260, ptr %149, align 8, !tbaa !30
-  store i64 %261, ptr %150, align 8, !tbaa !30
-  %262 = add i64 %212, %186
-  %263 = add i64 %218, %191
-  %264 = add i64 %224, %196
-  %265 = add i64 %230, %201
-  %266 = add i64 %236, %206
+  store i64 %205, ptr %135, align 8, !tbaa !30
+  %206 = xor i64 %204, %172
+  %207 = load i64, ptr %136, align 8, !tbaa !30
+  %208 = xor i64 %207, %171
+  %209 = and i64 %208, %186
+  %210 = xor i64 %209, %207
+  store i64 %210, ptr %136, align 8, !tbaa !30
+  %211 = xor i64 %209, %171
+  %212 = load i64, ptr %7, align 16, !tbaa !30
+  %213 = load i64, ptr %8, align 16, !tbaa !30
+  %214 = xor i64 %213, %212
+  %215 = and i64 %214, %186
+  %216 = xor i64 %215, %212
+  store i64 %216, ptr %7, align 16, !tbaa !30
+  %217 = xor i64 %215, %213
+  store i64 %217, ptr %8, align 16, !tbaa !30
+  %218 = load i64, ptr %137, align 8, !tbaa !30
+  %219 = load i64, ptr %133, align 8, !tbaa !30
+  %220 = xor i64 %219, %218
+  %221 = and i64 %220, %186
+  %222 = xor i64 %221, %218
+  store i64 %222, ptr %137, align 8, !tbaa !30
+  %223 = xor i64 %221, %219
+  store i64 %223, ptr %133, align 8, !tbaa !30
+  %224 = load i64, ptr %138, align 16, !tbaa !30
+  %225 = load i64, ptr %139, align 16, !tbaa !30
+  %226 = xor i64 %225, %224
+  %227 = and i64 %226, %186
+  %228 = xor i64 %227, %224
+  store i64 %228, ptr %138, align 16, !tbaa !30
+  %229 = xor i64 %227, %225
+  store i64 %229, ptr %139, align 16, !tbaa !30
+  %230 = load i64, ptr %140, align 8, !tbaa !30
+  %231 = load i64, ptr %141, align 8, !tbaa !30
+  %232 = xor i64 %231, %230
+  %233 = and i64 %232, %186
+  %234 = xor i64 %233, %230
+  store i64 %234, ptr %140, align 8, !tbaa !30
+  %235 = xor i64 %233, %231
+  store i64 %235, ptr %141, align 8, !tbaa !30
+  %236 = load i64, ptr %142, align 16, !tbaa !30
+  %237 = load i64, ptr %143, align 16, !tbaa !30
+  %238 = xor i64 %237, %236
+  %239 = and i64 %238, %186
+  %240 = xor i64 %239, %236
+  store i64 %240, ptr %142, align 16, !tbaa !30
+  %241 = xor i64 %239, %237
+  store i64 %241, ptr %143, align 16, !tbaa !30
+  %242 = add i64 %191, 4503599627370458
+  %243 = sub i64 %242, %217
+  %244 = add i64 %196, 4503599627370494
+  %245 = sub i64 %244, %223
+  %246 = add i64 %201, 4503599627370494
+  %247 = sub i64 %246, %229
+  %248 = add i64 %206, 4503599627370494
+  %249 = sub i64 %248, %235
+  %250 = add i64 %211, 4503599627370494
+  %251 = sub i64 %250, %241
+  store i64 %243, ptr %13, align 8, !tbaa !30
+  store i64 %245, ptr %144, align 8, !tbaa !30
+  store i64 %247, ptr %145, align 8, !tbaa !30
+  store i64 %249, ptr %146, align 8, !tbaa !30
+  store i64 %251, ptr %147, align 8, !tbaa !30
+  %252 = add i64 %190, 4503599627370458
+  %253 = sub i64 %252, %216
+  %254 = add i64 %195, 4503599627370494
+  %255 = sub i64 %254, %222
+  %256 = add i64 %200, 4503599627370494
+  %257 = sub i64 %256, %228
+  %258 = add i64 %205, 4503599627370494
+  %259 = sub i64 %258, %234
+  %260 = add i64 %210, 4503599627370494
+  %261 = sub i64 %260, %240
+  store i64 %253, ptr %14, align 8, !tbaa !30
+  store i64 %255, ptr %148, align 8, !tbaa !30
+  store i64 %257, ptr %149, align 8, !tbaa !30
+  store i64 %259, ptr %150, align 8, !tbaa !30
+  store i64 %261, ptr %151, align 8, !tbaa !30
+  %262 = add i64 %216, %190
+  %263 = add i64 %222, %195
+  %264 = add i64 %228, %200
+  %265 = add i64 %234, %205
+  %266 = add i64 %240, %210
   store i64 %262, ptr %11, align 8, !tbaa !30
-  store i64 %263, ptr %151, align 8, !tbaa !30
-  store i64 %264, ptr %152, align 8, !tbaa !30
-  store i64 %265, ptr %153, align 8, !tbaa !30
-  store i64 %266, ptr %154, align 8, !tbaa !30
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %12, ptr noundef nonnull %10)
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef nonnull %11, ptr noundef nonnull %13)
-  %267 = mul i64 %256, 19
-  %268 = mul i64 %256, 38
-  %269 = shl i64 %256, 1
-  %270 = mul i64 %254, 19
-  %271 = mul i64 %254, 38
-  %272 = shl i64 %254, 1
-  %273 = shl i64 %252, 1
-  %274 = shl i64 %250, 1
-  %275 = zext i64 %256 to i128
-  %276 = zext i64 %267 to i128
-  %277 = mul nuw i128 %276, %275
-  %278 = zext i64 %254 to i128
-  %279 = zext i64 %268 to i128
-  %280 = mul nuw i128 %279, %278
-  %281 = zext i64 %270 to i128
-  %282 = mul nuw i128 %281, %278
-  %283 = zext i64 %252 to i128
-  %284 = mul nuw i128 %279, %283
-  %285 = zext i64 %271 to i128
-  %286 = mul nuw i128 %285, %283
-  %287 = mul nuw i128 %283, %283
-  %288 = zext i64 %250 to i128
-  %289 = mul nuw i128 %279, %288
-  %290 = zext i64 %272 to i128
+  store i64 %263, ptr %152, align 8, !tbaa !30
+  store i64 %264, ptr %153, align 8, !tbaa !30
+  store i64 %265, ptr %154, align 8, !tbaa !30
+  store i64 %266, ptr %155, align 8, !tbaa !30
+  %267 = add i64 %217, %191
+  %268 = add i64 %223, %196
+  %269 = add i64 %229, %201
+  %270 = add i64 %235, %206
+  %271 = add i64 %241, %211
+  store i64 %267, ptr %12, align 8, !tbaa !30
+  store i64 %268, ptr %156, align 8, !tbaa !30
+  store i64 %269, ptr %157, align 8, !tbaa !30
+  store i64 %270, ptr %158, align 8, !tbaa !30
+  store i64 %271, ptr %159, align 8, !tbaa !30
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %13, ptr noundef nonnull %11)
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %12, ptr noundef nonnull %14)
+  %272 = mul i64 %261, 19
+  %273 = mul i64 %261, 38
+  %274 = shl i64 %261, 1
+  %275 = mul i64 %259, 19
+  %276 = mul i64 %259, 38
+  %277 = shl i64 %259, 1
+  %278 = shl i64 %257, 1
+  %279 = shl i64 %255, 1
+  %280 = zext i64 %261 to i128
+  %281 = zext i64 %272 to i128
+  %282 = mul nuw i128 %281, %280
+  %283 = zext i64 %259 to i128
+  %284 = zext i64 %273 to i128
+  %285 = mul nuw i128 %284, %283
+  %286 = zext i64 %275 to i128
+  %287 = mul nuw i128 %286, %283
+  %288 = zext i64 %257 to i128
+  %289 = mul nuw i128 %284, %288
+  %290 = zext i64 %276 to i128
   %291 = mul nuw i128 %290, %288
-  %292 = zext i64 %273 to i128
-  %293 = mul nuw i128 %292, %288
-  %294 = mul nuw i128 %288, %288
-  %295 = zext i64 %248 to i128
-  %296 = zext i64 %269 to i128
-  %297 = mul nuw i128 %296, %295
-  %298 = mul nuw i128 %290, %295
-  %299 = mul nuw i128 %292, %295
-  %300 = zext i64 %274 to i128
-  %301 = mul nuw i128 %300, %295
-  %302 = mul nuw i128 %295, %295
-  %303 = add i128 %286, %302
-  %304 = add i128 %303, %289
-  %305 = lshr i128 %304, 51
-  %306 = trunc i128 %304 to i64
-  %307 = and i64 %306, 2251799813685247
-  %308 = add i128 %291, %287
-  %309 = add i128 %308, %297
-  %310 = and i128 %305, 18446744073709551615
-  %311 = add i128 %282, %301
-  %312 = add i128 %311, %284
-  %313 = add i128 %312, %310
-  %314 = lshr i128 %313, 51
-  %315 = trunc i128 %313 to i64
-  %316 = and i64 %315, 2251799813685247
-  %317 = and i128 %314, 18446744073709551615
-  %318 = add i128 %299, %294
-  %319 = add i128 %318, %280
-  %320 = add i128 %319, %317
-  %321 = lshr i128 %320, 51
-  %322 = trunc i128 %320 to i64
-  %323 = and i64 %322, 2251799813685247
-  %324 = and i128 %321, 18446744073709551615
-  %325 = add i128 %298, %293
-  %326 = add i128 %325, %277
-  %327 = add i128 %326, %324
-  %328 = lshr i128 %327, 51
-  %329 = trunc i128 %327 to i64
-  %330 = and i64 %329, 2251799813685247
-  %331 = and i128 %328, 18446744073709551615
-  %332 = add i128 %309, %331
+  %292 = mul nuw i128 %288, %288
+  %293 = zext i64 %255 to i128
+  %294 = mul nuw i128 %284, %293
+  %295 = zext i64 %277 to i128
+  %296 = mul nuw i128 %295, %293
+  %297 = zext i64 %278 to i128
+  %298 = mul nuw i128 %297, %293
+  %299 = mul nuw i128 %293, %293
+  %300 = zext i64 %253 to i128
+  %301 = zext i64 %274 to i128
+  %302 = mul nuw i128 %301, %300
+  %303 = mul nuw i128 %295, %300
+  %304 = mul nuw i128 %297, %300
+  %305 = zext i64 %279 to i128
+  %306 = mul nuw i128 %305, %300
+  %307 = mul nuw i128 %300, %300
+  %308 = add i128 %291, %307
+  %309 = add i128 %308, %294
+  %310 = lshr i128 %309, 51
+  %311 = trunc i128 %309 to i64
+  %312 = and i64 %311, 2251799813685247
+  %313 = add i128 %296, %292
+  %314 = add i128 %313, %302
+  %315 = and i128 %310, 18446744073709551615
+  %316 = add i128 %287, %306
+  %317 = add i128 %316, %289
+  %318 = add i128 %317, %315
+  %319 = lshr i128 %318, 51
+  %320 = trunc i128 %318 to i64
+  %321 = and i64 %320, 2251799813685247
+  %322 = and i128 %319, 18446744073709551615
+  %323 = add i128 %304, %299
+  %324 = add i128 %323, %285
+  %325 = add i128 %324, %322
+  %326 = lshr i128 %325, 51
+  %327 = trunc i128 %325 to i64
+  %328 = and i64 %327, 2251799813685247
+  %329 = and i128 %326, 18446744073709551615
+  %330 = add i128 %303, %298
+  %331 = add i128 %330, %282
+  %332 = add i128 %331, %329
   %333 = lshr i128 %332, 51
-  %334 = trunc i128 %333 to i64
-  %335 = trunc i128 %332 to i64
-  %336 = and i64 %335, 2251799813685247
-  %337 = mul i64 %334, 19
-  %338 = add i64 %337, %307
-  %339 = lshr i64 %338, 51
-  %340 = and i64 %338, 2251799813685247
-  %341 = add nuw nsw i64 %339, %316
-  %342 = lshr i64 %341, 51
-  %343 = and i64 %341, 2251799813685247
-  %344 = add nuw nsw i64 %342, %323
-  store i64 %340, ptr %8, align 8, !tbaa !30
-  store i64 %343, ptr %155, align 8, !tbaa !30
-  store i64 %344, ptr %156, align 8, !tbaa !30
-  store i64 %330, ptr %157, align 8, !tbaa !30
-  store i64 %336, ptr %158, align 8, !tbaa !30
-  %345 = mul i64 %261, 19
-  %346 = mul i64 %261, 38
-  %347 = shl i64 %261, 1
-  %348 = mul i64 %260, 19
-  %349 = mul i64 %260, 38
-  %350 = shl i64 %260, 1
-  %351 = shl i64 %259, 1
-  %352 = shl i64 %258, 1
-  %353 = zext i64 %261 to i128
-  %354 = zext i64 %345 to i128
-  %355 = mul nuw i128 %354, %353
-  %356 = zext i64 %260 to i128
-  %357 = zext i64 %346 to i128
-  %358 = mul nuw i128 %357, %356
-  %359 = zext i64 %348 to i128
-  %360 = mul nuw i128 %359, %356
-  %361 = zext i64 %259 to i128
-  %362 = mul nuw i128 %357, %361
-  %363 = zext i64 %349 to i128
-  %364 = mul nuw i128 %363, %361
-  %365 = mul nuw i128 %361, %361
-  %366 = zext i64 %258 to i128
-  %367 = mul nuw i128 %357, %366
-  %368 = zext i64 %350 to i128
+  %334 = trunc i128 %332 to i64
+  %335 = and i64 %334, 2251799813685247
+  %336 = and i128 %333, 18446744073709551615
+  %337 = add i128 %314, %336
+  %338 = lshr i128 %337, 51
+  %339 = trunc i128 %338 to i64
+  %340 = trunc i128 %337 to i64
+  %341 = and i64 %340, 2251799813685247
+  %342 = mul i64 %339, 19
+  %343 = add i64 %342, %312
+  %344 = lshr i64 %343, 51
+  %345 = and i64 %343, 2251799813685247
+  %346 = add nuw nsw i64 %344, %321
+  %347 = lshr i64 %346, 51
+  %348 = and i64 %346, 2251799813685247
+  %349 = add nuw nsw i64 %347, %328
+  store i64 %345, ptr %9, align 8, !tbaa !30
+  store i64 %348, ptr %160, align 8, !tbaa !30
+  store i64 %349, ptr %161, align 8, !tbaa !30
+  store i64 %335, ptr %162, align 8, !tbaa !30
+  store i64 %341, ptr %163, align 8, !tbaa !30
+  %350 = mul i64 %266, 19
+  %351 = mul i64 %266, 38
+  %352 = shl i64 %266, 1
+  %353 = mul i64 %265, 19
+  %354 = mul i64 %265, 38
+  %355 = shl i64 %265, 1
+  %356 = shl i64 %264, 1
+  %357 = shl i64 %263, 1
+  %358 = zext i64 %266 to i128
+  %359 = zext i64 %350 to i128
+  %360 = mul nuw i128 %359, %358
+  %361 = zext i64 %265 to i128
+  %362 = zext i64 %351 to i128
+  %363 = mul nuw i128 %362, %361
+  %364 = zext i64 %353 to i128
+  %365 = mul nuw i128 %364, %361
+  %366 = zext i64 %264 to i128
+  %367 = mul nuw i128 %362, %366
+  %368 = zext i64 %354 to i128
   %369 = mul nuw i128 %368, %366
-  %370 = zext i64 %351 to i128
-  %371 = mul nuw i128 %370, %366
-  %372 = mul nuw i128 %366, %366
-  %373 = zext i64 %257 to i128
-  %374 = zext i64 %347 to i128
-  %375 = mul nuw i128 %374, %373
-  %376 = mul nuw i128 %368, %373
-  %377 = mul nuw i128 %370, %373
-  %378 = zext i64 %352 to i128
-  %379 = mul nuw i128 %378, %373
-  %380 = mul nuw i128 %373, %373
-  %381 = add i128 %364, %380
-  %382 = add i128 %381, %367
-  %383 = lshr i128 %382, 51
-  %384 = trunc i128 %382 to i64
-  %385 = and i64 %384, 2251799813685247
-  %386 = add i128 %369, %365
-  %387 = add i128 %386, %375
-  %388 = and i128 %383, 18446744073709551615
-  %389 = add i128 %360, %379
-  %390 = add i128 %389, %362
-  %391 = add i128 %390, %388
-  %392 = lshr i128 %391, 51
-  %393 = trunc i128 %391 to i64
-  %394 = and i64 %393, 2251799813685247
-  %395 = and i128 %392, 18446744073709551615
-  %396 = add i128 %377, %372
-  %397 = add i128 %396, %358
-  %398 = add i128 %397, %395
-  %399 = lshr i128 %398, 51
-  %400 = trunc i128 %398 to i64
-  %401 = and i64 %400, 2251799813685247
-  %402 = and i128 %399, 18446744073709551615
-  %403 = add i128 %376, %371
-  %404 = add i128 %403, %355
-  %405 = add i128 %404, %402
-  %406 = lshr i128 %405, 51
-  %407 = trunc i128 %405 to i64
-  %408 = and i64 %407, 2251799813685247
-  %409 = and i128 %406, 18446744073709551615
-  %410 = add i128 %387, %409
+  %370 = mul nuw i128 %366, %366
+  %371 = zext i64 %263 to i128
+  %372 = mul nuw i128 %362, %371
+  %373 = zext i64 %355 to i128
+  %374 = mul nuw i128 %373, %371
+  %375 = zext i64 %356 to i128
+  %376 = mul nuw i128 %375, %371
+  %377 = mul nuw i128 %371, %371
+  %378 = zext i64 %262 to i128
+  %379 = zext i64 %352 to i128
+  %380 = mul nuw i128 %379, %378
+  %381 = mul nuw i128 %373, %378
+  %382 = mul nuw i128 %375, %378
+  %383 = zext i64 %357 to i128
+  %384 = mul nuw i128 %383, %378
+  %385 = mul nuw i128 %378, %378
+  %386 = add i128 %369, %385
+  %387 = add i128 %386, %372
+  %388 = lshr i128 %387, 51
+  %389 = trunc i128 %387 to i64
+  %390 = and i64 %389, 2251799813685247
+  %391 = add i128 %374, %370
+  %392 = add i128 %391, %380
+  %393 = and i128 %388, 18446744073709551615
+  %394 = add i128 %365, %384
+  %395 = add i128 %394, %367
+  %396 = add i128 %395, %393
+  %397 = lshr i128 %396, 51
+  %398 = trunc i128 %396 to i64
+  %399 = and i64 %398, 2251799813685247
+  %400 = and i128 %397, 18446744073709551615
+  %401 = add i128 %382, %377
+  %402 = add i128 %401, %363
+  %403 = add i128 %402, %400
+  %404 = lshr i128 %403, 51
+  %405 = trunc i128 %403 to i64
+  %406 = and i64 %405, 2251799813685247
+  %407 = and i128 %404, 18446744073709551615
+  %408 = add i128 %381, %376
+  %409 = add i128 %408, %360
+  %410 = add i128 %409, %407
   %411 = lshr i128 %410, 51
-  %412 = trunc i128 %411 to i64
-  %413 = trunc i128 %410 to i64
-  %414 = and i64 %413, 2251799813685247
-  %415 = mul i64 %412, 19
-  %416 = add i64 %415, %385
-  %417 = lshr i64 %416, 51
-  %418 = and i64 %416, 2251799813685247
-  %419 = add nuw nsw i64 %417, %394
-  %420 = lshr i64 %419, 51
-  %421 = and i64 %419, 2251799813685247
-  %422 = add nuw nsw i64 %420, %401
-  store i64 %418, ptr %9, align 8, !tbaa !30
-  store i64 %421, ptr %159, align 8, !tbaa !30
-  store i64 %422, ptr %160, align 8, !tbaa !30
-  store i64 %408, ptr %161, align 8, !tbaa !30
-  store i64 %414, ptr %162, align 8, !tbaa !30
-  %423 = load i64, ptr %7, align 16, !tbaa !30
-  %424 = load i64, ptr %6, align 16, !tbaa !30
-  %425 = add i64 %424, %423
-  %426 = load i64, ptr %128, align 8, !tbaa !30
-  %427 = load i64, ptr %132, align 8, !tbaa !30
-  %428 = add i64 %427, %426
-  %429 = load i64, ptr %134, align 16, !tbaa !30
-  %430 = load i64, ptr %133, align 16, !tbaa !30
-  %431 = add i64 %430, %429
-  %432 = load i64, ptr %136, align 8, !tbaa !30
-  %433 = load i64, ptr %135, align 8, !tbaa !30
-  %434 = add i64 %433, %432
+  %412 = trunc i128 %410 to i64
+  %413 = and i64 %412, 2251799813685247
+  %414 = and i128 %411, 18446744073709551615
+  %415 = add i128 %392, %414
+  %416 = lshr i128 %415, 51
+  %417 = trunc i128 %416 to i64
+  %418 = trunc i128 %415 to i64
+  %419 = and i64 %418, 2251799813685247
+  %420 = mul i64 %417, 19
+  %421 = add i64 %420, %390
+  %422 = lshr i64 %421, 51
+  %423 = and i64 %421, 2251799813685247
+  %424 = add nuw nsw i64 %422, %399
+  %425 = lshr i64 %424, 51
+  %426 = and i64 %424, 2251799813685247
+  %427 = add nuw nsw i64 %425, %406
+  store i64 %423, ptr %10, align 8, !tbaa !30
+  store i64 %426, ptr %164, align 8, !tbaa !30
+  store i64 %427, ptr %165, align 8, !tbaa !30
+  store i64 %413, ptr %166, align 8, !tbaa !30
+  store i64 %419, ptr %167, align 8, !tbaa !30
+  %428 = load i64, ptr %8, align 16, !tbaa !30
+  %429 = load i64, ptr %7, align 16, !tbaa !30
+  %430 = add i64 %429, %428
+  %431 = load i64, ptr %133, align 8, !tbaa !30
+  %432 = load i64, ptr %137, align 8, !tbaa !30
+  %433 = add i64 %432, %431
+  %434 = load i64, ptr %139, align 16, !tbaa !30
   %435 = load i64, ptr %138, align 16, !tbaa !30
-  %436 = load i64, ptr %137, align 16, !tbaa !30
-  %437 = add i64 %436, %435
-  %438 = add i64 %423, 4503599627370458
-  %439 = sub i64 %438, %424
-  %440 = add i64 %426, 4503599627370494
-  %441 = sub i64 %440, %427
-  %442 = add i64 %429, 4503599627370494
-  %443 = sub i64 %442, %430
-  %444 = add i64 %432, 4503599627370494
-  %445 = sub i64 %444, %433
-  %446 = add i64 %435, 4503599627370494
-  %447 = sub i64 %446, %436
-  store i64 %439, ptr %11, align 8, !tbaa !30
-  store i64 %441, ptr %151, align 8, !tbaa !30
-  store i64 %443, ptr %152, align 8, !tbaa !30
-  store i64 %445, ptr %153, align 8, !tbaa !30
-  store i64 %447, ptr %154, align 8, !tbaa !30
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %5, ptr noundef nonnull %9, ptr noundef nonnull %8)
-  %448 = add nuw nsw i64 %418, 4503599627370458
-  %449 = sub nuw nsw i64 %448, %340
-  %450 = add nuw nsw i64 %421, 4503599627370494
-  %451 = sub nuw nsw i64 %450, %343
-  %452 = add nuw nsw i64 %422, 4503599627370494
-  %453 = sub nuw nsw i64 %452, %344
-  %454 = add nuw nsw i64 %408, 4503599627370494
-  %455 = sub nuw nsw i64 %454, %330
-  %456 = add nuw nsw i64 %414, 4503599627370494
-  %457 = sub nuw nsw i64 %456, %336
-  store i64 %449, ptr %13, align 8, !tbaa !30
-  store i64 %451, ptr %143, align 8, !tbaa !30
-  store i64 %453, ptr %144, align 8, !tbaa !30
-  store i64 %455, ptr %145, align 8, !tbaa !30
-  store i64 %457, ptr %146, align 8, !tbaa !30
-  %458 = mul i64 %447, 19
-  %459 = mul i64 %447, 38
-  %460 = shl i64 %447, 1
-  %461 = mul i64 %445, 19
-  %462 = mul i64 %445, 38
-  %463 = shl i64 %445, 1
-  %464 = shl i64 %443, 1
-  %465 = shl i64 %441, 1
-  %466 = zext i64 %447 to i128
-  %467 = zext i64 %458 to i128
-  %468 = mul nuw i128 %467, %466
-  %469 = zext i64 %445 to i128
-  %470 = zext i64 %459 to i128
-  %471 = mul nuw i128 %470, %469
-  %472 = zext i64 %461 to i128
-  %473 = mul nuw i128 %472, %469
-  %474 = zext i64 %443 to i128
-  %475 = mul nuw i128 %470, %474
-  %476 = zext i64 %462 to i128
-  %477 = mul nuw i128 %476, %474
-  %478 = mul nuw i128 %474, %474
-  %479 = zext i64 %441 to i128
-  %480 = mul nuw i128 %470, %479
-  %481 = zext i64 %463 to i128
+  %436 = add i64 %435, %434
+  %437 = load i64, ptr %141, align 8, !tbaa !30
+  %438 = load i64, ptr %140, align 8, !tbaa !30
+  %439 = add i64 %438, %437
+  %440 = load i64, ptr %143, align 16, !tbaa !30
+  %441 = load i64, ptr %142, align 16, !tbaa !30
+  %442 = add i64 %441, %440
+  %443 = add i64 %428, 4503599627370458
+  %444 = sub i64 %443, %429
+  %445 = add i64 %431, 4503599627370494
+  %446 = sub i64 %445, %432
+  %447 = add i64 %434, 4503599627370494
+  %448 = sub i64 %447, %435
+  %449 = add i64 %437, 4503599627370494
+  %450 = sub i64 %449, %438
+  %451 = add i64 %440, 4503599627370494
+  %452 = sub i64 %451, %441
+  store i64 %444, ptr %12, align 8, !tbaa !30
+  store i64 %446, ptr %156, align 8, !tbaa !30
+  store i64 %448, ptr %157, align 8, !tbaa !30
+  store i64 %450, ptr %158, align 8, !tbaa !30
+  store i64 %452, ptr %159, align 8, !tbaa !30
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef nonnull %10, ptr noundef nonnull %9)
+  %453 = add nuw nsw i64 %423, 4503599627370458
+  %454 = sub nuw nsw i64 %453, %345
+  %455 = add nuw nsw i64 %426, 4503599627370494
+  %456 = sub nuw nsw i64 %455, %348
+  %457 = add nuw nsw i64 %427, 4503599627370494
+  %458 = sub nuw nsw i64 %457, %349
+  %459 = add nuw nsw i64 %413, 4503599627370494
+  %460 = sub nuw nsw i64 %459, %335
+  %461 = add nuw nsw i64 %419, 4503599627370494
+  %462 = sub nuw nsw i64 %461, %341
+  store i64 %454, ptr %14, align 8, !tbaa !30
+  store i64 %456, ptr %148, align 8, !tbaa !30
+  store i64 %458, ptr %149, align 8, !tbaa !30
+  store i64 %460, ptr %150, align 8, !tbaa !30
+  store i64 %462, ptr %151, align 8, !tbaa !30
+  %463 = mul i64 %452, 19
+  %464 = mul i64 %452, 38
+  %465 = shl i64 %452, 1
+  %466 = mul i64 %450, 19
+  %467 = mul i64 %450, 38
+  %468 = shl i64 %450, 1
+  %469 = shl i64 %448, 1
+  %470 = shl i64 %446, 1
+  %471 = zext i64 %452 to i128
+  %472 = zext i64 %463 to i128
+  %473 = mul nuw i128 %472, %471
+  %474 = zext i64 %450 to i128
+  %475 = zext i64 %464 to i128
+  %476 = mul nuw i128 %475, %474
+  %477 = zext i64 %466 to i128
+  %478 = mul nuw i128 %477, %474
+  %479 = zext i64 %448 to i128
+  %480 = mul nuw i128 %475, %479
+  %481 = zext i64 %467 to i128
   %482 = mul nuw i128 %481, %479
-  %483 = zext i64 %464 to i128
-  %484 = mul nuw i128 %483, %479
-  %485 = mul nuw i128 %479, %479
-  %486 = zext i64 %439 to i128
-  %487 = zext i64 %460 to i128
-  %488 = mul nuw i128 %487, %486
-  %489 = mul nuw i128 %481, %486
-  %490 = mul nuw i128 %483, %486
-  %491 = zext i64 %465 to i128
-  %492 = mul nuw i128 %491, %486
-  %493 = mul nuw i128 %486, %486
-  %494 = add i128 %477, %493
-  %495 = add i128 %494, %480
-  %496 = lshr i128 %495, 51
-  %497 = trunc i128 %495 to i64
-  %498 = and i64 %497, 2251799813685247
-  %499 = add i128 %482, %478
-  %500 = add i128 %499, %488
-  %501 = and i128 %496, 18446744073709551615
-  %502 = add i128 %473, %492
-  %503 = add i128 %502, %475
-  %504 = add i128 %503, %501
-  %505 = lshr i128 %504, 51
-  %506 = trunc i128 %504 to i64
-  %507 = and i64 %506, 2251799813685247
-  %508 = and i128 %505, 18446744073709551615
-  %509 = add i128 %490, %485
-  %510 = add i128 %509, %471
-  %511 = add i128 %510, %508
-  %512 = lshr i128 %511, 51
-  %513 = trunc i128 %511 to i64
-  %514 = and i64 %513, 2251799813685247
-  %515 = and i128 %512, 18446744073709551615
-  %516 = add i128 %489, %484
-  %517 = add i128 %516, %468
-  %518 = add i128 %517, %515
-  %519 = lshr i128 %518, 51
-  %520 = and i128 %519, 18446744073709551615
-  %521 = add i128 %500, %520
-  %522 = lshr i128 %521, 51
-  %523 = trunc i128 %522 to i64
-  %524 = insertelement <2 x i128> poison, i128 %518, i64 0
-  %525 = insertelement <2 x i128> %524, i128 %521, i64 1
-  %526 = trunc <2 x i128> %525 to <2 x i64>
-  %527 = and <2 x i64> %526, <i64 2251799813685247, i64 2251799813685247>
-  %528 = mul i64 %523, 19
-  %529 = add i64 %528, %498
-  %530 = lshr i64 %529, 51
-  %531 = and i64 %529, 2251799813685247
-  %532 = add nuw nsw i64 %530, %507
-  %533 = lshr i64 %532, 51
-  %534 = and i64 %532, 2251799813685247
-  %535 = add nuw nsw i64 %533, %514
-  store i64 %531, ptr %6, align 16, !tbaa !30
-  store i64 %534, ptr %132, align 8, !tbaa !30
-  store i64 %535, ptr %133, align 16, !tbaa !30
-  store <2 x i64> %527, ptr %135, align 8, !tbaa !30
-  %536 = zext i64 %457 to i128
-  %537 = mul nuw nsw i128 %536, 121666
-  %538 = zext i64 %455 to i128
-  %539 = mul nuw nsw i128 %538, 121666
-  %540 = zext i64 %453 to i128
-  %541 = mul nuw nsw i128 %540, 121666
-  %542 = zext i64 %451 to i128
-  %543 = mul nuw nsw i128 %542, 121666
-  %544 = zext i64 %449 to i128
-  %545 = mul nuw nsw i128 %544, 121666
-  %546 = lshr i128 %545, 51
-  %547 = trunc i128 %545 to i64
-  %548 = and i64 %547, 2251799813685246
-  %549 = add nuw nsw i128 %543, %546
-  %550 = lshr i128 %549, 51
-  %551 = trunc i128 %549 to i64
-  %552 = and i64 %551, 2251799813685247
-  %553 = add nuw nsw i128 %550, %541
-  %554 = lshr i128 %553, 51
-  %555 = trunc i128 %553 to i64
-  %556 = and i64 %555, 2251799813685247
-  %557 = add nuw nsw i128 %554, %539
-  %558 = lshr i128 %557, 51
-  %559 = trunc i128 %557 to i64
-  %560 = and i64 %559, 2251799813685247
-  %561 = add nuw nsw i128 %558, %537
-  %562 = lshr i128 %561, 51
-  %563 = trunc i128 %562 to i64
-  %564 = trunc i128 %561 to i64
+  %483 = mul nuw i128 %479, %479
+  %484 = zext i64 %446 to i128
+  %485 = mul nuw i128 %475, %484
+  %486 = zext i64 %468 to i128
+  %487 = mul nuw i128 %486, %484
+  %488 = zext i64 %469 to i128
+  %489 = mul nuw i128 %488, %484
+  %490 = mul nuw i128 %484, %484
+  %491 = zext i64 %444 to i128
+  %492 = zext i64 %465 to i128
+  %493 = mul nuw i128 %492, %491
+  %494 = mul nuw i128 %486, %491
+  %495 = mul nuw i128 %488, %491
+  %496 = zext i64 %470 to i128
+  %497 = mul nuw i128 %496, %491
+  %498 = mul nuw i128 %491, %491
+  %499 = add i128 %482, %498
+  %500 = add i128 %499, %485
+  %501 = lshr i128 %500, 51
+  %502 = trunc i128 %500 to i64
+  %503 = and i64 %502, 2251799813685247
+  %504 = add i128 %487, %483
+  %505 = add i128 %504, %493
+  %506 = and i128 %501, 18446744073709551615
+  %507 = add i128 %478, %497
+  %508 = add i128 %507, %480
+  %509 = add i128 %508, %506
+  %510 = lshr i128 %509, 51
+  %511 = trunc i128 %509 to i64
+  %512 = and i64 %511, 2251799813685247
+  %513 = and i128 %510, 18446744073709551615
+  %514 = add i128 %495, %490
+  %515 = add i128 %514, %476
+  %516 = add i128 %515, %513
+  %517 = lshr i128 %516, 51
+  %518 = trunc i128 %516 to i64
+  %519 = and i64 %518, 2251799813685247
+  %520 = and i128 %517, 18446744073709551615
+  %521 = add i128 %494, %489
+  %522 = add i128 %521, %473
+  %523 = add i128 %522, %520
+  %524 = lshr i128 %523, 51
+  %525 = and i128 %524, 18446744073709551615
+  %526 = add i128 %505, %525
+  %527 = lshr i128 %526, 51
+  %528 = trunc i128 %527 to i64
+  %529 = insertelement <2 x i128> poison, i128 %523, i64 0
+  %530 = insertelement <2 x i128> %529, i128 %526, i64 1
+  %531 = trunc <2 x i128> %530 to <2 x i64>
+  %532 = and <2 x i64> %531, <i64 2251799813685247, i64 2251799813685247>
+  %533 = mul i64 %528, 19
+  %534 = add i64 %533, %503
+  %535 = lshr i64 %534, 51
+  %536 = and i64 %534, 2251799813685247
+  %537 = add nuw nsw i64 %535, %512
+  %538 = lshr i64 %537, 51
+  %539 = and i64 %537, 2251799813685247
+  %540 = add nuw nsw i64 %538, %519
+  store i64 %536, ptr %7, align 16, !tbaa !30
+  store i64 %539, ptr %137, align 8, !tbaa !30
+  store i64 %540, ptr %138, align 16, !tbaa !30
+  store <2 x i64> %532, ptr %140, align 8, !tbaa !30
+  %541 = zext i64 %462 to i128
+  %542 = mul nuw nsw i128 %541, 121666
+  %543 = zext i64 %460 to i128
+  %544 = mul nuw nsw i128 %543, 121666
+  %545 = zext i64 %458 to i128
+  %546 = mul nuw nsw i128 %545, 121666
+  %547 = zext i64 %456 to i128
+  %548 = mul nuw nsw i128 %547, 121666
+  %549 = zext i64 %454 to i128
+  %550 = mul nuw nsw i128 %549, 121666
+  %551 = lshr i128 %550, 51
+  %552 = trunc i128 %550 to i64
+  %553 = and i64 %552, 2251799813685246
+  %554 = add nuw nsw i128 %548, %551
+  %555 = lshr i128 %554, 51
+  %556 = trunc i128 %554 to i64
+  %557 = and i64 %556, 2251799813685247
+  %558 = add nuw nsw i128 %555, %546
+  %559 = lshr i128 %558, 51
+  %560 = trunc i128 %558 to i64
+  %561 = and i64 %560, 2251799813685247
+  %562 = add nuw nsw i128 %559, %544
+  %563 = lshr i128 %562, 51
+  %564 = trunc i128 %562 to i64
   %565 = and i64 %564, 2251799813685247
-  %566 = mul nuw nsw i64 %563, 19
-  %567 = add nuw nsw i64 %566, %548
-  %568 = lshr i64 %567, 51
-  %569 = and i64 %567, 2251799813685247
-  %570 = add nuw nsw i64 %568, %552
-  %571 = lshr i64 %570, 51
-  %572 = and i64 %570, 2251799813685247
-  %573 = add nuw nsw i64 %571, %556
-  store i64 %569, ptr %7, align 16, !tbaa !30
-  store i64 %572, ptr %128, align 8, !tbaa !30
-  store i64 %573, ptr %134, align 16, !tbaa !30
-  store i64 %560, ptr %136, align 8, !tbaa !30
-  store i64 %565, ptr %138, align 16, !tbaa !30
-  %574 = mul i64 %437, 19
-  %575 = mul i64 %437, 38
-  %576 = shl i64 %437, 1
-  %577 = mul i64 %434, 19
-  %578 = mul i64 %434, 38
-  %579 = shl i64 %434, 1
-  %580 = shl i64 %431, 1
-  %581 = shl i64 %428, 1
-  %582 = zext i64 %437 to i128
-  %583 = zext i64 %574 to i128
-  %584 = mul nuw i128 %583, %582
-  %585 = zext i64 %434 to i128
-  %586 = zext i64 %575 to i128
-  %587 = mul nuw i128 %586, %585
-  %588 = zext i64 %577 to i128
-  %589 = mul nuw i128 %588, %585
-  %590 = zext i64 %431 to i128
-  %591 = mul nuw i128 %586, %590
-  %592 = zext i64 %578 to i128
-  %593 = mul nuw i128 %592, %590
-  %594 = mul nuw i128 %590, %590
-  %595 = zext i64 %428 to i128
-  %596 = mul nuw i128 %586, %595
-  %597 = zext i64 %579 to i128
+  %566 = add nuw nsw i128 %563, %542
+  %567 = lshr i128 %566, 51
+  %568 = trunc i128 %567 to i64
+  %569 = trunc i128 %566 to i64
+  %570 = and i64 %569, 2251799813685247
+  %571 = mul nuw nsw i64 %568, 19
+  %572 = add nuw nsw i64 %571, %553
+  %573 = lshr i64 %572, 51
+  %574 = and i64 %572, 2251799813685247
+  %575 = add nuw nsw i64 %573, %557
+  %576 = lshr i64 %575, 51
+  %577 = and i64 %575, 2251799813685247
+  %578 = add nuw nsw i64 %576, %561
+  store i64 %574, ptr %8, align 16, !tbaa !30
+  store i64 %577, ptr %133, align 8, !tbaa !30
+  store i64 %578, ptr %139, align 16, !tbaa !30
+  store i64 %565, ptr %141, align 8, !tbaa !30
+  store i64 %570, ptr %143, align 16, !tbaa !30
+  %579 = mul i64 %442, 19
+  %580 = mul i64 %442, 38
+  %581 = shl i64 %442, 1
+  %582 = mul i64 %439, 19
+  %583 = mul i64 %439, 38
+  %584 = shl i64 %439, 1
+  %585 = shl i64 %436, 1
+  %586 = shl i64 %433, 1
+  %587 = zext i64 %442 to i128
+  %588 = zext i64 %579 to i128
+  %589 = mul nuw i128 %588, %587
+  %590 = zext i64 %439 to i128
+  %591 = zext i64 %580 to i128
+  %592 = mul nuw i128 %591, %590
+  %593 = zext i64 %582 to i128
+  %594 = mul nuw i128 %593, %590
+  %595 = zext i64 %436 to i128
+  %596 = mul nuw i128 %591, %595
+  %597 = zext i64 %583 to i128
   %598 = mul nuw i128 %597, %595
-  %599 = zext i64 %580 to i128
-  %600 = mul nuw i128 %599, %595
-  %601 = mul nuw i128 %595, %595
-  %602 = zext i64 %425 to i128
-  %603 = zext i64 %576 to i128
-  %604 = mul nuw i128 %603, %602
-  %605 = mul nuw i128 %597, %602
-  %606 = mul nuw i128 %599, %602
-  %607 = zext i64 %581 to i128
-  %608 = mul nuw i128 %607, %602
-  %609 = mul nuw i128 %602, %602
-  %610 = add i128 %593, %609
-  %611 = add i128 %610, %596
-  %612 = lshr i128 %611, 51
-  %613 = trunc i128 %611 to i64
-  %614 = and i64 %613, 2251799813685247
-  %615 = add i128 %598, %594
-  %616 = add i128 %615, %604
-  %617 = and i128 %612, 18446744073709551615
-  %618 = add i128 %589, %608
-  %619 = add i128 %618, %591
-  %620 = add i128 %619, %617
-  %621 = lshr i128 %620, 51
-  %622 = trunc i128 %620 to i64
-  %623 = and i64 %622, 2251799813685247
-  %624 = and i128 %621, 18446744073709551615
-  %625 = add i128 %606, %601
-  %626 = add i128 %625, %587
-  %627 = add i128 %626, %624
-  %628 = lshr i128 %627, 51
-  %629 = trunc i128 %627 to i64
-  %630 = and i64 %629, 2251799813685247
-  %631 = and i128 %628, 18446744073709551615
-  %632 = add i128 %605, %600
-  %633 = add i128 %632, %584
-  %634 = add i128 %633, %631
-  %635 = lshr i128 %634, 51
-  %636 = trunc i128 %634 to i64
-  %637 = and i64 %636, 2251799813685247
-  %638 = and i128 %635, 18446744073709551615
-  %639 = add i128 %616, %638
+  %599 = mul nuw i128 %595, %595
+  %600 = zext i64 %433 to i128
+  %601 = mul nuw i128 %591, %600
+  %602 = zext i64 %584 to i128
+  %603 = mul nuw i128 %602, %600
+  %604 = zext i64 %585 to i128
+  %605 = mul nuw i128 %604, %600
+  %606 = mul nuw i128 %600, %600
+  %607 = zext i64 %430 to i128
+  %608 = zext i64 %581 to i128
+  %609 = mul nuw i128 %608, %607
+  %610 = mul nuw i128 %602, %607
+  %611 = mul nuw i128 %604, %607
+  %612 = zext i64 %586 to i128
+  %613 = mul nuw i128 %612, %607
+  %614 = mul nuw i128 %607, %607
+  %615 = add i128 %598, %614
+  %616 = add i128 %615, %601
+  %617 = lshr i128 %616, 51
+  %618 = trunc i128 %616 to i64
+  %619 = and i64 %618, 2251799813685247
+  %620 = add i128 %603, %599
+  %621 = add i128 %620, %609
+  %622 = and i128 %617, 18446744073709551615
+  %623 = add i128 %594, %613
+  %624 = add i128 %623, %596
+  %625 = add i128 %624, %622
+  %626 = lshr i128 %625, 51
+  %627 = trunc i128 %625 to i64
+  %628 = and i64 %627, 2251799813685247
+  %629 = and i128 %626, 18446744073709551615
+  %630 = add i128 %611, %606
+  %631 = add i128 %630, %592
+  %632 = add i128 %631, %629
+  %633 = lshr i128 %632, 51
+  %634 = trunc i128 %632 to i64
+  %635 = and i64 %634, 2251799813685247
+  %636 = and i128 %633, 18446744073709551615
+  %637 = add i128 %610, %605
+  %638 = add i128 %637, %589
+  %639 = add i128 %638, %636
   %640 = lshr i128 %639, 51
-  %641 = trunc i128 %640 to i64
-  %642 = trunc i128 %639 to i64
-  %643 = and i64 %642, 2251799813685247
-  %644 = mul i64 %641, 19
-  %645 = add i64 %644, %614
-  %646 = lshr i64 %645, 51
-  %647 = and i64 %645, 2251799813685247
-  %648 = add nuw nsw i64 %646, %623
-  %649 = lshr i64 %648, 51
-  %650 = and i64 %648, 2251799813685247
-  %651 = add nuw nsw i64 %649, %630
-  %652 = add nuw nsw i64 %569, %340
-  %653 = add nuw nsw i64 %572, %343
-  %654 = add nuw nsw i64 %573, %344
-  %655 = add nuw nsw i64 %560, %330
-  %656 = add nuw nsw i64 %565, %336
-  store i64 %652, ptr %12, align 8, !tbaa !30
-  store i64 %653, ptr %139, align 8, !tbaa !30
-  store i64 %654, ptr %140, align 8, !tbaa !30
-  store i64 %655, ptr %141, align 8, !tbaa !30
-  store i64 %656, ptr %142, align 8, !tbaa !30
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull @x25519_scalar_mult_generic.x1, ptr noundef nonnull %6)
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef nonnull %13, ptr noundef nonnull %12)
-  %657 = add nsw i32 %165, -1
-  %658 = icmp eq i32 %165, 0
-  br i1 %658, label %659, label %163, !llvm.loop !85
+  %641 = trunc i128 %639 to i64
+  %642 = and i64 %641, 2251799813685247
+  %643 = and i128 %640, 18446744073709551615
+  %644 = add i128 %621, %643
+  %645 = lshr i128 %644, 51
+  %646 = trunc i128 %645 to i64
+  %647 = trunc i128 %644 to i64
+  %648 = and i64 %647, 2251799813685247
+  %649 = mul i64 %646, 19
+  %650 = add i64 %649, %619
+  %651 = lshr i64 %650, 51
+  %652 = and i64 %650, 2251799813685247
+  %653 = add nuw nsw i64 %651, %628
+  %654 = lshr i64 %653, 51
+  %655 = and i64 %653, 2251799813685247
+  %656 = add nuw nsw i64 %654, %635
+  %657 = add nuw nsw i64 %574, %345
+  %658 = add nuw nsw i64 %577, %348
+  %659 = add nuw nsw i64 %578, %349
+  %660 = add nuw nsw i64 %565, %335
+  %661 = add nuw nsw i64 %570, %341
+  store i64 %657, ptr %13, align 8, !tbaa !30
+  store i64 %658, ptr %144, align 8, !tbaa !30
+  store i64 %659, ptr %145, align 8, !tbaa !30
+  store i64 %660, ptr %146, align 8, !tbaa !30
+  store i64 %661, ptr %147, align 8, !tbaa !30
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %8, ptr noundef nonnull %5, ptr noundef nonnull %7)
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %7, ptr noundef nonnull %14, ptr noundef nonnull %13)
+  %662 = add nsw i32 %170, -1
+  %663 = icmp eq i32 %170, 0
+  br i1 %663, label %664, label %168, !llvm.loop !85
 
-659:                                              ; preds = %163
-  %660 = zext i32 %178 to i64
-  %661 = sub nsw i64 0, %660
-  %662 = load i64, ptr %5, align 8, !tbaa !30
-  %663 = xor i64 %662, %647
-  %664 = and i64 %663, %661
-  %665 = xor i64 %664, %662
-  store i64 %665, ptr %5, align 8, !tbaa !30
-  %666 = load i64, ptr %127, align 8, !tbaa !30
-  %667 = xor i64 %666, %650
-  %668 = and i64 %667, %661
-  %669 = xor i64 %668, %666
-  store i64 %669, ptr %127, align 8, !tbaa !30
-  %670 = load i64, ptr %129, align 8, !tbaa !30
-  %671 = xor i64 %670, %651
-  %672 = and i64 %671, %661
-  %673 = xor i64 %672, %670
-  store i64 %673, ptr %129, align 8, !tbaa !30
-  %674 = load i64, ptr %130, align 8, !tbaa !30
-  %675 = xor i64 %674, %637
-  %676 = and i64 %675, %661
-  %677 = xor i64 %676, %674
-  store i64 %677, ptr %130, align 8, !tbaa !30
-  %678 = load i64, ptr %131, align 8, !tbaa !30
-  %679 = xor i64 %678, %643
-  %680 = and i64 %679, %661
-  %681 = xor i64 %680, %678
-  store i64 %681, ptr %131, align 8, !tbaa !30
-  %682 = load <2 x i64>, ptr %6, align 16, !tbaa !30
-  %683 = load <2 x i64>, ptr %7, align 16, !tbaa !30
-  %684 = xor <2 x i64> %683, %682
-  %685 = insertelement <2 x i64> poison, i64 %661, i64 0
-  %686 = shufflevector <2 x i64> %685, <2 x i64> poison, <2 x i32> zeroinitializer
-  %687 = and <2 x i64> %684, %686
-  %688 = xor <2 x i64> %687, %682
-  store <2 x i64> %688, ptr %6, align 16, !tbaa !30
-  %689 = load <2 x i64>, ptr %133, align 16, !tbaa !30
-  %690 = load <2 x i64>, ptr %134, align 16, !tbaa !30
-  %691 = xor <2 x i64> %690, %689
-  %692 = and <2 x i64> %691, %686
-  %693 = xor <2 x i64> %692, %689
-  store <2 x i64> %693, ptr %133, align 16, !tbaa !30
-  %694 = load i64, ptr %137, align 16, !tbaa !30
-  %695 = load i64, ptr %138, align 16, !tbaa !30
-  %696 = xor i64 %695, %694
-  %697 = and i64 %696, %661
-  %698 = xor i64 %697, %694
-  store i64 %698, ptr %137, align 16, !tbaa !30
+664:                                              ; preds = %168
+  %665 = zext i32 %183 to i64
+  %666 = sub nsw i64 0, %665
+  %667 = load i64, ptr %6, align 8, !tbaa !30
+  %668 = xor i64 %667, %652
+  %669 = and i64 %668, %666
+  %670 = xor i64 %669, %667
+  store i64 %670, ptr %6, align 8, !tbaa !30
+  %671 = load i64, ptr %132, align 8, !tbaa !30
+  %672 = xor i64 %671, %655
+  %673 = and i64 %672, %666
+  %674 = xor i64 %673, %671
+  store i64 %674, ptr %132, align 8, !tbaa !30
+  %675 = load i64, ptr %134, align 8, !tbaa !30
+  %676 = xor i64 %675, %656
+  %677 = and i64 %676, %666
+  %678 = xor i64 %677, %675
+  store i64 %678, ptr %134, align 8, !tbaa !30
+  %679 = load i64, ptr %135, align 8, !tbaa !30
+  %680 = xor i64 %679, %642
+  %681 = and i64 %680, %666
+  %682 = xor i64 %681, %679
+  store i64 %682, ptr %135, align 8, !tbaa !30
+  %683 = load i64, ptr %136, align 8, !tbaa !30
+  %684 = xor i64 %683, %648
+  %685 = and i64 %684, %666
+  %686 = xor i64 %685, %683
+  store i64 %686, ptr %136, align 8, !tbaa !30
+  %687 = load <2 x i64>, ptr %7, align 16, !tbaa !30
+  %688 = load <2 x i64>, ptr %8, align 16, !tbaa !30
+  %689 = xor <2 x i64> %688, %687
+  %690 = insertelement <2 x i64> poison, i64 %666, i64 0
+  %691 = shufflevector <2 x i64> %690, <2 x i64> poison, <2 x i32> zeroinitializer
+  %692 = and <2 x i64> %689, %691
+  %693 = xor <2 x i64> %692, %687
+  store <2 x i64> %693, ptr %7, align 16, !tbaa !30
+  %694 = load <2 x i64>, ptr %138, align 16, !tbaa !30
+  %695 = load <2 x i64>, ptr %139, align 16, !tbaa !30
+  %696 = xor <2 x i64> %695, %694
+  %697 = and <2 x i64> %696, %691
+  %698 = xor <2 x i64> %697, %694
+  store <2 x i64> %698, ptr %138, align 16, !tbaa !30
+  %699 = load i64, ptr %142, align 16, !tbaa !30
+  %700 = load i64, ptr %143, align 16, !tbaa !30
+  %701 = xor i64 %700, %699
+  %702 = and i64 %701, %666
+  %703 = xor i64 %702, %699
+  store i64 %703, ptr %142, align 16, !tbaa !30
   call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #40
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %4, ptr noundef nonnull align 16 dereferenceable(40) %6, i64 40, i1 false)
-  call fastcc void @fe_loose_invert(ptr noundef nonnull %6, ptr noundef nonnull %4)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %4, ptr noundef nonnull align 16 dereferenceable(40) %7, i64 40, i1 false)
+  call fastcc void @fe_loose_invert(ptr noundef nonnull %7, ptr noundef nonnull %4)
   call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #40
-  call fastcc void @fe_mul_impl(ptr noundef nonnull %5, ptr noundef nonnull %5, ptr noundef nonnull %6)
-  call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %5)
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %14) #40
+  call fastcc void @fe_mul_impl(ptr noundef nonnull %6, ptr noundef nonnull %6, ptr noundef nonnull %7)
+  call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull %6)
+  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %15) #40
+  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %14) #40
   call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %13) #40
   call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %12) #40
   call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %11) #40
@@ -14432,13 +14438,13 @@ define dso_local i32 @X25519(ptr noundef %0, ptr nocapture noundef readonly %1, 
   call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %6) #40
   call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %5) #40
   store ptr %0, ptr @CRYPTO_memcmp.b, align 8, !tbaa !4
-  %699 = load <32 x i8>, ptr %0, align 1, !tbaa !23
-  %700 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %699)
-  %701 = zext i8 %700 to i32
-  %702 = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %701) #44, !srcloc !86
-  %703 = icmp ne i32 %702, 0
-  %704 = zext i1 %703 to i32
-  ret i32 %704
+  %704 = load <32 x i8>, ptr %0, align 1, !tbaa !23
+  %705 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %704)
+  %706 = zext i8 %705 to i32
+  %707 = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %706) #44, !srcloc !86
+  %708 = icmp ne i32 %707, 0
+  %709 = zext i1 %708 to i32
+  ret i32 %709
 }
 
 ; Function Attrs: nounwind
@@ -18644,7 +18650,7 @@ attributes #44 = { nounwind memory(none) }
 !48 = distinct !{!48, !46}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !21}
-!51 = !{i64 1204373}
+!51 = !{i64 1204337}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = distinct !{!54, !21}

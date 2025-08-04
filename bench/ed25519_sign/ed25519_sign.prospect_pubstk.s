@@ -12851,8 +12851,8 @@ X25519:                                 # @X25519
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$152, %rsp
-	movq	%rdi, 24(%rsp)                  # 8-byte Spill
+	subq	$120, %rsp
+	movq	%rdi, 32(%rsp)                  # 8-byte Spill
 	movups	(%rsi), %xmm0
 	movups	16(%rsi), %xmm1
 	movaps	%xmm0, x25519_scalar_mult_generic.e(%rip)
@@ -12868,7 +12868,7 @@ X25519:                                 # @X25519
 	movdqa	%xmm0, fe_frombytes.s_copy(%rip)
 	leaq	fe_frombytes.s_copy(%rip), %rsi
 	andb	$127, fe_frombytes.s_copy+31(%rip)
-	leaq	112(%rsp), %rdi
+	leaq	x25519_scalar_mult_generic.x1(%rip), %rdi
 	callq	fe_frombytes_strict
 	pxor	%xmm0, %xmm0
 	movdqu	%xmm0, x25519_scalar_mult_generic.x2+24(%rip)
@@ -12877,11 +12877,11 @@ X25519:                                 # @X25519
 	movdqu	%xmm0, x25519_scalar_mult_generic.z2(%rip)
 	movdqu	%xmm0, x25519_scalar_mult_generic.z2+16(%rip)
 	movq	$0, x25519_scalar_mult_generic.z2+32(%rip)
-	movdqu	112(%rsp), %xmm1
-	movups	128(%rsp), %xmm2
-	movdqu	%xmm1, x25519_scalar_mult_generic.x3(%rip)
-	movups	%xmm2, x25519_scalar_mult_generic.x3+16(%rip)
-	movq	144(%rsp), %rax
+	movups	x25519_scalar_mult_generic.x1(%rip), %xmm1
+	movups	%xmm1, x25519_scalar_mult_generic.x3(%rip)
+	movdqu	x25519_scalar_mult_generic.x1+16(%rip), %xmm1
+	movdqu	%xmm1, x25519_scalar_mult_generic.x3+16(%rip)
+	movq	x25519_scalar_mult_generic.x1+32(%rip), %rax
 	movq	%rax, x25519_scalar_mult_generic.x3+32(%rip)
 	movdqu	%xmm0, x25519_scalar_mult_generic.z3+8(%rip)
 	movdqu	%xmm0, x25519_scalar_mult_generic.z3+24(%rip)
@@ -12890,18 +12890,18 @@ X25519:                                 # @X25519
 	movl	$254, %eax
 	.p2align	4, 0x90
 .LBB107_1:                              # =>This Inner Loop Header: Depth=1
-	movl	%eax, 4(%rsp)                   # 4-byte Spill
+	movl	%eax, 12(%rsp)                  # 4-byte Spill
 	movl	%eax, %eax
 	shrq	$3, %rax
                                         # kill: def $r15d killed $r15d killed $r15 def $r15
 	leaq	x25519_scalar_mult_generic.e(%rip), %rcx
 	movzbl	(%rax,%rcx), %eax
-	movl	4(%rsp), %ecx                   # 4-byte Reload
+	movl	12(%rsp), %ecx                  # 4-byte Reload
 	andl	$7, %ecx
 	btl	%ecx, %eax
 	movl	$0, %eax
 	setb	%al
-	movq	%rax, 104(%rsp)                 # 8-byte Spill
+	movq	%rax, 112(%rsp)                 # 8-byte Spill
 	movq	x25519_scalar_mult_generic.x2(%rip), %rdx
 	xorl	%eax, %r15d
 	movq	x25519_scalar_mult_generic.x3(%rip), %rax
@@ -12910,22 +12910,22 @@ X25519:                                 # @X25519
 	negq	%r15
 	andq	%r15, %r8
 	xorq	%r8, %rdx
-	movq	%rdx, 8(%rsp)                   # 8-byte Spill
+	movq	%rdx, 16(%rsp)                  # 8-byte Spill
 	xorq	%rax, %r8
 	movq	%rdx, x25519_scalar_mult_generic.x2(%rip)
 	movq	%r8, x25519_scalar_mult_generic.x3(%rip)
-	movq	%r8, 72(%rsp)                   # 8-byte Spill
+	movq	%r8, 80(%rsp)                   # 8-byte Spill
 	movq	x25519_scalar_mult_generic.x2+8(%rip), %rdx
 	movq	x25519_scalar_mult_generic.x3+8(%rip), %rax
 	movq	%rax, %r9
 	xorq	%rdx, %r9
 	andq	%r15, %r9
 	xorq	%r9, %rdx
-	movq	%rdx, 16(%rsp)                  # 8-byte Spill
+	movq	%rdx, 24(%rsp)                  # 8-byte Spill
 	movq	%rdx, x25519_scalar_mult_generic.x2+8(%rip)
 	xorq	%rax, %r9
 	movq	%r9, x25519_scalar_mult_generic.x3+8(%rip)
-	movq	%r9, 48(%rsp)                   # 8-byte Spill
+	movq	%r9, 56(%rsp)                   # 8-byte Spill
 	movq	x25519_scalar_mult_generic.x2+16(%rip), %rsi
 	movq	x25519_scalar_mult_generic.x3+16(%rip), %rax
 	movq	%rax, %rcx
@@ -12933,7 +12933,7 @@ X25519:                                 # @X25519
 	andq	%r15, %rcx
 	xorq	%rcx, %rsi
 	movq	%rsi, %rdx
-	movq	%rsi, 96(%rsp)                  # 8-byte Spill
+	movq	%rsi, 104(%rsp)                 # 8-byte Spill
 	movq	%rcx, %rsi
 	movq	x25519_scalar_mult_generic.z2(%rip), %rdi
 	movq	x25519_scalar_mult_generic.z3(%rip), %rcx
@@ -12944,14 +12944,14 @@ X25519:                                 # @X25519
 	xorq	%r10, %rdi
 	movq	%rdx, x25519_scalar_mult_generic.x2+16(%rip)
 	movq	%rdi, x25519_scalar_mult_generic.z2(%rip)
-	movq	%rdi, 40(%rsp)                  # 8-byte Spill
+	movq	%rdi, 48(%rsp)                  # 8-byte Spill
 	xorq	%rcx, %r10
 	movq	%r10, x25519_scalar_mult_generic.z3(%rip)
 	movq	%r10, %r14
-	movq	%r10, 64(%rsp)                  # 8-byte Spill
+	movq	%r10, 72(%rsp)                  # 8-byte Spill
 	movq	%rsi, x25519_scalar_mult_generic.x3+16(%rip)
 	movq	%rsi, %rdx
-	movq	%rsi, 56(%rsp)                  # 8-byte Spill
+	movq	%rsi, 64(%rsp)                  # 8-byte Spill
 	movq	x25519_scalar_mult_generic.z2+8(%rip), %rsi
 	movq	x25519_scalar_mult_generic.z3+8(%rip), %rax
 	movq	%rax, %r11
@@ -12965,10 +12965,10 @@ X25519:                                 # @X25519
 	xorq	%r12, %r13
 	andq	%r15, %r13
 	xorq	%r13, %r12
-	movq	%r12, 88(%rsp)                  # 8-byte Spill
+	movq	%r12, 96(%rsp)                  # 8-byte Spill
 	movq	%rsi, x25519_scalar_mult_generic.z2+8(%rip)
 	movq	%rsi, %rbx
-	movq	%rsi, 32(%rsp)                  # 8-byte Spill
+	movq	%rsi, 40(%rsp)                  # 8-byte Spill
 	movq	%r11, x25519_scalar_mult_generic.z3+8(%rip)
 	xorq	%rcx, %r13
 	movq	x25519_scalar_mult_generic.z2+16(%rip), %rcx
@@ -12977,7 +12977,7 @@ X25519:                                 # @X25519
 	xorq	%rcx, %rbp
 	andq	%r15, %rbp
 	xorq	%rbp, %rcx
-	movq	%rcx, 80(%rsp)                  # 8-byte Spill
+	movq	%rcx, 88(%rsp)                  # 8-byte Spill
 	xorq	%rax, %rbp
 	movq	%rcx, x25519_scalar_mult_generic.z2+16(%rip)
 	movq	%rbp, x25519_scalar_mult_generic.z3+16(%rip)
@@ -13002,18 +13002,18 @@ X25519:                                 # @X25519
 	leaq	(%rax,%r13), %rcx
 	subq	%r10, %rcx
 	movq	%rcx, x25519_scalar_mult_generic.tmp0l+24(%rip)
-	movq	8(%rsp), %rcx                   # 8-byte Reload
+	movq	16(%rsp), %rcx                  # 8-byte Reload
 	addq	%rax, %rcx
 	addq	$-36, %rcx
 	movq	%rax, %rdx
 	subq	%rdi, %rcx
 	movq	%rcx, x25519_scalar_mult_generic.tmp1l(%rip)
-	movq	16(%rsp), %rax                  # 8-byte Reload
+	movq	24(%rsp), %rax                  # 8-byte Reload
 	leaq	(%rax,%rdx), %rcx
 	movq	%rdx, %rsi
 	subq	%rbx, %rcx
 	movq	%rcx, x25519_scalar_mult_generic.tmp1l+8(%rip)
-	movq	88(%rsp), %r9                   # 8-byte Reload
+	movq	96(%rsp), %r9                   # 8-byte Reload
 	movq	%r9, x25519_scalar_mult_generic.x2+24(%rip)
 	movq	%r13, x25519_scalar_mult_generic.x3+24(%rip)
 	movq	x25519_scalar_mult_generic.x2+32(%rip), %rcx
@@ -13028,9 +13028,9 @@ X25519:                                 # @X25519
 	movq	%r14, %r8
 	xorq	%rax, %r8
 	andq	%r15, %r8
-	movq	96(%rsp), %rbx                  # 8-byte Reload
+	movq	104(%rsp), %rbx                 # 8-byte Reload
 	leaq	(%rbx,%rsi), %r15
-	movq	80(%rsp), %rsi                  # 8-byte Reload
+	movq	88(%rsp), %rsi                  # 8-byte Reload
 	subq	%rsi, %r15
 	movq	%r15, x25519_scalar_mult_generic.tmp1l+16(%rip)
 	movabsq	$4503599627370494, %r15         # imm = 0xFFFFFFFFFFFFE
@@ -13039,10 +13039,10 @@ X25519:                                 # @X25519
 	movq	%r15, x25519_scalar_mult_generic.tmp1l+24(%rip)
 	xorq	%rdx, %rcx
 	xorq	%rdi, %rdx
-	movq	40(%rsp), %rdi                  # 8-byte Reload
-	addq	8(%rsp), %rdi                   # 8-byte Folded Reload
-	movq	32(%rsp), %r15                  # 8-byte Reload
-	addq	16(%rsp), %r15                  # 8-byte Folded Reload
+	movq	48(%rsp), %rdi                  # 8-byte Reload
+	addq	16(%rsp), %rdi                  # 8-byte Folded Reload
+	movq	40(%rsp), %r15                  # 8-byte Reload
+	addq	24(%rsp), %r15                  # 8-byte Folded Reload
 	xorq	%r8, %rax
 	xorq	%r14, %r8
 	addq	%rbx, %rsi
@@ -13060,11 +13060,11 @@ X25519:                                 # @X25519
 	movq	%rcx, x25519_scalar_mult_generic.tmp0l+32(%rip)
 	movq	%rsi, x25519_scalar_mult_generic.x2l+16(%rip)
 	movq	%r12, x25519_scalar_mult_generic.x2l+24(%rip)
-	movq	64(%rsp), %rcx                  # 8-byte Reload
-	addq	72(%rsp), %rcx                  # 8-byte Folded Reload
+	movq	72(%rsp), %rcx                  # 8-byte Reload
+	addq	80(%rsp), %rcx                  # 8-byte Folded Reload
 	movq	%rdi, x25519_scalar_mult_generic.tmp1l+32(%rip)
-	addq	48(%rsp), %r11                  # 8-byte Folded Reload
-	addq	56(%rsp), %rbp                  # 8-byte Folded Reload
+	addq	56(%rsp), %r11                  # 8-byte Folded Reload
+	addq	64(%rsp), %rbp                  # 8-byte Folded Reload
 	addq	%r13, %r10
 	movq	%rdx, x25519_scalar_mult_generic.x3+32(%rip)
 	movq	%r8, x25519_scalar_mult_generic.z3+32(%rip)
@@ -13176,7 +13176,7 @@ X25519:                                 # @X25519
 	leaq	-1(%r14), %rbx
 	andq	%rax, %rbx
 	addq	%r15, %rdx
-	movq	104(%rsp), %r15                 # 8-byte Reload
+	movq	112(%rsp), %r15                 # 8-byte Reload
 	adcq	$0, %rcx
 	shldq	$13, %rdx, %rcx
 	andq	%r14, %rdx
@@ -13224,14 +13224,14 @@ X25519:                                 # @X25519
 	movdqu	%xmm1, x25519_scalar_mult_generic.tmp0l+16(%rip)
 	movq	%rax, x25519_scalar_mult_generic.tmp0l+32(%rip)
 	leaq	x25519_scalar_mult_generic.z3(%rip), %rdi
-	leaq	112(%rsp), %rsi
+	leaq	x25519_scalar_mult_generic.x1(%rip), %rsi
 	movq	%rbp, %rdx
 	callq	fe_mul_impl
 	movq	%rbp, %rdi
 	movq	%r13, %rsi
 	leaq	x25519_scalar_mult_generic.tmp0l(%rip), %rdx
 	callq	fe_mul_impl
-	movl	4(%rsp), %eax                   # 4-byte Reload
+	movl	12(%rsp), %eax                  # 4-byte Reload
 	addl	$-1, %eax
 	jb	.LBB107_1
 # %bb.2:
@@ -13340,7 +13340,7 @@ X25519:                                 # @X25519
 	movq	%rbx, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	movq	24(%rsp), %r14                  # 8-byte Reload
+	movq	32(%rsp), %r14                  # 8-byte Reload
 	movq	%r14, %rdi
 	movq	%rbx, %rsi
 	callq	fe_tobytes
@@ -13364,7 +13364,7 @@ X25519:                                 # @X25519
 	xorl	%eax, %eax
 	testl	%ecx, %ecx
 	setne	%al
-	addq	$152, %rsp
+	addq	$120, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -19096,8 +19096,14 @@ Bi:
 	.quad	1426986007309901                # 0x511d61210ae4d
 	.size	Bi, 960
 
-	.type	x25519_scalar_mult_generic.x2,@object # @x25519_scalar_mult_generic.x2
+	.type	x25519_scalar_mult_generic.x1,@object # @x25519_scalar_mult_generic.x1
 	.section	.secsep.secret,"aw",@progbits
+	.p2align	3, 0x90
+x25519_scalar_mult_generic.x1:
+	.zero	40
+	.size	x25519_scalar_mult_generic.x1, 40
+
+	.type	x25519_scalar_mult_generic.x2,@object # @x25519_scalar_mult_generic.x2
 	.p2align	3, 0x90
 x25519_scalar_mult_generic.x2:
 	.zero	40

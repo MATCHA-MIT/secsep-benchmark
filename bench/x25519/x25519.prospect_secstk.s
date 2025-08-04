@@ -9313,28 +9313,28 @@ table_select:                           # @table_select
 	leaq	(%rax,%rax,2), %rcx
 	shlq	$8, %rcx
 	leaq	k25519Precomp(%rip), %rdx
-	movdqa	(%rcx,%rdx), %xmm2
-	pand	%xmm0, %xmm2
-	pxor	-128(%rsp), %xmm2
-	movdqa	%xmm2, -128(%rsp)
-	movdqa	16(%rcx,%rdx), %xmm3
+	movdqa	(%rcx,%rdx), %xmm3
 	pand	%xmm0, %xmm3
-	pxor	-112(%rsp), %xmm3
-	movdqa	%xmm3, -112(%rsp)
-	movdqa	32(%rcx,%rdx), %xmm4
+	pxor	-128(%rsp), %xmm3
+	movdqa	%xmm3, -128(%rsp)
+	movdqa	16(%rcx,%rdx), %xmm4
 	pand	%xmm0, %xmm4
-	pxor	-96(%rsp), %xmm4
-	movdqa	%xmm4, -96(%rsp)
-	movdqa	48(%rcx,%rdx), %xmm5
+	pxor	-112(%rsp), %xmm4
+	movdqa	%xmm4, -112(%rsp)
+	movdqa	32(%rcx,%rdx), %xmm5
 	pand	%xmm0, %xmm5
-	pxor	-80(%rsp), %xmm5
-	movdqa	%xmm5, -80(%rsp)
-	movdqa	64(%rcx,%rdx), %xmm6
+	pxor	-96(%rsp), %xmm5
+	movdqa	%xmm5, -96(%rsp)
+	movdqa	48(%rcx,%rdx), %xmm6
 	pand	%xmm0, %xmm6
-	pxor	-64(%rsp), %xmm6
+	pxor	-80(%rsp), %xmm6
 	movq	%rdi, 24(%rsp)                  # 8-byte Spill
-	movdqa	%xmm6, -64(%rsp)
+	movdqa	%xmm6, -80(%rsp)
+	movdqa	64(%rcx,%rdx), %xmm7
+	pand	%xmm0, %xmm7
+	pxor	-64(%rsp), %xmm7
 	pand	80(%rcx,%rdx), %xmm0
+	movdqa	%xmm7, -64(%rsp)
 	pxor	-48(%rsp), %xmm0
 	movdqa	%xmm0, -48(%rsp)
 	movl	%esi, %eax
@@ -9347,59 +9347,62 @@ table_select:                           # @table_select
 	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
 	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
-	movdqa	96(%rcx,%rdx), %xmm7
-	pand	%xmm1, %xmm7
-	pxor	%xmm2, %xmm7
-	movdqa	%xmm7, -128(%rsp)
-	movdqa	112(%rcx,%rdx), %xmm2
+	movdqa	96(%rcx,%rdx), %xmm2
 	pand	%xmm1, %xmm2
 	pxor	%xmm3, %xmm2
-	movdqa	%xmm2, -112(%rsp)
-	movdqa	128(%rcx,%rdx), %xmm3
+	movdqa	%xmm2, -128(%rsp)
+	movdqa	112(%rcx,%rdx), %xmm3
 	pand	%xmm1, %xmm3
 	pxor	%xmm4, %xmm3
-	movdqa	%xmm3, -96(%rsp)
-	movdqa	144(%rcx,%rdx), %xmm4
+	movdqa	%xmm3, -112(%rsp)
+	movdqa	128(%rcx,%rdx), %xmm4
 	pand	%xmm1, %xmm4
 	pxor	%xmm5, %xmm4
-	movdqa	%xmm4, -80(%rsp)
-	movdqa	160(%rcx,%rdx), %xmm5
+	movdqa	%xmm4, -96(%rsp)
+	movdqa	144(%rcx,%rdx), %xmm5
 	pand	%xmm1, %xmm5
 	pxor	%xmm6, %xmm5
-	movdqa	%xmm5, -64(%rsp)
+	movdqa	%xmm5, -80(%rsp)
+	movdqa	160(%rcx,%rdx), %xmm6
+	pand	%xmm1, %xmm6
+	pxor	%xmm7, %xmm6
+	movdqa	%xmm6, -64(%rsp)
 	pand	176(%rcx,%rdx), %xmm1
 	pxor	%xmm0, %xmm1
 	movdqa	%xmm1, -48(%rsp)
-	movl	%esi, %eax
-	xorl	$3, %eax
-	decq	%rax
-	sarq	$63, %rax
+	leaq	(%rcx,%rdx), %rax
+	addq	$192, %rax
+	movl	%esi, %edi
+	xorl	$3, %edi
+	decq	%rdi
+	sarq	$63, %rdi
+	movq	%rax, constant_time_conditional_memxor.in(%rip)
 	#APP
 	#NO_APP
-	movd	%eax, %xmm0
+	movd	%edi, %xmm0
 	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
 	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	192(%rcx,%rdx), %xmm6
-	pand	%xmm0, %xmm6
-	pxor	%xmm7, %xmm6
-	movdqa	%xmm6, -128(%rsp)
-	movdqa	208(%rcx,%rdx), %xmm7
+	movdqa	192(%rcx,%rdx), %xmm7
 	pand	%xmm0, %xmm7
 	pxor	%xmm2, %xmm7
-	movdqa	%xmm7, -112(%rsp)
-	movdqa	224(%rcx,%rdx), %xmm2
+	movdqa	%xmm7, -128(%rsp)
+	movdqa	208(%rcx,%rdx), %xmm2
 	pand	%xmm0, %xmm2
 	pxor	%xmm3, %xmm2
-	movdqa	%xmm2, -96(%rsp)
-	movdqa	240(%rcx,%rdx), %xmm3
+	movdqa	%xmm2, -112(%rsp)
+	movdqa	224(%rcx,%rdx), %xmm3
 	pand	%xmm0, %xmm3
 	pxor	%xmm4, %xmm3
-	movdqa	%xmm3, -80(%rsp)
-	movdqa	256(%rcx,%rdx), %xmm4
+	movdqa	%xmm3, -96(%rsp)
+	movdqa	240(%rcx,%rdx), %xmm4
 	pand	%xmm0, %xmm4
 	pxor	%xmm5, %xmm4
-	movdqa	%xmm4, -64(%rsp)
+	movdqa	%xmm4, -80(%rsp)
+	movdqa	256(%rcx,%rdx), %xmm5
+	pand	%xmm0, %xmm5
+	pxor	%xmm6, %xmm5
+	movdqa	%xmm5, -64(%rsp)
 	pand	272(%rcx,%rdx), %xmm0
 	pxor	%xmm1, %xmm0
 	movdqa	%xmm0, -48(%rsp)
@@ -9407,33 +9410,35 @@ table_select:                           # @table_select
 	xorl	$4, %eax
 	decq	%rax
 	sarq	$63, %rax
+	leaq	-128(%rsp), %r8
+	movq	%r8, constant_time_conditional_memxor.out(%rip)
 	#APP
 	#NO_APP
 	movd	%eax, %xmm1
 	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
 	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
-	movdqa	288(%rcx,%rdx), %xmm5
-	pand	%xmm1, %xmm5
-	pxor	%xmm6, %xmm5
-	movdqa	%xmm5, -128(%rsp)
-	movdqa	304(%rcx,%rdx), %xmm6
+	movdqa	288(%rcx,%rdx), %xmm6
 	pand	%xmm1, %xmm6
 	pxor	%xmm7, %xmm6
-	movdqa	%xmm6, -112(%rsp)
-	movdqa	320(%rcx,%rdx), %xmm7
+	movdqa	%xmm6, -128(%rsp)
+	movdqa	304(%rcx,%rdx), %xmm7
 	pand	%xmm1, %xmm7
 	pxor	%xmm2, %xmm7
-	movdqa	%xmm7, -96(%rsp)
-	movdqa	336(%rcx,%rdx), %xmm2
+	movdqa	%xmm7, -112(%rsp)
+	movdqa	320(%rcx,%rdx), %xmm2
 	pand	%xmm1, %xmm2
 	pxor	%xmm3, %xmm2
-	movdqa	%xmm2, -80(%rsp)
-	movdqa	352(%rcx,%rdx), %xmm3
+	movdqa	%xmm2, -96(%rsp)
+	movdqa	336(%rcx,%rdx), %xmm3
 	pand	%xmm1, %xmm3
 	pxor	%xmm4, %xmm3
-	movdqa	%xmm3, -64(%rsp)
+	movdqa	%xmm3, -80(%rsp)
+	movdqa	352(%rcx,%rdx), %xmm4
+	pand	%xmm1, %xmm4
+	pxor	%xmm5, %xmm4
 	pand	368(%rcx,%rdx), %xmm1
+	movdqa	%xmm4, -64(%rsp)
 	pxor	%xmm0, %xmm1
 	movdqa	%xmm1, -48(%rsp)
 	movl	%esi, %eax
@@ -9446,27 +9451,27 @@ table_select:                           # @table_select
 	punpcklbw	%xmm0, %xmm0            # xmm0 = xmm0[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 	pshuflw	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0,4,5,6,7]
 	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
-	movdqa	384(%rcx,%rdx), %xmm4
-	pand	%xmm0, %xmm4
-	pxor	%xmm5, %xmm4
-	movdqa	%xmm4, -128(%rsp)
-	movdqa	400(%rcx,%rdx), %xmm5
+	movdqa	384(%rcx,%rdx), %xmm5
 	pand	%xmm0, %xmm5
 	pxor	%xmm6, %xmm5
-	movdqa	%xmm5, -112(%rsp)
-	movdqa	416(%rcx,%rdx), %xmm6
+	movdqa	%xmm5, -128(%rsp)
+	movdqa	400(%rcx,%rdx), %xmm6
 	pand	%xmm0, %xmm6
 	pxor	%xmm7, %xmm6
-	movdqa	%xmm6, -96(%rsp)
-	movdqa	432(%rcx,%rdx), %xmm7
+	movdqa	%xmm6, -112(%rsp)
+	movdqa	416(%rcx,%rdx), %xmm7
 	pand	%xmm0, %xmm7
 	pxor	%xmm2, %xmm7
-	movdqa	%xmm7, -80(%rsp)
-	movdqa	448(%rcx,%rdx), %xmm2
+	movdqa	%xmm7, -96(%rsp)
+	movdqa	432(%rcx,%rdx), %xmm2
 	pand	%xmm0, %xmm2
 	pxor	%xmm3, %xmm2
+	movdqa	%xmm2, -80(%rsp)
+	movdqa	448(%rcx,%rdx), %xmm3
+	pand	%xmm0, %xmm3
+	pxor	%xmm4, %xmm3
+	movdqa	%xmm3, -64(%rsp)
 	pand	464(%rcx,%rdx), %xmm0
-	movdqa	%xmm2, -64(%rsp)
 	pxor	%xmm1, %xmm0
 	movdqa	%xmm0, -48(%rsp)
 	movl	%esi, %eax
@@ -9479,26 +9484,26 @@ table_select:                           # @table_select
 	punpcklbw	%xmm1, %xmm1            # xmm1 = xmm1[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7]
 	pshuflw	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0,4,5,6,7]
 	pshufd	$0, %xmm1, %xmm1                # xmm1 = xmm1[0,0,0,0]
-	movdqa	480(%rcx,%rdx), %xmm3
-	pand	%xmm1, %xmm3
-	pxor	%xmm4, %xmm3
-	movdqa	%xmm3, -128(%rsp)
-	movdqa	496(%rcx,%rdx), %xmm4
+	movdqa	480(%rcx,%rdx), %xmm4
 	pand	%xmm1, %xmm4
 	pxor	%xmm5, %xmm4
-	movdqa	%xmm4, -112(%rsp)
-	movdqa	512(%rcx,%rdx), %xmm5
+	movdqa	%xmm4, -128(%rsp)
+	movdqa	496(%rcx,%rdx), %xmm5
 	pand	%xmm1, %xmm5
 	pxor	%xmm6, %xmm5
-	movdqa	%xmm5, -96(%rsp)
-	movdqa	528(%rcx,%rdx), %xmm6
+	movdqa	%xmm5, -112(%rsp)
+	movdqa	512(%rcx,%rdx), %xmm6
 	pand	%xmm1, %xmm6
 	pxor	%xmm7, %xmm6
-	movdqa	%xmm6, -80(%rsp)
-	movdqa	544(%rcx,%rdx), %xmm7
+	movdqa	%xmm6, -96(%rsp)
+	movdqa	528(%rcx,%rdx), %xmm7
 	pand	%xmm1, %xmm7
 	pxor	%xmm2, %xmm7
-	movdqa	%xmm7, -64(%rsp)
+	movdqa	%xmm7, -80(%rsp)
+	movdqa	544(%rcx,%rdx), %xmm8
+	pand	%xmm1, %xmm8
+	pxor	%xmm3, %xmm8
+	movdqa	%xmm8, -64(%rsp)
 	pand	560(%rcx,%rdx), %xmm1
 	pxor	%xmm0, %xmm1
 	movdqa	%xmm1, -48(%rsp)
@@ -9514,30 +9519,34 @@ table_select:                           # @table_select
 	pshufd	$0, %xmm0, %xmm0                # xmm0 = xmm0[0,0,0,0]
 	movdqa	576(%rcx,%rdx), %xmm2
 	pand	%xmm0, %xmm2
-	pxor	%xmm3, %xmm2
+	pxor	%xmm4, %xmm2
 	movdqa	%xmm2, -128(%rsp)
 	movdqa	592(%rcx,%rdx), %xmm3
 	pand	%xmm0, %xmm3
-	pxor	%xmm4, %xmm3
+	pxor	%xmm5, %xmm3
 	movdqa	%xmm3, -112(%rsp)
 	movdqa	608(%rcx,%rdx), %xmm4
 	pand	%xmm0, %xmm4
-	pxor	%xmm5, %xmm4
+	pxor	%xmm6, %xmm4
 	movdqa	%xmm4, -96(%rsp)
 	movdqa	624(%rcx,%rdx), %xmm5
 	pand	%xmm0, %xmm5
-	pxor	%xmm6, %xmm5
+	pxor	%xmm7, %xmm5
 	movdqa	%xmm5, -80(%rsp)
 	movdqa	640(%rcx,%rdx), %xmm6
 	pand	%xmm0, %xmm6
-	pxor	%xmm7, %xmm6
+	pxor	%xmm8, %xmm6
 	movdqa	%xmm6, -64(%rsp)
 	pand	656(%rcx,%rdx), %xmm0
 	pxor	%xmm1, %xmm0
 	movdqa	%xmm0, -48(%rsp)
+	leaq	(%rcx,%rdx), %rax
+	addq	$672, %rax                      # imm = 0x2A0
 	xorl	$8, %esi
 	decq	%rsi
 	sarq	$63, %rsi
+	movq	%r8, constant_time_conditional_memxor.out(%rip)
+	movq	%rax, constant_time_conditional_memxor.in(%rip)
 	#APP
 	#NO_APP
 	movd	%esi, %xmm1
@@ -16093,7 +16102,7 @@ X25519:                                 # @X25519
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$744, %rsp                      # imm = 0x2E8
+	subq	$776, %rsp                      # imm = 0x308
 	movq	%rdi, 512(%rsp)                 # 8-byte Spill
 	movabsq	$2251799813685247, %r13         # imm = 0x7FFFFFFFFFFFF
 	movdqu	(%rsi), %xmm0
@@ -16177,11 +16186,11 @@ X25519:                                 # @X25519
 	orq	%rax, %r14
 	shrq	$28, %rbp
 	orq	%r11, %rbp
-	movq	%r15, x25519_scalar_mult_generic.x1(%rip)
-	movq	%rbx, x25519_scalar_mult_generic.x1+8(%rip)
-	movq	%r12, x25519_scalar_mult_generic.x1+16(%rip)
-	movq	%r14, x25519_scalar_mult_generic.x1+24(%rip)
-	movq	%rbp, x25519_scalar_mult_generic.x1+32(%rip)
+	movq	%r15, 696(%rsp)
+	movq	%rbx, 704(%rsp)
+	movq	%r12, 712(%rsp)
+	movq	%r14, 720(%rsp)
+	movq	%rbp, 728(%rsp)
 	pxor	%xmm0, %xmm0
 	movdqu	%xmm0, 304(%rsp)
 	movdqu	%xmm0, 320(%rsp)
@@ -16370,17 +16379,17 @@ X25519:                                 # @X25519
 	movq	%r13, 408(%rsp)
 	movq	%rbx, 416(%rsp)
 	movq	32(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 584(%rsp)
+	movq	%rax, 576(%rsp)
 	movq	%rbp, 424(%rsp)
 	movq	16(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 592(%rsp)
-	movq	%rdi, 600(%rsp)
+	movq	%rax, 584(%rsp)
+	movq	%rdi, 592(%rsp)
 	movq	40(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 608(%rsp)
-	movq	%r12, 616(%rsp)
+	movq	%rax, 600(%rsp)
+	movq	%r12, 608(%rsp)
 	leaq	256(%rsp), %rdi
 	leaq	432(%rsp), %rsi
-	leaq	584(%rsp), %rdx
+	leaq	576(%rsp), %rdx
 	callq	fe_mul_impl
 	leaq	192(%rsp), %rdi
 	leaq	472(%rsp), %rsi
@@ -16676,34 +16685,34 @@ X25519:                                 # @X25519
 	addq	%rsi, %r15
 	subq	%rax, %r15
 	movq	184(%rsp), %r13                 # 8-byte Reload
-	movq	%r13, 664(%rsp)
+	movq	%r13, 656(%rsp)
 	movq	40(%rsp), %rax                  # 8-byte Reload
-	movq	%rax, 672(%rsp)
+	movq	%rax, 664(%rsp)
 	movq	168(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, 680(%rsp)
+	movq	%rax, 672(%rsp)
 	movq	160(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, 688(%rsp)
+	movq	%rax, 680(%rsp)
 	movq	176(%rsp), %rax                 # 8-byte Reload
-	movq	%rax, 696(%rsp)
+	movq	%rax, 688(%rsp)
 	movabsq	$2251799813685247, %rax         # imm = 0x7FFFFFFFFFFFF
 	andq	%rax, %r8
 	movq	%r8, 8(%rsp)                    # 8-byte Spill
 	andq	%rax, %rbx
 	andq	%rax, %r10
 	movq	%r10, 32(%rsp)                  # 8-byte Spill
-	movq	%rbx, 624(%rsp)
-	movq	%r10, 632(%rsp)
-	movq	%r9, 640(%rsp)
-	movq	%r11, 648(%rsp)
-	movq	%r8, 656(%rsp)
+	movq	%rbx, 616(%rsp)
+	movq	%r10, 624(%rsp)
+	movq	%r9, 632(%rsp)
+	movq	%r11, 640(%rsp)
+	movq	%r8, 648(%rsp)
 	movq	%rdi, 472(%rsp)
 	movq	%rbp, 480(%rsp)
 	movq	%r14, 488(%rsp)
 	movq	%r12, 496(%rsp)
 	movq	%r15, 504(%rsp)
 	leaq	296(%rsp), %rdi
-	leaq	624(%rsp), %rsi
-	leaq	664(%rsp), %rdx
+	leaq	616(%rsp), %rsi
+	leaq	656(%rsp), %rdx
 	callq	fe_mul_impl
 	movabsq	$4503599627370494, %rdx         # imm = 0xFFFFFFFFFFFFE
 	leaq	(%rbx,%rdx), %rax
@@ -17064,7 +17073,7 @@ X25519:                                 # @X25519
 	andq	%rdi, %r15
 	andq	%rdi, %rbx
 	leaq	256(%rsp), %rdi
-	leaq	x25519_scalar_mult_generic.x1(%rip), %rsi
+	leaq	696(%rsp), %rsi
 	leaq	192(%rsp), %r13
 	movq	%r13, %rdx
 	callq	fe_mul_impl
@@ -17122,13 +17131,13 @@ X25519:                                 # @X25519
 	andq	%rdx, %rcx
 	xorq	%rax, %rcx
 	movq	%rcx, 224(%rsp)
-	movq	%rcx, 736(%rsp)
+	movq	%rcx, 768(%rsp)
 	movaps	208(%rsp), %xmm0
-	movaps	%xmm0, 720(%rsp)
+	movaps	%xmm0, 752(%rsp)
 	movaps	192(%rsp), %xmm0
-	movaps	%xmm0, 704(%rsp)
+	movaps	%xmm0, 736(%rsp)
 	leaq	192(%rsp), %rbx
-	leaq	704(%rsp), %rsi
+	leaq	736(%rsp), %rsi
 	movq	%rbx, %rdi
 	callq	fe_loose_invert
 	leaq	296(%rsp), %r14
@@ -17161,7 +17170,7 @@ X25519:                                 # @X25519
 	xorl	%eax, %eax
 	testl	%ecx, %ecx
 	setne	%al
-	addq	$744, %rsp                      # imm = 0x2E8
+	addq	$776, %rsp                      # imm = 0x308
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -25268,6 +25277,19 @@ kLibraryNames:
 	.asciz	"overflow"
 	.size	.L.str.47, 9
 
+	.type	constant_time_conditional_memxor.out,@object # @constant_time_conditional_memxor.out
+	.section	.secsep.public,"aw",@progbits
+	.p2align	3, 0x90
+constant_time_conditional_memxor.out:
+	.quad	0
+	.size	constant_time_conditional_memxor.out, 8
+
+	.type	constant_time_conditional_memxor.in,@object # @constant_time_conditional_memxor.in
+	.p2align	3, 0x90
+constant_time_conditional_memxor.in:
+	.quad	0
+	.size	constant_time_conditional_memxor.in, 8
+
 	.type	Bi,@object                      # @Bi
 	.section	.rodata,"a",@progbits
 	.p2align	4, 0x0
@@ -25394,14 +25416,8 @@ Bi:
 	.quad	1426986007309901                # 0x511d61210ae4d
 	.size	Bi, 960
 
-	.type	x25519_scalar_mult_generic.x1,@object # @x25519_scalar_mult_generic.x1
-	.section	.secsep.public,"aw",@progbits
-	.p2align	3, 0x90
-x25519_scalar_mult_generic.x1:
-	.zero	40
-	.size	x25519_scalar_mult_generic.x1, 40
-
 	.type	sha512_final_impl.p,@object     # @sha512_final_impl.p
+	.section	.secsep.public,"aw",@progbits
 	.p2align	3, 0x90
 sha512_final_impl.p:
 	.quad	0

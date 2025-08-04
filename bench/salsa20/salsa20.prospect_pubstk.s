@@ -277,6 +277,11 @@ salsa20:                                # @salsa20
 	pushq	%rbx
 	subq	$24, %rsp
 	movq	%rcx, 8(%rsp)                   # 8-byte Spill
+	xorps	%xmm0, %xmm0
+	movaps	%xmm0, salsa20.block+48(%rip)
+	movaps	%xmm0, salsa20.block+32(%rip)
+	movaps	%xmm0, salsa20.block+16(%rip)
+	movaps	%xmm0, salsa20.block(%rip)
 	testq	%rsi, %rsi
 	je	.LBB2_6
 # %bb.1:

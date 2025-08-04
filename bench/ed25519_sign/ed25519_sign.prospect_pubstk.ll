@@ -111,6 +111,7 @@ target triple = "x86_64-pc-linux-gnu"
 @ge_p3_tobytes.x = internal global %struct.fe zeroinitializer, section ".secsep.secret", align 8
 @ge_p3_tobytes.y = internal global %struct.fe zeroinitializer, section ".secsep.secret", align 8
 @Bi = internal constant [8 x %struct.ge_precomp] [%struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1288382639258501, i64 245678601348599, i64 269427782077623, i64 1462984067271730, i64 137412439391563] }, %struct.fe_loose { [5 x i64] [i64 62697248952638, i64 204681361388450, i64 631292143396476, i64 338455783676468, i64 1213667448819585] }, %struct.fe_loose { [5 x i64] [i64 301289933810280, i64 1259582250014073, i64 1422107436869536, i64 796239922652654, i64 1953934009299142] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1601611775252272, i64 1720807796594148, i64 1132070835939856, i64 1260455018889551, i64 2147779492816911] }, %struct.fe_loose { [5 x i64] [i64 316559037616741, i64 2177824224946892, i64 1459442586438991, i64 1461528397712656, i64 751590696113597] }, %struct.fe_loose { [5 x i64] [i64 1850748884277385, i64 1200145853858453, i64 1068094770532492, i64 672251375690438, i64 1586055907191707] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 769950342298419, i64 132954430919746, i64 844085933195555, i64 974092374476333, i64 726076285546016] }, %struct.fe_loose { [5 x i64] [i64 425251763115706, i64 608463272472562, i64 442562545713235, i64 837766094556764, i64 374555092627893] }, %struct.fe_loose { [5 x i64] [i64 1086255230780037, i64 274979815921559, i64 1960002765731872, i64 929474102396301, i64 1190409889297339] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 665000864555967, i64 2065379846933859, i64 370231110385876, i64 350988370788628, i64 1233371373142985] }, %struct.fe_loose { [5 x i64] [i64 2019367628972465, i64 676711900706637, i64 110710997811333, i64 1108646842542025, i64 517791959672113] }, %struct.fe_loose { [5 x i64] [i64 965130719900578, i64 247011430587952, i64 526356006571389, i64 91986625355052, i64 2157223321444601] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1802695059465007, i64 1664899123557221, i64 593559490740857, i64 2160434469266659, i64 927570450755031] }, %struct.fe_loose { [5 x i64] [i64 1725674970513508, i64 1933645953859181, i64 1542344539275782, i64 1767788773573747, i64 1297447965928905] }, %struct.fe_loose { [5 x i64] [i64 1381809363726107, i64 1430341051343062, i64 2061843536018959, i64 1551778050872521, i64 2036394857967624] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1970894096313054, i64 528066325833207, i64 1619374932191227, i64 2207306624415883, i64 1169170329061080] }, %struct.fe_loose { [5 x i64] [i64 2070390218572616, i64 1458919061857835, i64 624171843017421, i64 1055332792707765, i64 433987520732508] }, %struct.fe_loose { [5 x i64] [i64 893653801273833, i64 1168026499324677, i64 1242553501121234, i64 1306366254304474, i64 1086752658510815] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 213454002618221, i64 939771523987438, i64 1159882208056014, i64 317388369627517, i64 621213314200687] }, %struct.fe_loose { [5 x i64] [i64 1971678598905747, i64 338026507889165, i64 762398079972271, i64 655096486107477, i64 42299032696322] }, %struct.fe_loose { [5 x i64] [i64 177130678690680, i64 1754759263300204, i64 1864311296286618, i64 1180675631479880, i64 1292726903152791] } }, %struct.ge_precomp { %struct.fe_loose { [5 x i64] [i64 1913163449625248, i64 460779200291993, i64 2193883288642314, i64 1008900146920800, i64 1721983679009502] }, %struct.fe_loose { [5 x i64] [i64 1070401523076875, i64 1272492007800961, i64 1910153608563310, i64 2075579521696771, i64 1191169788841221] }, %struct.fe_loose { [5 x i64] [i64 692896803108118, i64 500174642072499, i64 2068223309439677, i64 1162190621851337, i64 1426986007309901] } }], align 16
+@x25519_scalar_mult_generic.x1 = internal global %struct.fe zeroinitializer, section ".secsep.secret", align 8
 @x25519_scalar_mult_generic.x2 = internal global %struct.fe zeroinitializer, section ".secsep.secret", align 8
 @x25519_scalar_mult_generic.z2 = internal global %struct.fe zeroinitializer, section ".secsep.secret", align 8
 @x25519_scalar_mult_generic.x3 = internal global %struct.fe zeroinitializer, section ".secsep.secret", align 8
@@ -10997,390 +10998,387 @@ define dso_local void @ED25519_keypair_from_seed(ptr nocapture noundef %0, ptr n
 
 ; Function Attrs: nounwind memory(readwrite, inaccessiblemem: none)
 define dso_local i32 @X25519(ptr nocapture noundef %0, ptr nocapture noundef readonly %1, ptr nocapture noundef readonly %2) local_unnamed_addr #26 {
-  %4 = alloca %struct.fe, align 8
-  call void @llvm.lifetime.start.p0(i64 40, ptr nonnull %4) #41
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) @x25519_scalar_mult_generic.e, ptr noundef nonnull align 1 dereferenceable(32) %1, i64 32, i1 false)
-  %5 = load i8, ptr @x25519_scalar_mult_generic.e, align 16, !tbaa !23
-  %6 = and i8 %5, -8
-  store i8 %6, ptr @x25519_scalar_mult_generic.e, align 16, !tbaa !23
-  %7 = load i8, ptr getelementptr inbounds ([32 x i8], ptr @x25519_scalar_mult_generic.e, i64 0, i64 31), align 1, !tbaa !23
-  %8 = and i8 %7, 63
-  %9 = or i8 %8, 64
-  store i8 %9, ptr getelementptr inbounds ([32 x i8], ptr @x25519_scalar_mult_generic.e, i64 0, i64 31), align 1, !tbaa !23
+  %4 = load i8, ptr @x25519_scalar_mult_generic.e, align 16, !tbaa !23
+  %5 = and i8 %4, -8
+  store i8 %5, ptr @x25519_scalar_mult_generic.e, align 16, !tbaa !23
+  %6 = load i8, ptr getelementptr inbounds ([32 x i8], ptr @x25519_scalar_mult_generic.e, i64 0, i64 31), align 1, !tbaa !23
+  %7 = and i8 %6, 63
+  %8 = or i8 %7, 64
+  store i8 %8, ptr getelementptr inbounds ([32 x i8], ptr @x25519_scalar_mult_generic.e, i64 0, i64 31), align 1, !tbaa !23
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) @fe_frombytes.s_copy, ptr noundef nonnull align 1 dereferenceable(32) %2, i64 32, i1 false)
-  %10 = load i8, ptr getelementptr inbounds ([32 x i8], ptr @fe_frombytes.s_copy, i64 0, i64 31), align 1, !tbaa !23
-  %11 = and i8 %10, 127
-  store i8 %11, ptr getelementptr inbounds ([32 x i8], ptr @fe_frombytes.s_copy, i64 0, i64 31), align 1, !tbaa !23
-  call fastcc void @fe_frombytes_strict(ptr noundef nonnull %4, ptr noundef nonnull @fe_frombytes.s_copy)
+  %9 = load i8, ptr getelementptr inbounds ([32 x i8], ptr @fe_frombytes.s_copy, i64 0, i64 31), align 1, !tbaa !23
+  %10 = and i8 %9, 127
+  store i8 %10, ptr getelementptr inbounds ([32 x i8], ptr @fe_frombytes.s_copy, i64 0, i64 31), align 1, !tbaa !23
+  call fastcc void @fe_frombytes_strict(ptr noundef nonnull @x25519_scalar_mult_generic.x1, ptr noundef nonnull @fe_frombytes.s_copy)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), i8 0, i64 32, i1 false)
   store i64 1, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) @x25519_scalar_mult_generic.z2, i8 0, i64 40, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) @x25519_scalar_mult_generic.x3, ptr noundef nonnull align 8 dereferenceable(40) %4, i64 40, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) @x25519_scalar_mult_generic.x3, ptr noundef nonnull align 8 dereferenceable(40) @x25519_scalar_mult_generic.x1, i64 40, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), i8 0, i64 32, i1 false)
   store i64 1, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  br label %12
+  br label %11
 
-12:                                               ; preds = %12, %3
-  %13 = phi i32 [ 254, %3 ], [ %205, %12 ]
-  %14 = phi i32 [ 0, %3 ], [ %22, %12 ]
-  %15 = lshr i32 %13, 3
-  %16 = zext i32 %15 to i64
-  %17 = getelementptr inbounds [32 x i8], ptr @x25519_scalar_mult_generic.e, i64 0, i64 %16
-  %18 = load i8, ptr %17, align 1, !tbaa !23
-  %19 = zext i8 %18 to i32
-  %20 = and i32 %13, 7
-  %21 = lshr i32 %19, %20
-  %22 = and i32 %21, 1
-  %23 = xor i32 %22, %14
-  %24 = zext i32 %23 to i64
-  %25 = sub nsw i64 0, %24
-  %26 = load i64, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
-  %27 = load i64, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
-  %28 = xor i64 %27, %26
-  %29 = and i64 %28, %25
-  %30 = xor i64 %29, %26
-  store i64 %30, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
-  %31 = xor i64 %29, %27
-  store i64 %31, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
-  %32 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %33 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %34 = xor i64 %33, %32
-  %35 = and i64 %34, %25
-  %36 = xor i64 %35, %32
-  store i64 %36, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %37 = xor i64 %35, %33
-  store i64 %37, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %38 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %39 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %40 = xor i64 %39, %38
-  %41 = and i64 %40, %25
-  %42 = xor i64 %41, %38
-  store i64 %42, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %43 = xor i64 %41, %39
-  store i64 %43, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %44 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %45 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %46 = xor i64 %45, %44
-  %47 = and i64 %46, %25
-  %48 = xor i64 %47, %44
-  store i64 %48, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %49 = xor i64 %47, %45
-  store i64 %49, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %50 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %51 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %52 = xor i64 %51, %50
-  %53 = and i64 %52, %25
-  %54 = xor i64 %53, %50
-  store i64 %54, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %55 = xor i64 %53, %51
-  store i64 %55, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %56 = load i64, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
-  %57 = load i64, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  %58 = xor i64 %57, %56
-  %59 = and i64 %58, %25
-  %60 = xor i64 %59, %56
-  store i64 %60, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
-  %61 = xor i64 %59, %57
-  store i64 %61, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  %62 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %63 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %64 = xor i64 %63, %62
-  %65 = and i64 %64, %25
-  %66 = xor i64 %65, %62
-  store i64 %66, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %67 = xor i64 %65, %63
-  store i64 %67, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %68 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %69 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %70 = xor i64 %69, %68
-  %71 = and i64 %70, %25
-  %72 = xor i64 %71, %68
-  store i64 %72, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %73 = xor i64 %71, %69
-  store i64 %73, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %74 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %75 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %76 = xor i64 %75, %74
-  %77 = and i64 %76, %25
-  %78 = xor i64 %77, %74
-  store i64 %78, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %79 = xor i64 %77, %75
-  store i64 %79, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %80 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %81 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %82 = xor i64 %81, %80
-  %83 = and i64 %82, %25
-  %84 = xor i64 %83, %80
-  store i64 %84, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %85 = xor i64 %83, %81
-  store i64 %85, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %86 = add i64 %31, 4503599627370458
-  %87 = sub i64 %86, %61
-  %88 = add i64 %37, 4503599627370494
-  %89 = sub i64 %88, %67
-  %90 = add i64 %43, 4503599627370494
-  %91 = sub i64 %90, %73
-  %92 = add i64 %49, 4503599627370494
-  %93 = sub i64 %92, %79
-  %94 = add i64 %55, 4503599627370494
-  %95 = sub i64 %94, %85
-  store i64 %87, ptr @x25519_scalar_mult_generic.tmp0l, align 8, !tbaa !30
-  store i64 %89, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %91, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %93, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %95, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %96 = add i64 %30, 4503599627370458
-  %97 = sub i64 %96, %60
-  %98 = add i64 %36, 4503599627370494
-  %99 = sub i64 %98, %66
-  %100 = add i64 %42, 4503599627370494
-  %101 = sub i64 %100, %72
-  %102 = add i64 %48, 4503599627370494
-  %103 = sub i64 %102, %78
-  %104 = add i64 %54, 4503599627370494
-  %105 = sub i64 %104, %84
-  store i64 %97, ptr @x25519_scalar_mult_generic.tmp1l, align 8, !tbaa !30
-  store i64 %99, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %101, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %103, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %105, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %106 = add i64 %60, %30
-  %107 = add i64 %66, %36
-  %108 = add i64 %72, %42
-  %109 = add i64 %78, %48
-  %110 = add i64 %84, %54
-  store i64 %106, ptr @x25519_scalar_mult_generic.x2l, align 8, !tbaa !30
-  store i64 %107, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %108, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %109, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %110, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %111 = add i64 %61, %31
-  %112 = add i64 %67, %37
-  %113 = add i64 %73, %43
-  %114 = add i64 %79, %49
-  %115 = add i64 %85, %55
-  store i64 %111, ptr @x25519_scalar_mult_generic.z2l, align 8, !tbaa !30
-  store i64 %112, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %113, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %114, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %115, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+11:                                               ; preds = %11, %3
+  %12 = phi i32 [ 254, %3 ], [ %204, %11 ]
+  %13 = phi i32 [ 0, %3 ], [ %21, %11 ]
+  %14 = lshr i32 %12, 3
+  %15 = zext i32 %14 to i64
+  %16 = getelementptr inbounds [32 x i8], ptr @x25519_scalar_mult_generic.e, i64 0, i64 %15
+  %17 = load i8, ptr %16, align 1, !tbaa !23
+  %18 = zext i8 %17 to i32
+  %19 = and i32 %12, 7
+  %20 = lshr i32 %18, %19
+  %21 = and i32 %20, 1
+  %22 = xor i32 %21, %13
+  %23 = zext i32 %22 to i64
+  %24 = sub nsw i64 0, %23
+  %25 = load i64, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
+  %26 = load i64, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
+  %27 = xor i64 %26, %25
+  %28 = and i64 %27, %24
+  %29 = xor i64 %28, %25
+  store i64 %29, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
+  %30 = xor i64 %28, %26
+  store i64 %30, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
+  %31 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %32 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %33 = xor i64 %32, %31
+  %34 = and i64 %33, %24
+  %35 = xor i64 %34, %31
+  store i64 %35, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %36 = xor i64 %34, %32
+  store i64 %36, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %37 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %38 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %39 = xor i64 %38, %37
+  %40 = and i64 %39, %24
+  %41 = xor i64 %40, %37
+  store i64 %41, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %42 = xor i64 %40, %38
+  store i64 %42, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %43 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %44 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %45 = xor i64 %44, %43
+  %46 = and i64 %45, %24
+  %47 = xor i64 %46, %43
+  store i64 %47, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %48 = xor i64 %46, %44
+  store i64 %48, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %49 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %50 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %51 = xor i64 %50, %49
+  %52 = and i64 %51, %24
+  %53 = xor i64 %52, %49
+  store i64 %53, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %54 = xor i64 %52, %50
+  store i64 %54, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %55 = load i64, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
+  %56 = load i64, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  %57 = xor i64 %56, %55
+  %58 = and i64 %57, %24
+  %59 = xor i64 %58, %55
+  store i64 %59, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
+  %60 = xor i64 %58, %56
+  store i64 %60, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  %61 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %62 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %63 = xor i64 %62, %61
+  %64 = and i64 %63, %24
+  %65 = xor i64 %64, %61
+  store i64 %65, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %66 = xor i64 %64, %62
+  store i64 %66, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %67 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %68 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %69 = xor i64 %68, %67
+  %70 = and i64 %69, %24
+  %71 = xor i64 %70, %67
+  store i64 %71, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %72 = xor i64 %70, %68
+  store i64 %72, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %73 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %74 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %75 = xor i64 %74, %73
+  %76 = and i64 %75, %24
+  %77 = xor i64 %76, %73
+  store i64 %77, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %78 = xor i64 %76, %74
+  store i64 %78, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %79 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %80 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %81 = xor i64 %80, %79
+  %82 = and i64 %81, %24
+  %83 = xor i64 %82, %79
+  store i64 %83, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %84 = xor i64 %82, %80
+  store i64 %84, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %85 = add i64 %30, 4503599627370458
+  %86 = sub i64 %85, %60
+  %87 = add i64 %36, 4503599627370494
+  %88 = sub i64 %87, %66
+  %89 = add i64 %42, 4503599627370494
+  %90 = sub i64 %89, %72
+  %91 = add i64 %48, 4503599627370494
+  %92 = sub i64 %91, %78
+  %93 = add i64 %54, 4503599627370494
+  %94 = sub i64 %93, %84
+  store i64 %86, ptr @x25519_scalar_mult_generic.tmp0l, align 8, !tbaa !30
+  store i64 %88, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %90, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %92, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  store i64 %94, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %95 = add i64 %29, 4503599627370458
+  %96 = sub i64 %95, %59
+  %97 = add i64 %35, 4503599627370494
+  %98 = sub i64 %97, %65
+  %99 = add i64 %41, 4503599627370494
+  %100 = sub i64 %99, %71
+  %101 = add i64 %47, 4503599627370494
+  %102 = sub i64 %101, %77
+  %103 = add i64 %53, 4503599627370494
+  %104 = sub i64 %103, %83
+  store i64 %96, ptr @x25519_scalar_mult_generic.tmp1l, align 8, !tbaa !30
+  store i64 %98, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %100, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %102, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  store i64 %104, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %105 = add i64 %59, %29
+  %106 = add i64 %65, %35
+  %107 = add i64 %71, %41
+  %108 = add i64 %77, %47
+  %109 = add i64 %83, %53
+  store i64 %105, ptr @x25519_scalar_mult_generic.x2l, align 8, !tbaa !30
+  store i64 %106, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %107, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %108, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  store i64 %109, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x2l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %110 = add i64 %60, %30
+  %111 = add i64 %66, %36
+  %112 = add i64 %72, %42
+  %113 = add i64 %78, %48
+  %114 = add i64 %84, %54
+  store i64 %110, ptr @x25519_scalar_mult_generic.z2l, align 8, !tbaa !30
+  store i64 %111, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %112, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %113, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  store i64 %114, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 4), align 8, !tbaa !30
   call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.z3, ptr noundef nonnull @x25519_scalar_mult_generic.tmp0l, ptr noundef nonnull @x25519_scalar_mult_generic.x2l)
   call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.z2, ptr noundef nonnull @x25519_scalar_mult_generic.z2l, ptr noundef nonnull @x25519_scalar_mult_generic.tmp1l)
   call fastcc void @fiat_25519_carry_square(ptr noundef nonnull @x25519_scalar_mult_generic.tmp0, ptr noundef nonnull @x25519_scalar_mult_generic.tmp1l)
   call fastcc void @fiat_25519_carry_square(ptr noundef nonnull @x25519_scalar_mult_generic.tmp1, ptr noundef nonnull @x25519_scalar_mult_generic.x2l)
-  %116 = load i64, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  %117 = load i64, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
-  %118 = add i64 %117, %116
-  %119 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %120 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %121 = add i64 %120, %119
-  %122 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %123 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %124 = add i64 %123, %122
-  %125 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %126 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %127 = add i64 %126, %125
-  %128 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %129 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %130 = add i64 %129, %128
-  store i64 %118, ptr @x25519_scalar_mult_generic.x3l, align 8, !tbaa !30
-  store i64 %121, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %124, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %127, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %130, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %131 = add i64 %116, 4503599627370458
-  %132 = sub i64 %131, %117
-  %133 = add i64 %119, 4503599627370494
-  %134 = sub i64 %133, %120
-  %135 = add i64 %122, 4503599627370494
-  %136 = sub i64 %135, %123
-  %137 = add i64 %125, 4503599627370494
-  %138 = sub i64 %137, %126
-  %139 = add i64 %128, 4503599627370494
-  %140 = sub i64 %139, %129
-  store i64 %132, ptr @x25519_scalar_mult_generic.z2l, align 8, !tbaa !30
-  store i64 %134, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %136, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %138, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  store i64 %140, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %115 = load i64, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  %116 = load i64, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
+  %117 = add i64 %116, %115
+  %118 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %119 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %120 = add i64 %119, %118
+  %121 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %122 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %123 = add i64 %122, %121
+  %124 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %125 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %126 = add i64 %125, %124
+  %127 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %128 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %129 = add i64 %128, %127
+  store i64 %117, ptr @x25519_scalar_mult_generic.x3l, align 8, !tbaa !30
+  store i64 %120, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %123, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %126, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  store i64 %129, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.x3l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %130 = add i64 %115, 4503599627370458
+  %131 = sub i64 %130, %116
+  %132 = add i64 %118, 4503599627370494
+  %133 = sub i64 %132, %119
+  %134 = add i64 %121, 4503599627370494
+  %135 = sub i64 %134, %122
+  %136 = add i64 %124, 4503599627370494
+  %137 = sub i64 %136, %125
+  %138 = add i64 %127, 4503599627370494
+  %139 = sub i64 %138, %128
+  store i64 %131, ptr @x25519_scalar_mult_generic.z2l, align 8, !tbaa !30
+  store i64 %133, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %135, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %137, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  store i64 %139, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.z2l, i64 0, i32 0, i64 4), align 8, !tbaa !30
   call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.x2, ptr noundef nonnull @x25519_scalar_mult_generic.tmp1, ptr noundef nonnull @x25519_scalar_mult_generic.tmp0)
-  %141 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp1, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %142 = add i64 %141, 4503599627370494
-  %143 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %144 = sub i64 %142, %143
-  %145 = load <2 x i64>, ptr @x25519_scalar_mult_generic.tmp1, align 8, !tbaa !30
-  %146 = add <2 x i64> %145, <i64 4503599627370458, i64 4503599627370494>
-  %147 = load <2 x i64>, ptr @x25519_scalar_mult_generic.tmp0, align 8, !tbaa !30
-  %148 = sub <2 x i64> %146, %147
-  store <2 x i64> %148, ptr @x25519_scalar_mult_generic.tmp1l, align 8, !tbaa !30
-  %149 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp1, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %150 = add <2 x i64> %149, <i64 4503599627370494, i64 4503599627370494>
-  %151 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %152 = sub <2 x i64> %150, %151
-  store <2 x i64> %152, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %144, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %140 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp1, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %141 = add i64 %140, 4503599627370494
+  %142 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %143 = sub i64 %141, %142
+  %144 = load <2 x i64>, ptr @x25519_scalar_mult_generic.tmp1, align 8, !tbaa !30
+  %145 = add <2 x i64> %144, <i64 4503599627370458, i64 4503599627370494>
+  %146 = load <2 x i64>, ptr @x25519_scalar_mult_generic.tmp0, align 8, !tbaa !30
+  %147 = sub <2 x i64> %145, %146
+  store <2 x i64> %147, ptr @x25519_scalar_mult_generic.tmp1l, align 8, !tbaa !30
+  %148 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp1, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %149 = add <2 x i64> %148, <i64 4503599627370494, i64 4503599627370494>
+  %150 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %151 = sub <2 x i64> %149, %150
+  store <2 x i64> %151, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %143, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 4), align 8, !tbaa !30
   call fastcc void @fiat_25519_carry_square(ptr noundef nonnull @x25519_scalar_mult_generic.z2, ptr noundef nonnull @x25519_scalar_mult_generic.z2l)
-  %153 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %154 = zext i64 %153 to i128
-  %155 = mul nuw nsw i128 %154, 121666
-  %156 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %157 = zext i64 %156 to i128
-  %158 = mul nuw nsw i128 %157, 121666
-  %159 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %160 = zext i64 %159 to i128
-  %161 = mul nuw nsw i128 %160, 121666
-  %162 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %163 = zext i64 %162 to i128
-  %164 = mul nuw nsw i128 %163, 121666
-  %165 = load i64, ptr @x25519_scalar_mult_generic.tmp1l, align 8, !tbaa !30
-  %166 = zext i64 %165 to i128
-  %167 = mul nuw nsw i128 %166, 121666
-  %168 = lshr i128 %167, 51
-  %169 = trunc i128 %167 to i64
-  %170 = and i64 %169, 2251799813685246
-  %171 = add nuw nsw i128 %168, %164
-  %172 = lshr i128 %171, 51
-  %173 = trunc i128 %171 to i64
-  %174 = and i64 %173, 2251799813685247
-  %175 = add nuw nsw i128 %172, %161
-  %176 = lshr i128 %175, 51
-  %177 = trunc i128 %175 to i64
-  %178 = and i64 %177, 2251799813685247
-  %179 = add nuw nsw i128 %176, %158
-  %180 = lshr i128 %179, 51
-  %181 = add nuw nsw i128 %180, %155
-  %182 = lshr i128 %181, 51
-  %183 = trunc i128 %182 to i64
-  %184 = insertelement <2 x i128> poison, i128 %179, i64 0
-  %185 = insertelement <2 x i128> %184, i128 %181, i64 1
-  %186 = trunc <2 x i128> %185 to <2 x i64>
-  %187 = and <2 x i64> %186, <i64 2251799813685247, i64 2251799813685247>
-  %188 = mul nuw nsw i64 %183, 19
-  %189 = add nuw nsw i64 %188, %170
-  %190 = lshr i64 %189, 51
-  %191 = and i64 %189, 2251799813685247
-  %192 = add nuw nsw i64 %190, %174
-  %193 = lshr i64 %192, 51
-  %194 = and i64 %192, 2251799813685247
-  %195 = add nuw nsw i64 %193, %178
-  store i64 %191, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  store i64 %194, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  store i64 %195, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store <2 x i64> %187, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %152 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %153 = zext i64 %152 to i128
+  %154 = mul nuw nsw i128 %153, 121666
+  %155 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %156 = zext i64 %155 to i128
+  %157 = mul nuw nsw i128 %156, 121666
+  %158 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %159 = zext i64 %158 to i128
+  %160 = mul nuw nsw i128 %159, 121666
+  %161 = load i64, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp1l, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %162 = zext i64 %161 to i128
+  %163 = mul nuw nsw i128 %162, 121666
+  %164 = load i64, ptr @x25519_scalar_mult_generic.tmp1l, align 8, !tbaa !30
+  %165 = zext i64 %164 to i128
+  %166 = mul nuw nsw i128 %165, 121666
+  %167 = lshr i128 %166, 51
+  %168 = trunc i128 %166 to i64
+  %169 = and i64 %168, 2251799813685246
+  %170 = add nuw nsw i128 %167, %163
+  %171 = lshr i128 %170, 51
+  %172 = trunc i128 %170 to i64
+  %173 = and i64 %172, 2251799813685247
+  %174 = add nuw nsw i128 %171, %160
+  %175 = lshr i128 %174, 51
+  %176 = trunc i128 %174 to i64
+  %177 = and i64 %176, 2251799813685247
+  %178 = add nuw nsw i128 %175, %157
+  %179 = lshr i128 %178, 51
+  %180 = add nuw nsw i128 %179, %154
+  %181 = lshr i128 %180, 51
+  %182 = trunc i128 %181 to i64
+  %183 = insertelement <2 x i128> poison, i128 %178, i64 0
+  %184 = insertelement <2 x i128> %183, i128 %180, i64 1
+  %185 = trunc <2 x i128> %184 to <2 x i64>
+  %186 = and <2 x i64> %185, <i64 2251799813685247, i64 2251799813685247>
+  %187 = mul nuw nsw i64 %182, 19
+  %188 = add nuw nsw i64 %187, %169
+  %189 = lshr i64 %188, 51
+  %190 = and i64 %188, 2251799813685247
+  %191 = add nuw nsw i64 %189, %173
+  %192 = lshr i64 %191, 51
+  %193 = and i64 %191, 2251799813685247
+  %194 = add nuw nsw i64 %192, %177
+  store i64 %190, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  store i64 %193, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  store i64 %194, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store <2 x i64> %186, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
   call fastcc void @fiat_25519_carry_square(ptr noundef nonnull @x25519_scalar_mult_generic.x3, ptr noundef nonnull @x25519_scalar_mult_generic.x3l)
-  %196 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %197 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %198 = add i64 %197, %196
-  %199 = load <2 x i64>, ptr @x25519_scalar_mult_generic.tmp0, align 8, !tbaa !30
-  %200 = load <2 x i64>, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  %201 = add <2 x i64> %200, %199
-  store <2 x i64> %201, ptr @x25519_scalar_mult_generic.tmp0l, align 8, !tbaa !30
-  %202 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %203 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %204 = add <2 x i64> %203, %202
-  store <2 x i64> %204, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  store i64 %198, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.z3, ptr noundef nonnull %4, ptr noundef nonnull @x25519_scalar_mult_generic.z2)
+  %195 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %196 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %197 = add i64 %196, %195
+  %198 = load <2 x i64>, ptr @x25519_scalar_mult_generic.tmp0, align 8, !tbaa !30
+  %199 = load <2 x i64>, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  %200 = add <2 x i64> %199, %198
+  store <2 x i64> %200, ptr @x25519_scalar_mult_generic.tmp0l, align 8, !tbaa !30
+  %201 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.tmp0, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %202 = load <2 x i64>, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %203 = add <2 x i64> %202, %201
+  store <2 x i64> %203, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  store i64 %197, ptr getelementptr inbounds (%struct.fe_loose, ptr @x25519_scalar_mult_generic.tmp0l, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.z3, ptr noundef nonnull @x25519_scalar_mult_generic.x1, ptr noundef nonnull @x25519_scalar_mult_generic.z2)
   call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.z2, ptr noundef nonnull @x25519_scalar_mult_generic.tmp1l, ptr noundef nonnull @x25519_scalar_mult_generic.tmp0l)
-  %205 = add nsw i32 %13, -1
-  %206 = icmp eq i32 %13, 0
-  br i1 %206, label %207, label %12, !llvm.loop !80
+  %204 = add nsw i32 %12, -1
+  %205 = icmp eq i32 %12, 0
+  br i1 %205, label %206, label %11, !llvm.loop !80
 
-207:                                              ; preds = %12
-  %208 = zext i32 %22 to i64
-  %209 = sub nsw i64 0, %208
-  %210 = load i64, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
-  %211 = load i64, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
-  %212 = xor i64 %211, %210
-  %213 = and i64 %212, %209
-  %214 = xor i64 %213, %210
-  store i64 %214, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
-  %215 = xor i64 %213, %211
-  store i64 %215, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
-  %216 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %217 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %218 = xor i64 %217, %216
-  %219 = and i64 %218, %209
-  %220 = xor i64 %219, %216
-  store i64 %220, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %221 = xor i64 %219, %217
-  store i64 %221, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %222 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %223 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %224 = xor i64 %223, %222
-  %225 = and i64 %224, %209
-  %226 = xor i64 %225, %222
-  store i64 %226, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %227 = xor i64 %225, %223
-  store i64 %227, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %228 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %229 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %230 = xor i64 %229, %228
-  %231 = and i64 %230, %209
-  %232 = xor i64 %231, %228
-  store i64 %232, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %233 = xor i64 %231, %229
-  store i64 %233, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %234 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %235 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %236 = xor i64 %235, %234
-  %237 = and i64 %236, %209
-  %238 = xor i64 %237, %234
-  store i64 %238, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %239 = xor i64 %237, %235
-  store i64 %239, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %240 = load i64, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
-  %241 = load i64, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  %242 = xor i64 %241, %240
-  %243 = and i64 %242, %209
-  %244 = xor i64 %243, %240
-  store i64 %244, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
-  %245 = xor i64 %243, %241
-  store i64 %245, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
-  %246 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %247 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %248 = xor i64 %247, %246
-  %249 = and i64 %248, %209
-  %250 = xor i64 %249, %246
-  store i64 %250, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %251 = xor i64 %249, %247
-  store i64 %251, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
-  %252 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %253 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %254 = xor i64 %253, %252
-  %255 = and i64 %254, %209
-  %256 = xor i64 %255, %252
-  store i64 %256, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %257 = xor i64 %255, %253
-  store i64 %257, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
-  %258 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %259 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %260 = xor i64 %259, %258
-  %261 = and i64 %260, %209
-  %262 = xor i64 %261, %258
-  store i64 %262, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %263 = xor i64 %261, %259
-  store i64 %263, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
-  %264 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %265 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %266 = xor i64 %265, %264
-  %267 = and i64 %266, %209
-  %268 = xor i64 %267, %264
-  store i64 %268, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
-  %269 = xor i64 %267, %265
-  store i64 %269, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+206:                                              ; preds = %11
+  %207 = zext i32 %21 to i64
+  %208 = sub nsw i64 0, %207
+  %209 = load i64, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
+  %210 = load i64, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
+  %211 = xor i64 %210, %209
+  %212 = and i64 %211, %208
+  %213 = xor i64 %212, %209
+  store i64 %213, ptr @x25519_scalar_mult_generic.x2, align 8, !tbaa !30
+  %214 = xor i64 %212, %210
+  store i64 %214, ptr @x25519_scalar_mult_generic.x3, align 8, !tbaa !30
+  %215 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %216 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %217 = xor i64 %216, %215
+  %218 = and i64 %217, %208
+  %219 = xor i64 %218, %215
+  store i64 %219, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %220 = xor i64 %218, %216
+  store i64 %220, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %221 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %222 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %223 = xor i64 %222, %221
+  %224 = and i64 %223, %208
+  %225 = xor i64 %224, %221
+  store i64 %225, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %226 = xor i64 %224, %222
+  store i64 %226, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %227 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %228 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %229 = xor i64 %228, %227
+  %230 = and i64 %229, %208
+  %231 = xor i64 %230, %227
+  store i64 %231, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %232 = xor i64 %230, %228
+  store i64 %232, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %233 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %234 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %235 = xor i64 %234, %233
+  %236 = and i64 %235, %208
+  %237 = xor i64 %236, %233
+  store i64 %237, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %238 = xor i64 %236, %234
+  store i64 %238, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.x3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %239 = load i64, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
+  %240 = load i64, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  %241 = xor i64 %240, %239
+  %242 = and i64 %241, %208
+  %243 = xor i64 %242, %239
+  store i64 %243, ptr @x25519_scalar_mult_generic.z2, align 8, !tbaa !30
+  %244 = xor i64 %242, %240
+  store i64 %244, ptr @x25519_scalar_mult_generic.z3, align 8, !tbaa !30
+  %245 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %246 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %247 = xor i64 %246, %245
+  %248 = and i64 %247, %208
+  %249 = xor i64 %248, %245
+  store i64 %249, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %250 = xor i64 %248, %246
+  store i64 %250, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 1), align 8, !tbaa !30
+  %251 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %252 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %253 = xor i64 %252, %251
+  %254 = and i64 %253, %208
+  %255 = xor i64 %254, %251
+  store i64 %255, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %256 = xor i64 %254, %252
+  store i64 %256, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 2), align 8, !tbaa !30
+  %257 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %258 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %259 = xor i64 %258, %257
+  %260 = and i64 %259, %208
+  %261 = xor i64 %260, %257
+  store i64 %261, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %262 = xor i64 %260, %258
+  store i64 %262, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 3), align 8, !tbaa !30
+  %263 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %264 = load i64, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %265 = xor i64 %264, %263
+  %266 = and i64 %265, %208
+  %267 = xor i64 %266, %263
+  store i64 %267, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z2, i64 0, i32 0, i64 4), align 8, !tbaa !30
+  %268 = xor i64 %266, %264
+  store i64 %268, ptr getelementptr inbounds (%struct.fe, ptr @x25519_scalar_mult_generic.z3, i64 0, i32 0, i64 4), align 8, !tbaa !30
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) @fe_invert.l, ptr noundef nonnull align 8 dereferenceable(40) @x25519_scalar_mult_generic.z2, i64 40, i1 false)
   call fastcc void @fe_loose_invert(ptr noundef nonnull @x25519_scalar_mult_generic.z2, ptr noundef nonnull @fe_invert.l)
   call fastcc void @fe_mul_impl(ptr noundef nonnull @x25519_scalar_mult_generic.x2, ptr noundef nonnull @x25519_scalar_mult_generic.x2, ptr noundef nonnull @x25519_scalar_mult_generic.z2)
   call fastcc void @fe_tobytes(ptr noundef %0, ptr noundef nonnull @x25519_scalar_mult_generic.x2)
-  call void @llvm.lifetime.end.p0(i64 40, ptr nonnull %4) #41
-  %270 = load <32 x i8>, ptr %0, align 1, !tbaa !23
-  %271 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %270)
-  %272 = zext i8 %271 to i32
-  %273 = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %272) #45, !srcloc !81
-  %274 = icmp ne i32 %273, 0
-  %275 = zext i1 %274 to i32
-  ret i32 %275
+  %269 = load <32 x i8>, ptr %0, align 1, !tbaa !23
+  %270 = call i8 @llvm.vector.reduce.or.v32i8(<32 x i8> %269)
+  %271 = zext i8 %270 to i32
+  %272 = call i32 asm "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i32 %271) #45, !srcloc !81
+  %273 = icmp ne i32 %272, 0
+  %274 = zext i1 %273 to i32
+  ret i32 %274
 }
 
 ; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: write)
@@ -13911,7 +13909,7 @@ attributes #45 = { nounwind memory(none) }
 !48 = distinct !{!48, !46}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !21}
-!51 = !{i64 1204178}
+!51 = !{i64 1204142}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = distinct !{!54, !21}

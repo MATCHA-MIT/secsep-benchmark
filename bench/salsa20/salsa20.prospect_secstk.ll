@@ -409,9 +409,6 @@ define dso_local void @salsa20(ptr nocapture noundef %0, i64 noundef %1, ptr noc
   ret void
 }
 
-; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #3
-
 ; Function Attrs: nofree nosync nounwind memory(readwrite, inaccessiblemem: none)
 define dso_local i32 @main() local_unnamed_addr #0 {
   store i32 0, ptr @main.t, align 4, !tbaa !4
@@ -433,6 +430,9 @@ define dso_local i32 @main() local_unnamed_addr #0 {
 10:                                               ; preds = %1
   ret i32 0
 }
+
+; Function Attrs: mustprogress nocallback nofree nounwind willreturn memory(argmem: write)
+declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.fshl.i32(i32, i32, i32) #4

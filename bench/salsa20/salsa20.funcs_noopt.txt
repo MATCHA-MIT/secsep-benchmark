@@ -1,3 +1,4 @@
+OPENSSL_memset
 main
 salsa20
 salsa20_block
