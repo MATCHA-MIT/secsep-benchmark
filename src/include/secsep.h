@@ -14,41 +14,46 @@
 // TODO: add DECLAS_SYM after declassification is supported
 
 // Annotations for local variables (ProSpeCT)
-#if defined(PROSPECT_SECSTK) && defined(PROSPECT_PUBSTK)
-#error "ProSpeCT: Both PROSPECT_SECSTK and PROSPECT_PUBSTK are defined"
+#ifdef PROSPECT_COUNTANNO
+  // Enable both public and secret annotations.
+  // Use different types of attribute to distinguish them without requiring
+  // clangml to parse each attribute (seems unsupported in clangml 4.8.0).
+  #define PROSPECT_SECSTK
+  #define PROSPECT_PUBSTK
+#else
+  #if defined(PROSPECT_SECSTK) && defined(PROSPECT_PUBSTK)
+    #error "ProSpeCT: Both PROSPECT_SECSTK and PROSPECT_PUBSTK are defined"
+  #endif
 #endif
+
 #if defined(PROSPECT_SECSTK) || defined(PROSPECT_PUBSTK)
-#define PROSPECT
-#endif
-
-// Since static variable cannot be const, when marking const
-// local variables using ProSpeCT, we remove the const attribute
-#if defined(PROSPECT)
-#define PROSPECT_CONST
-#else
-#define PROSPECT_CONST const
-#endif
-
-#if defined(PROSPECT)
-#define PROSPECT_VOLATILE volatile
-#else
-#define PROSPECT_VOLATILE
+  #define PROSPECT
 #endif
 
 #ifdef PROSPECT_SECSTK
-#define PUBLIC_VAR      __attribute__((section(".secsep.public"))) static
-#define PUBLIC_CONSTVAR __attribute__((section(".secsep.public.ro"))) static const
+  #ifdef PROSPECT_COUNTANNO
+    #define TRICK_ATTR_PUB __attribute__((deprecated)) __attribute__((used))
+  #else
+    #define TRICK_ATTR_PUB
+  #endif
+  #define PUBLIC_VAR       TRICK_ATTR_PUB __attribute__((section(".secsep.public"))) static
+  #define PUBLIC_CONSTVAR  TRICK_ATTR_PUB __attribute__((section(".secsep.public.ro"))) static const
 #else
-#define PUBLIC_VAR
-#define PUBLIC_CONSTVAR
+  #define PUBLIC_VAR
+  #define PUBLIC_CONSTVAR
 #endif
 
 #ifdef PROSPECT_PUBSTK
-#define SECRET_VAR      __attribute__((section(".secsep.secret"))) static
-#define SECRET_CONSTVAR __attribute__((section(".secsep.secret.ro"))) static const
+  #ifdef PROSPECT_COUNTANNO
+    #define TRICK_ATTR_SEC __attribute__((deprecated)) __attribute__((unused))
+  #else
+    #define TRICK_ATTR_SEC
+  #endif
+  #define SECRET_VAR       TRICK_ATTR_SEC __attribute__((section(".secsep.secret"))) static
+  #define SECRET_CONSTVAR  TRICK_ATTR_SEC __attribute__((section(".secsep.secret.ro"))) static const
 #else
-#define SECRET_VAR
-#define SECRET_CONSTVAR
+  #define SECRET_VAR
+  #define SECRET_CONSTVAR
 #endif
 
 #ifdef PROSPECT_DISABLE_DECL
