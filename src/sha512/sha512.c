@@ -200,9 +200,11 @@ void SHA512_Transform(SHA512_CTX *c, const uint8_t block[SHA512_CBLOCK]) {
  */
 // NOINLINE
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
-  uint64_t l;
-  uint8_t *p = c->p;
-  const uint8_t *data = in_data;
+  OVERTAINT_VAR uint64_t l;
+  OVERTAINT_VAR uint8_t *p;
+  PUBLIC_VAR const uint8_t *data;
+  p = c->p;
+  data = in_data;
 
   if (len == 0) {
     return 1;
@@ -218,7 +220,8 @@ int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
   c->Nl = l;
 
   if (c->num != 0) {
-    size_t n = sizeof(c->p) - c->num;
+    OVERTAINT_VAR size_t n;
+    n = sizeof(c->p) - c->num;
 
     if (len < n) {
       OPENSSL_memcpy(p + c->num, data, len);
@@ -260,8 +263,10 @@ int SHA512_Final(uint8_t out[SHA512_DIGEST_LENGTH], SHA512_CTX *sha) {
  * @scale out     : @size(md_len);
  */
 static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
-  uint8_t *p = sha->p;
-  size_t n = sha->num;
+  OVERTAINT_VAR uint8_t *p;
+  OVERTAINT_VAR size_t n;
+  p = sha->p;
+  n = sha->num;
 
   p[n] = 0x80; // There always is a room for one
   n++;
@@ -284,8 +289,9 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
   }
 
   assert(md_len % 8 == 0);
-  const size_t out_words = md_len / 8;
-  for (size_t i = 0; i < out_words; i++) {
+  PUBLIC_VAR size_t out_words, i;
+  out_words = md_len / 8;
+  for (i = 0; i < out_words; i++) {
     CRYPTO_store_u64_be(out, sha->h[i]);
     out += 8;
   }

@@ -186,6 +186,8 @@ OPENSSL_MSVC_PRAGMA(warning(push, 3))
 OPENSSL_MSVC_PRAGMA(warning(pop))
 #endif
 
+#include "secsep.h"
+
 #if defined(__cplusplus)
 extern "C" {
 #endif
@@ -1068,7 +1070,7 @@ static inline void CRYPTO_store_u64_le(void *out, uint64_t v) {
 }
 
 static inline uint64_t CRYPTO_load_u64_be(const void *ptr) {
-  uint64_t ret;
+  SECRET_VAR uint64_t ret;
   OPENSSL_memcpy(&ret, ptr, sizeof(ret));
   return CRYPTO_bswap8(ret);
 }
