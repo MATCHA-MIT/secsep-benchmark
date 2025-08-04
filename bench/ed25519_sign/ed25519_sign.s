@@ -2776,29 +2776,29 @@ CRYPTO_memcmp:                          # @CRYPTO_memcmp
 	je	.LBB51_1
 # %bb.2:
 	cmpq	$8, %rdx
-	jae	.LBB51_5
+	jae	.LBB51_4
 # %bb.3:
 	xorl	%eax, %eax
 	xorl	%ecx, %ecx
-	jmp	.LBB51_4
+	jmp	.LBB51_13
 .LBB51_1:
 	xorl	%eax, %eax
 	retq
-.LBB51_5:
+.LBB51_4:
 	cmpq	$32, %rdx
-	jae	.LBB51_7
-# %bb.6:
+	jae	.LBB51_6
+# %bb.5:
 	xorl	%ecx, %ecx
 	xorl	%eax, %eax
-	jmp	.LBB51_11
-.LBB51_7:
+	jmp	.LBB51_10
+.LBB51_6:
 	movq	%rdx, %rax
 	andq	$-32, %rax
 	pxor	%xmm0, %xmm0
 	xorl	%ecx, %ecx
 	pxor	%xmm1, %xmm1
 	.p2align	4, 0x90
-.LBB51_8:                               # =>This Inner Loop Header: Depth=1
+.LBB51_7:                               # =>This Inner Loop Header: Depth=1
 	movdqu	(%rdi,%rcx), %xmm2
 	movdqu	16(%rdi,%rcx), %xmm3
 	movdqu	(%rsi,%rcx), %xmm4
@@ -2809,8 +2809,8 @@ CRYPTO_memcmp:                          # @CRYPTO_memcmp
 	por	%xmm2, %xmm1
 	addq	$32, %rcx
 	cmpq	%rcx, %rax
-	jne	.LBB51_8
-# %bb.9:
+	jne	.LBB51_7
+# %bb.8:
 	por	%xmm0, %xmm1
 	pshufd	$238, %xmm1, %xmm0              # xmm0 = xmm1[2,3,2,3]
 	por	%xmm1, %xmm0
@@ -2825,25 +2825,25 @@ CRYPTO_memcmp:                          # @CRYPTO_memcmp
 	movd	%xmm1, %ecx
 	cmpq	%rdx, %rax
 	je	.LBB51_14
-# %bb.10:
+# %bb.9:
 	testb	$24, %dl
-	je	.LBB51_4
-.LBB51_11:
+	je	.LBB51_13
+.LBB51_10:
 	movq	%rax, %r8
 	movq	%rdx, %rax
 	andq	$-8, %rax
 	movzbl	%cl, %ecx
 	movd	%ecx, %xmm0
 	.p2align	4, 0x90
-.LBB51_12:                              # =>This Inner Loop Header: Depth=1
+.LBB51_11:                              # =>This Inner Loop Header: Depth=1
 	movq	(%rsi,%r8), %rcx
 	xorq	(%rdi,%r8), %rcx
 	movq	%rcx, %xmm1
 	por	%xmm1, %xmm0
 	addq	$8, %r8
 	cmpq	%r8, %rax
-	jne	.LBB51_12
-# %bb.13:
+	jne	.LBB51_11
+# %bb.12:
 	pshufd	$85, %xmm0, %xmm1               # xmm1 = xmm0[1,1,1,1]
 	por	%xmm0, %xmm1
 	movdqa	%xmm1, %xmm0
@@ -2856,13 +2856,13 @@ CRYPTO_memcmp:                          # @CRYPTO_memcmp
 	cmpq	%rdx, %rax
 	je	.LBB51_14
 	.p2align	4, 0x90
-.LBB51_4:                               # =>This Inner Loop Header: Depth=1
+.LBB51_13:                              # =>This Inner Loop Header: Depth=1
 	movzbl	(%rsi,%rax), %r8d
 	xorb	(%rdi,%rax), %r8b
 	orb	%r8b, %cl
 	incq	%rax
 	cmpq	%rax, %rdx
-	jne	.LBB51_4
+	jne	.LBB51_13
 .LBB51_14:
 	movzbl	%cl, %eax
 	retq
@@ -3578,7 +3578,7 @@ OPENSSL_strndup:                        # @OPENSSL_strndup
 	movups	%xmm0, 8(%rbx,%r14,8)
 	leaq	.L.str.8(%rip), %rax
 	movq	%rax, (%rbx,%r14,8)
-	movw	$558, 20(%rbx,%r14,8)           # imm = 0x22E
+	movw	$561, 20(%rbx,%r14,8)           # imm = 0x231
 	movl	$234881089, 16(%rbx,%r14,8)     # imm = 0xE000041
 .LBB68_15:
 	xorl	%r15d, %r15d

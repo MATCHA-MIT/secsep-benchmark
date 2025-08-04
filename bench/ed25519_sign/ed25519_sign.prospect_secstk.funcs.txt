@@ -1,4 +1,6 @@
 ED25519_sign
+SHA512
+SHA512_Update
 fe_loose_invert
 fe_mul_impl
 fe_tobytes

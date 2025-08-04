@@ -366,18 +366,18 @@ static FIAT_25519_FIAT_INLINE void fiat_25519_carry_square(fiat_25519_tight_fiel
  *
  */
 static FIAT_25519_FIAT_INLINE void fiat_25519_carry(fiat_25519_tight_field_element out1, const fiat_25519_loose_field_element arg1) {
-  uint64_t x1;
-  uint64_t x2;
-  uint64_t x3;
-  uint64_t x4;
-  uint64_t x5;
-  uint64_t x6;
-  uint64_t x7;
-  uint64_t x8;
-  uint64_t x9;
-  uint64_t x10;
-  uint64_t x11;
-  uint64_t x12;
+  SECRET_VAR uint64_t x1;
+  SECRET_VAR uint64_t x2;
+  SECRET_VAR uint64_t x3;
+  SECRET_VAR uint64_t x4;
+  SECRET_VAR uint64_t x5;
+  SECRET_VAR uint64_t x6;
+  SECRET_VAR uint64_t x7;
+  SECRET_VAR uint64_t x8;
+  SECRET_VAR uint64_t x9;
+  SECRET_VAR uint64_t x10;
+  SECRET_VAR uint64_t x11;
+  SECRET_VAR uint64_t x12;
   x1 = (arg1[0]);
   x2 = ((x1 >> 51) + (arg1[1]));
   x3 = ((x2 >> 51) + (arg1[2]));
@@ -455,11 +455,11 @@ static FIAT_25519_FIAT_INLINE void fiat_25519_sub(fiat_25519_loose_field_element
  *
  */
 static FIAT_25519_FIAT_INLINE void fiat_25519_opp(fiat_25519_loose_field_element out1, const fiat_25519_tight_field_element arg1) {
-  uint64_t x1;
-  uint64_t x2;
-  uint64_t x3;
-  uint64_t x4;
-  uint64_t x5;
+  SECRET_VAR uint64_t x1;
+  SECRET_VAR uint64_t x2;
+  SECRET_VAR uint64_t x3;
+  SECRET_VAR uint64_t x4;
+  SECRET_VAR uint64_t x5;
   x1 = (UINT64_C(0xfffffffffffda) - (arg1[0]));
   x2 = (UINT64_C(0xffffffffffffe) - (arg1[1]));
   x3 = (UINT64_C(0xffffffffffffe) - (arg1[2]));

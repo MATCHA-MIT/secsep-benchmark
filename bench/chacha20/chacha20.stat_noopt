@@ -4,6 +4,6 @@
 	"num_args": 16,
 	"num_local_vars": 8,
 	"num_public_var_anno": 4,
-	"num_secret_var_anno": 3,
+	"num_secret_var_anno": 4,
 	"num_scale_anno": 11
 }

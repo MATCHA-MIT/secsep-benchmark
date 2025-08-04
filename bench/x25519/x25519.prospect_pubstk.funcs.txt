@@ -1,5 +1,7 @@
 X25519
+fe_frombytes_strict
 fe_loose_invert
 fe_mul_impl
 fe_tobytes
+fiat_25519_carry_square
 main

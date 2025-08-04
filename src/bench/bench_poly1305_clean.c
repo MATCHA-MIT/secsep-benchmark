@@ -212,7 +212,8 @@ void benchmark() {
 
   // Test streaming byte-by-byte.
   CRYPTO_poly1305_init(&state, key);
-  for (int i = 0; i < 16; i++) {
+  PUBLIC_VAR int i;
+  for (i = 0; i < 16; i++) {
     CRYPTO_poly1305_update(&state, &message[i], 1);
   }
   CRYPTO_poly1305_finish(&state, out);

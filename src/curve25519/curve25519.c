@@ -38,7 +38,7 @@
 // Low-level intrinsic operations
 
 static uint64_t load_3(const uint8_t *in) {
-  uint64_t result;
+  SECRET_VAR uint64_t result;
   result = (uint64_t)in[0];
   result |= ((uint64_t)in[1]) << 8;
   result |= ((uint64_t)in[2]) << 16;
@@ -46,7 +46,7 @@ static uint64_t load_3(const uint8_t *in) {
 }
 
 static uint64_t load_4(const uint8_t *in) {
-  uint64_t result;
+  SECRET_VAR uint64_t result;
   result = (uint64_t)in[0];
   result |= ((uint64_t)in[1]) << 8;
   result |= ((uint64_t)in[2]) << 16;
@@ -73,7 +73,8 @@ typedef uint64_t fe_limb_t;
 // inputs or outputs.
 #define assert_fe(f)                                                           \
   do {                                                                         \
-    for (unsigned _assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {        \
+    PUBLIC_VAR unsigned _assert_fe_i;                                          \
+    for (_assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {                 \
       assert(f[_assert_fe_i] <= UINT64_C(0x8cccccccccccc));                    \
     }                                                                          \
   } while (0)
@@ -90,7 +91,8 @@ typedef uint64_t fe_limb_t;
 // inputs or outputs.
 #define assert_fe_loose(f)                                                     \
   do {                                                                         \
-    for (unsigned _assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {        \
+    PUBLIC_VAR unsigned _assert_fe_i;                                          \
+    for (_assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {                 \
       assert(f[_assert_fe_i] <= UINT64_C(0x1a666666666664));                   \
     }                                                                          \
   } while (0)
@@ -112,7 +114,8 @@ typedef uint32_t fe_limb_t;
 // inputs or outputs.
 #define assert_fe(f)                                                           \
   do {                                                                         \
-    for (unsigned _assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {       \
+    PUBLIC_VAR unsigned _assert_fe_i;                                          \
+    for (_assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {                \
       assert(f[_assert_fe_i] <=                                                \
              ((_assert_fe_i & 1) ? 0x2333333u : 0x4666666u));                  \
     }                                                                          \
@@ -130,7 +133,8 @@ typedef uint32_t fe_limb_t;
 // inputs or outputs.
 #define assert_fe_loose(f)                                                     \
   do {                                                                         \
-    for (unsigned _assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {       \
+    PUBLIC_VAR unsigned _assert_fe_i;                                          \
+    for (_assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {                \
       assert(f[_assert_fe_i] <=                                                \
              ((_assert_fe_i & 1) ? 0x6999999u : 0xd333332u));                  \
     }                                                                          \
@@ -312,8 +316,10 @@ static void fe_cmov(fe_loose *f, const fe_loose *g, fe_limb_t b) {
   (void)fiat_25519_selectznz;
 
   b = 0 - b;
-  for (unsigned i = 0; i < FE_NUM_LIMBS; i++) {
-    fe_limb_t x = f->v[i] ^ g->v[i];
+  PUBLIC_VAR unsigned i;
+  for (i = 0; i < FE_NUM_LIMBS; i++) {
+    SECRET_VAR fe_limb_t x;
+    x = f->v[i] ^ g->v[i];
     x &= b;
     f->v[i] ^= x;
   }
@@ -412,7 +418,7 @@ static int fe_isnonzero(const fe_loose *f) {
 // return 1 if f is in {1,3,5,...,q-2}
 // return 0 if f is in {0,2,4,...,q-1}
 static int fe_isnegative(const fe *f) {
-  uint8_t s[32];
+  SECRET_VAR uint8_t s[32];
   fe_tobytes(s, f);
   return s[0] & 1;
 }
@@ -422,7 +428,7 @@ static void fe_sq2_tt(fe *h, const fe *f) {
   fe_sq_tt(h, f);
 
   // h = h + h
-  fe_loose tmp;
+  SECRET_VAR fe_loose tmp;
   fe_add(&tmp, h, h);
   fe_carry(h, &tmp);
 }
@@ -499,9 +505,9 @@ void x25519_ge_tobytes(uint8_t s[32], const ge_p2 *h) {
 }
 
 static void ge_p3_tobytes(uint8_t s[32], const ge_p3 *h) {
-  fe recip;
-  fe x;
-  fe y;
+  SECRET_VAR fe recip;
+  SECRET_VAR fe x;
+  SECRET_VAR fe y;
 
   fe_invert(&recip, &h->Z);
   fe_mul_ttt(&x, &h->X, &recip);
@@ -642,7 +648,7 @@ static void ge_p2_dbl(ge_p1p1 *r, const ge_p2 *p) {
 
 // r = 2 * p
 static void ge_p3_dbl(ge_p1p1 *r, const ge_p3 *p) {
-  ge_p2 q;
+  SECRET_VAR ge_p2 q;
   ge_p3_to_p2(&q, p);
   ge_p2_dbl(r, &q);
 }
@@ -1495,89 +1501,125 @@ void x25519_sc_reduce(uint8_t s[64]) {
 //   where l = 2^252 + 27742317777372353535851937790883648493.
 static void sc_muladd(uint8_t *s, const uint8_t *a, const uint8_t *b,
                       const uint8_t *c) {
-  int64_t a0 = 2097151 & load_3(a);
-  int64_t a1 = 2097151 & (load_4(a + 2) >> 5);
-  int64_t a2 = 2097151 & (load_3(a + 5) >> 2);
-  int64_t a3 = 2097151 & (load_4(a + 7) >> 7);
-  int64_t a4 = 2097151 & (load_4(a + 10) >> 4);
-  int64_t a5 = 2097151 & (load_3(a + 13) >> 1);
-  int64_t a6 = 2097151 & (load_4(a + 15) >> 6);
-  int64_t a7 = 2097151 & (load_3(a + 18) >> 3);
-  int64_t a8 = 2097151 & load_3(a + 21);
-  int64_t a9 = 2097151 & (load_4(a + 23) >> 5);
-  int64_t a10 = 2097151 & (load_3(a + 26) >> 2);
-  int64_t a11 = (load_4(a + 28) >> 7);
-  int64_t b0 = 2097151 & load_3(b);
-  int64_t b1 = 2097151 & (load_4(b + 2) >> 5);
-  int64_t b2 = 2097151 & (load_3(b + 5) >> 2);
-  int64_t b3 = 2097151 & (load_4(b + 7) >> 7);
-  int64_t b4 = 2097151 & (load_4(b + 10) >> 4);
-  int64_t b5 = 2097151 & (load_3(b + 13) >> 1);
-  int64_t b6 = 2097151 & (load_4(b + 15) >> 6);
-  int64_t b7 = 2097151 & (load_3(b + 18) >> 3);
-  int64_t b8 = 2097151 & load_3(b + 21);
-  int64_t b9 = 2097151 & (load_4(b + 23) >> 5);
-  int64_t b10 = 2097151 & (load_3(b + 26) >> 2);
-  int64_t b11 = (load_4(b + 28) >> 7);
-  int64_t c0 = 2097151 & load_3(c);
-  int64_t c1 = 2097151 & (load_4(c + 2) >> 5);
-  int64_t c2 = 2097151 & (load_3(c + 5) >> 2);
-  int64_t c3 = 2097151 & (load_4(c + 7) >> 7);
-  int64_t c4 = 2097151 & (load_4(c + 10) >> 4);
-  int64_t c5 = 2097151 & (load_3(c + 13) >> 1);
-  int64_t c6 = 2097151 & (load_4(c + 15) >> 6);
-  int64_t c7 = 2097151 & (load_3(c + 18) >> 3);
-  int64_t c8 = 2097151 & load_3(c + 21);
-  int64_t c9 = 2097151 & (load_4(c + 23) >> 5);
-  int64_t c10 = 2097151 & (load_3(c + 26) >> 2);
-  int64_t c11 = (load_4(c + 28) >> 7);
-  int64_t s0;
-  int64_t s1;
-  int64_t s2;
-  int64_t s3;
-  int64_t s4;
-  int64_t s5;
-  int64_t s6;
-  int64_t s7;
-  int64_t s8;
-  int64_t s9;
-  int64_t s10;
-  int64_t s11;
-  int64_t s12;
-  int64_t s13;
-  int64_t s14;
-  int64_t s15;
-  int64_t s16;
-  int64_t s17;
-  int64_t s18;
-  int64_t s19;
-  int64_t s20;
-  int64_t s21;
-  int64_t s22;
-  int64_t s23;
-  int64_t carry0;
-  int64_t carry1;
-  int64_t carry2;
-  int64_t carry3;
-  int64_t carry4;
-  int64_t carry5;
-  int64_t carry6;
-  int64_t carry7;
-  int64_t carry8;
-  int64_t carry9;
-  int64_t carry10;
-  int64_t carry11;
-  int64_t carry12;
-  int64_t carry13;
-  int64_t carry14;
-  int64_t carry15;
-  int64_t carry16;
-  int64_t carry17;
-  int64_t carry18;
-  int64_t carry19;
-  int64_t carry20;
-  int64_t carry21;
-  int64_t carry22;
+  SECRET_VAR int64_t a0;
+  SECRET_VAR int64_t a1;
+  SECRET_VAR int64_t a2;
+  SECRET_VAR int64_t a3;
+  SECRET_VAR int64_t a4;
+  SECRET_VAR int64_t a5;
+  SECRET_VAR int64_t a6;
+  SECRET_VAR int64_t a7;
+  SECRET_VAR int64_t a8;
+  SECRET_VAR int64_t a9;
+  SECRET_VAR int64_t a10;
+  SECRET_VAR int64_t a11;
+  SECRET_VAR int64_t b0;
+  SECRET_VAR int64_t b1;
+  SECRET_VAR int64_t b2;
+  SECRET_VAR int64_t b3;
+  SECRET_VAR int64_t b4;
+  SECRET_VAR int64_t b5;
+  SECRET_VAR int64_t b6;
+  SECRET_VAR int64_t b7;
+  SECRET_VAR int64_t b8;
+  SECRET_VAR int64_t b9;
+  SECRET_VAR int64_t b10;
+  SECRET_VAR int64_t b11;
+  SECRET_VAR int64_t c0;
+  SECRET_VAR int64_t c1;
+  SECRET_VAR int64_t c2;
+  SECRET_VAR int64_t c3;
+  SECRET_VAR int64_t c4;
+  SECRET_VAR int64_t c5;
+  SECRET_VAR int64_t c6;
+  SECRET_VAR int64_t c7;
+  SECRET_VAR int64_t c8;
+  SECRET_VAR int64_t c9;
+  SECRET_VAR int64_t c10;
+  SECRET_VAR int64_t c11;
+  a0 = 2097151 & load_3(a);
+  a1 = 2097151 & (load_4(a + 2) >> 5);
+  a2 = 2097151 & (load_3(a + 5) >> 2);
+  a3 = 2097151 & (load_4(a + 7) >> 7);
+  a4 = 2097151 & (load_4(a + 10) >> 4);
+  a5 = 2097151 & (load_3(a + 13) >> 1);
+  a6 = 2097151 & (load_4(a + 15) >> 6);
+  a7 = 2097151 & (load_3(a + 18) >> 3);
+  a8 = 2097151 & load_3(a + 21);
+  a9 = 2097151 & (load_4(a + 23) >> 5);
+  a10 = 2097151 & (load_3(a + 26) >> 2);
+  a11 = (load_4(a + 28) >> 7);
+  b0 = 2097151 & load_3(b);
+  b1 = 2097151 & (load_4(b + 2) >> 5);
+  b2 = 2097151 & (load_3(b + 5) >> 2);
+  b3 = 2097151 & (load_4(b + 7) >> 7);
+  b4 = 2097151 & (load_4(b + 10) >> 4);
+  b5 = 2097151 & (load_3(b + 13) >> 1);
+  b6 = 2097151 & (load_4(b + 15) >> 6);
+  b7 = 2097151 & (load_3(b + 18) >> 3);
+  b8 = 2097151 & load_3(b + 21);
+  b9 = 2097151 & (load_4(b + 23) >> 5);
+  b10 = 2097151 & (load_3(b + 26) >> 2);
+  b11 = (load_4(b + 28) >> 7);
+  c0 = 2097151 & load_3(c);
+  c1 = 2097151 & (load_4(c + 2) >> 5);
+  c2 = 2097151 & (load_3(c + 5) >> 2);
+  c3 = 2097151 & (load_4(c + 7) >> 7);
+  c4 = 2097151 & (load_4(c + 10) >> 4);
+  c5 = 2097151 & (load_3(c + 13) >> 1);
+  c6 = 2097151 & (load_4(c + 15) >> 6);
+  c7 = 2097151 & (load_3(c + 18) >> 3);
+  c8 = 2097151 & load_3(c + 21);
+  c9 = 2097151 & (load_4(c + 23) >> 5);
+  c10 = 2097151 & (load_3(c + 26) >> 2);
+  c11 = (load_4(c + 28) >> 7);
+  SECRET_VAR int64_t s0;
+  SECRET_VAR int64_t s1;
+  SECRET_VAR int64_t s2;
+  SECRET_VAR int64_t s3;
+  SECRET_VAR int64_t s4;
+  SECRET_VAR int64_t s5;
+  SECRET_VAR int64_t s6;
+  SECRET_VAR int64_t s7;
+  SECRET_VAR int64_t s8;
+  SECRET_VAR int64_t s9;
+  SECRET_VAR int64_t s10;
+  SECRET_VAR int64_t s11;
+  SECRET_VAR int64_t s12;
+  SECRET_VAR int64_t s13;
+  SECRET_VAR int64_t s14;
+  SECRET_VAR int64_t s15;
+  SECRET_VAR int64_t s16;
+  SECRET_VAR int64_t s17;
+  SECRET_VAR int64_t s18;
+  SECRET_VAR int64_t s19;
+  SECRET_VAR int64_t s20;
+  SECRET_VAR int64_t s21;
+  SECRET_VAR int64_t s22;
+  SECRET_VAR int64_t s23;
+  SECRET_VAR int64_t carry0;
+  SECRET_VAR int64_t carry1;
+  SECRET_VAR int64_t carry2;
+  SECRET_VAR int64_t carry3;
+  SECRET_VAR int64_t carry4;
+  SECRET_VAR int64_t carry5;
+  SECRET_VAR int64_t carry6;
+  SECRET_VAR int64_t carry7;
+  SECRET_VAR int64_t carry8;
+  SECRET_VAR int64_t carry9;
+  SECRET_VAR int64_t carry10;
+  SECRET_VAR int64_t carry11;
+  SECRET_VAR int64_t carry12;
+  SECRET_VAR int64_t carry13;
+  SECRET_VAR int64_t carry14;
+  SECRET_VAR int64_t carry15;
+  SECRET_VAR int64_t carry16;
+  SECRET_VAR int64_t carry17;
+  SECRET_VAR int64_t carry18;
+  SECRET_VAR int64_t carry19;
+  SECRET_VAR int64_t carry20;
+  SECRET_VAR int64_t carry21;
+  SECRET_VAR int64_t carry22;
 
   s0 = c0 + a0 * b0;
   s1 = c1 + a0 * b1 + a1 * b0;

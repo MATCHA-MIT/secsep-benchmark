@@ -246,7 +246,7 @@ def analyze_benchmark(
 
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
 
-    for f, suffix in zip([funcs, funcs_noopt], ["stat", "stat_noopt"]):
+    for f, suffix in zip([funcs_noopt, funcs], ["stat_noopt", "stat"]):
         scale_cmd = [
             str(SCALE_BIN),
             "stat",

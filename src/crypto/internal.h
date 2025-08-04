@@ -534,9 +534,12 @@ static inline void constant_time_conditional_memxor(void *dst, const void *src,
                                                     const size_t n,
                                                     const crypto_word_t mask) {
   assert(!buffers_alias(dst, n, src, n));
-  uint8_t *out = (uint8_t *)dst;
-  const uint8_t *in = (const uint8_t *)src;
-  for (size_t i = 0; i < n; i++) {
+  PUBLIC_VAR uint8_t *out;
+  PUBLIC_VAR const uint8_t *in;
+  out = (uint8_t *)dst;
+  in = (const uint8_t *)src;
+  PUBLIC_VAR size_t i;
+  for (i = 0; i < n; i++) {
     out[i] ^= value_barrier_w(mask) & in[i];
   }
 }
@@ -1036,7 +1039,7 @@ static inline void *OPENSSL_memset(void *dst, int c, size_t n) {
  * @scale in : @unit(4), @size(1), @valid(0, 1);
  */
 static inline uint32_t CRYPTO_load_u32_le(const void *in) {
-  uint32_t v;
+  SECRET_VAR uint32_t v;
   OPENSSL_memcpy(&v, in, sizeof(v));
   return v;
 }

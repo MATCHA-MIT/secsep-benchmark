@@ -2455,7 +2455,7 @@ define dso_local void @OPENSSL_secure_clear_free(ptr noundef %0, i64 noundef %1)
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read)
 define dso_local i32 @CRYPTO_memcmp(ptr nocapture noundef readonly %0, ptr nocapture noundef readonly %1, i64 noundef %2) local_unnamed_addr #17 {
   %4 = icmp eq i64 %2, 0
-  br i1 %4, label %61, label %5
+  br i1 %4, label %72, label %5
 
 5:                                                ; preds = %3
   %6 = icmp ult i64 %2, 8
@@ -2493,7 +2493,7 @@ define dso_local i32 @CRYPTO_memcmp(ptr nocapture noundef readonly %0, ptr nocap
   %30 = or <16 x i8> %26, %25
   %31 = call i8 @llvm.vector.reduce.or.v16i8(<16 x i8> %30)
   %32 = icmp eq i64 %10, %2
-  br i1 %32, label %58, label %33
+  br i1 %32, label %69, label %33
 
 33:                                               ; preds = %29
   %34 = and i64 %2, 24
@@ -2523,34 +2523,34 @@ define dso_local i32 @CRYPTO_memcmp(ptr nocapture noundef readonly %0, ptr nocap
 52:                                               ; preds = %41
   %53 = call i8 @llvm.vector.reduce.or.v8i8(<8 x i8> %49)
   %54 = icmp eq i64 %39, %2
-  br i1 %54, label %58, label %55
+  br i1 %54, label %69, label %55
 
 55:                                               ; preds = %5, %33, %52
   %56 = phi i64 [ 0, %5 ], [ %10, %33 ], [ %39, %52 ]
   %57 = phi i8 [ 0, %5 ], [ %31, %33 ], [ %53, %52 ]
-  br label %63
+  br label %58
 
-58:                                               ; preds = %63, %52, %29
-  %59 = phi i8 [ %31, %29 ], [ %53, %52 ], [ %71, %63 ]
-  %60 = zext i8 %59 to i32
-  br label %61
+58:                                               ; preds = %55, %58
+  %59 = phi i64 [ %67, %58 ], [ %56, %55 ]
+  %60 = phi i8 [ %66, %58 ], [ %57, %55 ]
+  %61 = getelementptr inbounds i8, ptr %0, i64 %59
+  %62 = load i8, ptr %61, align 1, !tbaa !23
+  %63 = getelementptr inbounds i8, ptr %1, i64 %59
+  %64 = load i8, ptr %63, align 1, !tbaa !23
+  %65 = xor i8 %64, %62
+  %66 = or i8 %65, %60
+  %67 = add nuw i64 %59, 1
+  %68 = icmp eq i64 %67, %2
+  br i1 %68, label %69, label %58, !llvm.loop !44
 
-61:                                               ; preds = %58, %3
-  %62 = phi i32 [ 0, %3 ], [ %60, %58 ]
-  ret i32 %62
+69:                                               ; preds = %58, %52, %29
+  %70 = phi i8 [ %31, %29 ], [ %53, %52 ], [ %66, %58 ]
+  %71 = zext i8 %70 to i32
+  br label %72
 
-63:                                               ; preds = %55, %63
-  %64 = phi i64 [ %72, %63 ], [ %56, %55 ]
-  %65 = phi i8 [ %71, %63 ], [ %57, %55 ]
-  %66 = getelementptr inbounds i8, ptr %0, i64 %64
-  %67 = load i8, ptr %66, align 1, !tbaa !23
-  %68 = getelementptr inbounds i8, ptr %1, i64 %64
-  %69 = load i8, ptr %68, align 1, !tbaa !23
-  %70 = xor i8 %69, %67
-  %71 = or i8 %70, %65
-  %72 = add nuw i64 %64, 1
-  %73 = icmp eq i64 %72, %2
-  br i1 %73, label %58, label %63, !llvm.loop !44
+72:                                               ; preds = %69, %3
+  %73 = phi i32 [ 0, %3 ], [ %71, %69 ]
+  ret i32 %73
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(argmem: read)
@@ -3149,7 +3149,7 @@ define dso_local ptr @OPENSSL_strndup(ptr nocapture noundef readonly %0, i64 nou
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %40, i8 0, i64 16, i1 false)
   store ptr @.str.8, ptr %37, align 8, !tbaa !16
   %41 = getelementptr inbounds [16 x %struct.err_error_st], ptr %24, i64 0, i64 %36, i32 3
-  store i16 558, ptr %41, align 4, !tbaa !17
+  store i16 561, ptr %41, align 4, !tbaa !17
   %42 = getelementptr inbounds [16 x %struct.err_error_st], ptr %24, i64 0, i64 %36, i32 2
   store i32 234881089, ptr %42, align 8, !tbaa !12
   br label %52
@@ -18951,23 +18951,23 @@ define internal fastcc void @sha512_block_data_order(ptr nocapture noundef %0, p
 define dso_local i32 @main() local_unnamed_addr #35 {
   %1 = alloca [32 x i8], align 16
   %2 = alloca [32 x i8], align 16
-  br label %4
+  br label %3
 
-3:                                                ; preds = %4
-  ret i32 0
-
-4:                                                ; preds = %0, %4
-  %5 = phi i32 [ 0, %0 ], [ %7, %4 ]
+3:                                                ; preds = %0, %3
+  %4 = phi i32 [ 0, %0 ], [ %6, %3 ]
   call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %1) #41
   call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %2) #41
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %1, ptr noundef nonnull align 16 dereferenceable(32) @private_key, i64 32, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %2, ptr noundef nonnull align 16 dereferenceable(32) @peer_public_value, i64 32, i1 false)
-  %6 = call i32 @X25519(ptr noundef nonnull @out_shared_key, ptr noundef nonnull %1, ptr noundef nonnull %2)
+  %5 = call i32 @X25519(ptr noundef nonnull @out_shared_key, ptr noundef nonnull %1, ptr noundef nonnull %2)
   call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %2) #41
   call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %1) #41
-  %7 = add nuw nsw i32 %5, 1
-  %8 = icmp eq i32 %7, 100
-  br i1 %8, label %3, label %4, !llvm.loop !96
+  %6 = add nuw nsw i32 %4, 1
+  %7 = icmp eq i32 %6, 100
+  br i1 %7, label %8, label %3, !llvm.loop !96
+
+8:                                                ; preds = %3
+  ret i32 0
 }
 
 ; Function Attrs: nounwind
@@ -19210,7 +19210,7 @@ attributes #45 = { nounwind memory(none) }
 !29 = !{ptr @OPENSSL_free, ptr @free}
 !30 = !{!31, !31, i64 0}
 !31 = !{!"long", !6, i64 0}
-!32 = !{i64 890356}
+!32 = !{i64 897991}
 !33 = distinct !{!33, !21}
 !34 = !{!35, !31, i64 8}
 !35 = !{!"err_save_state_st", !5, i64 0, !31, i64 8}
@@ -19229,7 +19229,7 @@ attributes #45 = { nounwind memory(none) }
 !48 = distinct !{!48, !46}
 !49 = distinct !{!49, !21}
 !50 = distinct !{!50, !21}
-!51 = !{i64 1202344}
+!51 = !{i64 1203195}
 !52 = distinct !{!52, !21}
 !53 = distinct !{!53, !21}
 !54 = distinct !{!54, !21}
@@ -19242,8 +19242,8 @@ attributes #45 = { nounwind memory(none) }
 !61 = distinct !{!61, !21}
 !62 = distinct !{!62, !21}
 !63 = distinct !{!63, !21}
-!64 = !{i64 930267}
-!65 = !{i64 573295}
+!64 = !{i64 938345}
+!65 = !{i64 573380}
 !66 = distinct !{!66, !21}
 !67 = distinct !{!67, !21}
 !68 = distinct !{!68, !21}
@@ -19265,7 +19265,7 @@ attributes #45 = { nounwind memory(none) }
 !84 = distinct !{!84, !21}
 !85 = distinct !{!85, !21}
 !86 = distinct !{!86, !21}
-!87 = !{i64 573535}
+!87 = !{i64 573620}
 !88 = distinct !{!88, !21}
 !89 = distinct !{!89, !21}
 !90 = distinct !{!90, !21}

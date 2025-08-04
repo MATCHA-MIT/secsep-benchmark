@@ -1,7 +1,9 @@
 ED25519_sign
+fe_frombytes_strict
 fe_loose_invert
 fe_mul_impl
 fe_tobytes
+fiat_25519_carry_square
 ge_madd
 ge_p2_dbl
 main
