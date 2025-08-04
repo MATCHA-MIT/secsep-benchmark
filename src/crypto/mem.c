@@ -357,11 +357,14 @@ void OPENSSL_secure_clear_free(void *ptr, size_t len) {
 }
 
 int CRYPTO_memcmp(const void *in_a, const void *in_b, size_t len) {
-  const uint8_t *a = in_a;
-  const uint8_t *b = in_b;
-  uint8_t x = 0;
-
-  for (size_t i = 0; i < len; i++) {
+  PUBLIC_VAR const uint8_t *a;
+  a = in_a;
+  PUBLIC_VAR const uint8_t *b;
+  b = in_b;
+  SECRET_VAR uint8_t x;
+  x = 0;
+  PUBLIC_VAR size_t i;
+  for (i = 0; i < len; i++) {
     x |= a[i] ^ b[i];
   }
 

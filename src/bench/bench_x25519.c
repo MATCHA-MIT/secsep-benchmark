@@ -12,7 +12,8 @@
 static inline int ctwrapX25519(uint8_t out_shared_key[32],
                                const uint8_t private_key[32],
                                const uint8_t peer_public_value[32]) {
-  uint8_t scalar[32], point[32];
+  SECRET_VAR uint8_t scalar[32];
+  PUBLIC_VAR uint8_t point[32];
   // Copy all the secrets into a temporary buffer, so we can run constant-time
   // validation on them.
   OPENSSL_memcpy(scalar, private_key, sizeof(scalar));
@@ -27,7 +28,8 @@ static inline int ctwrapX25519(uint8_t out_shared_key[32],
   // output buffer. This conservative choice may be revised in the future.
   CONSTTIME_SECRET(point, sizeof(point));
   CONSTTIME_SECRET(out_shared_key, 32);
-  int r = X25519(out_shared_key, scalar, point);
+  SECRET_VAR int r;
+  r = X25519(out_shared_key, scalar, point);
   CONSTTIME_DECLASSIFY(out_shared_key, 32);
   return r;
 }
@@ -47,7 +49,8 @@ PUBLIC_SYM uint8_t peer_public_value[32] = {
 SECRET_SYM uint8_t out_shared_key[32] = {0};
 
 int main() {
-  for (int t = 0; t < 100; t++)
+  PUBLIC_VAR int t;
+  for (t = 0; t < 100; t++)
     ctwrapX25519(out_shared_key, private_key, peer_public_value);
   return 0;
 }

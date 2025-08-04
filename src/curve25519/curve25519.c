@@ -152,7 +152,7 @@ static void fe_frombytes_strict(fe *h, const uint8_t s[32]) {
 }
 
 static void fe_frombytes(fe *h, const uint8_t s[32]) {
-  uint8_t s_copy[32];
+  SECRET_VAR uint8_t s_copy[32];
   OPENSSL_memcpy(s_copy, s, 32);
   s_copy[31] &= 0x7f;
   fe_frombytes_strict(h, s_copy);
@@ -276,8 +276,10 @@ static void fe_sq_tt(fe *h, const fe *f) {
 // Preconditions: b in {0,1}.
 static void fe_cswap(fe *f, fe *g, fe_limb_t b) {
   b = 0 - b;
-  for (unsigned i = 0; i < FE_NUM_LIMBS; i++) {
-    fe_limb_t x = f->v[i] ^ g->v[i];
+  PUBLIC_VAR unsigned i;
+  for (i = 0; i < FE_NUM_LIMBS; i++) {
+    SECRET_VAR fe_limb_t x;
+    x = f->v[i] ^ g->v[i];
     x &= b;
     f->v[i] ^= x;
     g->v[i] ^= x;
@@ -387,7 +389,7 @@ static void fe_loose_invert(fe *out, const fe_loose *z) {
 }
 
 static void fe_invert(fe *out, const fe *z) {
-  fe_loose l;
+  SECRET_VAR fe_loose l;
   fe_copy_lt(&l, z);
   fe_loose_invert(out, &l);
 }
@@ -2109,13 +2111,23 @@ void ED25519_keypair_from_seed(uint8_t out_public_key[32],
   OPENSSL_memcpy(out_private_key + 32, out_public_key, 32);
 }
 
-static void x25519_scalar_mult_generic(uint8_t out[32],
-                                       const uint8_t scalar[32],
-                                       const uint8_t point[32]) {
-  fe x1, x2, z2, x3, z3, tmp0, tmp1;
-  fe_loose x2l, z2l, x3l, tmp0l, tmp1l;
+static void x25519_scalar_mult_generic(/* secret */uint8_t out[32],
+                                       /* secret */const uint8_t scalar[32],
+                                       /* public */const uint8_t point[32]) {
+  PUBLIC_VAR fe x1;
+  SECRET_VAR fe x2;
+  SECRET_VAR fe z2;
+  SECRET_VAR fe x3;
+  SECRET_VAR fe z3;
+  SECRET_VAR fe tmp0;
+  SECRET_VAR fe tmp1;
+  SECRET_VAR fe_loose x2l;
+  SECRET_VAR fe_loose z2l;
+  SECRET_VAR fe_loose x3l;
+  SECRET_VAR fe_loose tmp0l;
+  SECRET_VAR fe_loose tmp1l;
 
-  uint8_t e[32];
+  SECRET_VAR uint8_t e[32];
   OPENSSL_memcpy(e, scalar, 32);
   e[0] &= 248;
   e[31] &= 127;
@@ -2144,8 +2156,9 @@ static void x25519_scalar_mult_generic(uint8_t out[32],
   fe_copy(&x3, &x1);
   fe_1(&z3);
 
-  unsigned swap = 0;
-  int pos;
+  SECRET_VAR unsigned swap;
+  swap = 0;
+  PUBLIC_VAR int pos;
   for (pos = 254; pos >= 0; --pos) {
     // loop invariant as of right before the test, for the case where x1 != 0:
     //   pos >= -1; if z2 = 0 then x2 is nonzero; if z3 = 0 then x3 is nonzero
@@ -2153,7 +2166,8 @@ static void x25519_scalar_mult_generic(uint8_t out[32],
     //   to_xz (r*P)     === if swap then (x3, z3) else (x2, z2)
     //   to_xz ((r+1)*P) === if swap then (x2, z2) else (x3, z3)
     //   x1 is the nonzero x coordinate of the nonzero point (r*P-(r+1)*P)
-    unsigned b = 1 & (e[pos / 8] >> (pos & 7));
+    SECRET_VAR unsigned b;
+    b = 1 & (e[pos / 8] >> (pos & 7));
     swap ^= b;
     fe_cswap(&x2, &x3, swap);
     fe_cswap(&z2, &z3, swap);

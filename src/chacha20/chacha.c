@@ -24,7 +24,7 @@
 #include "secsep.h"
 
 // sigma contains the ChaCha constants, which happen to be an ASCII string.
-static const uint8_t sigma[16] = {'e', 'x', 'p', 'a', 'n', 'd', ' ', '3',
+static PUBLIC_CONSTSYM uint8_t sigma[16] = {'e', 'x', 'p', 'a', 'n', 'd', ' ', '3',
                                   '2', '-', 'b', 'y', 't', 'e', ' ', 'k'};
 
 // QUARTERROUND updates a, b, c, d with a ChaCha "quarter" round.
@@ -67,16 +67,17 @@ void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
                       uint32_t counter) {
   assert(!buffers_alias(out, in_len, in, in_len) || in == out);
 
-  uint32_t counter_nonce[4];
+  SECRET_VAR uint32_t counter_nonce[4];
   counter_nonce[0] = counter;
   counter_nonce[1] = CRYPTO_load_u32_le(nonce + 0);
   counter_nonce[2] = CRYPTO_load_u32_le(nonce + 4);
   counter_nonce[3] = CRYPTO_load_u32_le(nonce + 8);
 
-  const uint32_t *key_ptr = (const uint32_t *)key;
+  PUBLIC_VAR const uint32_t *key_ptr;
+  key_ptr = (const uint32_t *)key;
 #if !defined(OPENSSL_X86) && !defined(OPENSSL_X86_64)
   // The assembly expects the key to be four-byte aligned.
-  uint32_t key_u32[8];
+  SECRET_VAR uint32_t key_u32[8];
   if ((((uintptr_t)key) & 3) != 0) {
     key_u32[0] = CRYPTO_load_u32_le(key + 0);
     key_u32[1] = CRYPTO_load_u32_le(key + 4);
@@ -96,7 +97,8 @@ void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
     // overflow is almost always a bug in the caller, we prefer our functions to
     // behave the same across platforms, so divide into multiple calls to avoid
     // this case.
-    uint64_t todo = 64 * ((UINT64_C(1) << 32) - counter_nonce[0]);
+    SECRET_VAR uint64_t todo;
+    todo = 64 * ((UINT64_C(1) << 32) - counter_nonce[0]);
     if (todo > in_len) {
       todo = in_len;
     }
