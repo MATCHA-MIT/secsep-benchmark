@@ -255,6 +255,7 @@ def analyze_benchmark(
             *scale_include_para,
             "-D",
             "PROSPECT_COUNTANNO",
+            "--check-anno",
             "-o",
             str(output_dir / f"{name}.{suffix}"),
             src_name,
