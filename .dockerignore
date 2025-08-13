@@ -1,11 +1,9 @@
+.DS_Store
 .vscode/
+.idea/
+__pycache__/
+
 build/
-out/
-
-.idea
-
-cmake-build-debug
-cmake-build-release
 
 third_party/boringssl
 !third_party/boringssl/src
