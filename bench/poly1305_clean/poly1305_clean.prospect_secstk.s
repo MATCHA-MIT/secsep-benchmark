@@ -779,5 +779,5 @@ main.t:
 	.long	0                               # 0x0
 	.size	main.t, 4
 
-	.ident	"Ubuntu clang version 16.0.6 (23ubuntu4)"
+	.ident	"Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)"
 	.section	".note.GNU-stack","",@progbits

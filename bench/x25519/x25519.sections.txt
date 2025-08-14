@@ -26,7 +26,7 @@ Sections [
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x25790
+    Offset: 0x257B8
     Size: 3026
     Link: 0
     Info: 0
@@ -57,7 +57,7 @@ Sections [
       SHF_INFO_LINK (0x40)
     ]
     Address: 0x0
-    Offset: 0x22F88
+    Offset: 0x22FB0
     Size: 9312
     Link: 16
     Info: 2
@@ -215,7 +215,7 @@ Sections [
       SHF_INFO_LINK (0x40)
     ]
     Address: 0x0
-    Offset: 0x253E8
+    Offset: 0x25410
     Size: 936
     Link: 16
     Info: 12
@@ -232,7 +232,7 @@ Sections [
     ]
     Address: 0x0
     Offset: 0x21D58
-    Size: 41
+    Size: 86
     Link: 0
     Info: 0
     AddressAlignment: 1
@@ -245,7 +245,7 @@ Sections [
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x21D81
+    Offset: 0x21DAE
     Size: 0
     Link: 0
     Info: 0
@@ -259,7 +259,7 @@ Sections [
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x21D88
+    Offset: 0x21DB0
     Size: 4608
     Link: 1
     Info: 58
