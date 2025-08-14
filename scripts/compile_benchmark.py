@@ -9,19 +9,12 @@ from collections import defaultdict, deque
 import parse_stack_layout
 import parse_section_symbol
 
-SCALE_BIN = (
-    Path(__file__).parent.parent
-    / "third_party"
-    / "scale"
-    / "_build"
-    / "default"
-    / "src"
-    / "main.exe"
-)
-
-CC = "clang"
-LLC = "llc"
+CC = "clang-16"
+LLC = "llc-16"
+OPT = "opt-16"
 READOBJ = "llvm-readobj-16"
+
+SCALE = "scale"
 
 PROSPECT_PUB = "PROSPECT_PUBSTK"
 PROSPECT_SEC = "PROSPECT_SECSTK"
@@ -97,7 +90,7 @@ def run_command_stderr(command: List[str]):
 
 
 def get_call_graphs(file: Path):
-    opt_callgraph = ["opt", "-p=print-callgraph", str(file)]
+    opt_callgraph = [OPT, "-p=print-callgraph", str(file)]
     call_graph = parse_llvm_call_graph(run_command_stderr(opt_callgraph))
     func_list = bfs_call_graph(call_graph, "main", blacklist=["__assert_fail"])
     func_list.sort()
@@ -248,7 +241,7 @@ def analyze_benchmark(
 
     for f, suffix in zip([funcs_noopt, funcs], ["stat_noopt", "stat"]):
         scale_cmd = [
-            str(SCALE_BIN),
+            SCALE,
             "stat",
             "-w",
             f,
@@ -263,7 +256,7 @@ def analyze_benchmark(
         run_command(scale_cmd)
 
     scale_cmd = [
-        str(SCALE_BIN),
+        SCALE,
         "build",
         "-w",
         funcs,
@@ -275,7 +268,7 @@ def analyze_benchmark(
     run_command(scale_cmd)
 
     scale_cmd = [
-        str(SCALE_BIN),
+        SCALE,
         "struct",
         *scale_include_para,
         "-o",
@@ -293,7 +286,7 @@ def analyze_benchmark(
         w.writelines(stack_spill)
 
     merge_cmd = [
-        str(SCALE_BIN),
+        SCALE,
         "merge",
         "-o",
         str(output_dir / f"{name}.final.sexp"),
