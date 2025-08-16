@@ -1,33 +1,9 @@
-version: "3.4"
 services:
-  llvm16:
-    image: shixins/clang:latest
-    build:
-      context: .
-      network: host
-    container_name: secsep-llvm16
-    volumes:
-      - .:/root/benchmark
-    stdin_open: true # docker run -i
-    tty: true        # docker run -t
-  benchmark:
-    image: secsep-benchmark-env:latest
-    platform: linux/amd64
-    build:
-      context: .
-      dockerfile: bench.dockerfile
-      network: host
-    container_name: secsep-benchmark
-    volumes:
-      - .:/root/benchmark
-    stdin_open: true # docker run -i
-    tty: true        # docker run -t
-  artifact:
+  secsep-benchmark:
     build:
       context: .
       dockerfile: Dockerfile
       network: host
-    container_name: secsep-benchmark-artifact
     volumes:
       - .:/root/benchmark
     stdin_open: true # docker run -i

@@ -16,8 +16,8 @@ READOBJ = "llvm-readobj-16"
 
 SCALE = "scale"
 
-PROSPECT_PUB = "PROSPECT_PUBSTK"
-PROSPECT_SEC = "PROSPECT_SECSTK"
+PROSPECT_PUB_DEF = "PROSPECT_PUBSTK"
+PROSPECT_SEC_DEF = "PROSPECT_SECSTK"
 PROSPECT_PUB_SUF = "prospect_pubstk"
 PROSPECT_SEC_SUF = "prospect_secstk"
 
@@ -84,7 +84,7 @@ def run_command(command: List[str], out=None):
 def run_command_stderr(command: List[str]):
     print(" ".join(command))
     result = subprocess.run(
-        command, shell=False, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE
+        command, shell=False, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True
     )
     return result.stderr.decode()
 
@@ -120,7 +120,10 @@ def analyze_benchmark(
     ]
 
     if prospect:
-        for flag, suf in [(PROSPECT_PUB, PROSPECT_PUB_SUF), (PROSPECT_SEC, PROSPECT_SEC_SUF)]:
+        for flag, suf in [
+            (PROSPECT_PUB_DEF, PROSPECT_PUB_SUF),
+            (PROSPECT_SEC_DEF, PROSPECT_SEC_SUF),
+        ]:
             clang_cmd = [
                 CC,
                 *include_para,
@@ -239,7 +242,10 @@ def analyze_benchmark(
 
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
 
-    for f, suffix in zip([funcs_noopt, funcs], ["stat_noopt", "stat"]):
+    for f, check_anno, suffix in [
+        (funcs_noopt, "--check-prospect-anno", "stat_noopt"),
+        (funcs, "--check-secsep-anno", "stat")
+    ]:
         scale_cmd = [
             SCALE,
             "stat",
@@ -248,7 +254,7 @@ def analyze_benchmark(
             *scale_include_para,
             "-D",
             "PROSPECT_COUNTANNO",
-            "--check-anno",
+            check_anno,
             "-o",
             str(output_dir / f"{name}.{suffix}"),
             src_name,

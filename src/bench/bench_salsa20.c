@@ -101,6 +101,7 @@ SECRET_SYM uint8_t msg[128] = {
     1, 8, 8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8,
 };
 
+/** @scale_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)

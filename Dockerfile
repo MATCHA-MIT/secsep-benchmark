@@ -2,6 +2,8 @@
 
 FROM silkeh/clang:16
 
+WORKDIR /root/benchmark/
+
 RUN --mount=type=cache,target=/var/cache/apt \
     apt-get update && \
     rm -rf /var/cache/apt/archives/lock && \
@@ -49,5 +51,3 @@ RUN opam init -y && \
 
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8
-
-WORKDIR /root/benchmark/

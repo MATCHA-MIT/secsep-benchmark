@@ -109,6 +109,7 @@ SECRET_SYM uint8_t input[] = {
 
 SECRET_SYM uint8_t output[0x400] = {0};
 
+/** @scale_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)

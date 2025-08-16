@@ -21,6 +21,7 @@ SECRET_SYM uint8_t message[256] = {
 
 SECRET_SYM uint8_t out[SHA512_DIGEST_LENGTH];
 
+/** @scale_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)

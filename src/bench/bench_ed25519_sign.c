@@ -27,6 +27,7 @@ SECRET_SYM uint8_t private_key[64] = {
     72,  244, 238, 216, 124, 5,   24,  253, 233, 137, 18,  160, 19,
     224, 235, 184, 51,  60,  8,   29,  183, 248, 173, 157, 171};
 
+/** @scale_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)

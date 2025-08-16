@@ -184,6 +184,7 @@ SECRET_SYM uint8_t message[] = {
     0x88, 0x04, 0x4a, 0x35, 0x35, 0x74, 0xc7, 0x2c, 0x92, 0x4b, 0xba, 0x2a,
     0x8b, 0x4e, 0x83, 0x54, 0x18, 0x8e, 0xbf, 0xed};
 
+/** @scale_default */
 NOINLINE
 void benchmark() {
   SECRET_VAR struct poly1305_state_st state;
@@ -219,6 +220,7 @@ void benchmark() {
   CRYPTO_poly1305_finish(&state, out);
 }
 
+/** @scale_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)
