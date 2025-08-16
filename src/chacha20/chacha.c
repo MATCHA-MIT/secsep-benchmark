@@ -119,7 +119,7 @@ void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,
 // chacha_core performs 20 rounds of ChaCha on the input words in
 // |input| and writes the 64 output bytes to |output|.
 /**
- * @scale input : @valid(0, 16), @const;
+ * @secsep input : @valid(0, 16), @const;
  */
 NOINLINE
 static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
@@ -147,12 +147,12 @@ static void chacha_core(uint8_t output[64], const uint32_t input[16]) {
 }
 
 /**
- * @scale out   : @size(in_len), @valid(0, in_len);
- * @scale in    : @size(in_len), @valid(0, in_len);
- * @scale in_len : @taint[0];
- * @scale key   : @valid(0, 32), @const;
- * @scale nonce : @valid(0, 12), @const;
- * @scale_in(out - in >= 32);
+ * @secsep out   : @size(in_len), @valid(0, in_len);
+ * @secsep in    : @size(in_len), @valid(0, in_len);
+ * @secsep in_len : @taint[0];
+ * @secsep key   : @valid(0, 32), @const;
+ * @secsep nonce : @valid(0, 12), @const;
+ * @secsep_in(out - in >= 32);
  */
 NOINLINE
 void CRYPTO_chacha_20(uint8_t *out, const uint8_t *in, size_t in_len,

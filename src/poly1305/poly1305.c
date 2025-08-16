@@ -39,7 +39,7 @@ static_assert(
     "poly1305_state isn't large enough to hold aligned poly1305_state_st");
 
 /**
- * @scale state : @unit(1), @size(512);
+ * @secsep state : @unit(1), @size(512);
  */
 static inline struct poly1305_state_st *
 poly1305_aligned_state(poly1305_state *state) {
@@ -50,25 +50,25 @@ poly1305_aligned_state(poly1305_state *state) {
 // function may only be called with a |len| that is not a multiple of 16 at the
 // end of the data. Otherwise the input must be buffered into 16 byte blocks.
 /**
- * @scale state->r0 : @valid(0, 1);
- * @scale state->r1 : @valid(0, 1);
- * @scale state->r2 : @valid(0, 1);
- * @scale state->r3 : @valid(0, 1);
- * @scale state->r4 : @valid(0, 1);
- * @scale state->s1 : @valid(0, 1);
- * @scale state->s2 : @valid(0, 1);
- * @scale state->s3 : @valid(0, 1);
- * @scale state->s4 : @valid(0, 1);
- * @scale state->h0 : @valid(0, 1);
- * @scale state->h1 : @valid(0, 1);
- * @scale state->h2 : @valid(0, 1);
- * @scale state->h3 : @valid(0, 1);
- * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used), @overlap(in);
- * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 1);
- * @scale in : @size(len), @valid(0, len), @overlap(state->buf);
- * @scale len : @taint[0];
+ * @secsep state->r0 : @valid(0, 1);
+ * @secsep state->r1 : @valid(0, 1);
+ * @secsep state->r2 : @valid(0, 1);
+ * @secsep state->r3 : @valid(0, 1);
+ * @secsep state->r4 : @valid(0, 1);
+ * @secsep state->s1 : @valid(0, 1);
+ * @secsep state->s2 : @valid(0, 1);
+ * @secsep state->s3 : @valid(0, 1);
+ * @secsep state->s4 : @valid(0, 1);
+ * @secsep state->h0 : @valid(0, 1);
+ * @secsep state->h1 : @valid(0, 1);
+ * @secsep state->h2 : @valid(0, 1);
+ * @secsep state->h3 : @valid(0, 1);
+ * @secsep state->h4 : @valid(0, 1);
+ * @secsep state->buf : @valid(0, state->buf_used), @overlap(in);
+ * @secsep state->buf_used : @valid(0, 1), @taint[0];
+ * @secsep state->key : @valid(0, 1);
+ * @secsep in : @size(len), @valid(0, len), @overlap(state->buf);
+ * @secsep len : @taint[0];
  */
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
@@ -165,8 +165,8 @@ poly1305_donna_atmost15bytes:
 }
 
 /**
- *  @scale statep : @unit(1), @size(512);
- *  @scale key    : @valid(0, 32);
+ *  @secsep statep : @unit(1), @size(512);
+ *  @secsep key    : @valid(0, 32);
  */
 void CRYPTO_poly1305_init(poly1305_state *statep, const uint8_t key[32]) {
   struct poly1305_state_st *state = poly1305_aligned_state(statep);
@@ -217,8 +217,8 @@ void CRYPTO_poly1305_init(poly1305_state *statep, const uint8_t key[32]) {
 /**
  * TODO : come back and calculate valid for statep
  *
- * @scale statep  : @unit(1), @size(512);
- * @scale in      : @size(in_len);
+ * @secsep statep  : @unit(1), @size(512);
+ * @secsep in      : @size(in_len);
  */
 void CRYPTO_poly1305_update(poly1305_state *statep, const uint8_t *in,
                             size_t in_len) {
@@ -270,8 +270,8 @@ void CRYPTO_poly1305_update(poly1305_state *statep, const uint8_t *in,
 }
 
 /**
- * @scale statep  : @unit(1), @size(512), @valid(0, 512);
- * @scale mac     : @valid(0, 16), @taint[0];
+ * @secsep statep  : @unit(1), @size(512), @valid(0, 512);
+ * @secsep mac     : @valid(0, 16), @taint[0];
  */
 void CRYPTO_poly1305_finish(poly1305_state *statep, uint8_t mac[16]) {
   struct poly1305_state_st *state = poly1305_aligned_state(statep);

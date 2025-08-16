@@ -15,8 +15,8 @@
   } while (0)
 
 /**
- * @scale out : @size(16);
- * @scale in  : @valid(0, 16);
+ * @secsep out : @size(16);
+ * @secsep in  : @valid(0, 16);
  */
 void salsa20_words(uint32_t *out, uint32_t in[16]) {
   SECRET_VAR uint32_t x[4][4];
@@ -41,8 +41,8 @@ void salsa20_words(uint32_t *out, uint32_t in[16]) {
 }
 
 /**
- * @scale out : @size(64);
- * @scale key : @valid(0, 32);
+ * @secsep out : @size(64);
+ * @secsep key : @valid(0, 32);
  */
 void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
                    uint64_t index) {
@@ -73,9 +73,9 @@ void salsa20_block(uint8_t *out, uint8_t key[32], uint64_t nonce,
 }
 
 /**
- * @scale message : @size(mlen), @valid(0, mlen);
- * @scale mlen    : @taint[0];
- * @scale key     : @valid(0, 32);
+ * @secsep message : @size(mlen), @valid(0, mlen);
+ * @secsep mlen    : @taint[0];
+ * @secsep key     : @valid(0, 32);
  */
 NOINLINE
 void salsa20(uint8_t *message, uint64_t mlen, uint8_t key[32], uint64_t nonce) {
@@ -101,7 +101,7 @@ SECRET_SYM uint8_t msg[128] = {
     1, 8, 8, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2, 1, 8,
 };
 
-/** @scale_default */
+/** @secsep_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)

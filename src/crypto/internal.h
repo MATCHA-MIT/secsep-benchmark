@@ -268,8 +268,8 @@ OPENSSL_INLINE void OPENSSL_reset_malloc_counter_for_testing(void) {}
 
 // buffers_alias returns one if |a| and |b| alias and zero otherwise.
 /**
- * @scale a : @unit(1), @size(a_bytes);
- * @scale b : @unit(1), @size(b_bytes);
+ * @secsep a : @unit(1), @size(a_bytes);
+ * @secsep b : @unit(1), @size(b_bytes);
  */
 static inline int buffers_alias(const void *a, size_t a_bytes, const void *b,
                                 size_t b_bytes) {
@@ -286,7 +286,7 @@ static inline int buffers_alias(const void *a, size_t a_bytes, const void *b,
 // power of two, and |ptr| must have at least |alignment - 1| bytes of scratch
 // space.
 /**
- * @scale ptr : @unit(1), @size(alignment - 1);
+ * @secsep ptr : @unit(1), @size(alignment - 1);
  */
 static inline void *align_pointer(void *ptr, size_t alignment) {
   // |alignment| must be a power of two.
@@ -1002,8 +1002,8 @@ static inline int OPENSSL_memcmp(const void *s1, const void *s2, size_t n) {
 }
 
 /**
- * @scale dst : @unit(1), @size(n);
- * @scale src : @unit(1), @size(n), @valid(0, n);
+ * @secsep dst : @unit(1), @size(n);
+ * @secsep src : @unit(1), @size(n), @valid(0, n);
  */
 static inline void *OPENSSL_memcpy(void *dst, const void *src, size_t n) {
   if (n == 0) {
@@ -1036,7 +1036,7 @@ static inline void *OPENSSL_memset(void *dst, int c, size_t n) {
 // requirements on the input and output pointers.
 
 /**
- * @scale in : @unit(4), @size(1), @valid(0, 1);
+ * @secsep in : @unit(4), @size(1), @valid(0, 1);
  */
 static inline uint32_t CRYPTO_load_u32_le(const void *in) {
   SECRET_VAR uint32_t v;
@@ -1045,7 +1045,7 @@ static inline uint32_t CRYPTO_load_u32_le(const void *in) {
 }
 
 /**
- * @scale out : @unit(4), @size(1);
+ * @secsep out : @unit(4), @size(1);
  */
 static inline void CRYPTO_store_u32_le(void *out, uint32_t v) {
   OPENSSL_memcpy(out, &v, sizeof(v));

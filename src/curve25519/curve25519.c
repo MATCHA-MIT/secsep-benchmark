@@ -146,7 +146,7 @@ static_assert(sizeof(fe) == sizeof(fe_limb_t) * FE_NUM_LIMBS,
               "fe_limb_t[FE_NUM_LIMBS] is inconsistent with fe");
 
 /**
- * @scale s : @valid(0, 32);
+ * @secsep s : @valid(0, 32);
  */
 static void fe_frombytes_strict(fe *h, const uint8_t s[32]) {
   // |fiat_25519_from_bytes| requires the top-most bit be clear.
@@ -163,7 +163,7 @@ static void fe_frombytes(fe *h, const uint8_t s[32]) {
 }
 
 /**
- * @scale f->v : @valid(0, 5);
+ * @secsep f->v : @valid(0, 5);
  */
 static void fe_tobytes(uint8_t s[32], const fe *f) {
   assert_fe(f->v);
@@ -189,8 +189,8 @@ static void fe_loose_1(fe_loose *h) {
 // h = f + g
 // Can overlap h with f or g.
 /**
- * @scale f->v : @valid(0, 5);
- * @scale g->v : @valid(0, 5);
+ * @secsep f->v : @valid(0, 5);
+ * @secsep g->v : @valid(0, 5);
  */
 static void fe_add(fe_loose *h, const fe *f, const fe *g) {
   assert_fe(f->v);
@@ -202,8 +202,8 @@ static void fe_add(fe_loose *h, const fe *f, const fe *g) {
 // h = f - g
 // Can overlap h with f or g.
 /**
- * @scale f->v : @valid(0, 5);
- * @scale g->v : @valid(0, 5);
+ * @secsep f->v : @valid(0, 5);
+ * @secsep g->v : @valid(0, 5);
  */
 static void fe_sub(fe_loose *h, const fe *f, const fe *g) {
   assert_fe(f->v);
@@ -219,9 +219,9 @@ static void fe_carry(fe *h, const fe_loose *f) {
 }
 
 /**
- * @scale out : @overlap(in1, in2);
- * @scale in1 : @valid(0, 5), @const, @overlap(out);
- * @scale in2 : @valid(0, 5), @const, @overlap(out);
+ * @secsep out : @overlap(in1, in2);
+ * @secsep in1 : @valid(0, 5), @const, @overlap(out);
+ * @secsep in2 : @valid(0, 5), @const, @overlap(out);
  */
 static void fe_mul_impl(fe_limb_t out[FE_NUM_LIMBS],
                         const fe_limb_t in1[FE_NUM_LIMBS],
@@ -257,7 +257,7 @@ static void fe_mul_tll(fe *h, const fe_loose *f, const fe_loose *g) {
 }
 
 /**
- * @scale f->v : @valid(0, 5);
+ * @secsep f->v : @valid(0, 5);
  */
 static void fe_sq_tl(fe *h, const fe_loose *f) {
   assert_fe_loose(f->v);
@@ -266,7 +266,7 @@ static void fe_sq_tl(fe *h, const fe_loose *f) {
 }
 
 /**
- * @scale f->v : @valid(0, 5);
+ * @secsep f->v : @valid(0, 5);
  */
 static void fe_sq_tt(fe *h, const fe *f) {
   assert_fe_loose(f->v);
@@ -334,7 +334,7 @@ static void fe_copy_lt(fe_loose *h, const fe *f) {
 }
 
 /**
- * @scale z->v : @valid(0, 5);
+ * @secsep z->v : @valid(0, 5);
  */
 static void fe_loose_invert(fe *out, const fe_loose *z) {
   SECRET_VAR fe t0;
@@ -403,7 +403,7 @@ static void fe_invert(fe *out, const fe *z) {
 // return 0 if f == 0
 // return 1 if f != 0
 /**
- *  @scale f->v : @valid(0, 5);
+ *  @secsep f->v : @valid(0, 5);
  */
 static int fe_isnonzero(const fe_loose *f) {
   fe tight;
@@ -517,7 +517,7 @@ static void ge_p3_tobytes(uint8_t s[32], const ge_p3 *h) {
 }
 
 /**
- * @scale s : @valid(0, 32), @const;
+ * @secsep s : @valid(0, 32), @const;
  */
 int x25519_ge_frombytes_vartime(ge_p3 *h, const uint8_t s[32]) {
   fe u;
@@ -624,9 +624,9 @@ static void ge_p1p1_to_cached(ge_cached *r, const ge_p1p1 *p) {
 
 // r = 2 * p
 /**
- *  @scale  p->X.v : @valid(0, 5);
- *  @scale  p->Y.v : @valid(0, 5);
- *  @scale  p->Z.v : @valid(0, 5);
+ *  @secsep  p->X.v : @valid(0, 5);
+ *  @secsep  p->Y.v : @valid(0, 5);
+ *  @secsep  p->Z.v : @valid(0, 5);
  */
 static void ge_p2_dbl(ge_p1p1 *r, const ge_p2 *p) {
   SECRET_VAR fe trX, trZ, trT;
@@ -655,13 +655,13 @@ static void ge_p3_dbl(ge_p1p1 *r, const ge_p3 *p) {
 
 // r = p + q
 /**
- *  @scale  p->X.v : @valid(0, 5);
- *  @scale  p->Y.v : @valid(0, 5);
- *  @scale  p->Z.v : @valid(0, 5);
- *  @scale  p->T.v : @valid(0, 5);
- *  @scale  q->yplusx.v : @valid(0, 5);
- *  @scale  q->yminusx.v : @valid(0, 5);
- *  @scale  q->xy2d.v : @valid(0, 5);
+ *  @secsep  p->X.v : @valid(0, 5);
+ *  @secsep  p->Y.v : @valid(0, 5);
+ *  @secsep  p->Z.v : @valid(0, 5);
+ *  @secsep  p->T.v : @valid(0, 5);
+ *  @secsep  q->yplusx.v : @valid(0, 5);
+ *  @secsep  q->yminusx.v : @valid(0, 5);
+ *  @secsep  q->xy2d.v : @valid(0, 5);
  */
 static void ge_madd(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
   SECRET_VAR fe trY, trZ, trT;
@@ -681,13 +681,13 @@ static void ge_madd(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
 
 // r = p - q
 /**
- *  @scale  p->X.v : @valid(0, 5);
- *  @scale  p->Y.v : @valid(0, 5);
- *  @scale  p->Z.v : @valid(0, 5);
- *  @scale  p->T.v : @valid(0, 5);
- *  @scale  q->yplusx.v : @valid(0, 5);
- *  @scale  q->yminusx.v : @valid(0, 5);
- *  @scale  q->xy2d.v : @valid(0, 5);
+ *  @secsep  p->X.v : @valid(0, 5);
+ *  @secsep  p->Y.v : @valid(0, 5);
+ *  @secsep  p->Z.v : @valid(0, 5);
+ *  @secsep  p->T.v : @valid(0, 5);
+ *  @secsep  q->yplusx.v : @valid(0, 5);
+ *  @secsep  q->yminusx.v : @valid(0, 5);
+ *  @secsep  q->xy2d.v : @valid(0, 5);
  */
 static void ge_msub(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
   fe trY, trZ, trT;
@@ -707,14 +707,14 @@ static void ge_msub(ge_p1p1 *r, const ge_p3 *p, const ge_precomp *q) {
 
 // r = p + q
 /**
- *  @scale  p->X.v : @valid(0, 5);
- *  @scale  p->Y.v : @valid(0, 5);
- *  @scale  p->Z.v : @valid(0, 5);
- *  @scale  p->T.v : @valid(0, 5);
- *  @scale  q->YplusX.v : @valid(0, 5);
- *  @scale  q->YminusX.v : @valid(0, 5);
- *  @scale  q->Z.v : @valid(0, 5);
- *  @scale  q->T2d.v : @valid(0, 5);
+ *  @secsep  p->X.v : @valid(0, 5);
+ *  @secsep  p->Y.v : @valid(0, 5);
+ *  @secsep  p->Z.v : @valid(0, 5);
+ *  @secsep  p->T.v : @valid(0, 5);
+ *  @secsep  q->YplusX.v : @valid(0, 5);
+ *  @secsep  q->YminusX.v : @valid(0, 5);
+ *  @secsep  q->Z.v : @valid(0, 5);
+ *  @secsep  q->T2d.v : @valid(0, 5);
  */
 void x25519_ge_add(ge_p1p1 *r, const ge_p3 *p, const ge_cached *q) {
   fe trX, trY, trZ, trT;
@@ -735,14 +735,14 @@ void x25519_ge_add(ge_p1p1 *r, const ge_p3 *p, const ge_cached *q) {
 
 // r = p - q
 /**
- *  @scale  p->X.v : @valid(0, 5);
- *  @scale  p->Y.v : @valid(0, 5);
- *  @scale  p->Z.v : @valid(0, 5);
- *  @scale  p->T.v : @valid(0, 5);
- *  @scale  q->YplusX.v : @valid(0, 5);
- *  @scale  q->YminusX.v : @valid(0, 5);
- *  @scale  q->Z.v : @valid(0, 5);
- *  @scale  q->T2d.v : @valid(0, 5);
+ *  @secsep  p->X.v : @valid(0, 5);
+ *  @secsep  p->Y.v : @valid(0, 5);
+ *  @secsep  p->Z.v : @valid(0, 5);
+ *  @secsep  p->T.v : @valid(0, 5);
+ *  @secsep  q->YplusX.v : @valid(0, 5);
+ *  @secsep  q->YminusX.v : @valid(0, 5);
+ *  @secsep  q->Z.v : @valid(0, 5);
+ *  @secsep  q->T2d.v : @valid(0, 5);
  */
 void x25519_ge_sub(ge_p1p1 *r, const ge_p3 *p, const ge_cached *q) {
   fe trX, trY, trZ, trT;
@@ -830,7 +830,7 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 #else
 
 /**
- * @scale pos : @taint[0];
+ * @secsep pos : @taint[0];
  */
 static void table_select(ge_precomp *t, const int pos, const signed char b) {
   SECRET_VAR uint8_t bnegative;
@@ -883,7 +883,7 @@ static void table_select(ge_precomp *t, const int pos, const signed char b) {
 // Preconditions:
 //   a[31] <= 127
 /**
- *  @scale a: @valid(0, 32), @const;
+ *  @secsep a: @valid(0, 32), @const;
  */
 void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
 #if defined(BORINGSSL_FE25519_ADX)
@@ -1132,7 +1132,7 @@ static inline int64_t int64_lshift21(int64_t a) {
 //   where l = 2^252 + 27742317777372353535851937790883648493.
 //   Overwrites s in place.
 /**
- * @scale s : @valid(0, 64);
+ * @secsep s : @valid(0, 64);
  */
 void x25519_sc_reduce(uint8_t s[64]) {
   SECRET_VAR int64_t s0;
@@ -2024,9 +2024,9 @@ static void sc_muladd(uint8_t *s, const uint8_t *a, const uint8_t *b,
 /*}*/
 
 /**
- * @scale message     : @size(message_len), @valid(0, message_len);
- * @scale message_len : @taint[0];
- * @scale private_key : @valid(0, 64), @const;
+ * @secsep message     : @size(message_len), @valid(0, message_len);
+ * @secsep message_len : @taint[0];
+ * @secsep private_key : @valid(0, 64), @const;
  */
 NOINLINE
 int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
@@ -2069,10 +2069,10 @@ int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
 }
 
 /**
- * @scale message     : @size(message_len), @valid(0, message_len);
- * @scale message_len : @taint[0];
- * @scale signature   : @valid(0, 64), @taint[0], @const;
- * @scale public_key  : @valid(0, 32), @taint[0], @const;
+ * @secsep message     : @size(message_len), @valid(0, message_len);
+ * @secsep message_len : @taint[0];
+ * @secsep signature   : @valid(0, 64), @taint[0], @const;
+ * @secsep public_key  : @valid(0, 32), @taint[0], @const;
  */
 int ED25519_verify(const uint8_t *message, size_t message_len,
                    const uint8_t signature[64], const uint8_t public_key[32]) {
@@ -2294,8 +2294,8 @@ static void x25519_scalar_mult(uint8_t out[32], const uint8_t scalar[32],
 /*}*/
 
 /**
- * @scale private_key       : @valid(0, 32), @const;
- * @scale peer_public_value : @valid(0, 32), @const, @taint[0];
+ * @secsep private_key       : @valid(0, 32), @const;
+ * @secsep peer_public_value : @valid(0, 32), @const, @taint[0];
  */
 int X25519(uint8_t out_shared_key[32], const uint8_t private_key[32],
            const uint8_t peer_public_value[32]) {

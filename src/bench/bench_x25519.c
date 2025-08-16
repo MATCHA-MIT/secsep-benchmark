@@ -48,7 +48,7 @@ PUBLIC_SYM uint8_t peer_public_value[32] = {
 
 SECRET_SYM uint8_t out_shared_key[32] = {0};
 
-/** @scale_default */
+/** @secsep_default */
 int main() {
   PUBLIC_VAR int t;
   for (t = 0; t < 100; t++)

@@ -14,8 +14,8 @@
     } while (0)
 
 /**
- * @scale x   : @size(n), @valid(0, n);
- * @scale n   : @taint[0];
+ * @secsep x   : @size(n), @valid(0, n);
+ * @secsep n   : @taint[0];
  */
 void int32_sort(int32 *x, long long n)
 {

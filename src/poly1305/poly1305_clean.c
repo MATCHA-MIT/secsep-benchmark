@@ -41,7 +41,7 @@ static_assert(
     "poly1305_state isn't large enough to hold aligned poly1305_state_st");
 
 /**
- * @scale state : @unit(1), @size(512);
+ * @secsep state : @unit(1), @size(512);
  */
 static inline struct poly1305_state_st *
 poly1305_aligned_state(poly1305_state *state) {
@@ -49,23 +49,23 @@ poly1305_aligned_state(poly1305_state *state) {
 }
 
 /**
- * @scale state->r0 : @valid(0, 1);
- * @scale state->r1 : @valid(0, 1);
- * @scale state->r2 : @valid(0, 1);
- * @scale state->r3 : @valid(0, 1);
- * @scale state->r4 : @valid(0, 1);
- * @scale state->s1 : @valid(0, 1);
- * @scale state->s2 : @valid(0, 1);
- * @scale state->s3 : @valid(0, 1);
- * @scale state->s4 : @valid(0, 1);
- * @scale state->h0 : @valid(0, 1);
- * @scale state->h1 : @valid(0, 1);
- * @scale state->h2 : @valid(0, 1);
- * @scale state->h3 : @valid(0, 1);
- * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used), @const;
- * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 16);
+ * @secsep state->r0 : @valid(0, 1);
+ * @secsep state->r1 : @valid(0, 1);
+ * @secsep state->r2 : @valid(0, 1);
+ * @secsep state->r3 : @valid(0, 1);
+ * @secsep state->r4 : @valid(0, 1);
+ * @secsep state->s1 : @valid(0, 1);
+ * @secsep state->s2 : @valid(0, 1);
+ * @secsep state->s3 : @valid(0, 1);
+ * @secsep state->s4 : @valid(0, 1);
+ * @secsep state->h0 : @valid(0, 1);
+ * @secsep state->h1 : @valid(0, 1);
+ * @secsep state->h2 : @valid(0, 1);
+ * @secsep state->h3 : @valid(0, 1);
+ * @secsep state->h4 : @valid(0, 1);
+ * @secsep state->buf : @valid(0, state->buf_used), @const;
+ * @secsep state->buf_used : @valid(0, 1), @taint[0];
+ * @secsep state->key : @valid(0, 16);
  */
 NOINLINE
 static void poly1305_donna_mul(struct poly1305_state_st *state) {
@@ -110,25 +110,25 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
 // function may only be called with a |len| that is not a multiple of 16 at the
 // end of the data. Otherwise the input must be buffered into 16 byte blocks.
 /**
- * @scale state->r0 : @valid(0, 1);
- * @scale state->r1 : @valid(0, 1);
- * @scale state->r2 : @valid(0, 1);
- * @scale state->r3 : @valid(0, 1);
- * @scale state->r4 : @valid(0, 1);
- * @scale state->s1 : @valid(0, 1);
- * @scale state->s2 : @valid(0, 1);
- * @scale state->s3 : @valid(0, 1);
- * @scale state->s4 : @valid(0, 1);
- * @scale state->h0 : @valid(0, 1);
- * @scale state->h1 : @valid(0, 1);
- * @scale state->h2 : @valid(0, 1);
- * @scale state->h3 : @valid(0, 1);
- * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used), @overlap(in);
- * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 16);
- * @scale in : @size(len), @valid(0, len), @overlap(state->buf);
- * @scale len : @taint[0];
+ * @secsep state->r0 : @valid(0, 1);
+ * @secsep state->r1 : @valid(0, 1);
+ * @secsep state->r2 : @valid(0, 1);
+ * @secsep state->r3 : @valid(0, 1);
+ * @secsep state->r4 : @valid(0, 1);
+ * @secsep state->s1 : @valid(0, 1);
+ * @secsep state->s2 : @valid(0, 1);
+ * @secsep state->s3 : @valid(0, 1);
+ * @secsep state->s4 : @valid(0, 1);
+ * @secsep state->h0 : @valid(0, 1);
+ * @secsep state->h1 : @valid(0, 1);
+ * @secsep state->h2 : @valid(0, 1);
+ * @secsep state->h3 : @valid(0, 1);
+ * @secsep state->h4 : @valid(0, 1);
+ * @secsep state->buf : @valid(0, state->buf_used), @overlap(in);
+ * @secsep state->buf_used : @valid(0, 1), @taint[0];
+ * @secsep state->key : @valid(0, 16);
+ * @secsep in : @size(len), @valid(0, len), @overlap(state->buf);
+ * @secsep len : @taint[0];
  */
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
@@ -191,8 +191,8 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 }
 
 /**
- * @scale key : @valid(0, 32), @const;
- * @scale state->buf_used : @taint[0];
+ * @secsep key : @valid(0, 32), @const;
+ * @secsep state->buf_used : @taint[0];
  */
 NOINLINE
 void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]) {
@@ -244,25 +244,25 @@ void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]
 /**
  * TODO : come back and calculate valid for statep
  *
- * @scale state->r0 : @valid(0, 1);
- * @scale state->r1 : @valid(0, 1);
- * @scale state->r2 : @valid(0, 1);
- * @scale state->r3 : @valid(0, 1);
- * @scale state->r4 : @valid(0, 1);
- * @scale state->s1 : @valid(0, 1);
- * @scale state->s2 : @valid(0, 1);
- * @scale state->s3 : @valid(0, 1);
- * @scale state->s4 : @valid(0, 1);
- * @scale state->h0 : @valid(0, 1);
- * @scale state->h1 : @valid(0, 1);
- * @scale state->h2 : @valid(0, 1);
- * @scale state->h3 : @valid(0, 1);
- * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used);
- * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 16);
- * @scale in : @size(in_len), @valid(0, in_len);
- * @scale in_len : @taint[0];
+ * @secsep state->r0 : @valid(0, 1);
+ * @secsep state->r1 : @valid(0, 1);
+ * @secsep state->r2 : @valid(0, 1);
+ * @secsep state->r3 : @valid(0, 1);
+ * @secsep state->r4 : @valid(0, 1);
+ * @secsep state->s1 : @valid(0, 1);
+ * @secsep state->s2 : @valid(0, 1);
+ * @secsep state->s3 : @valid(0, 1);
+ * @secsep state->s4 : @valid(0, 1);
+ * @secsep state->h0 : @valid(0, 1);
+ * @secsep state->h1 : @valid(0, 1);
+ * @secsep state->h2 : @valid(0, 1);
+ * @secsep state->h3 : @valid(0, 1);
+ * @secsep state->h4 : @valid(0, 1);
+ * @secsep state->buf : @valid(0, state->buf_used);
+ * @secsep state->buf_used : @valid(0, 1), @taint[0];
+ * @secsep state->key : @valid(0, 16);
+ * @secsep in : @size(in_len), @valid(0, in_len);
+ * @secsep in_len : @taint[0];
  */
 NOINLINE
 void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
@@ -319,23 +319,23 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
 }
 
 /**
- * @scale state->r0 : @valid(0, 1);
- * @scale state->r1 : @valid(0, 1);
- * @scale state->r2 : @valid(0, 1);
- * @scale state->r3 : @valid(0, 1);
- * @scale state->r4 : @valid(0, 1);
- * @scale state->s1 : @valid(0, 1);
- * @scale state->s2 : @valid(0, 1);
- * @scale state->s3 : @valid(0, 1);
- * @scale state->s4 : @valid(0, 1);
- * @scale state->h0 : @valid(0, 1);
- * @scale state->h1 : @valid(0, 1);
- * @scale state->h2 : @valid(0, 1);
- * @scale state->h3 : @valid(0, 1);
- * @scale state->h4 : @valid(0, 1);
- * @scale state->buf : @valid(0, state->buf_used);
- * @scale state->buf_used : @valid(0, 1), @taint[0];
- * @scale state->key : @valid(0, 16);
+ * @secsep state->r0 : @valid(0, 1);
+ * @secsep state->r1 : @valid(0, 1);
+ * @secsep state->r2 : @valid(0, 1);
+ * @secsep state->r3 : @valid(0, 1);
+ * @secsep state->r4 : @valid(0, 1);
+ * @secsep state->s1 : @valid(0, 1);
+ * @secsep state->s2 : @valid(0, 1);
+ * @secsep state->s3 : @valid(0, 1);
+ * @secsep state->s4 : @valid(0, 1);
+ * @secsep state->h0 : @valid(0, 1);
+ * @secsep state->h1 : @valid(0, 1);
+ * @secsep state->h2 : @valid(0, 1);
+ * @secsep state->h3 : @valid(0, 1);
+ * @secsep state->h4 : @valid(0, 1);
+ * @secsep state->buf : @valid(0, state->buf_used);
+ * @secsep state->buf_used : @valid(0, 1), @taint[0];
+ * @secsep state->key : @valid(0, 16);
  */
 NOINLINE
 void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {

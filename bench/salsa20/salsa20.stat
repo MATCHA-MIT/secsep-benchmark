@@ -5,5 +5,5 @@
 	"num_local_vars": 5,
 	"num_public_var_anno": 3,
 	"num_secret_var_anno": 2,
-	"num_scale_anno": 5
+	"num_secsep_anno": 5
 }

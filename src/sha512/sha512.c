@@ -134,8 +134,8 @@ uint8_t *SHA384(const uint8_t *data, size_t len,
 }
 
 /**
- * @scale data : @size(len), @valid(0, len);
- * @scale len  : @taint[0];
+ * @secsep data : @size(len), @valid(0, len);
+ * @secsep len  : @taint[0];
  */
 uint8_t *SHA512(const uint8_t *data, size_t len,
                 uint8_t out[SHA512_DIGEST_LENGTH]) {
@@ -189,14 +189,14 @@ void SHA512_Transform(SHA512_CTX *c, const uint8_t block[SHA512_CBLOCK]) {
 }
 
 /**
- * @scale c->h      : @valid(0, 8);
- * @scale c->Nl     : @valid(0, 1), @taint[0];
- * @scale c->Nh     : @valid(0, 1), @taint[0];
- * @scale c->p      : @valid(0, 128);
- * @scale c->num    : @valid(0, 1), @taint[0], @sym;
- * @scale c->md_len : @valid(0, 1), @taint[0], @sym;
- * @scale in_data   : @unit(1), @size(len), @valid(0, len);
- * @scale len       : @taint[0];
+ * @secsep c->h      : @valid(0, 8);
+ * @secsep c->Nl     : @valid(0, 1), @taint[0];
+ * @secsep c->Nh     : @valid(0, 1), @taint[0];
+ * @secsep c->p      : @valid(0, 128);
+ * @secsep c->num    : @valid(0, 1), @taint[0], @sym;
+ * @secsep c->md_len : @valid(0, 1), @taint[0], @sym;
+ * @secsep in_data   : @unit(1), @size(len), @valid(0, len);
+ * @secsep len       : @taint[0];
  */
 // NOINLINE
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
@@ -260,7 +260,7 @@ int SHA512_Final(uint8_t out[SHA512_DIGEST_LENGTH], SHA512_CTX *sha) {
 }
 
 /**
- * @scale out     : @size(md_len);
+ * @secsep out     : @size(md_len);
  */
 static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
   OVERTAINT_VAR uint8_t *p;
@@ -435,9 +435,9 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
   } while (0)
 
 /**
- * @scale state : @size(8), @valid(0, 8);
- * @scale in    : @size(num * 128), @valid(0, num * 128);
- * @scale num   : @taint[0];
+ * @secsep state : @size(8), @valid(0, 8);
+ * @secsep in    : @size(num * 128), @valid(0, num * 128);
+ * @secsep num   : @taint[0];
  */
 static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
                                     size_t num) {
