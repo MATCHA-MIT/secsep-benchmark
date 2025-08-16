@@ -4,8 +4,3 @@
 __pycache__/
 
 build/
-
-third_party/boringssl
-!third_party/boringssl/src
-
-third_party/boringssl-std/
