@@ -1,13 +1,15 @@
-LIB := third_party
+BORINGSSL_SNAPSHOT := third_party/boringssl
 SRC := src
-OUT := bench
 BENCH := $(SRC)/bench
+OUT := bench
 CC := @python3 scripts/compile_benchmark.py
-FLAGS := -D NDEBUG
+FLAGS := -D NDEBUG -D OPENSSL_NO_ASM
 
-INCLUDES := -I $(SRC)/include/ \
-			-I $(SRC)/ \
-			-I $(LIB)/boringssl/src/include/ \
+INCLUDES := -I $(SRC)/include/                \
+			-I $(SRC)/boringssl/include       \
+			-I $(SRC)/boringssl/              \
+			-I $(BORINGSSL_SNAPSHOT)/include/ \
+			-I $(BORINGSSL_SNAPSHOT)/
 
 all: clean paper
 

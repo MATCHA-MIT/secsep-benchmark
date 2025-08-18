@@ -3,6 +3,7 @@ CRYPTO_load_u64_be
 CRYPTO_rotr_u64
 CRYPTO_store_u64_be
 ED25519_sign
+FIPS_service_indicator_update_state
 OPENSSL_cleanse
 OPENSSL_memcpy
 OPENSSL_memmove
@@ -61,6 +62,7 @@ load_4
 main
 sc_muladd
 sha512_block_data_order
+sha512_block_data_order_nohw
 sha512_final_impl
 table_select
 value_barrier_w

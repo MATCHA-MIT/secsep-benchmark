@@ -4,93 +4,46 @@ import subprocess
 from pathlib import Path
 from colorama import Fore
 
+from config import *
 
-CC = "clang"
-BENCH_DIR = Path(__file__).parent.parent / "bench"
 
-APP_BENCHS = {
-    "salsa20": [
-        "salsa20",
-        "salsa20.tf",
-        "salsa20.tf1",
-        "salsa20.tf2",
-        "salsa20.tf3",
-        "salsa20.prospect_pubstk",
-        "salsa20.prospect_secstk"
-    ],
-    "sha512": [
-        "sha512",
-        "sha512.tf",
-        "sha512.tf1",
-        "sha512.tf2",
-        "sha512.tf3",
-        "sha512.prospect_pubstk",
-        "sha512.prospect_secstk"
-    ],
-    "ed25519_sign": [
-        "ed25519_sign",
-        "ed25519_sign.tf",
-        "ed25519_sign.tf1",
-        "ed25519_sign.tf2",
-        "ed25519_sign.tf3",
-        "ed25519_sign.prospect_pubstk",
-        "ed25519_sign.prospect_secstk"
-    ],
-    "chacha20": [
-        "chacha20",
-        "chacha20.tf",
-        "chacha20.tf1",
-        "chacha20.tf2",
-        "chacha20.tf3",
-        "chacha20.prospect_pubstk",
-        "chacha20.prospect_secstk"
-    ],
-    "poly1305_clean": [
-        "poly1305_clean",
-        "poly1305_clean.tf",
-        "poly1305_clean.tf1",
-        "poly1305_clean.tf2",
-        "poly1305_clean.tf3",
-        "poly1305_clean.prospect_pubstk",
-        "poly1305_clean.prospect_secstk"
-    ],
-    "x25519": [
-        "x25519",
-        "x25519.tf",
-        "x25519.tf1",
-        "x25519.tf2",
-        "x25519.tf3",
-        "x25519.prospect_pubstk",
-        "x25519.prospect_secstk"
-    ],
-}
+CC = "clang-16"
+
+VARIANT_SUFFIX = [
+    # original benchmark
+    "",
+    # SecSep transformations:
+    #     .tf : default
+    #     .tf1: disable pass: consecutive push/pop optimization
+    #     .tf2: disable pass: callee-saved registers' taint restoration
+    #     .tf3: disable the above 2 passes
+    ".tf", ".tf1", ".tf2", ".tf3",
+    # ProSpeCT transformations
+    ".prospect_pubstk", ".prospect_secstk",
+]
 
 
 def run(cmd: list, shell: bool = False):
     print(" ".join(cmd))
     subprocess.run(cmd, shell=shell)
 
-    
-def compile(options: list, app_name: str, bench_name: str):
-    src_asm_file = BENCH_DIR / app_name / f"{bench_name}.s"
+
+def compile(options: list, bench: str, bench_variant: str):
+    src_asm_file = BENCHMARK_DIR / bench / f"{bench_variant}.s"
     if not Path(src_asm_file).exists():
-        print(f"{Fore.YELLOW}Skipping {bench_name} (transformed assembly does not exist){Fore.RESET}")
+        print(
+            f"{Fore.YELLOW}Skipping {bench_variant} (transformed assembly does not exist){Fore.RESET}"
+        )
         return
 
-    output_dir = BENCH_DIR / app_name / "build"
+    output_dir = BENCHMARK_DIR / bench / "build"
     output_dir.mkdir(exist_ok=True, parents=True)
-    bin_file = output_dir / f"{bench_name}"
-    asm_file = output_dir / f"{bench_name}.asm"
-    seg_file = output_dir / f"{bench_name}.seg"
-    print(f"{Fore.BLUE}Compiling {bench_name}...{Fore.RESET}")
+    bin_file = output_dir / f"{bench_variant}"
+    asm_file = output_dir / f"{bench_variant}.asm"
+    seg_file = output_dir / f"{bench_variant}.seg"
+    print(f"{Fore.BLUE}Compiling {bench_variant}...{Fore.RESET}")
 
-    run([
-        "clang",
-        "-O3",
-        *options,
-        "-o", str(bin_file),
-        str(src_asm_file)
-    ])
+    run(["clang", "-O3", *options, "-o", str(bin_file), str(src_asm_file)])
 
     run([f"objdump -S {bin_file} > {asm_file}"], shell=True)
 
@@ -98,11 +51,12 @@ def compile(options: list, app_name: str, bench_name: str):
 
 
 def main():
-    compiler_option = ["-static", "-fno-asynchronous-unwind-tables", "-fno-optimize-sibling-calls"]
+    compiler_option = SECSEP_BENCH_CFLAGS
 
-    for app_name, bench_names in APP_BENCHS.items():
-        for bench_name in bench_names:
-            compile(compiler_option, app_name, bench_name)
+    for bench in BENCHMARKS:
+        for variant_suffix in VARIANT_SUFFIX:
+            compile(compiler_option, bench, f"{bench}.{variant_suffix}")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

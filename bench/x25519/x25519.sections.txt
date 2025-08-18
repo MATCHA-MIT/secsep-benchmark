@@ -21,13 +21,13 @@ Sections [
   }
   Section {
     Index: 1
-    Name: .strtab (2421)
+    Name: .strtab (1500)
     Type: SHT_STRTAB (0x3)
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x257B8
-    Size: 3026
+    Offset: 0x1DEB0
+    Size: 1873
     Link: 0
     Info: 0
     AddressAlignment: 1
@@ -35,7 +35,7 @@ Sections [
   }
   Section {
     Index: 2
-    Name: .text (127)
+    Name: .text (80)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x6)
       SHF_ALLOC (0x2)
@@ -43,7 +43,7 @@ Sections [
     ]
     Address: 0x0
     Offset: 0x40
-    Size: 92380
+    Size: 86636
     Link: 0
     Info: 0
     AddressAlignment: 16
@@ -51,30 +51,30 @@ Sections [
   }
   Section {
     Index: 3
-    Name: .rela.text (122)
+    Name: .rela.text (75)
     Type: SHT_RELA (0x4)
     Flags [ (0x40)
       SHF_INFO_LINK (0x40)
     ]
     Address: 0x0
-    Offset: 0x22FB0
-    Size: 9312
-    Link: 16
+    Offset: 0x1C770
+    Size: 5952
+    Link: 12
     Info: 2
     AddressAlignment: 8
     EntrySize: 24
   }
   Section {
     Index: 4
-    Name: .rodata.cst16 (2654)
+    Name: .rodata.cst16 (1558)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x12)
       SHF_ALLOC (0x2)
       SHF_MERGE (0x10)
     ]
     Address: 0x0
-    Offset: 0x16920
-    Size: 416
+    Offset: 0x152B0
+    Size: 320
     Link: 0
     Info: 0
     AddressAlignment: 16
@@ -82,23 +82,7 @@ Sections [
   }
   Section {
     Index: 5
-    Name: .data (2562)
-    Type: SHT_PROGBITS (0x1)
-    Flags [ (0x3)
-      SHF_ALLOC (0x2)
-      SHF_WRITE (0x1)
-    ]
-    Address: 0x0
-    Offset: 0x16AC0
-    Size: 4
-    Link: 0
-    Info: 0
-    AddressAlignment: 4
-    EntrySize: 0
-  }
-  Section {
-    Index: 6
-    Name: .rodata.str1.1 (2888)
+    Name: .rodata.str1.1 (1738)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x32)
       SHF_ALLOC (0x2)
@@ -106,53 +90,22 @@ Sections [
       SHF_STRINGS (0x20)
     ]
     Address: 0x0
-    Offset: 0x16AC4
-    Size: 841
+    Offset: 0x153F0
+    Size: 27
     Link: 0
     Info: 0
     AddressAlignment: 1
     EntrySize: 1
   }
   Section {
-    Index: 7
-    Name: .bss (372)
-    Type: SHT_NOBITS (0x8)
-    Flags [ (0x3)
-      SHF_ALLOC (0x2)
-      SHF_WRITE (0x1)
-    ]
-    Address: 0x0
-    Offset: 0x16E10
-    Size: 168
-    Link: 0
-    Info: 0
-    AddressAlignment: 16
-    EntrySize: 0
-  }
-  Section {
-    Index: 8
-    Name: .rodata (2437)
+    Index: 6
+    Name: .secsep.public.ro (594)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x2)
       SHF_ALLOC (0x2)
     ]
     Address: 0x0
-    Offset: 0x16E10
-    Size: 19248
-    Link: 0
-    Info: 0
-    AddressAlignment: 16
-    EntrySize: 0
-  }
-  Section {
-    Index: 9
-    Name: .secsep.public.ro (964)
-    Type: SHT_PROGBITS (0x1)
-    Flags [ (0x2)
-      SHF_ALLOC (0x2)
-    ]
-    Address: 0x0
-    Offset: 0x1B940
+    Offset: 0x15410
     Size: 25216
     Link: 0
     Info: 0
@@ -160,15 +113,30 @@ Sections [
     EntrySize: 0
   }
   Section {
-    Index: 10
-    Name: .secsep.secret (322)
+    Index: 7
+    Name: .rodata (1516)
+    Type: SHT_PROGBITS (0x1)
+    Flags [ (0x2)
+      SHF_ALLOC (0x2)
+    ]
+    Address: 0x0
+    Offset: 0x1B690
+    Size: 1088
+    Link: 0
+    Info: 0
+    AddressAlignment: 16
+    EntrySize: 0
+  }
+  Section {
+    Index: 8
+    Name: .secsep.secret (257)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x3)
       SHF_ALLOC (0x2)
       SHF_WRITE (0x1)
     ]
     Address: 0x0
-    Offset: 0x21BC0
+    Offset: 0x1BAD0
     Size: 64
     Link: 0
     Info: 0
@@ -176,15 +144,15 @@ Sections [
     EntrySize: 0
   }
   Section {
-    Index: 11
-    Name: .secsep.public (2357)
+    Index: 9
+    Name: .secsep.public (1456)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x3)
       SHF_ALLOC (0x2)
       SHF_WRITE (0x1)
     ]
     Address: 0x0
-    Offset: 0x21C00
+    Offset: 0x1BB10
     Size: 32
     Link: 0
     Info: 0
@@ -192,60 +160,29 @@ Sections [
     EntrySize: 0
   }
   Section {
-    Index: 12
-    Name: .data.rel.ro (951)
-    Type: SHT_PROGBITS (0x1)
-    Flags [ (0x3)
-      SHF_ALLOC (0x2)
-      SHF_WRITE (0x1)
-    ]
-    Address: 0x0
-    Offset: 0x21C20
-    Size: 312
-    Link: 0
-    Info: 0
-    AddressAlignment: 16
-    EntrySize: 0
-  }
-  Section {
-    Index: 13
-    Name: .rela.data.rel.ro (946)
-    Type: SHT_RELA (0x4)
-    Flags [ (0x40)
-      SHF_INFO_LINK (0x40)
-    ]
-    Address: 0x0
-    Offset: 0x25410
-    Size: 936
-    Link: 16
-    Info: 12
-    AddressAlignment: 8
-    EntrySize: 24
-  }
-  Section {
-    Index: 14
-    Name: .comment (149)
+    Index: 10
+    Name: .comment (102)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x30)
       SHF_MERGE (0x10)
       SHF_STRINGS (0x20)
     ]
     Address: 0x0
-    Offset: 0x21D58
-    Size: 86
+    Offset: 0x1BB30
+    Size: 106
     Link: 0
     Info: 0
     AddressAlignment: 1
     EntrySize: 1
   }
   Section {
-    Index: 15
-    Name: .note.GNU-stack (1285)
+    Index: 11
+    Name: .note.GNU-stack (795)
     Type: SHT_PROGBITS (0x1)
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x21DAE
+    Offset: 0x1BB9A
     Size: 0
     Link: 0
     Info: 0
@@ -253,16 +190,16 @@ Sections [
     EntrySize: 0
   }
   Section {
-    Index: 16
-    Name: .symtab (2429)
+    Index: 12
+    Name: .symtab (1508)
     Type: SHT_SYMTAB (0x2)
     Flags [ (0x0)
     ]
     Address: 0x0
-    Offset: 0x21DB0
-    Size: 4608
+    Offset: 0x1BBA0
+    Size: 3024
     Link: 1
-    Info: 58
+    Info: 38
     AddressAlignment: 8
     EntrySize: 24
   }

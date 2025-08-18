@@ -1,10 +1,7 @@
 #include <stdint.h>
 
-#include "crypto/err/err.c"
-#include "crypto/err/err_data.c"
 #include "crypto/mem.c"
-#include "crypto/thread_none.c"
-#include "sha512/sha512.c"
+#include "crypto/fipsmodule/sha/sha512.c"
 
 #include "secsep.h"
 

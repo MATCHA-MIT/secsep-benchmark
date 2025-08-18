@@ -1,10 +1,9 @@
 [tool.poetry]
-name = "secsep-benchmarks"
+name = "secsep-benchmark"
 version = "0.1.0"
 description = ""
 package-mode = false
 authors = ["Shixin Song <shixins@mit.edu>", "Tingzhen Dong <rogerdtz@mit.edu>"]
-readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.10"

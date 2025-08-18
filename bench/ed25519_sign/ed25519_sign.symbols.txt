@@ -15,7 +15,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: bench_ed25519_sign.c (2342)
+    Name: bench_ed25519_sign.c (1441)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
@@ -24,161 +24,35 @@ Symbols [
     Section: Absolute (0xFFF1)
   }
   Symbol {
-    Name: g_thread_locals (362)
-    Value: 0x80
-    Size: 40
+    Name: .L.str (326)
+    Value: 0x0
+    Size: 27
     Binding: Local (0x0)
     Type: Object (0x1)
     Other: 0
-    Section: .bss (0x7)
+    Section: .rodata.str1.1 (0x5)
   }
   Symbol {
-    Name: get_error_values (483)
-    Value: 0x90
-    Size: 335
+    Name: sha512_block_data_order (394)
+    Value: 0x1FB0
+    Size: 6217
     Binding: Local (0x0)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: .L.str.9 (2592)
-    Value: 0x87
-    Size: 3
+    Name: K512 (1615)
+    Value: 0x6000
+    Size: 640
     Binding: Local (0x0)
     Type: Object (0x1)
     Other: 0
-    Section: .rodata.str1.1 (0x6)
+    Section: .secsep.public.ro (0x6)
   }
   Symbol {
-    Name: .L.str.7 (2610)
-    Value: 0x75
-    Size: 1
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: global_next_library (1)
-    Value: 0x0
-    Size: 4
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .data (0x5)
-  }
-  Symbol {
-    Name: kLibraryNames (550)
-    Value: 0x0
-    Size: 272
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .data.rel.ro (0xB)
-  }
-  Symbol {
-    Name: .L.str (564)
-    Value: 0x0
-    Size: 16
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: .L.str.1 (2855)
-    Value: 0x10
-    Size: 17
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: .L.str.2 (2759)
-    Value: 0x21
-    Size: 14
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: ERR_error_string.buf (1409)
-    Value: 0x0
-    Size: 120
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .bss (0x7)
-  }
-  Symbol {
-    Name: .L.str.5 (2653)
-    Value: 0x42
-    Size: 34
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: .L.str.3 (2699)
-    Value: 0x2F
-    Size: 8
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: .L.str.4 (2669)
-    Value: 0x37
-    Size: 11
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: .L.str.6 (2644)
-    Value: 0x64
-    Size: 17
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: print_errors_to_file (1877)
-    Value: 0xEF0
-    Size: 16
-    Binding: Local (0x0)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: kBoringSSLBinaryTag (1389)
-    Value: 0x46E0
-    Size: 18
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
-  }
-  Symbol {
-    Name: .L.str.8 (2601)
-    Value: 0x76
-    Size: 17
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: fe_loose_invert (118)
-    Value: 0x10B50
+    Name: fe_loose_invert (71)
+    Value: 0x116E0
     Size: 14196
     Binding: Local (0x0)
     Type: Function (0x2)
@@ -186,8 +60,8 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: fe_mul_impl (1101)
-    Value: 0x16520
+    Name: fe_mul_impl (688)
+    Value: 0x14EB0
     Size: 924
     Binding: Local (0x0)
     Type: Function (0x2)
@@ -195,8 +69,8 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: fe_tobytes (539)
-    Value: 0x2870
+    Name: fe_tobytes (304)
+    Value: 0x38A0
     Size: 653
     Binding: Local (0x0)
     Type: Function (0x2)
@@ -204,7 +78,97 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: .LCPI84_0 (2952)
+    Name: .LCPI54_0 (1799)
+    Value: 0x0
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .rodata.cst16 (0x4)
+  }
+  Symbol {
+    Name: d (1306)
+    Value: 0x0
+    Size: 40
+    Binding: Local (0x0)
+    Type: Object (0x1)
+    Other: 0
+    Section: .rodata (0x7)
+  }
+  Symbol {
+    Name: fe_isnonzero (566)
+    Value: 0x74F0
+    Size: 200
+    Binding: Local (0x0)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: sqrtm1 (1627)
+    Value: 0x28
+    Size: 40
+    Binding: Local (0x0)
+    Type: Object (0x1)
+    Other: 0
+    Section: .rodata (0x7)
+  }
+  Symbol {
+    Name: .LCPI56_0 (1759)
+    Value: 0x10
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .rodata.cst16 (0x4)
+  }
+  Symbol {
+    Name: .LCPI56_1 (1654)
+    Value: 0x20
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .rodata.cst16 (0x4)
+  }
+  Symbol {
+    Name: d2 (1597)
+    Value: 0x50
+    Size: 40
+    Binding: Local (0x0)
+    Type: Object (0x1)
+    Other: 0
+    Section: .rodata (0x7)
+  }
+  Symbol {
+    Name: .LCPI59_0 (1729)
+    Value: 0x30
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .rodata.cst16 (0x4)
+  }
+  Symbol {
+    Name: .LCPI59_1 (1634)
+    Value: 0x40
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .rodata.cst16 (0x4)
+  }
+  Symbol {
+    Name: .LCPI60_0 (1839)
+    Value: 0x50
+    Size: 0
+    Binding: Local (0x0)
+    Type: None (0x0)
+    Other: 0
+    Section: .rodata.cst16 (0x4)
+  }
+  Symbol {
+    Name: .LCPI60_1 (1704)
     Value: 0x60
     Size: 0
     Binding: Local (0x0)
@@ -213,34 +177,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: d (2230)
-    Value: 0x46F8
-    Size: 40
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
-  }
-  Symbol {
-    Name: fe_isnonzero (918)
-    Value: 0x64C0
-    Size: 200
-    Binding: Local (0x0)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: sqrtm1 (2768)
-    Value: 0x4720
-    Size: 40
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
-  }
-  Symbol {
-    Name: .LCPI86_0 (2921)
+    Name: .LCPI61_0 (1829)
     Value: 0x70
     Size: 0
     Binding: Local (0x0)
@@ -249,7 +186,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI86_1 (2795)
+    Name: .LCPI61_1 (1694)
     Value: 0x80
     Size: 0
     Binding: Local (0x0)
@@ -258,16 +195,16 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: d2 (2729)
-    Value: 0x4748
-    Size: 40
+    Name: ge_madd (1286)
+    Value: 0x84E0
+    Size: 677
     Binding: Local (0x0)
-    Type: Object (0x1)
+    Type: Function (0x2)
     Other: 0
-    Section: .rodata (0x8)
+    Section: .text (0x2)
   }
   Symbol {
-    Name: .LCPI89_0 (2879)
+    Name: .LCPI62_0 (1819)
     Value: 0x90
     Size: 0
     Binding: Local (0x0)
@@ -276,7 +213,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI89_1 (2775)
+    Name: .LCPI62_1 (1684)
     Value: 0xA0
     Size: 0
     Binding: Local (0x0)
@@ -285,7 +222,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI90_0 (2992)
+    Name: .LCPI63_0 (1809)
     Value: 0xB0
     Size: 0
     Binding: Local (0x0)
@@ -294,7 +231,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI90_1 (2845)
+    Name: .LCPI63_1 (1674)
     Value: 0xC0
     Size: 0
     Binding: Local (0x0)
@@ -303,7 +240,25 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI91_0 (2982)
+    Name: table_select (257)
+    Value: 0x8BF0
+    Size: 2568
+    Binding: Local (0x0)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: ge_p2_dbl (700)
+    Value: 0x9600
+    Size: 3003
+    Binding: Local (0x0)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: .LCPI65_0 (1779)
     Value: 0xD0
     Size: 0
     Binding: Local (0x0)
@@ -312,7 +267,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI91_1 (2835)
+    Name: .LCPI65_1 (1664)
     Value: 0xE0
     Size: 0
     Binding: Local (0x0)
@@ -321,16 +276,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: ge_madd (2162)
-    Value: 0x74B0
-    Size: 677
-    Binding: Local (0x0)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: .LCPI92_0 (2972)
+    Name: .LCPI66_0 (1749)
     Value: 0xF0
     Size: 0
     Binding: Local (0x0)
@@ -339,7 +285,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI92_1 (2825)
+    Name: .LCPI66_1 (1644)
     Value: 0x100
     Size: 0
     Binding: Local (0x0)
@@ -348,7 +294,16 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI93_0 (2962)
+    Name: Bi (796)
+    Value: 0x80
+    Size: 960
+    Binding: Local (0x0)
+    Type: Object (0x1)
+    Other: 0
+    Section: .rodata (0x7)
+  }
+  Symbol {
+    Name: .LCPI74_0 (1789)
     Value: 0x110
     Size: 0
     Binding: Local (0x0)
@@ -357,7 +312,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI93_1 (2815)
+    Name: .LCPI75_0 (1769)
     Value: 0x120
     Size: 0
     Binding: Local (0x0)
@@ -366,25 +321,7 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: table_select (322)
-    Value: 0x7BC0
-    Size: 2568
-    Binding: Local (0x0)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ge_p2_dbl (1113)
-    Value: 0x85D0
-    Size: 3003
-    Binding: Local (0x0)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: .LCPI95_0 (2931)
+    Name: .LCPI77_0 (1739)
     Value: 0x130
     Size: 0
     Binding: Local (0x0)
@@ -393,112 +330,13 @@ Symbols [
     Section: .rodata.cst16 (0x4)
   }
   Symbol {
-    Name: .LCPI95_1 (2805)
-    Value: 0x140
-    Size: 0
-    Binding: Local (0x0)
-    Type: None (0x0)
-    Other: 0
-    Section: .rodata.cst16 (0x4)
-  }
-  Symbol {
-    Name: .LCPI96_0 (2911)
-    Value: 0x150
-    Size: 0
-    Binding: Local (0x0)
-    Type: None (0x0)
-    Other: 0
-    Section: .rodata.cst16 (0x4)
-  }
-  Symbol {
-    Name: .LCPI96_1 (2785)
-    Value: 0x160
-    Size: 0
-    Binding: Local (0x0)
-    Type: None (0x0)
-    Other: 0
-    Section: .rodata.cst16 (0x4)
-  }
-  Symbol {
-    Name: sha512_block_data_order (705)
-    Value: 0x14C80
-    Size: 6215
-    Binding: Local (0x0)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: Bi (1286)
-    Value: 0x4770
-    Size: 960
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
-  }
-  Symbol {
-    Name: .LCPI105_0 (2941)
-    Value: 0x170
-    Size: 0
-    Binding: Local (0x0)
-    Type: None (0x0)
-    Other: 0
-    Section: .rodata.cst16 (0x4)
-  }
-  Symbol {
-    Name: .LCPI107_0 (2900)
-    Value: 0x180
-    Size: 0
-    Binding: Local (0x0)
-    Type: None (0x0)
-    Other: 0
-    Section: .rodata.cst16 (0x4)
-  }
-  Symbol {
-    Name: K512 (2747)
-    Value: 0x6000
-    Size: 640
-    Binding: Local (0x0)
-    Type: Object (0x1)
-    Other: 0
-    Section: .secsep.public.ro (0x9)
-  }
-  Symbol {
-    Name: .LCPI119_0 (2889)
-    Value: 0x190
-    Size: 0
-    Binding: Local (0x0)
-    Type: None (0x0)
-    Other: 0
-    Section: .rodata.cst16 (0x4)
-  }
-  Symbol {
-    Name: .data (0)
+    Name: .secsep.public.ro (0)
     Value: 0x0
     Size: 0
     Binding: Local (0x0)
     Type: Section (0x3)
     Other: 0
-    Section: .data (0x5)
-  }
-  Symbol {
-    Name: .rodata.str1.1 (0)
-    Value: 0x0
-    Size: 0
-    Binding: Local (0x0)
-    Type: Section (0x3)
-    Other: 0
-    Section: .rodata.str1.1 (0x6)
-  }
-  Symbol {
-    Name: .bss (0)
-    Value: 0x0
-    Size: 0
-    Binding: Local (0x0)
-    Type: Section (0x3)
-    Other: 0
-    Section: .bss (0x7)
+    Section: .secsep.public.ro (0x6)
   }
   Symbol {
     Name: .rodata (0)
@@ -507,37 +345,28 @@ Symbols [
     Binding: Local (0x0)
     Type: Section (0x3)
     Other: 0
-    Section: .rodata (0x8)
+    Section: .rodata (0x7)
   }
   Symbol {
-    Name: .secsep.public.ro (0)
+    Name: OPENSSL_malloc (1359)
     Value: 0x0
-    Size: 0
-    Binding: Local (0x0)
-    Type: Section (0x3)
-    Other: 0
-    Section: .secsep.public.ro (0x9)
-  }
-  Symbol {
-    Name: .data.rel.ro (0)
-    Value: 0x0
-    Size: 0
-    Binding: Local (0x0)
-    Type: Section (0x3)
-    Other: 0
-    Section: .data.rel.ro (0xB)
-  }
-  Symbol {
-    Name: ERR_get_error (614)
-    Value: 0x0
-    Size: 134
+    Size: 115
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: calloc (2314)
+    Name: OPENSSL_memory_alloc (1420)
+    Value: 0x0
+    Size: 0
+    Binding: Weak (0x2)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: malloc (1367)
     Value: 0x0
     Size: 0
     Binding: Global (0x1)
@@ -546,7 +375,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: free (2011)
+    Name: ERR_put_error (333)
     Value: 0x0
     Size: 0
     Binding: Global (0x1)
@@ -555,142 +384,16 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: ERR_get_error_line (1810)
-    Value: 0x1E0
-    Size: 192
+    Name: OPENSSL_zalloc (1308)
+    Value: 0x80
+    Size: 140
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: ERR_get_error_line_data (2489)
-    Value: 0x2A0
-    Size: 27
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_peek_error (667)
-    Value: 0x2C0
-    Size: 77
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_peek_error_line (1829)
-    Value: 0x310
-    Size: 133
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_peek_error_line_data (2513)
-    Value: 0x3A0
-    Size: 198
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_peek_last_error (594)
-    Value: 0x470
-    Size: 72
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_peek_last_error_line (1785)
-    Value: 0x4C0
-    Size: 128
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_peek_last_error_line_data (2459)
-    Value: 0x540
-    Size: 193
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_clear_error (628)
-    Value: 0x610
-    Size: 550
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_remove_thread_state (1663)
-    Value: 0x840
-    Size: 17
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_get_next_error_library (21)
-    Value: 0x860
-    Size: 16
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_MUTEX_lock_write (1562)
-    Value: 0x870
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_MUTEX_unlock_write (1536)
-    Value: 0x880
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_remove_state (1613)
-    Value: 0x890
-    Size: 8
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_clear_system_error (644)
-    Value: 0x8A0
-    Size: 14
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: __errno_location (967)
+    Name: memset (235)
     Value: 0x0
     Size: 0
     Binding: Global (0x1)
@@ -699,215 +402,17 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: ERR_lib_error_string (1351)
-    Value: 0x8B0
-    Size: 41
+    Name: OPENSSL_calloc (1405)
+    Value: 0x110
+    Size: 186
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: ERR_func_error_string (1329)
-    Value: 0x8E0
-    Size: 8
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_reason_error_string (1305)
-    Value: 0x8F0
-    Size: 212
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: strerror (571)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: kOpenSSLReasonValues (500)
-    Value: 0x0
-    Size: 3020
-    Binding: Global (0x1)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
-  }
-  Symbol {
-    Name: kOpenSSLReasonStringData (2544)
-    Value: 0xBE0
-    Size: 15092
-    Binding: Global (0x1)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
-  }
-  Symbol {
-    Name: ERR_error_string (1372)
-    Value: 0x9D0
-    Size: 27
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_error_string_n (1049)
-    Value: 0x9F0
-    Size: 667
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: BIO_snprintf (1479)
-    Value: 0xC90
-    Size: 134
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: strlen (1002)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: strchr (682)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: memset (300)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: vsnprintf (1469)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: ERR_print_errors_cb (2377)
-    Value: 0xD20
-    Size: 431
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_print_errors_fp (898)
-    Value: 0xED0
-    Size: 18
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: fputs (351)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: ERR_put_error (580)
-    Value: 0xF00
-    Size: 203
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_add_error_data (2440)
-    Value: 0xFD0
-    Size: 600
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: malloc (2276)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: ERR_add_error_dataf (1492)
-    Value: 0x1230
-    Size: 406
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: realloc (2306)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: OPENSSL_vasprintf_internal (1123)
-    Value: 0x13D0
-    Size: 255
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_malloc (2268)
-    Value: 0x1A50
-    Size: 228
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_free (1983)
-    Value: 0x15B0
+    Name: OPENSSL_free (1139)
+    Value: 0x1D0
     Size: 97
     Binding: Global (0x1)
     Type: Function (0x2)
@@ -915,34 +420,7 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: OPENSSL_realloc (2298)
-    Value: 0x1B60
-    Size: 193
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_set_error_data (2421)
-    Value: 0x14D0
-    Size: 224
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: strdup (758)
-    Value: 0x0
-    Size: 0
-    Binding: Global (0x1)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: OPENSSL_memory_free (1906)
+    Name: OPENSSL_memory_free (1062)
     Value: 0x0
     Size: 0
     Binding: Weak (0x2)
@@ -951,7 +429,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: sdallocx (98)
+    Name: sdallocx (51)
     Value: 0x0
     Size: 0
     Binding: Weak (0x2)
@@ -960,124 +438,7 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: ERR_set_mark (1241)
-    Value: 0x1620
-    Size: 78
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_pop_to_mark (1254)
-    Value: 0x1670
-    Size: 188
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_load_crypto_strings (378)
-    Value: 0x1730
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_free_strings (402)
-    Value: 0x1740
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_load_BIO_strings (440)
-    Value: 0x1750
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_load_ERR_strings (419)
-    Value: 0x1760
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_load_RAND_strings (461)
-    Value: 0x1770
-    Size: 1
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_SAVE_STATE_free (1996)
-    Value: 0x1780
-    Size: 103
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_save_state (1630)
-    Value: 0x17F0
-    Size: 354
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: ERR_restore_state (1645)
-    Value: 0x1960
-    Size: 232
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_memory_alloc (2321)
-    Value: 0x0
-    Size: 0
-    Binding: Weak (0x2)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: OPENSSL_cleanse (1733)
-    Value: 0x1B40
-    Size: 24
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_memory_get_size (1512)
-    Value: 0x0
-    Size: 0
-    Binding: Weak (0x2)
-    Type: None (0x0)
-    Other: 0
-    Section: Undefined (0x0)
-  }
-  Symbol {
-    Name: memcpy (48)
+    Name: free (1147)
     Value: 0x0
     Size: 0
     Binding: Global (0x1)
@@ -1086,161 +447,8 @@ Symbols [
     Section: Undefined (0x0)
   }
   Symbol {
-    Name: OPENSSL_clear_free (1952)
-    Value: 0x1C30
-    Size: 97
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_secure_malloc_init (164)
-    Value: 0x1CA0
-    Size: 3
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_secure_malloc_initialized (2061)
-    Value: 0x1CB0
-    Size: 3
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_secure_used (2094)
-    Value: 0x1CC0
-    Size: 3
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_secure_malloc (2232)
-    Value: 0x1CD0
-    Size: 8
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_secure_clear_free (1926)
-    Value: 0x1CE0
-    Size: 97
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_memcmp (845)
-    Value: 0x1D50
-    Size: 296
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_hash32 (2732)
-    Value: 0x1E80
-    Size: 165
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_strhash (1289)
-    Value: 0x1F30
-    Size: 166
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_strnlen (1009)
-    Value: 0x1FE0
-    Size: 41
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_strdup (750)
-    Value: 0x2010
-    Size: 72
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_isalpha (2569)
-    Value: 0x2060
-    Size: 15
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_isdigit (284)
-    Value: 0x2070
-    Size: 12
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_isxdigit (248)
-    Value: 0x2080
-    Size: 27
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_fromxdigit (265)
-    Value: 0x20A0
-    Size: 44
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_isalnum (1068)
-    Value: 0x20D0
-    Size: 29
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_tolower (689)
-    Value: 0x20F0
-    Size: 13
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_isspace (2045)
-    Value: 0x2100
+    Name: OPENSSL_cleanse (974)
+    Value: 0x240
     Size: 21
     Binding: Global (0x1)
     Type: Function (0x2)
@@ -1248,107 +456,35 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: OPENSSL_strcasecmp (859)
-    Value: 0x2120
-    Size: 117
+    Name: OPENSSL_realloc (1389)
+    Value: 0x260
+    Size: 357
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: OPENSSL_strncasecmp (878)
-    Value: 0x21A0
-    Size: 98
-    Binding: Global (0x1)
-    Type: Function (0x2)
+    Name: OPENSSL_memory_get_size (877)
+    Value: 0x0
+    Size: 0
+    Binding: Weak (0x2)
+    Type: None (0x0)
     Other: 0
-    Section: .text (0x2)
+    Section: Undefined (0x0)
   }
   Symbol {
-    Name: BIO_vsnprintf (1465)
-    Value: 0x2210
-    Size: 8
+    Name: memcpy (1)
+    Value: 0x0
+    Size: 0
     Binding: Global (0x1)
-    Type: Function (0x2)
+    Type: None (0x0)
     Other: 0
-    Section: .text (0x2)
+    Section: Undefined (0x0)
   }
   Symbol {
-    Name: OPENSSL_vasprintf (1430)
-    Value: 0x2220
-    Size: 449
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_asprintf (1448)
-    Value: 0x23F0
-    Size: 139
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_strndup (765)
-    Value: 0x2480
-    Size: 258
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_strlcpy (55)
-    Value: 0x2590
-    Size: 80
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_strlcat (335)
-    Value: 0x25E0
-    Size: 137
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: OPENSSL_memdup (781)
-    Value: 0x2670
-    Size: 59
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_malloc (2254)
-    Value: 0x26B0
-    Size: 8
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_realloc (2283)
-    Value: 0x26C0
-    Size: 8
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: CRYPTO_free (1971)
-    Value: 0x26D0
+    Name: OPENSSL_clear_free (1108)
+    Value: 0x3D0
     Size: 97
     Binding: Global (0x1)
     Type: Function (0x2)
@@ -1356,332 +492,161 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_MUTEX_init (190)
-    Value: 0x2740
-    Size: 1
+    Name: CRYPTO_secure_malloc_init (117)
+    Value: 0x440
+    Size: 3
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_MUTEX_lock_read (2209)
-    Value: 0x2750
-    Size: 1
+    Name: CRYPTO_secure_malloc_initialized (1185)
+    Value: 0x450
+    Size: 3
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_MUTEX_unlock_read (2184)
-    Value: 0x2760
-    Size: 1
+    Name: CRYPTO_secure_used (1218)
+    Value: 0x460
+    Size: 3
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_MUTEX_cleanup (729)
-    Value: 0x2770
-    Size: 1
+    Name: OPENSSL_secure_malloc (1323)
+    Value: 0x470
+    Size: 115
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_once (2033)
-    Value: 0x2780
-    Size: 18
+    Name: OPENSSL_secure_clear_free (1082)
+    Value: 0x4F0
+    Size: 97
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_get_thread_local (1217)
-    Value: 0x27A0
-    Size: 14
+    Name: CRYPTO_memcmp (513)
+    Value: 0x560
+    Size: 296
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: CRYPTO_set_thread_local (1193)
-    Value: 0x27B0
-    Size: 19
+    Name: OPENSSL_hash32 (1600)
+    Value: 0x690
+    Size: 165
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: x25519_ge_tobytes (521)
-    Value: 0x27D0
-    Size: 156
+    Name: OPENSSL_strhash (799)
+    Value: 0x740
+    Size: 166
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: x25519_ge_frombytes_vartime (1849)
-    Value: 0x2B00
-    Size: 14783
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_p3_to_cached (2113)
-    Value: 0x6590
-    Size: 173
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_p1p1_to_p2 (2708)
-    Value: 0x6640
-    Size: 67
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_p1p1_to_p3 (2678)
-    Value: 0x6690
-    Size: 93
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_add (2170)
-    Value: 0x66F0
-    Size: 716
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_sub (2363)
-    Value: 0x69C0
-    Size: 718
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_scalarmult_small_precomp (796)
-    Value: 0x6C90
-    Size: 2065
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_ge_scalarmult_base (1749)
-    Value: 0x7760
-    Size: 1116
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: k25519Precomp (831)
+    Name: strlen (632)
     Value: 0x0
-    Size: 24576
+    Size: 0
     Binding: Global (0x1)
-    Type: Object (0x1)
+    Type: None (0x0)
     Other: 0
-    Section: .secsep.public.ro (0x9)
+    Section: Undefined (0x0)
   }
   Symbol {
-    Name: x25519_ge_scalarmult (143)
-    Value: 0x9190
-    Size: 2509
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: x25519_sc_reduce (2016)
-    Value: 0x9B60
-    Size: 2903
+    Name: OPENSSL_strnlen (639)
+    Value: 0x7F0
+    Size: 41
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: ED25519_sign (989)
-    Value: 0xA6C0
-    Size: 9377
+    Name: OPENSSL_strdup (418)
+    Value: 0x820
+    Size: 150
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: SHA512 (2752)
-    Value: 0xCB70
-    Size: 725
+    Name: OPENSSL_memdup (449)
+    Value: 0x8C0
+    Size: 137
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: SHA512_Init (236)
-    Value: 0xCE50
-    Size: 141
+    Name: OPENSSL_isalpha (1500)
+    Value: 0x950
+    Size: 15
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: SHA512_Update (1719)
-    Value: 0xCEE0
-    Size: 237
+    Name: OPENSSL_isdigit (219)
+    Value: 0x960
+    Size: 12
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: SHA512_Final (1180)
-    Value: 0xCFD0
-    Size: 335
+    Name: OPENSSL_isxdigit (183)
+    Value: 0x970
+    Size: 27
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: ED25519_verify (71)
-    Value: 0xD120
-    Size: 8591
+    Name: OPENSSL_fromxdigit (200)
+    Value: 0x990
+    Size: 44
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: ED25519_keypair_from_seed (2136)
-    Value: 0xF2B0
-    Size: 766
+    Name: OPENSSL_isalnum (655)
+    Value: 0x9C0
+    Size: 29
     Binding: Global (0x1)
     Type: Function (0x2)
     Other: 0
     Section: .text (0x2)
   }
   Symbol {
-    Name: X25519 (2585)
-    Value: 0xF5B0
-    Size: 5175
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: X25519_public_from_private (1586)
-    Value: 0x109F0
-    Size: 338
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA384_Init (224)
-    Value: 0x142D0
-    Size: 141
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA512_256_Init (208)
-    Value: 0x14360
-    Size: 141
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA384 (2662)
-    Value: 0x143F0
-    Size: 621
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA384_Update (1705)
-    Value: 0x14660
-    Size: 237
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA384_Final (1167)
-    Value: 0x14750
-    Size: 231
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA512_256 (2619)
-    Value: 0x14840
-    Size: 597
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA512_256_Update (1687)
-    Value: 0x14AA0
-    Size: 237
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA512_256_Final (1150)
-    Value: 0x14B90
-    Size: 209
-    Binding: Global (0x1)
-    Type: Function (0x2)
-    Other: 0
-    Section: .text (0x2)
-  }
-  Symbol {
-    Name: SHA512_Transform (1084)
-    Value: 0x14C70
+    Name: OPENSSL_tolower (378)
+    Value: 0x9E0
     Size: 13
     Binding: Global (0x1)
     Type: Function (0x2)
@@ -1689,8 +654,458 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: main (984)
-    Value: 0x164D0
+    Name: OPENSSL_isspace (1169)
+    Value: 0x9F0
+    Size: 21
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_strcasecmp (527)
+    Value: 0xA10
+    Size: 117
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_strncasecmp (546)
+    Value: 0xA90
+    Size: 98
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: BIO_snprintf (864)
+    Value: 0xB00
+    Size: 134
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: vsnprintf (854)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: BIO_vsnprintf (850)
+    Value: 0xB90
+    Size: 8
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_vasprintf_internal (710)
+    Value: 0xBA0
+    Size: 255
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: realloc (1397)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: __errno_location (597)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: OPENSSL_vasprintf (815)
+    Value: 0xCA0
+    Size: 351
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_asprintf (833)
+    Value: 0xE00
+    Size: 139
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_strndup (433)
+    Value: 0xE90
+    Size: 234
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_strlcpy (8)
+    Value: 0xF80
+    Size: 80
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: OPENSSL_strlcat (270)
+    Value: 0xFD0
+    Size: 137
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: CRYPTO_malloc (1345)
+    Value: 0x1060
+    Size: 115
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: CRYPTO_realloc (1374)
+    Value: 0x10E0
+    Size: 8
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: CRYPTO_free (1127)
+    Value: 0x10F0
+    Size: 97
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA384_Init (159)
+    Value: 0x1160
+    Size: 141
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_Init (171)
+    Value: 0x11F0
+    Size: 141
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_256_Init (143)
+    Value: 0x1280
+    Size: 141
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA384 (1548)
+    Value: 0x1310
+    Size: 532
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA384_Update (946)
+    Value: 0x1530
+    Size: 237
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA384_Final (754)
+    Value: 0x1620
+    Size: 231
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512 (1620)
+    Value: 0x1710
+    Size: 631
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_Update (960)
+    Value: 0x1990
+    Size: 237
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_Final (767)
+    Value: 0x1A80
+    Size: 335
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_256 (1523)
+    Value: 0x1BD0
+    Size: 508
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_256_Update (928)
+    Value: 0x1DD0
+    Size: 237
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_256_Final (737)
+    Value: 0x1EC0
+    Size: 209
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: SHA512_Transform (671)
+    Value: 0x1FA0
+    Size: 13
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_tobytes (286)
+    Value: 0x3800
+    Size: 156
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_frombytes_vartime (1026)
+    Value: 0x3B30
+    Size: 14783
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_p3_to_cached (1237)
+    Value: 0x75C0
+    Size: 173
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_p1p1_to_p2 (1576)
+    Value: 0x7670
+    Size: 67
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_p1p1_to_p3 (1555)
+    Value: 0x76C0
+    Size: 93
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_add (1294)
+    Value: 0x7720
+    Size: 716
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_sub (1462)
+    Value: 0x79F0
+    Size: 718
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_scalarmult_small_precomp (464)
+    Value: 0x7CC0
+    Size: 2065
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_ge_scalarmult_base (990)
+    Value: 0x8790
+    Size: 1116
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: k25519Precomp (499)
+    Value: 0x0
+    Size: 24576
+    Binding: Global (0x1)
+    Type: Object (0x1)
+    Other: 0
+    Section: .secsep.public.ro (0x6)
+  }
+  Symbol {
+    Name: x25519_ge_scalarmult (96)
+    Value: 0xA1C0
+    Size: 2509
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: x25519_sc_reduce (1152)
+    Value: 0xAB90
+    Size: 2903
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: ED25519_keypair (362)
+    Value: 0xB6F0
+    Size: 55
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: RAND_bytes (315)
+    Value: 0x0
+    Size: 0
+    Binding: Global (0x1)
+    Type: None (0x0)
+    Other: 0
+    Section: Undefined (0x0)
+  }
+  Symbol {
+    Name: ED25519_keypair_from_seed (1260)
+    Value: 0xB730
+    Size: 674
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: ED25519_sign (619)
+    Value: 0xB9E0
+    Size: 9249
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: ED25519_verify (24)
+    Value: 0xDE10
+    Size: 8591
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: X25519_keypair (347)
+    Value: 0xFFA0
+    Size: 406
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: X25519_public_from_private (901)
+    Value: 0x10140
+    Size: 338
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: X25519 (1516)
+    Value: 0x102A0
+    Size: 5175
+    Binding: Global (0x1)
+    Type: Function (0x2)
+    Other: 0
+    Section: .text (0x2)
+  }
+  Symbol {
+    Name: main (614)
+    Value: 0x14E60
     Size: 78
     Binding: Global (0x1)
     Type: Function (0x2)
@@ -1698,39 +1113,30 @@ Symbols [
     Section: .text (0x2)
   }
   Symbol {
-    Name: signature (1775)
+    Name: signature (1016)
     Value: 0x100
     Size: 64
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: .secsep.secret (0xA)
+    Section: .secsep.secret (0x8)
   }
   Symbol {
-    Name: message (1898)
+    Name: message (1054)
     Value: 0x0
     Size: 256
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: .secsep.secret (0xA)
+    Section: .secsep.secret (0x8)
   }
   Symbol {
-    Name: private_key (86)
+    Name: private_key (39)
     Value: 0x140
     Size: 64
     Binding: Global (0x1)
     Type: Object (0x1)
     Other: 0
-    Section: .secsep.secret (0xA)
-  }
-  Symbol {
-    Name: kOpenSSLReasonValuesLen (1025)
-    Value: 0xBD0
-    Size: 8
-    Binding: Global (0x1)
-    Type: Object (0x1)
-    Other: 0
-    Section: .rodata (0x8)
+    Section: .secsep.secret (0x8)
   }
 ]

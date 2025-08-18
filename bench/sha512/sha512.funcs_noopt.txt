@@ -2,6 +2,7 @@ CRYPTO_bswap8
 CRYPTO_load_u64_be
 CRYPTO_rotr_u64
 CRYPTO_store_u64_be
+FIPS_service_indicator_update_state
 OPENSSL_cleanse
 OPENSSL_memcpy
 OPENSSL_memset
@@ -11,4 +12,5 @@ SHA512_Init
 SHA512_Update
 main
 sha512_block_data_order
+sha512_block_data_order_nohw
 sha512_final_impl

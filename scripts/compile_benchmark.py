@@ -9,6 +9,8 @@ from collections import defaultdict, deque
 import parse_stack_layout
 import parse_section_symbol
 
+from config import *
+
 CC = "clang-16"
 LLC = "llc-16"
 OPT = "opt-16"
@@ -26,6 +28,47 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
 )
+
+
+def run_command(command: List[str], out=None):
+    print(" ".join(command))
+    if out is not None:
+        with open(out, mode="w") as f:
+            subprocess.run(command, shell=False, stdout=f, stderr=f, check=True)
+    else:
+        subprocess.run(command, shell=False, check=True)
+
+
+def run_command_stderr(command: List[str]):
+    print(" ".join(command))
+    result = subprocess.run(
+        command, shell=False, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True
+    )
+    return result.stderr.decode()
+
+
+def get_clang_default_includes():
+    proc = subprocess.run(
+        [CC, "-E", "-x", "c", "-", "-v"],
+        input=b"",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        check=True
+    )
+    lines = proc.stderr.decode().splitlines()
+
+    includes = []
+    capture = False
+    for line in lines:
+        line = line.strip()
+        if line.find("search starts here:") != -1:
+            capture = True
+            continue
+        if line.find("End of search list") != -1:
+            capture = False
+        elif capture:
+            includes.append(line.strip())
+    return includes
 
 
 def parse_llvm_call_graph(text):
@@ -72,23 +115,6 @@ def bfs_call_graph(call_graph, start_function, blacklist=None):
     return visited
 
 
-def run_command(command: List[str], out=None):
-    print(" ".join(command))
-    if out is not None:
-        with open(out, mode="w") as f:
-            subprocess.run(command, shell=False, stdout=f, stderr=f, check=True)
-    else:
-        subprocess.run(command, shell=False, check=True)
-
-
-def run_command_stderr(command: List[str]):
-    print(" ".join(command))
-    result = subprocess.run(
-        command, shell=False, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True
-    )
-    return result.stderr.decode()
-
-
 def get_call_graphs(file: Path):
     opt_callgraph = [OPT, "-p=print-callgraph", str(file)]
     call_graph = parse_llvm_call_graph(run_command_stderr(opt_callgraph))
@@ -96,51 +122,57 @@ def get_call_graphs(file: Path):
     func_list.sort()
     return func_list
 
+    
+def run_clang_wrapper(
+    includes: list[str],
+    defines: list[str],
+    optimize: int,
+    cflags: list[str],
+    src: Path,
+    output: Path,
+):
+    clang_cmd = [
+        CC,
+        *(list(map(lambda x: f"-I{x}", includes))),
+        *(list(map(lambda x: f"-D{x}", defines))),
+        f"-O{optimize}",
+        *cflags,
+        "-o", str(output),
+        str(src),
+    ]
+    run_command(clang_cmd)
+
 
 def analyze_benchmark(
     name: str,
     src: Path,
     output_dir: Path,
-    include_dirs: List[str],
-    defines: List[str],
+    include_dirs: list[str],
+    defines: list[str],
     optimize_level: int,
     prospect: bool,
 ):
-    optimize_option = f"-O{optimize_level}"
-    src_name = str(src)
     output_dir.mkdir(exist_ok=True, parents=True)
+    include_dirs = get_clang_default_includes() + include_dirs
 
-    include_para = list(map(lambda x: f"-I{x}", include_dirs))
-    define_para = list(map(lambda x: f"-D{x}", defines))
-
-    cflags = [
-        "-static",
-        "-fno-asynchronous-unwind-tables",
-        "-fno-optimize-sibling-calls",
-    ]
+    cflags = SECSEP_BENCH_CFLAGS
 
     if prospect:
-        for flag, suf in [
+        for prospect_flag, bench_suf in [
             (PROSPECT_PUB_DEF, PROSPECT_PUB_SUF),
             (PROSPECT_SEC_DEF, PROSPECT_SEC_SUF),
         ]:
-            clang_cmd = [
-                CC,
-                *include_para,
-                *define_para,
-                optimize_option,
-                *cflags,
-                f"-D{flag}",
-                "-S",
-                "-emit-llvm",
-                src_name,
-                "-o",
-                str(output_dir / f"{name}.{suf}.ll"),
-            ]
-            run_command(clang_cmd)
+            run_clang_wrapper(
+                includes=include_dirs,
+                defines=defines + [prospect_flag],
+                optimize=optimize_level,
+                cflags=cflags + ["-S", "-emit-llvm"],
+                src=src,
+                output=output_dir / f"{name}.{bench_suf}.ll"
+            )
 
-            func_list = get_call_graphs(output_dir / f"{name}.{suf}.ll")
-            with open(str(output_dir / f"{name}.{suf}.funcs.txt"), mode="w") as f:
+            func_list = get_call_graphs(output_dir / f"{name}.{bench_suf}.ll")
+            with open(str(output_dir / f"{name}.{bench_suf}.funcs.txt"), mode="w") as f:
                 for func in func_list:
                     f.write(func + "\n")
 
@@ -148,27 +180,21 @@ def analyze_benchmark(
                 LLC,
                 "-relocation-model=pic",
                 "-filetype=asm",
-                str(output_dir / f"{name}.{suf}.ll"),
+                str(output_dir / f"{name}.{bench_suf}.ll"),
                 "-o",
-                str(output_dir / f"{name}.{suf}.s"),
+                str(output_dir / f"{name}.{bench_suf}.s"),
             ]
             run_command(llc_s_cmd)
 
-    # without optimization and inline, to extract source level call graph
-    clang_cmd = [
-        CC,
-        *include_para,
-        *define_para,
-        "-O0",
-        *cflags,
-        "-fno-inline",
-        "-emit-llvm",
-        "-c",
-        src_name,
-        "-o",
-        str(output_dir / f"{name}.bc"),
-    ]
-    run_command(clang_cmd)
+    # without optimization and inline, extract source level call graph
+    run_clang_wrapper(
+        includes=include_dirs,
+        defines=defines,
+        optimize=0,
+        cflags=cflags + ["-fno-inline", "-emit-llvm", "-c"],
+        src=src,
+        output=output_dir / f"{name}.bc"
+    )
 
     func_list_noopt = get_call_graphs(output_dir / f"{name}.bc")
     with open(str(output_dir / f"{name}.funcs_noopt.txt"), mode="w") as f:
@@ -176,19 +202,14 @@ def analyze_benchmark(
             f.write(func + "\n")
     funcs_noopt = ",".join(func_list_noopt)
 
-    clang_cmd = [
-        CC,
-        *include_para,
-        *define_para,
-        optimize_option,
-        *cflags,
-        "-S",
-        "-emit-llvm",
-        src_name,
-        "-o",
-        str(output_dir / f"{name}.ll"),
-    ]
-    run_command(clang_cmd)
+    run_clang_wrapper(
+        includes=include_dirs,
+        defines=defines,
+        optimize=optimize_level,
+        cflags=cflags + ["-S", "-emit-llvm"],
+        src=src,
+        output=output_dir / f"{name}.ll"
+    )
 
     func_list = get_call_graphs(output_dir / f"{name}.ll")
     with open(str(output_dir / f"{name}.funcs.txt"), mode="w") as f:
@@ -241,6 +262,7 @@ def analyze_benchmark(
     )
 
     scale_include_para = list(chain.from_iterable(("-I", x) for x in include_dirs))
+    scale_define_para = list(chain.from_iterable(("-D", x) for x in defines))
 
     for f, check_anno, suffix in [
         (funcs_noopt, "--check-prospect-anno", "stat_noopt"),
@@ -249,27 +271,24 @@ def analyze_benchmark(
         scale_cmd = [
             SCALE,
             "stat",
-            "-w",
-            f,
+            "-w", f,
             *scale_include_para,
-            "-D",
-            "PROSPECT_COUNTANNO",
+            *scale_define_para,
+            "-D", "PROSPECT_COUNTANNO",
             check_anno,
-            "-o",
-            str(output_dir / f"{name}.{suffix}"),
-            src_name,
+            "-o", str(output_dir / f"{name}.{suffix}"),
+            str(src),
         ]
         run_command(scale_cmd)
 
     scale_cmd = [
         SCALE,
         "build",
-        "-w",
-        funcs,
+        "-w", funcs,
         *scale_include_para,
-        "-o",
-        str(output_dir / f"{name}.sexp"),
-        src_name,
+        *scale_define_para,
+        "-o", str(output_dir / f"{name}.sexp"),
+        str(src),
     ]
     run_command(scale_cmd)
 
@@ -277,9 +296,9 @@ def analyze_benchmark(
         SCALE,
         "struct",
         *scale_include_para,
-        "-o",
-        str(output_dir / f"{name}.struct.sexp"),
-        src_name,
+        *scale_define_para,
+        "-o", str(output_dir / f"{name}.struct.sexp"),
+        str(src),
     ]
     run_command(scale_cmd)
 

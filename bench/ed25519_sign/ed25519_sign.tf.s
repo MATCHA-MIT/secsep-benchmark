@@ -1,1066 +1,1044 @@
 	.text
 	.file	"bench_ed25519_sign.c"
-	.globl	ERR_get_error                   # -- Begin function ERR_get_error
+	.globl	OPENSSL_malloc                  # -- Begin function OPENSSL_malloc
 	.p2align	4, 0x90
-	.type	ERR_get_error,@function
-ERR_get_error:
-	pushq	%rbp
-	pushq	%r15
+	.type	OPENSSL_malloc,@function
+OPENSSL_malloc:
 	pushq	%r14
 	pushq	%rbx
 	pushq	%rax
-	movq	g_thread_locals(%rip), %rbx
-	testq	%rbx, %rbx
-	jne	.LBB0_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB0_2
+	movq	%rdi, %r14
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB0_4
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_alloc@PLT
 	movq	%rax, %rbx
-	movq	%rax, g_thread_locals(%rip)
+	testq	%r14, %r14
+	je	.LBB0_7
+	testq	%rbx, %rbx
+	je	.LBB0_3
+	jmp	.LBB0_7
 .LBB0_4:
-	movl	388(%rbx), %r14d
-	xorl	%ebp, %ebp
-	cmpl	384(%rbx), %r14d
-	je	.LBB0_6
-	incl	%r14d
-	andl	$15, %r14d
-	leaq	(%r14,%r14,2), %r15
-	movl	16(%rbx,%r15,8), %ebp
-	movq	8(%rbx,%r15,8), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%rbx,%r15,8)
-	movq	$0, 16(%rbx,%r15,8)
-	movl	%r14d, 388(%rbx)
-	jmp	.LBB0_6
-.LBB0_2:
-	xorl	%ebp, %ebp
-.LBB0_6:
-	movl	%ebp, %eax
+	cmpq	$-9, %r14
+	ja	.LBB0_3
+	leaq	8(%r14), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB0_3
+	movq	%rax, %rbx
+	movq	%r14, (%rax)
+	addq	$8, %rbx
+	jmp	.LBB0_7
+.LBB0_3:
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+.LBB0_7:
+	movq	%rbx, %rax
 	addq	$8, %rsp
 	popq	%rbx
 	popq	%r14
-	popq	%r15
-	popq	%rbp
 	retq
 .Lfunc_end0:
-	.size	ERR_get_error, .Lfunc_end0-ERR_get_error
-	.p2align	4, 0x90                         # -- Begin function get_error_values
-	.type	get_error_values,@function
-get_error_values:
-	pushq	%rbp
-	pushq	%r15
+	.size	OPENSSL_malloc, .Lfunc_end0-OPENSSL_malloc
+	.globl	OPENSSL_zalloc                  # -- Begin function OPENSSL_zalloc
+	.p2align	4, 0x90
+	.type	OPENSSL_zalloc,@function
+OPENSSL_zalloc:
 	pushq	%r14
-	pushq	%r13
-	pushq	%r12
 	pushq	%rbx
 	pushq	%rax
-	movq	%rcx, %r13
-	movq	%rdx, %r15
-	movl	%esi, %r14d
-	movq	g_thread_locals(%rip), %rbx
-	testq	%rbx, %rbx
-	jne	.LBB1_4
-	movq	%r8, (%rsp)
-	movq	%r9, %r12
-	movl	%edi, %ebp
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB1_2
+	movq	%rdi, %r14
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB1_4
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_alloc@PLT
 	movq	%rax, %rbx
-	movq	%rax, g_thread_locals(%rip)
-	movl	%ebp, %edi
-	movq	%r12, %r9
-	movq	(%rsp), %r8
+	testq	%r14, %r14
+	je	.LBB1_9
+	testq	%rbx, %rbx
+	je	.LBB1_3
+.LBB1_9:
+	testq	%rbx, %rbx
+	jne	.LBB1_7
+	xorl	%ebx, %ebx
+	jmp	.LBB1_11
 .LBB1_4:
-	movl	384(%rbx), %r12d
-	movl	388(%rbx), %eax
-	xorl	%ebp, %ebp
-	cmpl	%r12d, %eax
-	je	.LBB1_24
-	incl	%eax
-	andl	$15, %eax
-	testl	%r14d, %r14d
-	cmovel	%eax, %r12d
-	leaq	(%r12,%r12,2), %rax
-	leaq	(%rbx,%rax,8), %r14
-	movl	16(%rbx,%rax,8), %ebp
-	testq	%r15, %r15
+	cmpq	$-9, %r14
+	ja	.LBB1_3
+	leaq	8(%r14), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB1_3
+	movq	%rax, %rbx
+	movq	%r14, (%rax)
+	addq	$8, %rbx
+.LBB1_7:
+	testq	%r14, %r14
 	je	.LBB1_11
-	testq	%r13, %r13
-	je	.LBB1_11
-	movq	(%r14), %rcx
-	testq	%rcx, %rcx
-	je	.LBB1_8
-	movq	%rcx, (%r15)
-	movzwl	20(%rbx,%rax,8), %ecx
-	jmp	.LBB1_10
-.LBB1_2:
-	xorl	%ebp, %ebp
-	jmp	.LBB1_24
-.LBB1_8:
-	leaq	.L.str.9(%rip), %rcx
-	movq	%rcx, (%r15)
-	xorl	%ecx, %ecx
-.LBB1_10:
-	movl	%ecx, (%r13)
+	movq	%rbx, %rdi
+	xorl	%esi, %esi
+	movq	%r14, %rdx
+	callq	memset@PLT
+	jmp	.LBB1_11
+.LBB1_3:
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
 .LBB1_11:
-	testq	%r8, %r8
-	je	.LBB1_15
-	movq	8(%rbx,%rax,8), %rcx
-	testq	%rcx, %rcx
-	je	.LBB1_13
-	movq	%rcx, (%r8)
-	testq	%r9, %r9
-	je	.LBB1_19
-	movl	$3, (%r9)
-.LBB1_19:
-	testl	%edi, %edi
-	je	.LBB1_24
-	leaq	(%rbx,%rax,8), %r15
-	addq	$8, %r15
-	cmpq	$0, (%r15)
-	je	.LBB1_22
-	movq	392(%rbx), %rdi
-	callq	free@PLT
-	movq	(%r15), %rax
-	movq	%rax, 392(%rbx)
-.LBB1_22:
-	movq	$0, (%r15)
-	xorl	%edi, %edi
-	jmp	.LBB1_23
-.LBB1_13:
-	leaq	.L.str.7(%rip), %rcx
-	movq	%rcx, (%r8)
-	testq	%r9, %r9
-	je	.LBB1_15
-	movl	$0, (%r9)
-.LBB1_15:
-	testl	%edi, %edi
-	je	.LBB1_24
-	movq	8(%rbx,%rax,8), %rdi
-.LBB1_23:
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%r14)
-	movq	$0, 16(%r14)
-	movl	%r12d, 388(%rbx)
-.LBB1_24:
-	movl	%ebp, %eax
+	movq	%rbx, %rax
 	addq	$8, %rsp
 	popq	%rbx
-	popq	%r12
-	popq	%r13
 	popq	%r14
-	popq	%r15
-	popq	%rbp
 	retq
 .Lfunc_end1:
-	.size	get_error_values, .Lfunc_end1-get_error_values
-	.globl	ERR_get_error_line              # -- Begin function ERR_get_error_line
+	.size	OPENSSL_zalloc, .Lfunc_end1-OPENSSL_zalloc
+	.globl	OPENSSL_calloc                  # -- Begin function OPENSSL_calloc
 	.p2align	4, 0x90
-	.type	ERR_get_error_line,@function
-ERR_get_error_line:
-	pushq	%rbp
-	pushq	%r15
+	.type	OPENSSL_calloc,@function
+OPENSSL_calloc:
 	pushq	%r14
-	pushq	%r13
-	pushq	%r12
 	pushq	%rbx
 	pushq	%rax
-	movq	%rsi, %rbx
-	movq	%rdi, %r15
-	movq	g_thread_locals(%rip), %r14
-	testq	%r14, %r14
-	jne	.LBB2_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB2_2
-	movq	%rax, %r14
-	movq	%rax, g_thread_locals(%rip)
-.LBB2_4:
-	movl	388(%r14), %r12d
-	xorl	%ebp, %ebp
-	cmpl	384(%r14), %r12d
-	je	.LBB2_12
-	incl	%r12d
-	andl	$15, %r12d
-	leaq	(%r12,%r12,2), %rax
-	leaq	(%r14,%rax,8), %r13
-	movl	16(%r14,%rax,8), %ebp
-	testq	%r15, %r15
-	je	.LBB2_11
-	testq	%rbx, %rbx
-	je	.LBB2_11
-	movq	(%r13), %rcx
-	testq	%rcx, %rcx
+	movq	%rsi, %r14
+	testq	%rsi, %rsi
+	je	.LBB2_3
+	movq	%r14, %rax
+	mulq	%rdi
+	jno	.LBB2_3
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$69, %edx
+	movl	$267, %r8d
+	jmp	.LBB2_14
+.LBB2_3:
+	imulq	%rdi, %r14
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
 	je	.LBB2_8
-	movzwl	20(%r14,%rax,8), %edx
-	jmp	.LBB2_10
-.LBB2_2:
-	xorl	%ebp, %ebp
-	jmp	.LBB2_12
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %rbx
+	testq	%r14, %r14
+	je	.LBB2_6
+	testq	%rbx, %rbx
+	je	.LBB2_13
+.LBB2_6:
+	testq	%rbx, %rbx
+	jne	.LBB2_11
+	xorl	%ebx, %ebx
+	jmp	.LBB2_15
 .LBB2_8:
-	xorl	%edx, %edx
-	leaq	.L.str.9(%rip), %rcx
-.LBB2_10:
-	movq	%rcx, (%r15)
-	movl	%edx, (%rbx)
+	cmpq	$-9, %r14
+	ja	.LBB2_13
+	leaq	8(%r14), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB2_13
+	movq	%rax, %rbx
+	movq	%r14, (%rax)
+	addq	$8, %rbx
 .LBB2_11:
-	movq	8(%r14,%rax,8), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%r13)
-	movq	$0, 16(%r13)
-	movl	%r12d, 388(%r14)
-.LBB2_12:
-	movl	%ebp, %eax
+	testq	%r14, %r14
+	je	.LBB2_15
+	movq	%rbx, %rdi
+	xorl	%esi, %esi
+	movq	%r14, %rdx
+	callq	memset@PLT
+	jmp	.LBB2_15
+.LBB2_13:
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+.LBB2_14:
+	callq	ERR_put_error@PLT
+.LBB2_15:
+	movq	%rbx, %rax
 	addq	$8, %rsp
 	popq	%rbx
-	popq	%r12
-	popq	%r13
 	popq	%r14
-	popq	%r15
-	popq	%rbp
 	retq
 .Lfunc_end2:
-	.size	ERR_get_error_line, .Lfunc_end2-ERR_get_error_line
-	.globl	ERR_get_error_line_data         # -- Begin function ERR_get_error_line_data
+	.size	OPENSSL_calloc, .Lfunc_end2-OPENSSL_calloc
+	.globl	OPENSSL_free                    # -- Begin function OPENSSL_free
 	.p2align	4, 0x90
-	.type	ERR_get_error_line_data,@function
-ERR_get_error_line_data:
+	.type	OPENSSL_free,@function
+OPENSSL_free:
+	pushq	%r14
+	pushq	%rbx
 	pushq	%rax
-	movq	%rcx, %r9
-	movq	%rdx, %r8
-	movq	%rsi, %rcx
-	movq	%rdi, %rdx
-	movl	$1, %edi
+	testq	%rdi, %rdi
+	je	.LBB3_8
+	movq	%rdi, %rbx
+	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
+	je	.LBB3_3
+	movq	%rbx, %rdi
+	callq	OPENSSL_memory_free@PLT
+	jmp	.LBB3_8
+.LBB3_3:
+	movq	-8(%rbx), %r14
+	addq	$-8, %rbx
+	addq	$8, %r14
+	je	.LBB3_5
+	movq	%rbx, %rdi
 	xorl	%esi, %esi
-	callq	get_error_values
-	popq	%rcx
+	movq	%r14, %rdx
+	callq	memset@PLT
+.LBB3_5:
+	movq	%rbx, %rdi
+	cmpq	$0, sdallocx@GOTPCREL(%rip)
+	je	.LBB3_7
+	movq	%r14, %rsi
+	xorl	%edx, %edx
+	callq	sdallocx@PLT
+	jmp	.LBB3_8
+.LBB3_7:
+	callq	free@PLT
+.LBB3_8:
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r14
 	retq
 .Lfunc_end3:
-	.size	ERR_get_error_line_data, .Lfunc_end3-ERR_get_error_line_data
-	.globl	ERR_peek_error                  # -- Begin function ERR_peek_error
+	.size	OPENSSL_free, .Lfunc_end3-OPENSSL_free
+	.globl	OPENSSL_cleanse                 # -- Begin function OPENSSL_cleanse
 	.p2align	4, 0x90
-	.type	ERR_peek_error,@function
-ERR_peek_error:
-	pushq	%rax
-	movq	g_thread_locals(%rip), %rax
-	testq	%rax, %rax
-	jne	.LBB4_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
+	.type	OPENSSL_cleanse,@function
+OPENSSL_cleanse:
+	testq	%rsi, %rsi
 	je	.LBB4_2
-	movq	%rax, g_thread_locals(%rip)
-.LBB4_4:
-	movl	388(%rax), %edx
-	xorl	%ecx, %ecx
-	cmpl	384(%rax), %edx
-	je	.LBB4_6
-	incl	%edx
-	andl	$15, %edx
-	leaq	(%rdx,%rdx,2), %rcx
-	movl	16(%rax,%rcx,8), %ecx
-	jmp	.LBB4_6
+	pushq	%rax
+	movq	%rsi, %rdx
+	xorl	%esi, %esi
+	callq	memset@PLT
+	addq	$8, %rsp
 .LBB4_2:
-	xorl	%ecx, %ecx
-.LBB4_6:
-	movl	%ecx, %eax
-	popq	%rcx
 	retq
 .Lfunc_end4:
-	.size	ERR_peek_error, .Lfunc_end4-ERR_peek_error
-	.globl	ERR_peek_error_line             # -- Begin function ERR_peek_error_line
+	.size	OPENSSL_cleanse, .Lfunc_end4-OPENSSL_cleanse
+	.globl	OPENSSL_realloc                 # -- Begin function OPENSSL_realloc
 	.p2align	4, 0x90
-	.type	ERR_peek_error_line,@function
-ERR_peek_error_line:
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	movq	%rsi, %rbx
-	movq	%rdi, %r14
-	movq	g_thread_locals(%rip), %rcx
-	testq	%rcx, %rcx
-	jne	.LBB5_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB5_2
-	movq	%rax, %rcx
-	movq	%rax, g_thread_locals(%rip)
-.LBB5_4:
-	movl	388(%rcx), %edx
-	xorl	%eax, %eax
-	cmpl	384(%rcx), %edx
-	je	.LBB5_11
-	incl	%edx
-	andl	$15, %edx
-	leaq	(%rdx,%rdx,2), %rsi
-	movl	16(%rcx,%rsi,8), %eax
-	testq	%r14, %r14
-	je	.LBB5_11
-	testq	%rbx, %rbx
-	je	.LBB5_11
-	movq	(%rcx,%rsi,8), %rdx
-	testq	%rdx, %rdx
-	je	.LBB5_8
-	movzwl	20(%rcx,%rsi,8), %ecx
-	jmp	.LBB5_10
-.LBB5_2:
-	xorl	%eax, %eax
-	jmp	.LBB5_11
-.LBB5_8:
-	xorl	%ecx, %ecx
-	leaq	.L.str.9(%rip), %rdx
-.LBB5_10:
-	movq	%rdx, (%r14)
-	movl	%ecx, (%rbx)
-.LBB5_11:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	retq
-.Lfunc_end5:
-	.size	ERR_peek_error_line, .Lfunc_end5-ERR_peek_error_line
-	.globl	ERR_peek_error_line_data        # -- Begin function ERR_peek_error_line_data
-	.p2align	4, 0x90
-	.type	ERR_peek_error_line_data,@function
-ERR_peek_error_line_data:
+	.type	OPENSSL_realloc,@function
+OPENSSL_realloc:
 	pushq	%r15
 	pushq	%r14
 	pushq	%r12
 	pushq	%rbx
 	pushq	%rax
-	movq	%rcx, %rbx
-	movq	%rdx, %r14
 	movq	%rsi, %r15
-	movq	%rdi, %r12
-	movq	g_thread_locals(%rip), %rcx
-	testq	%rcx, %rcx
-	jne	.LBB6_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB6_2
-	movq	%rax, %rcx
-	movq	%rax, g_thread_locals(%rip)
-.LBB6_4:
-	movl	388(%rcx), %edx
-	xorl	%eax, %eax
-	cmpl	384(%rcx), %edx
-	je	.LBB6_17
-	incl	%edx
-	andl	$15, %edx
-	leaq	(%rdx,%rdx,2), %rdx
-	movl	16(%rcx,%rdx,8), %eax
-	testq	%r12, %r12
-	je	.LBB6_11
-	testq	%r15, %r15
-	je	.LBB6_11
-	movq	(%rcx,%rdx,8), %rsi
-	testq	%rsi, %rsi
-	je	.LBB6_8
-	movzwl	20(%rcx,%rdx,8), %edi
-	jmp	.LBB6_10
-.LBB6_2:
-	xorl	%eax, %eax
-	jmp	.LBB6_17
-.LBB6_8:
-	xorl	%edi, %edi
-	leaq	.L.str.9(%rip), %rsi
-.LBB6_10:
-	movq	%rsi, (%r12)
-	movl	%edi, (%r15)
-.LBB6_11:
-	testq	%r14, %r14
-	je	.LBB6_17
-	movq	8(%rcx,%rdx,8), %rcx
-	testq	%rcx, %rcx
-	je	.LBB6_13
-	movq	%rcx, (%r14)
-	movl	$3, %ecx
-	testq	%rbx, %rbx
-	je	.LBB6_17
-.LBB6_16:
-	movl	%ecx, (%rbx)
-.LBB6_17:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	retq
-.LBB6_13:
-	xorl	%ecx, %ecx
-	leaq	.L.str.7(%rip), %rdx
-	movq	%rdx, (%r14)
-	testq	%rbx, %rbx
-	jne	.LBB6_16
-	jmp	.LBB6_17
-.Lfunc_end6:
-	.size	ERR_peek_error_line_data, .Lfunc_end6-ERR_peek_error_line_data
-	.globl	ERR_peek_last_error             # -- Begin function ERR_peek_last_error
-	.p2align	4, 0x90
-	.type	ERR_peek_last_error,@function
-ERR_peek_last_error:
-	pushq	%rax
-	movq	g_thread_locals(%rip), %rax
-	testq	%rax, %rax
-	jne	.LBB7_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB7_2
-	movq	%rax, g_thread_locals(%rip)
-.LBB7_4:
-	movl	384(%rax), %edx
-	xorl	%ecx, %ecx
-	cmpl	%edx, 388(%rax)
-	je	.LBB7_6
-	leaq	(%rdx,%rdx,2), %rcx
-	movl	16(%rax,%rcx,8), %ecx
-	jmp	.LBB7_6
-.LBB7_2:
-	xorl	%ecx, %ecx
-.LBB7_6:
-	movl	%ecx, %eax
-	popq	%rcx
-	retq
-.Lfunc_end7:
-	.size	ERR_peek_last_error, .Lfunc_end7-ERR_peek_last_error
-	.globl	ERR_peek_last_error_line        # -- Begin function ERR_peek_last_error_line
-	.p2align	4, 0x90
-	.type	ERR_peek_last_error_line,@function
-ERR_peek_last_error_line:
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	movq	%rsi, %rbx
-	movq	%rdi, %r14
-	movq	g_thread_locals(%rip), %rcx
-	testq	%rcx, %rcx
-	jne	.LBB8_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB8_2
-	movq	%rax, %rcx
-	movq	%rax, g_thread_locals(%rip)
-.LBB8_4:
-	movl	384(%rcx), %edx
-	xorl	%eax, %eax
-	cmpl	%edx, 388(%rcx)
-	je	.LBB8_11
-	leaq	(%rdx,%rdx,2), %rsi
-	movl	16(%rcx,%rsi,8), %eax
-	testq	%r14, %r14
-	je	.LBB8_11
-	testq	%rbx, %rbx
-	je	.LBB8_11
-	movq	(%rcx,%rsi,8), %rdx
-	testq	%rdx, %rdx
-	je	.LBB8_8
-	movzwl	20(%rcx,%rsi,8), %ecx
-	jmp	.LBB8_10
-.LBB8_2:
-	xorl	%eax, %eax
-	jmp	.LBB8_11
-.LBB8_8:
-	xorl	%ecx, %ecx
-	leaq	.L.str.9(%rip), %rdx
-.LBB8_10:
-	movq	%rdx, (%r14)
-	movl	%ecx, (%rbx)
-.LBB8_11:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	retq
-.Lfunc_end8:
-	.size	ERR_peek_last_error_line, .Lfunc_end8-ERR_peek_last_error_line
-	.globl	ERR_peek_last_error_line_data   # -- Begin function ERR_peek_last_error_line_data
-	.p2align	4, 0x90
-	.type	ERR_peek_last_error_line_data,@function
-ERR_peek_last_error_line_data:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movq	%rcx, %rbx
-	movq	%rdx, %r14
-	movq	%rsi, %r15
-	movq	%rdi, %r12
-	movq	g_thread_locals(%rip), %rcx
-	testq	%rcx, %rcx
-	jne	.LBB9_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB9_2
-	movq	%rax, %rcx
-	movq	%rax, g_thread_locals(%rip)
-.LBB9_4:
-	movl	384(%rcx), %edx
-	xorl	%eax, %eax
-	cmpl	%edx, 388(%rcx)
-	je	.LBB9_17
-	leaq	(%rdx,%rdx,2), %rdx
-	movl	16(%rcx,%rdx,8), %eax
-	testq	%r12, %r12
-	je	.LBB9_11
-	testq	%r15, %r15
-	je	.LBB9_11
-	movq	(%rcx,%rdx,8), %rsi
-	testq	%rsi, %rsi
-	je	.LBB9_8
-	movzwl	20(%rcx,%rdx,8), %edi
-	jmp	.LBB9_10
-.LBB9_2:
-	xorl	%eax, %eax
-	jmp	.LBB9_17
-.LBB9_8:
-	xorl	%edi, %edi
-	leaq	.L.str.9(%rip), %rsi
-.LBB9_10:
-	movq	%rsi, (%r12)
-	movl	%edi, (%r15)
-.LBB9_11:
-	testq	%r14, %r14
-	je	.LBB9_17
-	movq	8(%rcx,%rdx,8), %rcx
-	testq	%rcx, %rcx
-	je	.LBB9_13
-	movq	%rcx, (%r14)
-	movl	$3, %ecx
-	testq	%rbx, %rbx
-	je	.LBB9_17
-.LBB9_16:
-	movl	%ecx, (%rbx)
-.LBB9_17:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	retq
-.LBB9_13:
-	xorl	%ecx, %ecx
-	leaq	.L.str.7(%rip), %rdx
-	movq	%rdx, (%r14)
-	testq	%rbx, %rbx
-	jne	.LBB9_16
-	jmp	.LBB9_17
-.Lfunc_end9:
-	.size	ERR_peek_last_error_line_data, .Lfunc_end9-ERR_peek_last_error_line_data
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function ERR_clear_error
-.LCPI10_0:
-	.zero	16
-	.text
-	.globl	ERR_clear_error
-	.p2align	4, 0x90
-	.type	ERR_clear_error,@function
-ERR_clear_error:
-	pushq	%rbx
-	movq	g_thread_locals(%rip), %rbx
-	testq	%rbx, %rbx
-	jne	.LBB10_3
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB10_4
-	movq	%rax, %rbx
-	movq	%rax, g_thread_locals(%rip)
-.LBB10_3:
-	movq	8(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%rbx)
-	movq	$0, 16(%rbx)
-	movq	32(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 24(%rbx)
-	movq	$0, 40(%rbx)
-	movq	56(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 48(%rbx)
-	movq	$0, 64(%rbx)
-	movq	80(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 72(%rbx)
-	movq	$0, 88(%rbx)
-	movq	104(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 96(%rbx)
-	movq	$0, 112(%rbx)
-	movq	128(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 120(%rbx)
-	movq	$0, 136(%rbx)
-	movq	152(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 144(%rbx)
-	movq	$0, 160(%rbx)
-	movq	176(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 168(%rbx)
-	movq	$0, 184(%rbx)
-	movq	200(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 192(%rbx)
-	movq	$0, 208(%rbx)
-	movq	224(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 216(%rbx)
-	movq	$0, 232(%rbx)
-	movq	248(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 240(%rbx)
-	movq	$0, 256(%rbx)
-	movq	272(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 264(%rbx)
-	movq	$0, 280(%rbx)
-	movq	296(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 288(%rbx)
-	movq	$0, 304(%rbx)
-	movq	320(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 312(%rbx)
-	movq	$0, 328(%rbx)
-	movq	344(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 336(%rbx)
-	movq	$0, 352(%rbx)
-	movq	368(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 360(%rbx)
-	movq	$0, 376(%rbx)
-	movq	392(%rbx), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 384(%rbx)
-.LBB10_4:
-	popq	%rbx
-	retq
-.Lfunc_end10:
-	.size	ERR_clear_error, .Lfunc_end10-ERR_clear_error
-	.globl	ERR_remove_thread_state         # -- Begin function ERR_remove_thread_state
-	.p2align	4, 0x90
-	.type	ERR_remove_thread_state,@function
-ERR_remove_thread_state:
 	testq	%rdi, %rdi
-	je	.LBB11_1
-	retq
-.LBB11_1:
-	pushq	%rax
-	callq	ERR_clear_error
-	addq	$8, %rsp
-	retq
-.Lfunc_end11:
-	.size	ERR_remove_thread_state, .Lfunc_end11-ERR_remove_thread_state
-	.globl	ERR_get_next_error_library      # -- Begin function ERR_get_next_error_library
-	.p2align	4, 0x90
-	.type	ERR_get_next_error_library,@function
-ERR_get_next_error_library:
-	movl	global_next_library(%rip), %eax
-	leal	1(%rax), %ecx
-	movl	%ecx, global_next_library(%rip)
-	retq
-.Lfunc_end12:
-	.size	ERR_get_next_error_library, .Lfunc_end12-ERR_get_next_error_library
-	.globl	CRYPTO_MUTEX_lock_write         # -- Begin function CRYPTO_MUTEX_lock_write
-	.p2align	4, 0x90
-	.type	CRYPTO_MUTEX_lock_write,@function
-CRYPTO_MUTEX_lock_write:
-	retq
-.Lfunc_end13:
-	.size	CRYPTO_MUTEX_lock_write, .Lfunc_end13-CRYPTO_MUTEX_lock_write
-	.globl	CRYPTO_MUTEX_unlock_write       # -- Begin function CRYPTO_MUTEX_unlock_write
-	.p2align	4, 0x90
-	.type	CRYPTO_MUTEX_unlock_write,@function
-CRYPTO_MUTEX_unlock_write:
-	retq
-.Lfunc_end14:
-	.size	CRYPTO_MUTEX_unlock_write, .Lfunc_end14-CRYPTO_MUTEX_unlock_write
-	.globl	ERR_remove_state                # -- Begin function ERR_remove_state
-	.p2align	4, 0x90
-	.type	ERR_remove_state,@function
-ERR_remove_state:
-	pushq	%rax
-	callq	ERR_clear_error
-	popq	%rax
-	retq
-.Lfunc_end15:
-	.size	ERR_remove_state, .Lfunc_end15-ERR_remove_state
-	.globl	ERR_clear_system_error          # -- Begin function ERR_clear_system_error
-	.p2align	4, 0x90
-	.type	ERR_clear_system_error,@function
-ERR_clear_system_error:
-	pushq	%rax
-	callq	__errno_location@PLT
-	movl	$0, (%rax)
-	popq	%rax
-	retq
-.Lfunc_end16:
-	.size	ERR_clear_system_error, .Lfunc_end16-ERR_clear_system_error
-	.globl	ERR_lib_error_string            # -- Begin function ERR_lib_error_string
-	.p2align	4, 0x90
-	.type	ERR_lib_error_string,@function
-ERR_lib_error_string:
-	cmpl	$570425343, %edi
-	jbe	.LBB17_2
-	xorl	%ecx, %ecx
-	jmp	.LBB17_3
-.LBB17_2:
-	shrl	$24, %edi
-	leaq	kLibraryNames(%rip), %rax
-	movq	(%rax,%rdi,8), %rcx
-.LBB17_3:
-	testq	%rcx, %rcx
-	leaq	.L.str(%rip), %rax
-	cmovneq	%rcx, %rax
-	retq
-.Lfunc_end17:
-	.size	ERR_lib_error_string, .Lfunc_end17-ERR_lib_error_string
-	.globl	ERR_func_error_string           # -- Begin function ERR_func_error_string
-	.p2align	4, 0x90
-	.type	ERR_func_error_string,@function
-ERR_func_error_string:
-	leaq	.L.str.1(%rip), %rax
-	retq
-.Lfunc_end18:
-	.size	ERR_func_error_string, .Lfunc_end18-ERR_func_error_string
-	.globl	ERR_reason_error_string         # -- Begin function ERR_reason_error_string
-	.p2align	4, 0x90
-	.type	ERR_reason_error_string,@function
-ERR_reason_error_string:
-	pushq	%rax
-	movl	%edi, %ecx
-	movl	%edi, %edx
-	shrl	$24, %edx
-	andl	$4095, %edi
-	cmpl	$2, %edx
-	jne	.LBB19_3
-	cmpl	$126, %edi
-	ja	.LBB19_6
-	callq	strerror@PLT
-	jmp	.LBB19_7
-.LBB19_3:
-	cmpl	$33, %edi
-	ja	.LBB19_8
-	movl	%edi, %eax
-	leaq	kLibraryNames(%rip), %rcx
-.LBB19_5:
-	movq	(%rcx,%rax,8), %rax
-	jmp	.LBB19_7
-.LBB19_8:
-	cmpl	$99, %edi
-	ja	.LBB19_11
-	addl	$-65, %edi
-	cmpl	$5, %edi
-	jae	.LBB19_6
-	movslq	%edi, %rax
-	leaq	.Lswitch.table.ERR_error_string_n(%rip), %rcx
-	jmp	.LBB19_5
-.LBB19_6:
-	xorl	%eax, %eax
-.LBB19_7:
+	je	.LBB5_1
+	movq	%rdi, %r14
+	cmpq	$0, OPENSSL_memory_get_size@GOTPCREL(%rip)
+	je	.LBB5_10
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_get_size@PLT
+	movq	%rax, %r12
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	jne	.LBB5_12
+.LBB5_16:
+	cmpq	$-9, %r15
+	ja	.LBB5_4
+	leaq	8(%r15), %rdi
+	callq	malloc@PLT
 	testq	%rax, %rax
-	leaq	.L.str.2(%rip), %rcx
-	cmovneq	%rax, %rcx
-	movq	%rcx, %rax
-	popq	%rcx
-	retq
-.LBB19_11:
-	xorl	%eax, %eax
-	cmpl	$1073741823, %ecx
-	ja	.LBB19_7
-	cmpl	$2047, %edi
-	ja	.LBB19_7
-	shll	$26, %edx
-	shll	$15, %edi
-	orl	%edx, %edi
-	shrl	$15, %edi
-	movl	$755, %ecx
-	xorl	%eax, %eax
-	leaq	kOpenSSLReasonValues(%rip), %rdx
-	xorl	%esi, %esi
-	jmp	.LBB19_16
-	.p2align	4, 0x90
-.LBB19_14:
-	movq	%r8, %rcx
-	cmpq	%rcx, %rsi
-	jae	.LBB19_7
-.LBB19_16:
-	leaq	(%rcx,%rsi), %r8
-	shrq	%r8
-	movl	(%rdx,%r8,4), %r9d
-	movl	%r9d, %r10d
-	shrl	$15, %r10d
-	cmpl	%r10d, %edi
-	jb	.LBB19_14
-	jbe	.LBB19_20
-	incq	%r8
-	movq	%r8, %rsi
-	cmpq	%rcx, %rsi
-	jb	.LBB19_16
-	jmp	.LBB19_7
-.LBB19_20:
-	andl	$32767, %r9d
-	leaq	kOpenSSLReasonStringData(%rip), %rax
-	addq	%r9, %rax
-	jmp	.LBB19_7
-.Lfunc_end19:
-	.size	ERR_reason_error_string, .Lfunc_end19-ERR_reason_error_string
-	.globl	ERR_error_string                # -- Begin function ERR_error_string
-	.p2align	4, 0x90
-	.type	ERR_error_string,@function
-ERR_error_string:
-	pushq	%rax
-	testq	%rsi, %rsi
-	leaq	ERR_error_string.buf(%rip), %rax
-	cmoveq	%rax, %rsi
-	movl	$120, %edx
-	callq	ERR_error_string_n
-	popq	%rcx
-	retq
-.Lfunc_end20:
-	.size	ERR_error_string, .Lfunc_end20-ERR_error_string
-	.globl	ERR_error_string_n              # -- Begin function ERR_error_string_n
-	.p2align	4, 0x90
-	.type	ERR_error_string_n,@function
-ERR_error_string_n:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$136, %rsp
-	testq	%rdx, %rdx
-	je	.LBB21_3
-	movq	%rdx, %r14
-	movq	%rsi, %rbx
-	movl	%edi, %ebp
-	movl	%edi, %r13d
-	shrl	$24, %r13d
-	cmpl	$570425343, %edi
-	jbe	.LBB21_4
-	xorl	%r8d, %r8d
-	jmp	.LBB21_5
-.LBB21_3:
-	xorl	%ebx, %ebx
-	jmp	.LBB21_28
-.LBB21_4:
-	movl	%r13d, %eax
-	leaq	kLibraryNames(%rip), %rcx
-	movq	(%rcx,%rax,8), %r8
-.LBB21_5:
-	movl	%ebp, %r12d
-	andl	$4095, %r12d
-	cmpl	$2, %r13d
-	jne	.LBB21_8
-	cmpl	$126, %r12d
-	ja	.LBB21_11
-	movl	%r12d, %edi
-	movq	%r8, %r15
-	callq	strerror@PLT
-	movq	%r15, %r8
-	movq	%rax, %r15
-	jmp	.LBB21_12
-.LBB21_8:
-	cmpl	$33, %r12d
-	ja	.LBB21_29
-	movl	%r12d, %eax
-	leaq	kLibraryNames(%rip), %rcx
-.LBB21_10:
-	movq	(%rcx,%rax,8), %r15
-	jmp	.LBB21_12
-.LBB21_29:
-	cmpl	$99, %r12d
-	ja	.LBB21_32
-	leal	-65(%r12), %eax
-	cmpl	$5, %eax
-	jae	.LBB21_11
-	cltq
-	leaq	.Lswitch.table.ERR_error_string_n(%rip), %rcx
-	jmp	.LBB21_10
-.LBB21_11:
-	xorl	%r15d, %r15d
-.LBB21_12:
-	testq	%r8, %r8
-	je	.LBB21_24
+	je	.LBB5_4
+	movq	%rax, %rbx
+	movq	%r15, (%rax)
+	addq	$8, %rbx
+	jmp	.LBB5_19
+.LBB5_1:
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB5_5
+	movq	%r15, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %rbx
 	testq	%r15, %r15
-	je	.LBB21_25
-.LBB21_14:
-	leaq	.L.str.5(%rip), %rdx
+	je	.LBB5_26
+	testq	%rbx, %rbx
+	je	.LBB5_4
+	jmp	.LBB5_26
+.LBB5_10:
+	movq	-8(%r14), %r12
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB5_16
+.LBB5_12:
+	movq	%r15, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %rbx
+	testq	%r15, %r15
+	je	.LBB5_14
+	testq	%rbx, %rbx
+	je	.LBB5_4
+.LBB5_14:
+	testq	%rbx, %rbx
+	je	.LBB5_15
+.LBB5_19:
+	cmpq	%r15, %r12
+	cmovbq	%r12, %r15
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
-	movl	%ebp, %ecx
-	movq	%r15, %r9
-	xorl	%eax, %eax
-	callq	BIO_snprintf
-	movq	%rbx, %rdi
-	callq	strlen@PLT
-	cmpq	$5, %r14
-	jb	.LBB21_28
-	decq	%r14
-	cmpq	%r14, %rax
-	jne	.LBB21_28
-	leaq	(%rbx,%rax), %r14
-	addq	$-4, %r14
-	movq	%rbx, %rdi
-	movl	$58, %esi
-	callq	strchr@PLT
-	movl	$4, %edx
-	testq	%rax, %rax
-	je	.LBB21_26
-	cmpq	%r14, %rax
-	ja	.LBB21_26
-	incq	%rax
-	movq	%rax, %rdi
-	movl	$58, %esi
-	callq	strchr@PLT
-	leaq	1(%r14), %rdi
-	movl	$3, %edx
-	testq	%rax, %rax
-	je	.LBB21_27
-	cmpq	%rdi, %rax
-	ja	.LBB21_27
-	incq	%rax
-	movq	%rax, %rdi
-	movl	$58, %esi
-	callq	strchr@PLT
-	leaq	2(%r14), %rdi
-	movl	$2, %edx
-	testq	%rax, %rax
-	je	.LBB21_27
-	cmpq	%rdi, %rax
-	ja	.LBB21_27
-	incq	%rax
-	movq	%rax, %rdi
-	movl	$58, %esi
-	callq	strchr@PLT
-	addq	$3, %r14
-	movl	$1, %edx
-	testq	%rax, %rax
-	je	.LBB21_26
+	movq	%r15, %rdx
+	callq	memcpy@PLT
+	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
+	je	.LBB5_21
 	movq	%r14, %rdi
-	cmpq	%r14, %rax
-	jbe	.LBB21_28
-	jmp	.LBB21_27
-.LBB21_24:
-	leaq	.L.str.3(%rip), %rdx
-	movq	%rsp, %rdi
-	movl	$64, %esi
-	movl	%r13d, %ecx
-	xorl	%eax, %eax
-	callq	BIO_snprintf
-	movq	%rsp, %r8
-	testq	%r15, %r15
-	jne	.LBB21_14
-.LBB21_25:
-	leaq	.L.str.4(%rip), %rdx
-	leaq	64(%rsp), %r15
-	movl	$64, %esi
-	movq	%r15, %rdi
-	movl	%r12d, %ecx
-	xorl	%eax, %eax
-	movq	%r8, %r12
-	callq	BIO_snprintf
-	movq	%r12, %r8
-	jmp	.LBB21_14
-.LBB21_26:
-	movq	%r14, %rdi
-.LBB21_27:
-	movl	$58, %esi
-	callq	memset@PLT
-.LBB21_28:
+	callq	OPENSSL_memory_free@PLT
+	jmp	.LBB5_26
+.LBB5_5:
+	cmpq	$-9, %r15
+	ja	.LBB5_4
+	leaq	8(%r15), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB5_4
+	movq	%rax, %rbx
+	movq	%r15, (%rax)
+	addq	$8, %rbx
+	jmp	.LBB5_26
+.LBB5_4:
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+.LBB5_26:
 	movq	%rbx, %rax
-	addq	$136, %rsp
+	addq	$8, %rsp
 	popq	%rbx
 	popq	%r12
-	popq	%r13
 	popq	%r14
 	popq	%r15
-	popq	%rbp
 	retq
-.LBB21_32:
-	xorl	%r15d, %r15d
-	cmpl	$1073741823, %ebp
-	ja	.LBB21_12
-	cmpl	$2047, %r12d
-	ja	.LBB21_12
-	movl	%r13d, %ecx
-	shll	$26, %ecx
-	movl	%r12d, %eax
-	shll	$15, %eax
-	orl	%ecx, %eax
-	shrl	$15, %eax
-	movl	$755, %ecx
-	xorl	%r15d, %r15d
-	leaq	kOpenSSLReasonValues(%rip), %rdx
+.LBB5_21:
+	movq	-8(%r14), %r15
+	addq	$-8, %r14
+	addq	$8, %r15
+	je	.LBB5_23
+	movq	%r14, %rdi
 	xorl	%esi, %esi
-	jmp	.LBB21_37
+	movq	%r15, %rdx
+	callq	memset@PLT
+.LBB5_23:
+	movq	%r14, %rdi
+	cmpq	$0, sdallocx@GOTPCREL(%rip)
+	je	.LBB5_25
+	movq	%r15, %rsi
+	xorl	%edx, %edx
+	callq	sdallocx@PLT
+	jmp	.LBB5_26
+.LBB5_15:
+	xorl	%ebx, %ebx
+	jmp	.LBB5_26
+.LBB5_25:
+	callq	free@PLT
+	jmp	.LBB5_26
+.Lfunc_end5:
+	.size	OPENSSL_realloc, .Lfunc_end5-OPENSSL_realloc
+	.globl	OPENSSL_clear_free              # -- Begin function OPENSSL_clear_free
 	.p2align	4, 0x90
-.LBB21_35:
-	movq	%rdi, %rcx
-	cmpq	%rcx, %rsi
-	jae	.LBB21_12
-.LBB21_37:
-	leaq	(%rcx,%rsi), %rdi
-	shrq	%rdi
-	movl	(%rdx,%rdi,4), %r10d
-	movl	%r10d, %r9d
-	shrl	$15, %r9d
-	cmpl	%r9d, %eax
-	jb	.LBB21_35
-	jbe	.LBB21_41
-	incq	%rdi
-	movq	%rdi, %rsi
-	cmpq	%rcx, %rsi
-	jb	.LBB21_37
-	jmp	.LBB21_12
-.LBB21_41:
-	andl	$32767, %r10d
-	leaq	kOpenSSLReasonStringData(%rip), %r15
-	addq	%r10, %r15
-	jmp	.LBB21_12
+	.type	OPENSSL_clear_free,@function
+OPENSSL_clear_free:
+	pushq	%r14
+	pushq	%rbx
+	pushq	%rax
+	testq	%rdi, %rdi
+	je	.LBB6_8
+	movq	%rdi, %rbx
+	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
+	je	.LBB6_3
+	movq	%rbx, %rdi
+	callq	OPENSSL_memory_free@PLT
+	jmp	.LBB6_8
+.LBB6_3:
+	movq	-8(%rbx), %r14
+	addq	$-8, %rbx
+	addq	$8, %r14
+	je	.LBB6_5
+	movq	%rbx, %rdi
+	xorl	%esi, %esi
+	movq	%r14, %rdx
+	callq	memset@PLT
+.LBB6_5:
+	movq	%rbx, %rdi
+	cmpq	$0, sdallocx@GOTPCREL(%rip)
+	je	.LBB6_7
+	movq	%r14, %rsi
+	xorl	%edx, %edx
+	callq	sdallocx@PLT
+	jmp	.LBB6_8
+.LBB6_7:
+	callq	free@PLT
+.LBB6_8:
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r14
+	retq
+.Lfunc_end6:
+	.size	OPENSSL_clear_free, .Lfunc_end6-OPENSSL_clear_free
+	.globl	CRYPTO_secure_malloc_init       # -- Begin function CRYPTO_secure_malloc_init
+	.p2align	4, 0x90
+	.type	CRYPTO_secure_malloc_init,@function
+CRYPTO_secure_malloc_init:
+	xorl	%eax, %eax
+	retq
+.Lfunc_end7:
+	.size	CRYPTO_secure_malloc_init, .Lfunc_end7-CRYPTO_secure_malloc_init
+	.globl	CRYPTO_secure_malloc_initialized # -- Begin function CRYPTO_secure_malloc_initialized
+	.p2align	4, 0x90
+	.type	CRYPTO_secure_malloc_initialized,@function
+CRYPTO_secure_malloc_initialized:
+	xorl	%eax, %eax
+	retq
+.Lfunc_end8:
+	.size	CRYPTO_secure_malloc_initialized, .Lfunc_end8-CRYPTO_secure_malloc_initialized
+	.globl	CRYPTO_secure_used              # -- Begin function CRYPTO_secure_used
+	.p2align	4, 0x90
+	.type	CRYPTO_secure_used,@function
+CRYPTO_secure_used:
+	xorl	%eax, %eax
+	retq
+.Lfunc_end9:
+	.size	CRYPTO_secure_used, .Lfunc_end9-CRYPTO_secure_used
+	.globl	OPENSSL_secure_malloc           # -- Begin function OPENSSL_secure_malloc
+	.p2align	4, 0x90
+	.type	OPENSSL_secure_malloc,@function
+OPENSSL_secure_malloc:
+	pushq	%r14
+	pushq	%rbx
+	pushq	%rax
+	movq	%rdi, %r14
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB10_4
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %rbx
+	testq	%r14, %r14
+	je	.LBB10_7
+	testq	%rbx, %rbx
+	je	.LBB10_3
+	jmp	.LBB10_7
+.LBB10_4:
+	cmpq	$-9, %r14
+	ja	.LBB10_3
+	leaq	8(%r14), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB10_3
+	movq	%rax, %rbx
+	movq	%r14, (%rax)
+	addq	$8, %rbx
+	jmp	.LBB10_7
+.LBB10_3:
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+.LBB10_7:
+	movq	%rbx, %rax
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r14
+	retq
+.Lfunc_end10:
+	.size	OPENSSL_secure_malloc, .Lfunc_end10-OPENSSL_secure_malloc
+	.globl	OPENSSL_secure_clear_free       # -- Begin function OPENSSL_secure_clear_free
+	.p2align	4, 0x90
+	.type	OPENSSL_secure_clear_free,@function
+OPENSSL_secure_clear_free:
+	pushq	%r14
+	pushq	%rbx
+	pushq	%rax
+	testq	%rdi, %rdi
+	je	.LBB11_8
+	movq	%rdi, %rbx
+	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
+	je	.LBB11_3
+	movq	%rbx, %rdi
+	callq	OPENSSL_memory_free@PLT
+	jmp	.LBB11_8
+.LBB11_3:
+	movq	-8(%rbx), %r14
+	addq	$-8, %rbx
+	addq	$8, %r14
+	je	.LBB11_5
+	movq	%rbx, %rdi
+	xorl	%esi, %esi
+	movq	%r14, %rdx
+	callq	memset@PLT
+.LBB11_5:
+	movq	%rbx, %rdi
+	cmpq	$0, sdallocx@GOTPCREL(%rip)
+	je	.LBB11_7
+	movq	%r14, %rsi
+	xorl	%edx, %edx
+	callq	sdallocx@PLT
+	jmp	.LBB11_8
+.LBB11_7:
+	callq	free@PLT
+.LBB11_8:
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r14
+	retq
+.Lfunc_end11:
+	.size	OPENSSL_secure_clear_free, .Lfunc_end11-OPENSSL_secure_clear_free
+	.globl	CRYPTO_memcmp                   # -- Begin function CRYPTO_memcmp
+	.p2align	4, 0x90
+	.type	CRYPTO_memcmp,@function
+CRYPTO_memcmp:
+	testq	%rdx, %rdx
+	je	.LBB12_1
+	cmpq	$8, %rdx
+	jae	.LBB12_4
+	xorl	%eax, %eax
+	xorl	%ecx, %ecx
+	jmp	.LBB12_13
+.LBB12_1:
+	xorl	%eax, %eax
+	retq
+.LBB12_4:
+	cmpq	$32, %rdx
+	jae	.LBB12_6
+	xorl	%ecx, %ecx
+	xorl	%eax, %eax
+	jmp	.LBB12_10
+.LBB12_6:
+	movq	%rdx, %rax
+	andq	$-32, %rax
+	pxor	%xmm0, %xmm0
+	xorl	%ecx, %ecx
+	pxor	%xmm1, %xmm1
+	.p2align	4, 0x90
+.LBB12_7:
+	movdqu	(%rdi,%rcx), %xmm2
+	movdqu	16(%rdi,%rcx), %xmm3
+	movdqu	(%rsi,%rcx), %xmm4
+	pxor	%xmm2, %xmm4
+	por	%xmm4, %xmm0
+	movdqu	16(%rsi,%rcx), %xmm2
+	pxor	%xmm3, %xmm2
+	por	%xmm2, %xmm1
+	addq	$32, %rcx
+	cmpq	%rcx, %rax
+	jne	.LBB12_7
+	por	%xmm0, %xmm1
+	pshufd	$238, %xmm1, %xmm0
+	por	%xmm1, %xmm0
+	pshufd	$85, %xmm0, %xmm1
+	por	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrld	$16, %xmm0
+	por	%xmm1, %xmm0
+	movdqa	%xmm0, %xmm1
+	psrlw	$8, %xmm1
+	por	%xmm0, %xmm1
+	movd	%xmm1, %ecx
+	cmpq	%rdx, %rax
+	je	.LBB12_14
+	testb	$24, %dl
+	je	.LBB12_13
+.LBB12_10:
+	movq	%rax, %r8
+	movq	%rdx, %rax
+	andq	$-8, %rax
+	movzbl	%cl, %ecx
+	movd	%ecx, %xmm0
+	.p2align	4, 0x90
+.LBB12_11:
+	movq	(%rsi,%r8), %rcx
+	xorq	(%rdi,%r8), %rcx
+	movq	%rcx, %xmm1
+	por	%xmm1, %xmm0
+	addq	$8, %r8
+	cmpq	%r8, %rax
+	jne	.LBB12_11
+	pshufd	$85, %xmm0, %xmm1
+	por	%xmm0, %xmm1
+	movdqa	%xmm1, %xmm0
+	psrld	$16, %xmm0
+	por	%xmm1, %xmm0
+	movdqa	%xmm0, %xmm1
+	psrlw	$8, %xmm1
+	por	%xmm0, %xmm1
+	movd	%xmm1, %ecx
+	cmpq	%rdx, %rax
+	je	.LBB12_14
+	.p2align	4, 0x90
+.LBB12_13:
+	movzbl	(%rsi,%rax), %r8d
+	xorb	(%rdi,%rax), %r8b
+	orb	%r8b, %cl
+	incq	%rax
+	cmpq	%rax, %rdx
+	jne	.LBB12_13
+.LBB12_14:
+	movzbl	%cl, %eax
+	retq
+.Lfunc_end12:
+	.size	CRYPTO_memcmp, .Lfunc_end12-CRYPTO_memcmp
+	.globl	OPENSSL_hash32                  # -- Begin function OPENSSL_hash32
+	.p2align	4, 0x90
+	.type	OPENSSL_hash32,@function
+OPENSSL_hash32:
+	testq	%rsi, %rsi
+	je	.LBB13_1
+	movl	%esi, %ecx
+	andl	$3, %ecx
+	cmpq	$4, %rsi
+	jae	.LBB13_8
+	movl	$-2128831035, %eax
+	xorl	%edx, %edx
+	jmp	.LBB13_4
+.LBB13_1:
+	movl	$-2128831035, %eax
+	retq
+.LBB13_8:
+	andq	$-4, %rsi
+	movl	$-2128831035, %eax
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB13_9:
+	movzbl	(%rdi,%rdx), %r8d
+	xorl	%eax, %r8d
+	imull	$16777619, %r8d, %eax
+	movzbl	1(%rdi,%rdx), %r8d
+	xorl	%eax, %r8d
+	imull	$16777619, %r8d, %eax
+	movzbl	2(%rdi,%rdx), %r8d
+	xorl	%eax, %r8d
+	imull	$16777619, %r8d, %eax
+	movzbl	3(%rdi,%rdx), %r8d
+	xorl	%eax, %r8d
+	imull	$16777619, %r8d, %eax
+	addq	$4, %rdx
+	cmpq	%rdx, %rsi
+	jne	.LBB13_9
+.LBB13_4:
+	testq	%rcx, %rcx
+	je	.LBB13_7
+	addq	%rdx, %rdi
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB13_6:
+	movzbl	(%rdi,%rdx), %esi
+	xorl	%eax, %esi
+	imull	$16777619, %esi, %eax
+	incq	%rdx
+	cmpq	%rdx, %rcx
+	jne	.LBB13_6
+.LBB13_7:
+	retq
+.Lfunc_end13:
+	.size	OPENSSL_hash32, .Lfunc_end13-OPENSSL_hash32
+	.globl	OPENSSL_strhash                 # -- Begin function OPENSSL_strhash
+	.p2align	4, 0x90
+	.type	OPENSSL_strhash,@function
+OPENSSL_strhash:
+	pushq	%rbx
+	movq	%rdi, %rbx
+	callq	strlen@PLT
+	testq	%rax, %rax
+	je	.LBB14_1
+	movq	%rax, %rcx
+	movl	%ecx, %edx
+	andl	$3, %edx
+	cmpq	$4, %rax
+	jae	.LBB14_4
+	movl	$-2128831035, %eax
+	xorl	%esi, %esi
+	jmp	.LBB14_6
+.LBB14_1:
+	movl	$-2128831035, %eax
+	popq	%rbx
+	retq
+.LBB14_4:
+	andq	$-4, %rcx
+	movl	$-2128831035, %eax
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB14_5:
+	movzbl	(%rbx,%rsi), %edi
+	xorl	%eax, %edi
+	imull	$16777619, %edi, %eax
+	movzbl	1(%rbx,%rsi), %edi
+	xorl	%eax, %edi
+	imull	$16777619, %edi, %eax
+	movzbl	2(%rbx,%rsi), %edi
+	xorl	%eax, %edi
+	imull	$16777619, %edi, %eax
+	movzbl	3(%rbx,%rsi), %edi
+	xorl	%eax, %edi
+	imull	$16777619, %edi, %eax
+	addq	$4, %rsi
+	cmpq	%rsi, %rcx
+	jne	.LBB14_5
+.LBB14_6:
+	testq	%rdx, %rdx
+	je	.LBB14_9
+	addq	%rsi, %rbx
+	xorl	%ecx, %ecx
+	.p2align	4, 0x90
+.LBB14_8:
+	movzbl	(%rbx,%rcx), %esi
+	xorl	%eax, %esi
+	imull	$16777619, %esi, %eax
+	incq	%rcx
+	cmpq	%rcx, %rdx
+	jne	.LBB14_8
+.LBB14_9:
+	popq	%rbx
+	retq
+.Lfunc_end14:
+	.size	OPENSSL_strhash, .Lfunc_end14-OPENSSL_strhash
+	.globl	OPENSSL_strnlen                 # -- Begin function OPENSSL_strnlen
+	.p2align	4, 0x90
+	.type	OPENSSL_strnlen,@function
+OPENSSL_strnlen:
+	movq	%rsi, %rax
+	xorl	%ecx, %ecx
+	testq	%rsi, %rsi
+	je	.LBB15_4
+	.p2align	4, 0x90
+.LBB15_1:
+	cmpb	$0, (%rdi,%rcx)
+	je	.LBB15_4
+	incq	%rcx
+	cmpq	%rcx, %rax
+	jne	.LBB15_1
+	movq	%rax, %rcx
+.LBB15_4:
+	cmpq	%rax, %rcx
+	cmovbq	%rcx, %rax
+	retq
+.Lfunc_end15:
+	.size	OPENSSL_strnlen, .Lfunc_end15-OPENSSL_strnlen
+	.globl	OPENSSL_strdup                  # -- Begin function OPENSSL_strdup
+	.p2align	4, 0x90
+	.type	OPENSSL_strdup,@function
+OPENSSL_strdup:
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
+	testq	%rdi, %rdi
+	je	.LBB16_3
+	movq	%rdi, %rbx
+	callq	strlen@PLT
+	movq	%rax, %r15
+	incq	%r15
+	jne	.LBB16_4
+.LBB16_3:
+	xorl	%r14d, %r14d
+.LBB16_11:
+	movq	%r14, %rax
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	retq
+.LBB16_4:
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB16_6
+	movq	%r15, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %r14
+	testq	%rax, %rax
+	jne	.LBB16_9
+	jmp	.LBB16_10
+.LBB16_6:
+	cmpq	$-9, %r15
+	ja	.LBB16_10
+	addq	$9, %rax
+	movq	%rax, %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB16_10
+	movq	%rax, %r14
+	movq	%r15, (%rax)
+	addq	$8, %r14
+.LBB16_9:
+	movq	%r14, %rdi
+	movq	%rbx, %rsi
+	movq	%r15, %rdx
+	callq	memcpy@PLT
+	jmp	.LBB16_11
+.LBB16_10:
+	leaq	.L.str(%rip), %rcx
+	xorl	%r14d, %r14d
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+	jmp	.LBB16_11
+.Lfunc_end16:
+	.size	OPENSSL_strdup, .Lfunc_end16-OPENSSL_strdup
+	.globl	OPENSSL_memdup                  # -- Begin function OPENSSL_memdup
+	.p2align	4, 0x90
+	.type	OPENSSL_memdup,@function
+OPENSSL_memdup:
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
+	testq	%rsi, %rsi
+	je	.LBB17_1
+	movq	%rsi, %rbx
+	movq	%rdi, %r15
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB17_5
+	movq	%rbx, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %r14
+	testq	%rax, %rax
+	jne	.LBB17_8
+	jmp	.LBB17_4
+.LBB17_1:
+	xorl	%r14d, %r14d
+	jmp	.LBB17_9
+.LBB17_5:
+	cmpq	$-9, %rbx
+	ja	.LBB17_4
+	leaq	8(%rbx), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB17_4
+	movq	%rax, %r14
+	movq	%rbx, (%rax)
+	addq	$8, %r14
+.LBB17_8:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+	jmp	.LBB17_9
+.LBB17_4:
+	leaq	.L.str(%rip), %rcx
+	xorl	%r14d, %r14d
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+.LBB17_9:
+	movq	%r14, %rax
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end17:
+	.size	OPENSSL_memdup, .Lfunc_end17-OPENSSL_memdup
+	.globl	OPENSSL_isalpha                 # -- Begin function OPENSSL_isalpha
+	.p2align	4, 0x90
+	.type	OPENSSL_isalpha,@function
+OPENSSL_isalpha:
+	andl	$-33, %edi
+	addl	$-65, %edi
+	xorl	%eax, %eax
+	cmpl	$26, %edi
+	setb	%al
+	retq
+.Lfunc_end18:
+	.size	OPENSSL_isalpha, .Lfunc_end18-OPENSSL_isalpha
+	.globl	OPENSSL_isdigit                 # -- Begin function OPENSSL_isdigit
+	.p2align	4, 0x90
+	.type	OPENSSL_isdigit,@function
+OPENSSL_isdigit:
+	addl	$-48, %edi
+	xorl	%eax, %eax
+	cmpl	$10, %edi
+	setb	%al
+	retq
+.Lfunc_end19:
+	.size	OPENSSL_isdigit, .Lfunc_end19-OPENSSL_isdigit
+	.globl	OPENSSL_isxdigit                # -- Begin function OPENSSL_isxdigit
+	.p2align	4, 0x90
+	.type	OPENSSL_isxdigit,@function
+OPENSSL_isxdigit:
+	leal	-48(%rdi), %eax
+	cmpl	$10, %eax
+	setb	%al
+	andl	$-33, %edi
+	addl	$-65, %edi
+	cmpl	$6, %edi
+	setb	%cl
+	orb	%al, %cl
+	movzbl	%cl, %eax
+	retq
+.Lfunc_end20:
+	.size	OPENSSL_isxdigit, .Lfunc_end20-OPENSSL_isxdigit
+	.globl	OPENSSL_fromxdigit              # -- Begin function OPENSSL_fromxdigit
+	.p2align	4, 0x90
+	.type	OPENSSL_fromxdigit,@function
+OPENSSL_fromxdigit:
+	leal	-58(%rsi), %eax
+	movb	$-48, %cl
+	cmpl	$-11, %eax
+	ja	.LBB21_3
+	leal	-97(%rsi), %eax
+	movb	$-87, %cl
+	cmpl	$6, %eax
+	jb	.LBB21_3
+	leal	-65(%rsi), %edx
+	xorl	%eax, %eax
+	movb	$-55, %cl
+	cmpl	$5, %edx
+	ja	.LBB21_4
+.LBB21_3:
+	addb	%cl, %sil
+	movb	%sil, (%rdi)
+	movl	$1, %eax
+.LBB21_4:
+	retq
 .Lfunc_end21:
-	.size	ERR_error_string_n, .Lfunc_end21-ERR_error_string_n
+	.size	OPENSSL_fromxdigit, .Lfunc_end21-OPENSSL_fromxdigit
+	.globl	OPENSSL_isalnum                 # -- Begin function OPENSSL_isalnum
+	.p2align	4, 0x90
+	.type	OPENSSL_isalnum,@function
+OPENSSL_isalnum:
+	movl	%edi, %eax
+	andl	$-33, %eax
+	addl	$-65, %eax
+	cmpl	$26, %eax
+	setb	%al
+	addl	$-48, %edi
+	cmpl	$10, %edi
+	setb	%cl
+	orb	%al, %cl
+	movzbl	%cl, %eax
+	retq
+.Lfunc_end22:
+	.size	OPENSSL_isalnum, .Lfunc_end22-OPENSSL_isalnum
+	.globl	OPENSSL_tolower                 # -- Begin function OPENSSL_tolower
+	.p2align	4, 0x90
+	.type	OPENSSL_tolower,@function
+OPENSSL_tolower:
+	leal	-65(%rdi), %ecx
+	leal	32(%rdi), %eax
+	cmpl	$26, %ecx
+	cmovael	%edi, %eax
+	retq
+.Lfunc_end23:
+	.size	OPENSSL_tolower, .Lfunc_end23-OPENSSL_tolower
+	.globl	OPENSSL_isspace                 # -- Begin function OPENSSL_isspace
+	.p2align	4, 0x90
+	.type	OPENSSL_isspace,@function
+OPENSSL_isspace:
+	leal	-9(%rdi), %eax
+	cmpl	$5, %eax
+	setb	%al
+	cmpl	$32, %edi
+	sete	%cl
+	orb	%al, %cl
+	movzbl	%cl, %eax
+	retq
+.Lfunc_end24:
+	.size	OPENSSL_isspace, .Lfunc_end24-OPENSSL_isspace
+	.globl	OPENSSL_strcasecmp              # -- Begin function OPENSSL_strcasecmp
+	.p2align	4, 0x90
+	.type	OPENSSL_strcasecmp,@function
+OPENSSL_strcasecmp:
+	movsbl	(%rdi), %eax
+	leal	-65(%rax), %edx
+	leal	32(%rax), %ecx
+	cmpl	$26, %edx
+	cmovael	%eax, %ecx
+	movsbl	(%rsi), %eax
+	leal	-65(%rax), %edx
+	leal	32(%rax), %r8d
+	cmpl	$26, %edx
+	cmovael	%eax, %r8d
+	movl	$-1, %eax
+	cmpl	%r8d, %ecx
+	jl	.LBB25_7
+	movl	$1, %edx
+	.p2align	4, 0x90
+.LBB25_3:
+	cmpl	%r8d, %ecx
+	jg	.LBB25_4
+	testl	%ecx, %ecx
+	je	.LBB25_6
+	movsbl	(%rdi,%rdx), %r8d
+	leal	-65(%r8), %r9d
+	leal	32(%r8), %ecx
+	cmpl	$26, %r9d
+	cmovael	%r8d, %ecx
+	movsbl	(%rsi,%rdx), %r9d
+	leal	-65(%r9), %r10d
+	leal	32(%r9), %r8d
+	cmpl	$26, %r10d
+	cmovael	%r9d, %r8d
+	incq	%rdx
+	cmpl	%r8d, %ecx
+	jge	.LBB25_3
+.LBB25_7:
+	retq
+.LBB25_4:
+	movl	$1, %eax
+	retq
+.LBB25_6:
+	xorl	%eax, %eax
+	retq
+.Lfunc_end25:
+	.size	OPENSSL_strcasecmp, .Lfunc_end25-OPENSSL_strcasecmp
+	.globl	OPENSSL_strncasecmp             # -- Begin function OPENSSL_strncasecmp
+	.p2align	4, 0x90
+	.type	OPENSSL_strncasecmp,@function
+OPENSSL_strncasecmp:
+	testq	%rdx, %rdx
+	je	.LBB26_1
+	decq	%rdx
+	xorl	%ecx, %ecx
+	.p2align	4, 0x90
+.LBB26_3:
+	movsbl	(%rdi,%rcx), %eax
+	leal	-65(%rax), %r9d
+	leal	32(%rax), %r8d
+	cmpl	$26, %r9d
+	cmovael	%eax, %r8d
+	movsbl	(%rsi,%rcx), %eax
+	leal	-65(%rax), %r9d
+	leal	32(%rax), %r10d
+	cmpl	$26, %r9d
+	cmovael	%eax, %r10d
+	cmpl	%r10d, %r8d
+	jl	.LBB26_4
+	jg	.LBB26_6
+	xorl	%eax, %eax
+	testl	%r8d, %r8d
+	je	.LBB26_9
+	leaq	1(%rcx), %r8
+	cmpq	%rcx, %rdx
+	movq	%r8, %rcx
+	jne	.LBB26_3
+.LBB26_9:
+	retq
+.LBB26_1:
+	xorl	%eax, %eax
+	retq
+.LBB26_4:
+	movl	$-1, %eax
+	retq
+.LBB26_6:
+	movl	$1, %eax
+	retq
+.Lfunc_end26:
+	.size	OPENSSL_strncasecmp, .Lfunc_end26-OPENSSL_strncasecmp
 	.globl	BIO_snprintf                    # -- Begin function BIO_snprintf
 	.p2align	4, 0x90
 	.type	BIO_snprintf,@function
@@ -1070,7 +1048,7 @@ BIO_snprintf:
 	movq	%r8, 64(%rsp)
 	movq	%r9, 72(%rsp)
 	testb	%al, %al
-	je	.LBB22_2
+	je	.LBB27_2
 	movaps	%xmm0, 80(%rsp)
 	movaps	%xmm1, 96(%rsp)
 	movaps	%xmm2, 112(%rsp)
@@ -1079,7 +1057,7 @@ BIO_snprintf:
 	movaps	%xmm5, 160(%rsp)
 	movaps	%xmm6, 176(%rsp)
 	movaps	%xmm7, 192(%rsp)
-.LBB22_2:
+.LBB27_2:
 	leaq	32(%rsp), %rax
 	movq	%rax, 16(%rsp)
 	leaq	224(%rsp), %rax
@@ -1090,517 +1068,18 @@ BIO_snprintf:
 	callq	vsnprintf@PLT
 	addq	$216, %rsp
 	retq
-.Lfunc_end22:
-	.size	BIO_snprintf, .Lfunc_end22-BIO_snprintf
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function ERR_print_errors_cb
-.LCPI23_0:
-	.zero	16
-	.text
-	.globl	ERR_print_errors_cb
+.Lfunc_end27:
+	.size	BIO_snprintf, .Lfunc_end27-BIO_snprintf
+	.globl	BIO_vsnprintf                   # -- Begin function BIO_vsnprintf
 	.p2align	4, 0x90
-	.type	ERR_print_errors_cb,@function
-ERR_print_errors_cb:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$1208, %rsp
-	movq	%rsi, 32(%rsp)
-	movq	%rdi, 24(%rsp)
-	movq	g_thread_locals(%rip), %rax
-	testq	%rax, %rax
-	jne	.LBB23_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB23_2
-	movq	%rax, g_thread_locals(%rip)
-	jmp	.LBB23_4
-.LBB23_2:
-	xorl	%eax, %eax
-.LBB23_4:
-	movq	%rax, 40(%rsp)
-	.p2align	4, 0x90
-.LBB23_5:
-	movq	g_thread_locals(%rip), %r13
-	testq	%r13, %r13
-	jne	.LBB23_8
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB23_16
-	movq	%rax, %r13
-	movq	%rax, g_thread_locals(%rip)
-.LBB23_8:
-	movl	388(%r13), %r15d
-	cmpl	384(%r13), %r15d
-	je	.LBB23_16
-	incl	%r15d
-	andl	$15, %r15d
-	leaq	(%r15,%r15,2), %rbp
-	movq	(%r13,%rbp,8), %rax
-	testq	%rax, %rax
-	je	.LBB23_10
-	movq	%rax, 8(%rsp)
-	movzwl	20(%r13,%rbp,8), %eax
-	movq	%rax, 16(%rsp)
-	jmp	.LBB23_12
-	.p2align	4, 0x90
-.LBB23_10:
-	xorl	%eax, %eax
-	movq	%rax, 16(%rsp)
-	leaq	.L.str.9(%rip), %rax
-	movq	%rax, 8(%rsp)
-.LBB23_12:
-	movl	16(%r13,%rbp,8), %r14d
-	movq	8(%r13,%rbp,8), %r12
-	leaq	.L.str.7(%rip), %rbx
-	testq	%r12, %r12
-	je	.LBB23_14
-	leaq	8(,%rbp,8), %rbx
-	addq	%r13, %rbx
-	movq	392(%r13), %rdi
-	callq	free@PLT
-	movq	(%rbx), %rax
-	movq	%rax, 392(%r13)
-	movq	%r12, %rbx
-.LBB23_14:
-	leaq	(,%rbp,8), %rax
-	addq	%r13, %rax
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%rax)
-	movq	$0, 16(%rax)
-	movl	%r15d, 388(%r13)
-	testl	%r14d, %r14d
-	movq	40(%rsp), %r15
-	je	.LBB23_16
-	movl	$120, %edx
-	movl	%r14d, %edi
-	leaq	48(%rsp), %r14
-	movq	%r14, %rsi
-	callq	ERR_error_string_n
-	movl	$1024, %esi
-	leaq	176(%rsp), %r12
-	movq	%r12, %rdi
-	leaq	.L.str.6(%rip), %rdx
-	movq	%r15, %rcx
-	movq	%r14, %r8
-	movq	8(%rsp), %r9
-	xorl	%eax, %eax
-	pushq	%rbx
-	pushq	24(%rsp)
-	callq	BIO_snprintf
-	addq	$16, %rsp
-	movq	%r12, %rdi
-	callq	strlen@PLT
-	movq	%r12, %rdi
-	movq	%rax, %rsi
-	movq	32(%rsp), %rdx
-	callq	*24(%rsp)
-	testl	%eax, %eax
-	jg	.LBB23_5
-.LBB23_16:
-	addq	$1208, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.Lfunc_end23:
-	.size	ERR_print_errors_cb, .Lfunc_end23-ERR_print_errors_cb
-	.globl	ERR_print_errors_fp             # -- Begin function ERR_print_errors_fp
-	.p2align	4, 0x90
-	.type	ERR_print_errors_fp,@function
-ERR_print_errors_fp:
+	.type	BIO_vsnprintf,@function
+BIO_vsnprintf:
 	pushq	%rax
-	movq	%rdi, %rsi
-	leaq	print_errors_to_file(%rip), %rdi
-	callq	ERR_print_errors_cb
-	popq	%rax
-	retq
-.Lfunc_end24:
-	.size	ERR_print_errors_fp, .Lfunc_end24-ERR_print_errors_fp
-	.p2align	4, 0x90                         # -- Begin function print_errors_to_file
-	.type	print_errors_to_file,@function
-print_errors_to_file:
-	pushq	%rax
-	movq	%rdx, %rsi
-	callq	fputs@PLT
-	notl	%eax
-	shrl	$31, %eax
+	callq	vsnprintf@PLT
 	popq	%rcx
 	retq
-.Lfunc_end25:
-	.size	print_errors_to_file, .Lfunc_end25-print_errors_to_file
-	.globl	ERR_put_error                   # -- Begin function ERR_put_error
-	.p2align	4, 0x90
-	.type	ERR_put_error,@function
-ERR_put_error:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movl	%r8d, %ebp
-	movq	%rcx, %r15
-	movl	%edx, %r14d
-	movl	%edi, %ebx
-	movq	g_thread_locals(%rip), %r12
-	testq	%r12, %r12
-	je	.LBB26_1
-	cmpl	$2, %ebx
-	je	.LBB26_4
-	jmp	.LBB26_6
-.LBB26_1:
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB26_9
-	movq	%rax, %r12
-	movq	%rax, g_thread_locals(%rip)
-	cmpl	$2, %ebx
-	jne	.LBB26_6
-.LBB26_4:
-	testl	%r14d, %r14d
-	jne	.LBB26_6
-	callq	__errno_location@PLT
-	movl	(%rax), %r14d
-.LBB26_6:
-	movl	384(%r12), %ecx
-	leal	1(%rcx), %eax
-	andl	$15, %eax
-	movl	%eax, 384(%r12)
-	cmpl	388(%r12), %eax
-	jne	.LBB26_8
-	addl	$2, %ecx
-	andl	$15, %ecx
-	movl	%ecx, 388(%r12)
-.LBB26_8:
-	movl	%eax, %eax
-	leaq	(%rax,%rax,2), %r13
-	movq	8(%r12,%r13,8), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 8(%r12,%r13,8)
-	movq	%r15, (%r12,%r13,8)
-	movw	%bp, 20(%r12,%r13,8)
-	shll	$24, %ebx
-	andl	$4095, %r14d
-	orl	%ebx, %r14d
-	movl	%r14d, 16(%r12,%r13,8)
-.LBB26_9:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.Lfunc_end26:
-	.size	ERR_put_error, .Lfunc_end26-ERR_put_error
-	.globl	ERR_add_error_data              # -- Begin function ERR_add_error_data
-	.p2align	4, 0x90
-	.type	ERR_add_error_data,@function
-ERR_add_error_data:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$264, %rsp
-	movq	%rsi, 88(%rsp)
-	movq	%rdx, 96(%rsp)
-	movq	%rcx, 104(%rsp)
-	movq	%r8, 112(%rsp)
-	movq	%r9, 120(%rsp)
-	testb	%al, %al
-	je	.LBB27_33
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm1, 144(%rsp)
-	movaps	%xmm2, 160(%rsp)
-	movaps	%xmm3, 176(%rsp)
-	movaps	%xmm4, 192(%rsp)
-	movaps	%xmm5, 208(%rsp)
-	movaps	%xmm6, 224(%rsp)
-	movaps	%xmm7, 240(%rsp)
-.LBB27_33:
-	leaq	80(%rsp), %rax
-	movq	%rax, 32(%rsp)
-	leaq	320(%rsp), %rcx
-	movq	%rcx, 24(%rsp)
-	movabsq	$206158430216, %rcx
-	movq	%rcx, 16(%rsp)
-	movq	%rax, 64(%rsp)
-	movq	16(%rsp), %rax
-	movq	%rax, 48(%rsp)
-	movq	24(%rsp), %rax
-	movq	%rax, 56(%rsp)
-	movl	%edi, %r15d
-	testl	%edi, %edi
-	movl	%edi, 12(%rsp)
-	je	.LBB27_1
-	movl	48(%rsp), %ebx
-	movq	64(%rsp), %r14
-	movq	56(%rsp), %rax
-	xorl	%r12d, %r12d
-	movq	%r15, %r13
-	jmp	.LBB27_3
-	.p2align	4, 0x90
-.LBB27_8:
-	movq	%rbp, %rax
-	decq	%r13
-	je	.LBB27_9
-.LBB27_3:
-	cmpl	$40, %ebx
-	ja	.LBB27_5
-	movq	%rax, %rbp
-	movl	%ebx, %eax
-	addq	%r14, %rax
-	addl	$8, %ebx
-	movl	%ebx, 48(%rsp)
-	jmp	.LBB27_6
-	.p2align	4, 0x90
-.LBB27_5:
-	leaq	8(%rax), %rbp
-	movq	%rbp, 56(%rsp)
-.LBB27_6:
-	movq	(%rax), %rdi
-	testq	%rdi, %rdi
-	je	.LBB27_8
-	callq	strlen@PLT
-	addq	%rax, %r12
-	jae	.LBB27_8
-	jmp	.LBB27_31
-.LBB27_1:
-	xorl	%r12d, %r12d
-	jmp	.LBB27_10
-.LBB27_9:
-	cmpq	$-1, %r12
-	je	.LBB27_31
-.LBB27_10:
-	leaq	1(%r12), %r14
-	movq	%r14, %rdi
-	callq	malloc@PLT
-	testq	%rax, %rax
-	je	.LBB27_31
-	movq	%rax, %rbx
-	movb	$0, (%rax)
-	cmpl	$0, 12(%rsp)
-	je	.LBB27_15
-	xorl	%eax, %eax
-	jmp	.LBB27_13
-	.p2align	4, 0x90
-.LBB27_28:
-	movb	$0, (%rcx)
-.LBB27_29:
-	incq	%rax
-	cmpq	%r15, %rax
-	je	.LBB27_15
-.LBB27_13:
-	movl	16(%rsp), %edx
-	cmpq	$40, %rdx
-	ja	.LBB27_20
-	movq	%rdx, %rcx
-	addq	32(%rsp), %rcx
-	addl	$8, %edx
-	movl	%edx, 16(%rsp)
-	jmp	.LBB27_21
-	.p2align	4, 0x90
-.LBB27_20:
-	movq	24(%rsp), %rcx
-	leaq	8(%rcx), %rdx
-	movq	%rdx, 24(%rsp)
-.LBB27_21:
-	movq	(%rcx), %rdx
-	testq	%rdx, %rdx
-	je	.LBB27_29
-	movq	%r12, %rsi
-	xorl	%ecx, %ecx
-	.p2align	4, 0x90
-.LBB27_23:
-	cmpb	$0, (%rbx,%rcx)
-	je	.LBB27_25
-	incq	%rcx
-	decq	%rsi
-	cmpq	%rcx, %r14
-	jne	.LBB27_23
-	jmp	.LBB27_29
-	.p2align	4, 0x90
-.LBB27_25:
-	movq	%r14, %rdi
-	subq	%rcx, %rdi
-	addq	%rbx, %rcx
-	cmpq	$2, %rdi
-	jb	.LBB27_28
-	.p2align	4, 0x90
-.LBB27_26:
-	movzbl	(%rdx), %edi
-	testb	%dil, %dil
-	je	.LBB27_28
-	incq	%rdx
-	movb	%dil, (%rcx)
-	incq	%rcx
-	decq	%rsi
-	jne	.LBB27_26
-	jmp	.LBB27_28
-.LBB27_15:
-	movq	g_thread_locals(%rip), %r14
-	testq	%r14, %r14
-	jne	.LBB27_18
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB27_19
-	movq	%rax, %r14
-	movq	%rax, g_thread_locals(%rip)
-.LBB27_18:
-	movl	384(%r14), %eax
-	cmpl	388(%r14), %eax
-	jne	.LBB27_30
-.LBB27_19:
-	movq	%rbx, %rdi
-	callq	free@PLT
-	jmp	.LBB27_31
-.LBB27_30:
-	leaq	(%rax,%rax,2), %r15
-	movq	8(%r14,%r15,8), %rdi
-	callq	free@PLT
-	movq	%rbx, 8(%r14,%r15,8)
-.LBB27_31:
-	addq	$264, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.Lfunc_end27:
-	.size	ERR_add_error_data, .Lfunc_end27-ERR_add_error_data
-	.globl	ERR_add_error_dataf             # -- Begin function ERR_add_error_dataf
-	.p2align	4, 0x90
-	.type	ERR_add_error_dataf,@function
-ERR_add_error_dataf:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	subq	$248, %rsp
-	movq	%rdi, %r14
-	movq	%rsi, 72(%rsp)
-	movq	%rdx, 80(%rsp)
-	movq	%rcx, 88(%rsp)
-	movq	%r8, 96(%rsp)
-	movq	%r9, 104(%rsp)
-	testb	%al, %al
-	je	.LBB28_17
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm1, 128(%rsp)
-	movaps	%xmm2, 144(%rsp)
-	movaps	%xmm3, 160(%rsp)
-	movaps	%xmm4, 176(%rsp)
-	movaps	%xmm5, 192(%rsp)
-	movaps	%xmm6, 208(%rsp)
-	movaps	%xmm7, 224(%rsp)
-.LBB28_17:
-	leaq	64(%rsp), %rax
-	movq	%rax, 16(%rsp)
-	leaq	288(%rsp), %rax
-	movq	%rax, 8(%rsp)
-	movabsq	$206158430216, %rax
-	movq	%rax, (%rsp)
-	movl	$64, %edi
-	callq	malloc@PLT
-	testq	%rax, %rax
-	je	.LBB28_1
-	movq	%rax, %rbx
-	movq	16(%rsp), %rax
-	movq	%rax, 48(%rsp)
-	movaps	(%rsp), %xmm0
-	movaps	%xmm0, 32(%rsp)
-	movl	$64, %r15d
-	leaq	32(%rsp), %rcx
-	movl	$64, %esi
-	movq	%rbx, %rdi
-	movq	%r14, %rdx
-	callq	vsnprintf@PLT
-	testl	%eax, %eax
-	js	.LBB28_8
-	cmpl	$64, %eax
-	jb	.LBB28_6
-	movl	%eax, %r15d
-	incq	%r15
-	movq	%rbx, %rdi
-	movq	%r15, %rsi
-	callq	realloc@PLT
-	testq	%rax, %rax
-	je	.LBB28_8
-	movq	%rax, %r12
-	movq	%rsp, %rcx
-	movq	%rax, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	vsnprintf@PLT
-	movq	%r12, %rbx
-.LBB28_6:
-	testl	%eax, %eax
-	js	.LBB28_8
-	movl	%eax, %eax
-	cmpq	%rax, %r15
-	jbe	.LBB28_8
-	movq	g_thread_locals(%rip), %r14
-	testq	%r14, %r14
-	jne	.LBB28_12
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB28_13
-	movq	%rax, %r14
-	movq	%rax, g_thread_locals(%rip)
-.LBB28_12:
-	movl	384(%r14), %eax
-	cmpl	388(%r14), %eax
-	jne	.LBB28_14
-.LBB28_13:
-	movq	%rbx, %rdi
-	callq	free@PLT
-	jmp	.LBB28_15
-.LBB28_1:
-	xorl	%ebx, %ebx
-.LBB28_8:
-	movq	%rbx, %rdi
-	callq	free@PLT
-	callq	__errno_location@PLT
-	movl	$12, (%rax)
-.LBB28_15:
-	addq	$248, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	retq
-.LBB28_14:
-	leaq	(%rax,%rax,2), %r15
-	movq	8(%r14,%r15,8), %rdi
-	callq	free@PLT
-	movq	%rbx, 8(%r14,%r15,8)
-	jmp	.LBB28_15
 .Lfunc_end28:
-	.size	ERR_add_error_dataf, .Lfunc_end28-ERR_add_error_dataf
+	.size	BIO_vsnprintf, .Lfunc_end28-BIO_vsnprintf
 	.globl	OPENSSL_vasprintf_internal      # -- Begin function OPENSSL_vasprintf_internal
 	.p2align	4, 0x90
 	.type	OPENSSL_vasprintf_internal,@function
@@ -1685,1253 +1164,6 @@ OPENSSL_vasprintf_internal:
 	retq
 .Lfunc_end29:
 	.size	OPENSSL_vasprintf_internal, .Lfunc_end29-OPENSSL_vasprintf_internal
-	.globl	ERR_set_error_data              # -- Begin function ERR_set_error_data
-	.p2align	4, 0x90
-	.type	ERR_set_error_data,@function
-ERR_set_error_data:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	movl	%esi, %ebp
-	testb	$1, %bpl
-	je	.LBB30_17
-	movq	%rdi, %rbx
-	callq	strdup@PLT
-	testq	%rax, %rax
-	je	.LBB30_8
-	movq	%rax, %r14
-	movq	g_thread_locals(%rip), %r15
-	testq	%r15, %r15
-	jne	.LBB30_5
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB30_6
-	movq	%rax, %r15
-	movq	%rax, g_thread_locals(%rip)
-.LBB30_5:
-	movl	384(%r15), %eax
-	cmpl	388(%r15), %eax
-	jne	.LBB30_7
-.LBB30_6:
-	movq	%r14, %rdi
-	callq	free@PLT
-.LBB30_8:
-	testq	%rbx, %rbx
-	jne	.LBB30_9
-	jmp	.LBB30_17
-.LBB30_7:
-	leaq	(%rax,%rax,2), %r12
-	movq	8(%r15,%r12,8), %rdi
-	callq	free@PLT
-	movq	%r14, 8(%r15,%r12,8)
-	testq	%rbx, %rbx
-	je	.LBB30_17
-.LBB30_9:
-	andl	$2, %ebp
-	je	.LBB30_17
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB30_12
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB30_17
-.LBB30_12:
-	movq	-8(%rbx), %r14
-	addq	$-8, %rbx
-	addq	$8, %r14
-	je	.LBB30_14
-	movq	%rbx, %rdi
-	xorl	%esi, %esi
-	movq	%r14, %rdx
-	callq	memset@PLT
-.LBB30_14:
-	movq	%rbx, %rdi
-	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB30_16
-	movq	%r14, %rsi
-	xorl	%edx, %edx
-	callq	sdallocx@PLT
-	jmp	.LBB30_17
-.LBB30_16:
-	callq	free@PLT
-.LBB30_17:
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.Lfunc_end30:
-	.size	ERR_set_error_data, .Lfunc_end30-ERR_set_error_data
-	.globl	OPENSSL_free                    # -- Begin function OPENSSL_free
-	.p2align	4, 0x90
-	.type	OPENSSL_free,@function
-OPENSSL_free:
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	testq	%rdi, %rdi
-	je	.LBB31_8
-	movq	%rdi, %rbx
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB31_3
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB31_8
-.LBB31_3:
-	movq	-8(%rbx), %r14
-	addq	$-8, %rbx
-	addq	$8, %r14
-	je	.LBB31_5
-	movq	%rbx, %rdi
-	xorl	%esi, %esi
-	movq	%r14, %rdx
-	callq	memset@PLT
-.LBB31_5:
-	movq	%rbx, %rdi
-	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB31_7
-	movq	%r14, %rsi
-	xorl	%edx, %edx
-	callq	sdallocx@PLT
-	jmp	.LBB31_8
-.LBB31_7:
-	callq	free@PLT
-.LBB31_8:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	retq
-.Lfunc_end31:
-	.size	OPENSSL_free, .Lfunc_end31-OPENSSL_free
-	.globl	ERR_set_mark                    # -- Begin function ERR_set_mark
-	.p2align	4, 0x90
-	.type	ERR_set_mark,@function
-ERR_set_mark:
-	pushq	%rax
-	movq	g_thread_locals(%rip), %rax
-	testq	%rax, %rax
-	jne	.LBB32_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB32_2
-	movq	%rax, g_thread_locals(%rip)
-.LBB32_4:
-	movl	384(%rax), %edx
-	xorl	%ecx, %ecx
-	cmpl	%edx, 388(%rax)
-	je	.LBB32_6
-	leaq	(%rdx,%rdx,2), %rcx
-	orb	$1, 22(%rax,%rcx,8)
-	movl	$1, %ecx
-	jmp	.LBB32_6
-.LBB32_2:
-	xorl	%ecx, %ecx
-.LBB32_6:
-	movl	%ecx, %eax
-	popq	%rcx
-	retq
-.Lfunc_end32:
-	.size	ERR_set_mark, .Lfunc_end32-ERR_set_mark
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function ERR_pop_to_mark
-.LCPI33_0:
-	.zero	16
-	.text
-	.globl	ERR_pop_to_mark
-	.p2align	4, 0x90
-	.type	ERR_pop_to_mark,@function
-ERR_pop_to_mark:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	movq	g_thread_locals(%rip), %rbx
-	testq	%rbx, %rbx
-	jne	.LBB33_4
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB33_2
-	movq	%rax, %rbx
-	movq	%rax, g_thread_locals(%rip)
-.LBB33_4:
-	movl	384(%rbx), %eax
-	xorl	%ebp, %ebp
-	cmpl	%eax, 388(%rbx)
-	je	.LBB33_9
-	movl	$15, %r14d
-	.p2align	4, 0x90
-.LBB33_6:
-	movl	%eax, %eax
-	leaq	(%rax,%rax,2), %r15
-	movzbl	22(%rbx,%r15,8), %eax
-	testb	$1, %al
-	jne	.LBB33_7
-	movq	8(%rbx,%r15,8), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%rbx,%r15,8)
-	movq	$0, 16(%rbx,%r15,8)
-	movl	384(%rbx), %eax
-	movl	388(%rbx), %ecx
-	subl	$1, %eax
-	cmovbl	%r14d, %eax
-	movl	%eax, 384(%rbx)
-	cmpl	%eax, %ecx
-	jne	.LBB33_6
-	jmp	.LBB33_9
-.LBB33_7:
-	leaq	(%rbx,%r15,8), %rcx
-	addq	$22, %rcx
-	andb	$-2, %al
-	movb	%al, (%rcx)
-	movl	$1, %ebp
-	jmp	.LBB33_9
-.LBB33_2:
-	xorl	%ebp, %ebp
-.LBB33_9:
-	movl	%ebp, %eax
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.Lfunc_end33:
-	.size	ERR_pop_to_mark, .Lfunc_end33-ERR_pop_to_mark
-	.globl	ERR_load_crypto_strings         # -- Begin function ERR_load_crypto_strings
-	.p2align	4, 0x90
-	.type	ERR_load_crypto_strings,@function
-ERR_load_crypto_strings:
-	retq
-.Lfunc_end34:
-	.size	ERR_load_crypto_strings, .Lfunc_end34-ERR_load_crypto_strings
-	.globl	ERR_free_strings                # -- Begin function ERR_free_strings
-	.p2align	4, 0x90
-	.type	ERR_free_strings,@function
-ERR_free_strings:
-	retq
-.Lfunc_end35:
-	.size	ERR_free_strings, .Lfunc_end35-ERR_free_strings
-	.globl	ERR_load_BIO_strings            # -- Begin function ERR_load_BIO_strings
-	.p2align	4, 0x90
-	.type	ERR_load_BIO_strings,@function
-ERR_load_BIO_strings:
-	retq
-.Lfunc_end36:
-	.size	ERR_load_BIO_strings, .Lfunc_end36-ERR_load_BIO_strings
-	.globl	ERR_load_ERR_strings            # -- Begin function ERR_load_ERR_strings
-	.p2align	4, 0x90
-	.type	ERR_load_ERR_strings,@function
-ERR_load_ERR_strings:
-	retq
-.Lfunc_end37:
-	.size	ERR_load_ERR_strings, .Lfunc_end37-ERR_load_ERR_strings
-	.globl	ERR_load_RAND_strings           # -- Begin function ERR_load_RAND_strings
-	.p2align	4, 0x90
-	.type	ERR_load_RAND_strings,@function
-ERR_load_RAND_strings:
-	retq
-.Lfunc_end38:
-	.size	ERR_load_RAND_strings, .Lfunc_end38-ERR_load_RAND_strings
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function ERR_SAVE_STATE_free
-.LCPI39_0:
-	.zero	16
-	.text
-	.globl	ERR_SAVE_STATE_free
-	.p2align	4, 0x90
-	.type	ERR_SAVE_STATE_free,@function
-ERR_SAVE_STATE_free:
-	testq	%rdi, %rdi
-	je	.LBB39_5
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movq	%rdi, %rbx
-	cmpq	$0, 8(%rdi)
-	je	.LBB39_4
-	movl	$8, %r14d
-	xorl	%r15d, %r15d
-	.p2align	4, 0x90
-.LBB39_3:
-	movq	(%rbx), %r12
-	movq	(%r12,%r14), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, -8(%r12,%r14)
-	movq	$0, 8(%r12,%r14)
-	incq	%r15
-	addq	$24, %r14
-	cmpq	8(%rbx), %r15
-	jb	.LBB39_3
-.LBB39_4:
-	movq	(%rbx), %rdi
-	callq	free@PLT
-	movq	%rbx, %rdi
-	callq	free@PLT
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-.LBB39_5:
-	retq
-.Lfunc_end39:
-	.size	ERR_SAVE_STATE_free, .Lfunc_end39-ERR_SAVE_STATE_free
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function ERR_save_state
-.LCPI40_0:
-	.zero	16
-	.text
-	.globl	ERR_save_state
-	.p2align	4, 0x90
-	.type	ERR_save_state,@function
-ERR_save_state:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movq	g_thread_locals(%rip), %r14
-	testq	%r14, %r14
-	jne	.LBB40_3
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB40_10
-	movq	%rax, %r14
-	movq	%rax, g_thread_locals(%rip)
-.LBB40_3:
-	movl	384(%r14), %r15d
-	movl	388(%r14), %ebp
-	cmpl	%ebp, %r15d
-	je	.LBB40_10
-	movl	$16, %edi
-	callq	malloc@PLT
-	testq	%rax, %rax
-	je	.LBB40_10
-	leal	16(%r15), %r12d
-	cmpl	%ebp, %r15d
-	cmovael	%r15d, %r12d
-	movl	%r12d, %r13d
-	subl	%ebp, %r13d
-	movq	%rax, (%rsp)
-	leaq	(,%r13,8), %rax
-	leaq	(%rax,%rax,2), %rbx
-	movq	%rbx, %rdi
-	callq	malloc@PLT
-	movq	%rax, %r15
-	movq	(%rsp), %rax
-	movq	%r15, (%rax)
-	testq	%r15, %r15
-	je	.LBB40_11
-	cmpl	%ebp, %r12d
-	jne	.LBB40_12
-	movq	%r13, 8(%rax)
-	jmp	.LBB40_17
-.LBB40_10:
-	xorl	%eax, %eax
-.LBB40_17:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.LBB40_11:
-	movq	%rax, %rdi
-	callq	free@PLT
-	xorl	%eax, %eax
-	jmp	.LBB40_17
-.LBB40_12:
-	movq	%r15, %rdi
-	xorl	%esi, %esi
-	movq	%rbx, %rdx
-	movq	%rax, %rbx
-	callq	memset@PLT
-	movq	%r13, 8(%rbx)
-	cmpq	$2, %r13
-	movl	$1, %r12d
-	cmovbq	%r12, %r13
-	addq	$20, %r15
-	negq	%r13
-	jmp	.LBB40_14
-	.p2align	4, 0x90
-.LBB40_13:
-	movl	16(%r14,%rbp,8), %eax
-	movl	%eax, -4(%r15)
-	movzwl	20(%r14,%rbp,8), %eax
-	movw	%ax, (%r15)
-	addq	$24, %r15
-	leaq	(%r12,%r13), %rax
-	incq	%rax
-	incq	%r12
-	cmpq	$1, %rax
-	je	.LBB40_16
-.LBB40_14:
-	movl	388(%r14), %eax
-	addl	%r12d, %eax
-	andl	$15, %eax
-	leaq	(%rax,%rax,2), %rbp
-	movq	-12(%r15), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, -12(%r15)
-	movq	(%r14,%rbp,8), %rax
-	movq	%rax, -20(%r15)
-	movq	8(%r14,%rbp,8), %rdi
-	testq	%rdi, %rdi
-	je	.LBB40_13
-	leaq	-12(%r15), %rbx
-	callq	strdup@PLT
-	movq	%rax, (%rbx)
-	jmp	.LBB40_13
-.LBB40_16:
-	movq	(%rsp), %rax
-	jmp	.LBB40_17
-.Lfunc_end40:
-	.size	ERR_save_state, .Lfunc_end40-ERR_save_state
-	.section	.rodata.cst16,"aM",@progbits,16
-	.p2align	4, 0x0                          # -- Begin function ERR_restore_state
-.LCPI41_0:
-	.zero	16
-	.text
-	.globl	ERR_restore_state
-	.p2align	4, 0x90
-	.type	ERR_restore_state,@function
-ERR_restore_state:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	testq	%rdi, %rdi
-	je	.LBB41_2
-	movq	%rdi, %rbx
-	cmpq	$0, 8(%rdi)
-	je	.LBB41_2
-	movq	g_thread_locals(%rip), %r14
-	testq	%r14, %r14
-	jne	.LBB41_6
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB41_11
-	movq	%rax, %r14
-	movq	%rax, g_thread_locals(%rip)
-.LBB41_6:
-	xorl	%r15d, %r15d
-	xorl	%r12d, %r12d
-	jmp	.LBB41_7
-	.p2align	4, 0x90
-.LBB41_9:
-	movl	16(%r13,%r15), %eax
-	movl	%eax, 16(%r14,%r15)
-	movzwl	20(%r13,%r15), %eax
-	movw	%ax, 20(%r14,%r15)
-	incq	%r12
-	movq	8(%rbx), %rax
-	addq	$24, %r15
-	cmpq	%rax, %r12
-	jae	.LBB41_10
-.LBB41_7:
-	movq	(%rbx), %r13
-	movq	8(%r14,%r15), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, (%r14,%r15)
-	movq	$0, 16(%r14,%r15)
-	movq	(%r13,%r15), %rax
-	movq	%rax, (%r14,%r15)
-	movq	8(%r13,%r15), %rdi
-	testq	%rdi, %rdi
-	je	.LBB41_9
-	callq	strdup@PLT
-	movq	%rax, 8(%r14,%r15)
-	jmp	.LBB41_9
-.LBB41_2:
-	callq	ERR_clear_error
-	jmp	.LBB41_11
-.LBB41_10:
-	decl	%eax
-	movl	%eax, 384(%r14)
-	movl	$15, 388(%r14)
-.LBB41_11:
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end41:
-	.size	ERR_restore_state, .Lfunc_end41-ERR_restore_state
-	.globl	OPENSSL_malloc                  # -- Begin function OPENSSL_malloc
-	.p2align	4, 0x90
-	.type	OPENSSL_malloc,@function
-OPENSSL_malloc:
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	movq	%rdi, %rbx
-	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
-	je	.LBB42_3
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_alloc@PLT
-	testq	%rbx, %rbx
-	je	.LBB42_14
-	testq	%rax, %rax
-	je	.LBB42_5
-	jmp	.LBB42_14
-.LBB42_3:
-	cmpq	$-8, %rbx
-	jb	.LBB42_12
-	movzbl	kBoringSSLBinaryTag(%rip), %eax
-	jmp	.LBB42_5
-.LBB42_12:
-	leaq	8(%rbx), %rdi
-	callq	malloc@PLT
-	testq	%rax, %rax
-	je	.LBB42_5
-	movq	%rbx, (%rax)
-	addq	$8, %rax
-	jmp	.LBB42_14
-.LBB42_5:
-	movq	g_thread_locals(%rip), %rbx
-	testq	%rbx, %rbx
-	jne	.LBB42_8
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB42_11
-	movq	%rax, %rbx
-	movq	%rax, g_thread_locals(%rip)
-.LBB42_8:
-	movl	384(%rbx), %ecx
-	leal	1(%rcx), %eax
-	andl	$15, %eax
-	movl	%eax, 384(%rbx)
-	cmpl	388(%rbx), %eax
-	jne	.LBB42_10
-	addl	$2, %ecx
-	andl	$15, %ecx
-	movl	%ecx, 388(%rbx)
-.LBB42_10:
-	movl	%eax, %eax
-	leaq	(%rax,%rax,2), %r14
-	movq	8(%rbx,%r14,8), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 8(%rbx,%r14,8)
-	leaq	.L.str.8(%rip), %rax
-	movq	%rax, (%rbx,%r14,8)
-	movw	$266, 20(%rbx,%r14,8)
-	movl	$234881089, 16(%rbx,%r14,8)
-.LBB42_11:
-	xorl	%eax, %eax
-.LBB42_14:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	retq
-.Lfunc_end42:
-	.size	OPENSSL_malloc, .Lfunc_end42-OPENSSL_malloc
-	.globl	OPENSSL_cleanse                 # -- Begin function OPENSSL_cleanse
-	.p2align	4, 0x90
-	.type	OPENSSL_cleanse,@function
-OPENSSL_cleanse:
-	pushq	%rbx
-	movq	%rdi, %rbx
-	testq	%rsi, %rsi
-	je	.LBB43_2
-	movq	%rsi, %rdx
-	movq	%rbx, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB43_2:
-	popq	%rbx
-	retq
-.Lfunc_end43:
-	.size	OPENSSL_cleanse, .Lfunc_end43-OPENSSL_cleanse
-	.globl	OPENSSL_realloc                 # -- Begin function OPENSSL_realloc
-	.p2align	4, 0x90
-	.type	OPENSSL_realloc,@function
-OPENSSL_realloc:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movq	%rsi, %r15
-	testq	%rdi, %rdi
-	je	.LBB44_1
-	movq	%rdi, %rbx
-	cmpq	$0, OPENSSL_memory_get_size@GOTPCREL(%rip)
-	je	.LBB44_4
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_get_size@PLT
-	movq	%rax, %r12
-	jmp	.LBB44_5
-.LBB44_1:
-	movq	%r15, %rdi
-	callq	OPENSSL_malloc
-	movq	%rax, %r14
-	jmp	.LBB44_14
-.LBB44_4:
-	movq	-8(%rbx), %r12
-.LBB44_5:
-	movq	%r15, %rdi
-	callq	OPENSSL_malloc
-	testq	%rax, %rax
-	je	.LBB44_6
-	movq	%rax, %r14
-	cmpq	%r15, %r12
-	cmovbq	%r12, %r15
-	movq	%rax, %rdi
-	movq	%rbx, %rsi
-	movq	%r15, %rdx
-	callq	memcpy@PLT
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB44_9
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB44_14
-.LBB44_6:
-	xorl	%r14d, %r14d
-	jmp	.LBB44_14
-.LBB44_9:
-	movq	-8(%rbx), %r15
-	addq	$-8, %rbx
-	addq	$8, %r15
-	je	.LBB44_11
-	movq	%rbx, %rdi
-	xorl	%esi, %esi
-	movq	%r15, %rdx
-	callq	memset@PLT
-.LBB44_11:
-	movq	%rbx, %rdi
-	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB44_13
-	movq	%r15, %rsi
-	xorl	%edx, %edx
-	callq	sdallocx@PLT
-	jmp	.LBB44_14
-.LBB44_13:
-	callq	free@PLT
-.LBB44_14:
-	movq	%r14, %rax
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end44:
-	.size	OPENSSL_realloc, .Lfunc_end44-OPENSSL_realloc
-	.globl	OPENSSL_clear_free              # -- Begin function OPENSSL_clear_free
-	.p2align	4, 0x90
-	.type	OPENSSL_clear_free,@function
-OPENSSL_clear_free:
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	testq	%rdi, %rdi
-	je	.LBB45_8
-	movq	%rdi, %rbx
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB45_3
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB45_8
-.LBB45_3:
-	movq	-8(%rbx), %r14
-	addq	$-8, %rbx
-	addq	$8, %r14
-	je	.LBB45_5
-	movq	%rbx, %rdi
-	xorl	%esi, %esi
-	movq	%r14, %rdx
-	callq	memset@PLT
-.LBB45_5:
-	movq	%rbx, %rdi
-	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB45_7
-	movq	%r14, %rsi
-	xorl	%edx, %edx
-	callq	sdallocx@PLT
-	jmp	.LBB45_8
-.LBB45_7:
-	callq	free@PLT
-.LBB45_8:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	retq
-.Lfunc_end45:
-	.size	OPENSSL_clear_free, .Lfunc_end45-OPENSSL_clear_free
-	.globl	CRYPTO_secure_malloc_init       # -- Begin function CRYPTO_secure_malloc_init
-	.p2align	4, 0x90
-	.type	CRYPTO_secure_malloc_init,@function
-CRYPTO_secure_malloc_init:
-	xorl	%eax, %eax
-	retq
-.Lfunc_end46:
-	.size	CRYPTO_secure_malloc_init, .Lfunc_end46-CRYPTO_secure_malloc_init
-	.globl	CRYPTO_secure_malloc_initialized # -- Begin function CRYPTO_secure_malloc_initialized
-	.p2align	4, 0x90
-	.type	CRYPTO_secure_malloc_initialized,@function
-CRYPTO_secure_malloc_initialized:
-	xorl	%eax, %eax
-	retq
-.Lfunc_end47:
-	.size	CRYPTO_secure_malloc_initialized, .Lfunc_end47-CRYPTO_secure_malloc_initialized
-	.globl	CRYPTO_secure_used              # -- Begin function CRYPTO_secure_used
-	.p2align	4, 0x90
-	.type	CRYPTO_secure_used,@function
-CRYPTO_secure_used:
-	xorl	%eax, %eax
-	retq
-.Lfunc_end48:
-	.size	CRYPTO_secure_used, .Lfunc_end48-CRYPTO_secure_used
-	.globl	OPENSSL_secure_malloc           # -- Begin function OPENSSL_secure_malloc
-	.p2align	4, 0x90
-	.type	OPENSSL_secure_malloc,@function
-OPENSSL_secure_malloc:
-	pushq	%rax
-	callq	OPENSSL_malloc
-	popq	%rcx
-	retq
-.Lfunc_end49:
-	.size	OPENSSL_secure_malloc, .Lfunc_end49-OPENSSL_secure_malloc
-	.globl	OPENSSL_secure_clear_free       # -- Begin function OPENSSL_secure_clear_free
-	.p2align	4, 0x90
-	.type	OPENSSL_secure_clear_free,@function
-OPENSSL_secure_clear_free:
-	pushq	%r14
-	pushq	%rbx
-	pushq	%rax
-	testq	%rdi, %rdi
-	je	.LBB50_8
-	movq	%rdi, %rbx
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB50_3
-	movq	%rbx, %rdi
-	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB50_8
-.LBB50_3:
-	movq	-8(%rbx), %r14
-	addq	$-8, %rbx
-	addq	$8, %r14
-	je	.LBB50_5
-	movq	%rbx, %rdi
-	xorl	%esi, %esi
-	movq	%r14, %rdx
-	callq	memset@PLT
-.LBB50_5:
-	movq	%rbx, %rdi
-	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB50_7
-	movq	%r14, %rsi
-	xorl	%edx, %edx
-	callq	sdallocx@PLT
-	jmp	.LBB50_8
-.LBB50_7:
-	callq	free@PLT
-.LBB50_8:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r14
-	retq
-.Lfunc_end50:
-	.size	OPENSSL_secure_clear_free, .Lfunc_end50-OPENSSL_secure_clear_free
-	.globl	CRYPTO_memcmp                   # -- Begin function CRYPTO_memcmp
-	.p2align	4, 0x90
-	.type	CRYPTO_memcmp,@function
-CRYPTO_memcmp:
-	testq	%rdx, %rdx
-	je	.LBB51_1
-	cmpq	$8, %rdx
-	jae	.LBB51_5
-	xorl	%eax, %eax
-	xorl	%ecx, %ecx
-	jmp	.LBB51_4
-.LBB51_1:
-	xorl	%eax, %eax
-	retq
-.LBB51_5:
-	cmpq	$32, %rdx
-	jae	.LBB51_7
-	xorl	%ecx, %ecx
-	xorl	%eax, %eax
-	jmp	.LBB51_11
-.LBB51_7:
-	movq	%rdx, %rax
-	andq	$-32, %rax
-	pxor	%xmm0, %xmm0
-	xorl	%ecx, %ecx
-	pxor	%xmm1, %xmm1
-	.p2align	4, 0x90
-.LBB51_8:
-	movdqu	(%rdi,%rcx), %xmm2
-	movdqu	16(%rdi,%rcx), %xmm3
-	movdqu	(%rsi,%rcx), %xmm4
-	pxor	%xmm2, %xmm4
-	por	%xmm4, %xmm0
-	movdqu	16(%rsi,%rcx), %xmm2
-	pxor	%xmm3, %xmm2
-	por	%xmm2, %xmm1
-	addq	$32, %rcx
-	cmpq	%rcx, %rax
-	jne	.LBB51_8
-	por	%xmm0, %xmm1
-	pshufd	$238, %xmm1, %xmm0
-	por	%xmm1, %xmm0
-	pshufd	$85, %xmm0, %xmm1
-	por	%xmm0, %xmm1
-	movdqa	%xmm1, %xmm0
-	psrld	$16, %xmm0
-	por	%xmm1, %xmm0
-	movdqa	%xmm0, %xmm1
-	psrlw	$8, %xmm1
-	por	%xmm0, %xmm1
-	movd	%xmm1, %ecx
-	cmpq	%rdx, %rax
-	je	.LBB51_14
-	testb	$24, %dl
-	je	.LBB51_4
-.LBB51_11:
-	movq	%rax, %r8
-	movq	%rdx, %rax
-	andq	$-8, %rax
-	movzbl	%cl, %ecx
-	movd	%ecx, %xmm0
-	.p2align	4, 0x90
-.LBB51_12:
-	movq	(%rsi,%r8), %rcx
-	xorq	(%rdi,%r8), %rcx
-	movq	%rcx, %xmm1
-	por	%xmm1, %xmm0
-	addq	$8, %r8
-	cmpq	%r8, %rax
-	jne	.LBB51_12
-	pshufd	$85, %xmm0, %xmm1
-	por	%xmm0, %xmm1
-	movdqa	%xmm1, %xmm0
-	psrld	$16, %xmm0
-	por	%xmm1, %xmm0
-	movdqa	%xmm0, %xmm1
-	psrlw	$8, %xmm1
-	por	%xmm0, %xmm1
-	movd	%xmm1, %ecx
-	cmpq	%rdx, %rax
-	je	.LBB51_14
-	.p2align	4, 0x90
-.LBB51_4:
-	movzbl	(%rsi,%rax), %r8d
-	xorb	(%rdi,%rax), %r8b
-	orb	%r8b, %cl
-	incq	%rax
-	cmpq	%rax, %rdx
-	jne	.LBB51_4
-.LBB51_14:
-	movzbl	%cl, %eax
-	retq
-.Lfunc_end51:
-	.size	CRYPTO_memcmp, .Lfunc_end51-CRYPTO_memcmp
-	.globl	OPENSSL_hash32                  # -- Begin function OPENSSL_hash32
-	.p2align	4, 0x90
-	.type	OPENSSL_hash32,@function
-OPENSSL_hash32:
-	testq	%rsi, %rsi
-	je	.LBB52_1
-	movl	%esi, %ecx
-	andl	$3, %ecx
-	cmpq	$4, %rsi
-	jae	.LBB52_8
-	movl	$-2128831035, %eax
-	xorl	%edx, %edx
-	jmp	.LBB52_4
-.LBB52_1:
-	movl	$-2128831035, %eax
-	retq
-.LBB52_8:
-	andq	$-4, %rsi
-	movl	$-2128831035, %eax
-	xorl	%edx, %edx
-	.p2align	4, 0x90
-.LBB52_9:
-	movzbl	(%rdi,%rdx), %r8d
-	xorl	%eax, %r8d
-	imull	$16777619, %r8d, %eax
-	movzbl	1(%rdi,%rdx), %r8d
-	xorl	%eax, %r8d
-	imull	$16777619, %r8d, %eax
-	movzbl	2(%rdi,%rdx), %r8d
-	xorl	%eax, %r8d
-	imull	$16777619, %r8d, %eax
-	movzbl	3(%rdi,%rdx), %r8d
-	xorl	%eax, %r8d
-	imull	$16777619, %r8d, %eax
-	addq	$4, %rdx
-	cmpq	%rdx, %rsi
-	jne	.LBB52_9
-.LBB52_4:
-	testq	%rcx, %rcx
-	je	.LBB52_7
-	addq	%rdx, %rdi
-	xorl	%edx, %edx
-	.p2align	4, 0x90
-.LBB52_6:
-	movzbl	(%rdi,%rdx), %esi
-	xorl	%eax, %esi
-	imull	$16777619, %esi, %eax
-	incq	%rdx
-	cmpq	%rdx, %rcx
-	jne	.LBB52_6
-.LBB52_7:
-	retq
-.Lfunc_end52:
-	.size	OPENSSL_hash32, .Lfunc_end52-OPENSSL_hash32
-	.globl	OPENSSL_strhash                 # -- Begin function OPENSSL_strhash
-	.p2align	4, 0x90
-	.type	OPENSSL_strhash,@function
-OPENSSL_strhash:
-	pushq	%rbx
-	movq	%rdi, %rbx
-	callq	strlen@PLT
-	testq	%rax, %rax
-	je	.LBB53_1
-	movq	%rax, %rcx
-	movl	%ecx, %edx
-	andl	$3, %edx
-	cmpq	$4, %rax
-	jae	.LBB53_4
-	movl	$-2128831035, %eax
-	xorl	%esi, %esi
-	jmp	.LBB53_6
-.LBB53_1:
-	movl	$-2128831035, %eax
-	popq	%rbx
-	retq
-.LBB53_4:
-	andq	$-4, %rcx
-	movl	$-2128831035, %eax
-	xorl	%esi, %esi
-	.p2align	4, 0x90
-.LBB53_5:
-	movzbl	(%rbx,%rsi), %edi
-	xorl	%eax, %edi
-	imull	$16777619, %edi, %eax
-	movzbl	1(%rbx,%rsi), %edi
-	xorl	%eax, %edi
-	imull	$16777619, %edi, %eax
-	movzbl	2(%rbx,%rsi), %edi
-	xorl	%eax, %edi
-	imull	$16777619, %edi, %eax
-	movzbl	3(%rbx,%rsi), %edi
-	xorl	%eax, %edi
-	imull	$16777619, %edi, %eax
-	addq	$4, %rsi
-	cmpq	%rsi, %rcx
-	jne	.LBB53_5
-.LBB53_6:
-	testq	%rdx, %rdx
-	je	.LBB53_9
-	addq	%rsi, %rbx
-	xorl	%ecx, %ecx
-	.p2align	4, 0x90
-.LBB53_8:
-	movzbl	(%rbx,%rcx), %esi
-	xorl	%eax, %esi
-	imull	$16777619, %esi, %eax
-	incq	%rcx
-	cmpq	%rcx, %rdx
-	jne	.LBB53_8
-.LBB53_9:
-	popq	%rbx
-	retq
-.Lfunc_end53:
-	.size	OPENSSL_strhash, .Lfunc_end53-OPENSSL_strhash
-	.globl	OPENSSL_strnlen                 # -- Begin function OPENSSL_strnlen
-	.p2align	4, 0x90
-	.type	OPENSSL_strnlen,@function
-OPENSSL_strnlen:
-	movq	%rsi, %rax
-	xorl	%ecx, %ecx
-	testq	%rsi, %rsi
-	je	.LBB54_4
-	.p2align	4, 0x90
-.LBB54_1:
-	cmpb	$0, (%rdi,%rcx)
-	je	.LBB54_4
-	incq	%rcx
-	cmpq	%rcx, %rax
-	jne	.LBB54_1
-	movq	%rax, %rcx
-.LBB54_4:
-	cmpq	%rax, %rcx
-	cmovbq	%rcx, %rax
-	retq
-.Lfunc_end54:
-	.size	OPENSSL_strnlen, .Lfunc_end54-OPENSSL_strnlen
-	.globl	OPENSSL_strdup                  # -- Begin function OPENSSL_strdup
-	.p2align	4, 0x90
-	.type	OPENSSL_strdup,@function
-OPENSSL_strdup:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	testq	%rdi, %rdi
-	je	.LBB55_5
-	movq	%rdi, %r14
-	callq	strlen@PLT
-	movq	%rax, %r15
-	incq	%r15
-	movq	%r15, %rdi
-	callq	OPENSSL_malloc
-	testq	%rax, %rax
-	je	.LBB55_5
-	movq	%rax, %rbx
-	testq	%r15, %r15
-	je	.LBB55_6
-	movq	%rbx, %rdi
-	movq	%r14, %rsi
-	movq	%r15, %rdx
-	callq	memcpy@PLT
-	jmp	.LBB55_6
-.LBB55_5:
-	xorl	%ebx, %ebx
-.LBB55_6:
-	movq	%rbx, %rax
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end55:
-	.size	OPENSSL_strdup, .Lfunc_end55-OPENSSL_strdup
-	.globl	OPENSSL_isalpha                 # -- Begin function OPENSSL_isalpha
-	.p2align	4, 0x90
-	.type	OPENSSL_isalpha,@function
-OPENSSL_isalpha:
-	andl	$-33, %edi
-	addl	$-65, %edi
-	xorl	%eax, %eax
-	cmpl	$26, %edi
-	setb	%al
-	retq
-.Lfunc_end56:
-	.size	OPENSSL_isalpha, .Lfunc_end56-OPENSSL_isalpha
-	.globl	OPENSSL_isdigit                 # -- Begin function OPENSSL_isdigit
-	.p2align	4, 0x90
-	.type	OPENSSL_isdigit,@function
-OPENSSL_isdigit:
-	addl	$-48, %edi
-	xorl	%eax, %eax
-	cmpl	$10, %edi
-	setb	%al
-	retq
-.Lfunc_end57:
-	.size	OPENSSL_isdigit, .Lfunc_end57-OPENSSL_isdigit
-	.globl	OPENSSL_isxdigit                # -- Begin function OPENSSL_isxdigit
-	.p2align	4, 0x90
-	.type	OPENSSL_isxdigit,@function
-OPENSSL_isxdigit:
-	leal	-48(%rdi), %eax
-	cmpl	$10, %eax
-	setb	%al
-	andl	$-33, %edi
-	addl	$-65, %edi
-	cmpl	$6, %edi
-	setb	%cl
-	orb	%al, %cl
-	movzbl	%cl, %eax
-	retq
-.Lfunc_end58:
-	.size	OPENSSL_isxdigit, .Lfunc_end58-OPENSSL_isxdigit
-	.globl	OPENSSL_fromxdigit              # -- Begin function OPENSSL_fromxdigit
-	.p2align	4, 0x90
-	.type	OPENSSL_fromxdigit,@function
-OPENSSL_fromxdigit:
-	leal	-58(%rsi), %eax
-	movb	$-48, %cl
-	cmpl	$-11, %eax
-	ja	.LBB59_3
-	leal	-97(%rsi), %eax
-	movb	$-87, %cl
-	cmpl	$6, %eax
-	jb	.LBB59_3
-	leal	-65(%rsi), %edx
-	xorl	%eax, %eax
-	movb	$-55, %cl
-	cmpl	$5, %edx
-	ja	.LBB59_4
-.LBB59_3:
-	addb	%cl, %sil
-	movb	%sil, (%rdi)
-	movl	$1, %eax
-.LBB59_4:
-	retq
-.Lfunc_end59:
-	.size	OPENSSL_fromxdigit, .Lfunc_end59-OPENSSL_fromxdigit
-	.globl	OPENSSL_isalnum                 # -- Begin function OPENSSL_isalnum
-	.p2align	4, 0x90
-	.type	OPENSSL_isalnum,@function
-OPENSSL_isalnum:
-	movl	%edi, %eax
-	andl	$-33, %eax
-	addl	$-65, %eax
-	cmpl	$26, %eax
-	setb	%al
-	addl	$-48, %edi
-	cmpl	$10, %edi
-	setb	%cl
-	orb	%al, %cl
-	movzbl	%cl, %eax
-	retq
-.Lfunc_end60:
-	.size	OPENSSL_isalnum, .Lfunc_end60-OPENSSL_isalnum
-	.globl	OPENSSL_tolower                 # -- Begin function OPENSSL_tolower
-	.p2align	4, 0x90
-	.type	OPENSSL_tolower,@function
-OPENSSL_tolower:
-	leal	-65(%rdi), %ecx
-	leal	32(%rdi), %eax
-	cmpl	$26, %ecx
-	cmovael	%edi, %eax
-	retq
-.Lfunc_end61:
-	.size	OPENSSL_tolower, .Lfunc_end61-OPENSSL_tolower
-	.globl	OPENSSL_isspace                 # -- Begin function OPENSSL_isspace
-	.p2align	4, 0x90
-	.type	OPENSSL_isspace,@function
-OPENSSL_isspace:
-	leal	-9(%rdi), %eax
-	cmpl	$5, %eax
-	setb	%al
-	cmpl	$32, %edi
-	sete	%cl
-	orb	%al, %cl
-	movzbl	%cl, %eax
-	retq
-.Lfunc_end62:
-	.size	OPENSSL_isspace, .Lfunc_end62-OPENSSL_isspace
-	.globl	OPENSSL_strcasecmp              # -- Begin function OPENSSL_strcasecmp
-	.p2align	4, 0x90
-	.type	OPENSSL_strcasecmp,@function
-OPENSSL_strcasecmp:
-	movsbl	(%rdi), %eax
-	leal	-65(%rax), %edx
-	leal	32(%rax), %ecx
-	cmpl	$26, %edx
-	cmovael	%eax, %ecx
-	movsbl	(%rsi), %eax
-	leal	-65(%rax), %edx
-	leal	32(%rax), %r8d
-	cmpl	$26, %edx
-	cmovael	%eax, %r8d
-	movl	$-1, %eax
-	cmpl	%r8d, %ecx
-	jl	.LBB63_7
-	movl	$1, %edx
-	.p2align	4, 0x90
-.LBB63_3:
-	cmpl	%r8d, %ecx
-	jg	.LBB63_4
-	testl	%ecx, %ecx
-	je	.LBB63_6
-	movsbl	(%rdi,%rdx), %r8d
-	leal	-65(%r8), %r9d
-	leal	32(%r8), %ecx
-	cmpl	$26, %r9d
-	cmovael	%r8d, %ecx
-	movsbl	(%rsi,%rdx), %r9d
-	leal	-65(%r9), %r10d
-	leal	32(%r9), %r8d
-	cmpl	$26, %r10d
-	cmovael	%r9d, %r8d
-	incq	%rdx
-	cmpl	%r8d, %ecx
-	jge	.LBB63_3
-.LBB63_7:
-	retq
-.LBB63_4:
-	movl	$1, %eax
-	retq
-.LBB63_6:
-	xorl	%eax, %eax
-	retq
-.Lfunc_end63:
-	.size	OPENSSL_strcasecmp, .Lfunc_end63-OPENSSL_strcasecmp
-	.globl	OPENSSL_strncasecmp             # -- Begin function OPENSSL_strncasecmp
-	.p2align	4, 0x90
-	.type	OPENSSL_strncasecmp,@function
-OPENSSL_strncasecmp:
-	testq	%rdx, %rdx
-	je	.LBB64_1
-	decq	%rdx
-	xorl	%ecx, %ecx
-	.p2align	4, 0x90
-.LBB64_3:
-	movsbl	(%rdi,%rcx), %eax
-	leal	-65(%rax), %r9d
-	leal	32(%rax), %r8d
-	cmpl	$26, %r9d
-	cmovael	%eax, %r8d
-	movsbl	(%rsi,%rcx), %eax
-	leal	-65(%rax), %r9d
-	leal	32(%rax), %r10d
-	cmpl	$26, %r9d
-	cmovael	%eax, %r10d
-	cmpl	%r10d, %r8d
-	jl	.LBB64_4
-	jg	.LBB64_6
-	xorl	%eax, %eax
-	testl	%r8d, %r8d
-	je	.LBB64_9
-	leaq	1(%rcx), %r8
-	cmpq	%rcx, %rdx
-	movq	%r8, %rcx
-	jne	.LBB64_3
-.LBB64_9:
-	retq
-.LBB64_1:
-	xorl	%eax, %eax
-	retq
-.LBB64_4:
-	movl	$-1, %eax
-	retq
-.LBB64_6:
-	movl	$1, %eax
-	retq
-.Lfunc_end64:
-	.size	OPENSSL_strncasecmp, .Lfunc_end64-OPENSSL_strncasecmp
-	.globl	BIO_vsnprintf                   # -- Begin function BIO_vsnprintf
-	.p2align	4, 0x90
-	.type	BIO_vsnprintf,@function
-BIO_vsnprintf:
-	pushq	%rax
-	callq	vsnprintf@PLT
-	popq	%rcx
-	retq
-.Lfunc_end65:
-	.size	BIO_vsnprintf, .Lfunc_end65-BIO_vsnprintf
 	.globl	OPENSSL_vasprintf               # -- Begin function OPENSSL_vasprintf
 	.p2align	4, 0x90
 	.type	OPENSSL_vasprintf,@function
@@ -2942,137 +1174,103 @@ OPENSSL_vasprintf:
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$40, %rsp
+	subq	$24, %rsp
 	movq	%rdx, %r15
 	movq	%rsi, %r12
 	movq	%rdi, %rbx
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB30_3
 	movl	$64, %edi
-	callq	OPENSSL_malloc
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %r14
 	testq	%rax, %rax
-	je	.LBB66_27
-	movq	%rax, %r13
+	jne	.LBB30_5
+	jmp	.LBB30_2
+.LBB30_3:
+	movl	$72, %edi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB30_2
+	movq	%rax, %r14
+	movq	$64, (%rax)
+	addq	$8, %r14
+.LBB30_5:
 	movq	16(%r15), %rax
-	movq	%rax, 32(%rsp)
+	movq	%rax, 16(%rsp)
 	movups	(%r15), %xmm0
-	movaps	%xmm0, 16(%rsp)
-	movl	$64, %r14d
-	leaq	16(%rsp), %rcx
+	movaps	%xmm0, (%rsp)
+	movl	$64, %r13d
+	movq	%rsp, %rcx
 	movl	$64, %esi
-	movq	%r13, %rdi
+	movq	%r14, %rdi
 	movq	%r12, %rdx
 	callq	vsnprintf@PLT
 	testl	%eax, %eax
-	js	.LBB66_20
+	js	.LBB30_12
 	cmpl	$64, %eax
-	jb	.LBB66_3
-	movl	%eax, %r14d
-	incq	%r14
-	cmpq	$0, OPENSSL_memory_get_size@GOTPCREL(%rip)
-	movq	%rbx, 8(%rsp)
-	je	.LBB66_6
-	movq	%r13, %rdi
-	callq	OPENSSL_memory_get_size@PLT
-	movq	%rax, %rbx
-	jmp	.LBB66_7
-.LBB66_3:
-	movq	%r13, %rbp
-	testl	%eax, %eax
-	jns	.LBB66_18
-	jmp	.LBB66_19
-.LBB66_6:
-	movq	-8(%r13), %rbx
-.LBB66_7:
+	jb	.LBB30_9
+	movl	%eax, %r13d
+	incq	%r13
 	movq	%r14, %rdi
-	callq	OPENSSL_malloc
+	movq	%r13, %rsi
+	callq	OPENSSL_realloc
 	testq	%rax, %rax
-	je	.LBB66_8
+	je	.LBB30_12
 	movq	%rax, %rbp
-	cmpq	%r14, %rbx
-	cmovaeq	%r14, %rbx
 	movq	%rax, %rdi
 	movq	%r13, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB66_11
-	movq	%r13, %rdi
-	callq	OPENSSL_memory_free@PLT
-	movq	8(%rsp), %rbx
-	jmp	.LBB66_16
-.LBB66_8:
-	movq	8(%rsp), %rbx
-.LBB66_20:
-	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB66_22
-.LBB66_21:
-	movq	%r13, %rdi
-	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB66_27
-.LBB66_11:
-	movq	%r13, %rdi
-	addq	$-8, %rdi
-	movq	-8(%r13), %r13
-	addq	$8, %r13
-	je	.LBB66_13
-	movq	%rdi, %rbx
-	xorl	%esi, %esi
-	movq	%r13, %rdx
-	callq	memset@PLT
-	movq	%rbx, %rdi
-.LBB66_13:
-	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	movq	8(%rsp), %rbx
-	je	.LBB66_15
-	movq	%r13, %rsi
-	xorl	%edx, %edx
-	callq	sdallocx@PLT
-	jmp	.LBB66_16
-.LBB66_15:
-	callq	free@PLT
-.LBB66_16:
-	movq	%rbp, %rdi
-	movq	%r14, %rsi
 	movq	%r12, %rdx
 	movq	%r15, %rcx
 	callq	vsnprintf@PLT
+	movq	%rbp, %r14
+.LBB30_9:
 	testl	%eax, %eax
-	js	.LBB66_19
-.LBB66_18:
+	js	.LBB30_12
 	movl	%eax, %ecx
-	cmpq	%rcx, %r14
-	jbe	.LBB66_19
-	movq	%rbp, (%rbx)
-	jmp	.LBB66_28
-.LBB66_19:
-	movq	%rbp, %r13
+	cmpq	%rcx, %r13
+	jbe	.LBB30_12
+	movq	%r14, (%rbx)
+	jmp	.LBB30_20
+.LBB30_12:
 	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	jne	.LBB66_21
-.LBB66_22:
-	movq	-8(%r13), %r14
-	addq	$-8, %r13
-	addq	$8, %r14
-	je	.LBB66_24
-	movq	%r13, %rdi
+	je	.LBB30_14
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_free@PLT
+	jmp	.LBB30_19
+.LBB30_2:
+	leaq	.L.str(%rip), %rcx
+	movl	$14, %edi
 	xorl	%esi, %esi
-	movq	%r14, %rdx
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+	jmp	.LBB30_19
+.LBB30_14:
+	movq	-8(%r14), %r15
+	addq	$-8, %r14
+	addq	$8, %r15
+	je	.LBB30_16
+	movq	%r14, %rdi
+	xorl	%esi, %esi
+	movq	%r15, %rdx
 	callq	memset@PLT
-.LBB66_24:
-	movq	%r13, %rdi
+.LBB30_16:
+	movq	%r14, %rdi
 	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB66_26
-	movq	%r14, %rsi
+	je	.LBB30_18
+	movq	%r15, %rsi
 	xorl	%edx, %edx
 	callq	sdallocx@PLT
-	jmp	.LBB66_27
-.LBB66_26:
+	jmp	.LBB30_19
+.LBB30_18:
 	callq	free@PLT
-.LBB66_27:
+.LBB30_19:
 	movq	$0, (%rbx)
 	callq	__errno_location@PLT
 	movl	$12, (%rax)
 	movl	$-1, %eax
-.LBB66_28:
-	addq	$40, %rsp
+.LBB30_20:
+	addq	$24, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -3080,8 +1278,8 @@ OPENSSL_vasprintf:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end66:
-	.size	OPENSSL_vasprintf, .Lfunc_end66-OPENSSL_vasprintf
+.Lfunc_end30:
+	.size	OPENSSL_vasprintf, .Lfunc_end30-OPENSSL_vasprintf
 	.globl	OPENSSL_asprintf                # -- Begin function OPENSSL_asprintf
 	.p2align	4, 0x90
 	.type	OPENSSL_asprintf,@function
@@ -3092,7 +1290,7 @@ OPENSSL_asprintf:
 	movq	%r8, 64(%rsp)
 	movq	%r9, 72(%rsp)
 	testb	%al, %al
-	je	.LBB67_2
+	je	.LBB31_2
 	movaps	%xmm0, 80(%rsp)
 	movaps	%xmm1, 96(%rsp)
 	movaps	%xmm2, 112(%rsp)
@@ -3101,7 +1299,7 @@ OPENSSL_asprintf:
 	movaps	%xmm5, 160(%rsp)
 	movaps	%xmm6, 176(%rsp)
 	movaps	%xmm7, 192(%rsp)
-.LBB67_2:
+.LBB31_2:
 	leaq	32(%rsp), %rax
 	movq	%rax, 16(%rsp)
 	leaq	224(%rsp), %rax
@@ -3112,89 +1310,93 @@ OPENSSL_asprintf:
 	callq	OPENSSL_vasprintf
 	addq	$216, %rsp
 	retq
-.Lfunc_end67:
-	.size	OPENSSL_asprintf, .Lfunc_end67-OPENSSL_asprintf
+.Lfunc_end31:
+	.size	OPENSSL_asprintf, .Lfunc_end31-OPENSSL_asprintf
 	.globl	OPENSSL_strndup                 # -- Begin function OPENSSL_strndup
 	.p2align	4, 0x90
 	.type	OPENSSL_strndup,@function
 OPENSSL_strndup:
 	pushq	%r15
 	pushq	%r14
+	pushq	%r12
 	pushq	%rbx
+	pushq	%rax
 	movq	%rsi, %rbx
 	movq	%rdi, %r14
 	xorl	%eax, %eax
 	testq	%rsi, %rsi
-	je	.LBB68_4
+	je	.LBB32_4
 	.p2align	4, 0x90
-.LBB68_1:
+.LBB32_1:
 	cmpb	$0, (%r14,%rax)
-	je	.LBB68_4
+	je	.LBB32_4
 	incq	%rax
 	cmpq	%rax, %rbx
-	jne	.LBB68_1
+	jne	.LBB32_1
 	movq	%rbx, %rax
-.LBB68_4:
+.LBB32_4:
 	cmpq	%rbx, %rax
 	cmovbq	%rax, %rbx
 	cmpq	$-1, %rbx
-	je	.LBB68_9
-	leaq	1(%rbx), %rdi
-	callq	OPENSSL_malloc
-	testq	%rax, %rax
-	je	.LBB68_15
+	je	.LBB32_10
+	leaq	1(%rbx), %r12
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB32_11
+	movq	%r12, %rdi
+	callq	OPENSSL_memory_alloc@PLT
 	movq	%rax, %r15
+	testq	%rax, %rax
+	je	.LBB32_14
 	testq	%rbx, %rbx
-	je	.LBB68_8
+	je	.LBB32_9
+.LBB32_8:
 	movq	%r15, %rdi
 	movq	%r14, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
-.LBB68_8:
+.LBB32_9:
 	movb	$0, (%r15,%rbx)
-	jmp	.LBB68_16
-.LBB68_9:
-	movq	g_thread_locals(%rip), %rbx
-	testq	%rbx, %rbx
-	jne	.LBB68_12
-	movl	$1, %edi
-	movl	$400, %esi
-	callq	calloc@PLT
-	testq	%rax, %rax
-	je	.LBB68_15
-	movq	%rax, %rbx
-	movq	%rax, g_thread_locals(%rip)
-.LBB68_12:
-	movl	384(%rbx), %ecx
-	leal	1(%rcx), %eax
-	andl	$15, %eax
-	movl	%eax, 384(%rbx)
-	cmpl	388(%rbx), %eax
-	jne	.LBB68_14
-	addl	$2, %ecx
-	andl	$15, %ecx
-	movl	%ecx, 388(%rbx)
-.LBB68_14:
-	movl	%eax, %eax
-	leaq	(%rax,%rax,2), %r14
-	movq	8(%rbx,%r14,8), %rdi
-	callq	free@PLT
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 8(%rbx,%r14,8)
-	leaq	.L.str.8(%rip), %rax
-	movq	%rax, (%rbx,%r14,8)
-	movw	$558, 20(%rbx,%r14,8)
-	movl	$234881089, 16(%rbx,%r14,8)
-.LBB68_15:
+	jmp	.LBB32_16
+.LBB32_10:
+	leaq	.L.str(%rip), %rcx
 	xorl	%r15d, %r15d
-.LBB68_16:
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$560, %r8d
+	jmp	.LBB32_15
+.LBB32_11:
+	cmpq	$-10, %rbx
+	ja	.LBB32_14
+	leaq	9(%rbx), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB32_14
+	movq	%rax, %r15
+	movq	%r12, (%rax)
+	addq	$8, %r15
+	testq	%rbx, %rbx
+	jne	.LBB32_8
+	jmp	.LBB32_9
+.LBB32_14:
+	leaq	.L.str(%rip), %rcx
+	xorl	%r15d, %r15d
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+.LBB32_15:
+	callq	ERR_put_error@PLT
+.LBB32_16:
 	movq	%r15, %rax
+	addq	$8, %rsp
 	popq	%rbx
+	popq	%r12
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end68:
-	.size	OPENSSL_strndup, .Lfunc_end68-OPENSSL_strndup
+.Lfunc_end32:
+	.size	OPENSSL_strndup, .Lfunc_end32-OPENSSL_strndup
 	.globl	OPENSSL_strlcpy                 # -- Begin function OPENSSL_strlcpy
 	.p2align	4, 0x90
 	.type	OPENSSL_strlcpy,@function
@@ -3202,146 +1404,150 @@ OPENSSL_strlcpy:
 	pushq	%rbx
 	movq	%rdx, %rbx
 	cmpq	$2, %rdx
-	jb	.LBB69_8
+	jb	.LBB33_8
 	decq	%rbx
 	xorl	%eax, %eax
 	.p2align	4, 0x90
-.LBB69_2:
+.LBB33_2:
 	movzbl	(%rsi,%rax), %ecx
 	testb	%cl, %cl
-	je	.LBB69_5
+	je	.LBB33_5
 	movb	%cl, (%rdi,%rax)
 	incq	%rax
 	cmpq	%rax, %rbx
-	jne	.LBB69_2
+	jne	.LBB33_2
 	addq	%rax, %rsi
 	addq	%rax, %rdi
-	jmp	.LBB69_6
-.LBB69_8:
+	jmp	.LBB33_6
+.LBB33_8:
 	testq	%rbx, %rbx
 	movl	$0, %ebx
-	jne	.LBB69_6
-	jmp	.LBB69_7
-.LBB69_5:
+	jne	.LBB33_6
+	jmp	.LBB33_7
+.LBB33_5:
 	addq	%rax, %rsi
 	addq	%rax, %rdi
 	movq	%rax, %rbx
-.LBB69_6:
+.LBB33_6:
 	movb	$0, (%rdi)
-.LBB69_7:
+.LBB33_7:
 	movq	%rsi, %rdi
 	callq	strlen@PLT
 	addq	%rbx, %rax
 	popq	%rbx
 	retq
-.Lfunc_end69:
-	.size	OPENSSL_strlcpy, .Lfunc_end69-OPENSSL_strlcpy
+.Lfunc_end33:
+	.size	OPENSSL_strlcpy, .Lfunc_end33-OPENSSL_strlcpy
 	.globl	OPENSSL_strlcat                 # -- Begin function OPENSSL_strlcat
 	.p2align	4, 0x90
 	.type	OPENSSL_strlcat,@function
 OPENSSL_strlcat:
 	pushq	%rbx
 	testq	%rdx, %rdx
-	je	.LBB70_1
+	je	.LBB34_1
 	xorl	%eax, %eax
 	xorl	%ebx, %ebx
 	.p2align	4, 0x90
-.LBB70_3:
+.LBB34_3:
 	cmpb	$0, (%rdi,%rbx)
-	je	.LBB70_6
+	je	.LBB34_6
 	incq	%rbx
 	cmpq	%rbx, %rdx
-	jne	.LBB70_3
+	jne	.LBB34_3
 	movq	%rdx, %rbx
-	jmp	.LBB70_14
-.LBB70_1:
+	jmp	.LBB34_14
+.LBB34_1:
 	xorl	%ebx, %ebx
 	xorl	%eax, %eax
-	jmp	.LBB70_14
-.LBB70_6:
+	jmp	.LBB34_14
+.LBB34_6:
 	movq	%rdx, %rax
 	subq	%rbx, %rax
 	cmpq	$2, %rax
-	jb	.LBB70_7
+	jb	.LBB34_7
 	movq	%rbx, %rax
 	notq	%rax
 	addq	%rdx, %rax
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB70_9:
+.LBB34_9:
 	movzbl	(%rsi,%rcx), %edx
 	testb	%dl, %dl
-	je	.LBB70_12
+	je	.LBB34_12
 	leaq	(%rdi,%rcx), %r8
 	movb	%dl, (%r8,%rbx)
 	incq	%rcx
 	cmpq	%rcx, %rax
-	jne	.LBB70_9
+	jne	.LBB34_9
 	addq	%rcx, %rsi
 	addq	%rbx, %rdi
 	addq	%rcx, %rdi
-	jmp	.LBB70_13
-.LBB70_7:
+	jmp	.LBB34_13
+.LBB34_7:
 	addq	%rbx, %rdi
 	xorl	%eax, %eax
-	jmp	.LBB70_13
-.LBB70_12:
+	jmp	.LBB34_13
+.LBB34_12:
 	addq	%rcx, %rsi
 	addq	%rbx, %rdi
 	addq	%rcx, %rdi
 	movq	%rcx, %rax
-.LBB70_13:
+.LBB34_13:
 	movb	$0, (%rdi)
-.LBB70_14:
+.LBB34_14:
 	addq	%rax, %rbx
 	movq	%rsi, %rdi
 	callq	strlen@PLT
 	addq	%rbx, %rax
 	popq	%rbx
 	retq
-.Lfunc_end70:
-	.size	OPENSSL_strlcat, .Lfunc_end70-OPENSSL_strlcat
-	.globl	OPENSSL_memdup                  # -- Begin function OPENSSL_memdup
-	.p2align	4, 0x90
-	.type	OPENSSL_memdup,@function
-OPENSSL_memdup:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	testq	%rsi, %rsi
-	je	.LBB71_4
-	movq	%rsi, %r14
-	movq	%rdi, %r15
-	movq	%rsi, %rdi
-	callq	OPENSSL_malloc
-	testq	%rax, %rax
-	je	.LBB71_4
-	movq	%rax, %rbx
-	movq	%rax, %rdi
-	movq	%r15, %rsi
-	movq	%r14, %rdx
-	callq	memcpy@PLT
-	jmp	.LBB71_5
-.LBB71_4:
-	xorl	%ebx, %ebx
-.LBB71_5:
-	movq	%rbx, %rax
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end71:
-	.size	OPENSSL_memdup, .Lfunc_end71-OPENSSL_memdup
+.Lfunc_end34:
+	.size	OPENSSL_strlcat, .Lfunc_end34-OPENSSL_strlcat
 	.globl	CRYPTO_malloc                   # -- Begin function CRYPTO_malloc
 	.p2align	4, 0x90
 	.type	CRYPTO_malloc,@function
 CRYPTO_malloc:
+	pushq	%r14
+	pushq	%rbx
 	pushq	%rax
-	callq	OPENSSL_malloc
-	popq	%rcx
+	movq	%rdi, %r14
+	cmpq	$0, OPENSSL_memory_alloc@GOTPCREL(%rip)
+	je	.LBB35_4
+	movq	%r14, %rdi
+	callq	OPENSSL_memory_alloc@PLT
+	movq	%rax, %rbx
+	testq	%r14, %r14
+	je	.LBB35_7
+	testq	%rbx, %rbx
+	je	.LBB35_3
+	jmp	.LBB35_7
+.LBB35_4:
+	cmpq	$-9, %r14
+	ja	.LBB35_3
+	leaq	8(%r14), %rdi
+	callq	malloc@PLT
+	testq	%rax, %rax
+	je	.LBB35_3
+	movq	%rax, %rbx
+	movq	%r14, (%rax)
+	addq	$8, %rbx
+	jmp	.LBB35_7
+.LBB35_3:
+	leaq	.L.str(%rip), %rcx
+	xorl	%ebx, %ebx
+	movl	$14, %edi
+	xorl	%esi, %esi
+	movl	$65, %edx
+	movl	$253, %r8d
+	callq	ERR_put_error@PLT
+.LBB35_7:
+	movq	%rbx, %rax
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r14
 	retq
-.Lfunc_end72:
-	.size	CRYPTO_malloc, .Lfunc_end72-CRYPTO_malloc
+.Lfunc_end35:
+	.size	CRYPTO_malloc, .Lfunc_end35-CRYPTO_malloc
 	.globl	CRYPTO_realloc                  # -- Begin function CRYPTO_realloc
 	.p2align	4, 0x90
 	.type	CRYPTO_realloc,@function
@@ -3350,8 +1556,8 @@ CRYPTO_realloc:
 	callq	OPENSSL_realloc
 	popq	%rcx
 	retq
-.Lfunc_end73:
-	.size	CRYPTO_realloc, .Lfunc_end73-CRYPTO_realloc
+.Lfunc_end36:
+	.size	CRYPTO_realloc, .Lfunc_end36-CRYPTO_realloc
 	.globl	CRYPTO_free                     # -- Begin function CRYPTO_free
 	.p2align	4, 0x90
 	.type	CRYPTO_free,@function
@@ -3360,104 +1566,3345 @@ CRYPTO_free:
 	pushq	%rbx
 	pushq	%rax
 	testq	%rdi, %rdi
-	je	.LBB74_8
+	je	.LBB37_8
 	movq	%rdi, %rbx
 	cmpq	$0, OPENSSL_memory_free@GOTPCREL(%rip)
-	je	.LBB74_3
+	je	.LBB37_3
 	movq	%rbx, %rdi
 	callq	OPENSSL_memory_free@PLT
-	jmp	.LBB74_8
-.LBB74_3:
+	jmp	.LBB37_8
+.LBB37_3:
 	movq	-8(%rbx), %r14
 	addq	$-8, %rbx
 	addq	$8, %r14
-	je	.LBB74_5
+	je	.LBB37_5
 	movq	%rbx, %rdi
 	xorl	%esi, %esi
 	movq	%r14, %rdx
 	callq	memset@PLT
-.LBB74_5:
+.LBB37_5:
 	movq	%rbx, %rdi
 	cmpq	$0, sdallocx@GOTPCREL(%rip)
-	je	.LBB74_7
+	je	.LBB37_7
 	movq	%r14, %rsi
 	xorl	%edx, %edx
 	callq	sdallocx@PLT
-	jmp	.LBB74_8
-.LBB74_7:
+	jmp	.LBB37_8
+.LBB37_7:
 	callq	free@PLT
-.LBB74_8:
+.LBB37_8:
 	addq	$8, %rsp
 	popq	%rbx
 	popq	%r14
 	retq
-.Lfunc_end74:
-	.size	CRYPTO_free, .Lfunc_end74-CRYPTO_free
-	.globl	CRYPTO_MUTEX_init               # -- Begin function CRYPTO_MUTEX_init
+.Lfunc_end37:
+	.size	CRYPTO_free, .Lfunc_end37-CRYPTO_free
+	.globl	SHA384_Init                     # -- Begin function SHA384_Init
 	.p2align	4, 0x90
-	.type	CRYPTO_MUTEX_init,@function
-CRYPTO_MUTEX_init:
-	retq
-.Lfunc_end75:
-	.size	CRYPTO_MUTEX_init, .Lfunc_end75-CRYPTO_MUTEX_init
-	.globl	CRYPTO_MUTEX_lock_read          # -- Begin function CRYPTO_MUTEX_lock_read
-	.p2align	4, 0x90
-	.type	CRYPTO_MUTEX_lock_read,@function
-CRYPTO_MUTEX_lock_read:
-	retq
-.Lfunc_end76:
-	.size	CRYPTO_MUTEX_lock_read, .Lfunc_end76-CRYPTO_MUTEX_lock_read
-	.globl	CRYPTO_MUTEX_unlock_read        # -- Begin function CRYPTO_MUTEX_unlock_read
-	.p2align	4, 0x90
-	.type	CRYPTO_MUTEX_unlock_read,@function
-CRYPTO_MUTEX_unlock_read:
-	retq
-.Lfunc_end77:
-	.size	CRYPTO_MUTEX_unlock_read, .Lfunc_end77-CRYPTO_MUTEX_unlock_read
-	.globl	CRYPTO_MUTEX_cleanup            # -- Begin function CRYPTO_MUTEX_cleanup
-	.p2align	4, 0x90
-	.type	CRYPTO_MUTEX_cleanup,@function
-CRYPTO_MUTEX_cleanup:
-	retq
-.Lfunc_end78:
-	.size	CRYPTO_MUTEX_cleanup, .Lfunc_end78-CRYPTO_MUTEX_cleanup
-	.globl	CRYPTO_once                     # -- Begin function CRYPTO_once
-	.p2align	4, 0x90
-	.type	CRYPTO_once,@function
-CRYPTO_once:
-	pushq	%rax
-	cmpl	$0, (%rdi)
-	je	.LBB79_1
-	popq	%rax
-	retq
-.LBB79_1:
-	movl	$1, (%rdi)
-	callq	*%rsi
-	popq	%rax
-	retq
-.Lfunc_end79:
-	.size	CRYPTO_once, .Lfunc_end79-CRYPTO_once
-	.globl	CRYPTO_get_thread_local         # -- Begin function CRYPTO_get_thread_local
-	.p2align	4, 0x90
-	.type	CRYPTO_get_thread_local,@function
-CRYPTO_get_thread_local:
-	movl	%edi, %eax
-	leaq	g_thread_locals(%rip), %rcx
-	movq	(%rcx,%rax,8), %rax
-	retq
-.Lfunc_end80:
-	.size	CRYPTO_get_thread_local, .Lfunc_end80-CRYPTO_get_thread_local
-	.globl	CRYPTO_set_thread_local         # -- Begin function CRYPTO_set_thread_local
-	.p2align	4, 0x90
-	.type	CRYPTO_set_thread_local,@function
-CRYPTO_set_thread_local:
-	movl	%edi, %eax
-	leaq	g_thread_locals(%rip), %rcx
-	movq	%rsi, (%rcx,%rax,8)
+	.type	SHA384_Init,@function
+SHA384_Init:
+	movabsq	$-3766243637369397544, %rax
+	movq	%rax, (%rdi)
+	movabsq	$7105036623409894663, %rax
+	movq	%rax, 8(%rdi)
+	movabsq	$-7973340178411365097, %rax
+	movq	%rax, 16(%rdi)
+	movabsq	$1526699215303891257, %rax
+	movq	%rax, 24(%rdi)
+	movabsq	$7436329637833083697, %rax
+	movq	%rax, 32(%rdi)
+	movabsq	$-8163818279084223215, %rax
+	movq	%rax, 40(%rdi)
+	movabsq	$-2662702644619276377, %rax
+	movq	%rax, 48(%rdi)
+	movabsq	$5167115440072839076, %rax
+	movq	%rax, 56(%rdi)
+	movabsq	$206158430208, %rax
+	movq	%rax, 208(%rdi)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 64(%rdi)
 	movl	$1, %eax
 	retq
-.Lfunc_end81:
-	.size	CRYPTO_set_thread_local, .Lfunc_end81-CRYPTO_set_thread_local
+.Lfunc_end38:
+	.size	SHA384_Init, .Lfunc_end38-SHA384_Init
+	.globl	SHA512_Init                     # -- Begin function SHA512_Init
+	.p2align	4, 0x90
+	.type	SHA512_Init,@function
+SHA512_Init:
+	movabsq	$7640891576956012808, %rax
+	movq	%rax, (%rdi)
+	movabsq	$-4942790177534073029, %rax
+	movq	%rax, 8(%rdi)
+	movabsq	$4354685564936845355, %rax
+	movq	%rax, 16(%rdi)
+	movabsq	$-6534734903238641935, %rax
+	movq	%rax, 24(%rdi)
+	movabsq	$5840696475078001361, %rax
+	movq	%rax, 32(%rdi)
+	movabsq	$-7276294671716946913, %rax
+	movq	%rax, 40(%rdi)
+	movabsq	$2270897969802886507, %rax
+	movq	%rax, 48(%rdi)
+	movabsq	$6620516959819538809, %rax
+	movq	%rax, 56(%rdi)
+	movabsq	$274877906944, %rax
+	movq	%rax, 208(%rdi)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 64(%rdi)
+	movl	$1, %eax
+	retq
+.Lfunc_end39:
+	.size	SHA512_Init, .Lfunc_end39-SHA512_Init
+	.globl	SHA512_256_Init                 # -- Begin function SHA512_256_Init
+	.p2align	4, 0x90
+	.type	SHA512_256_Init,@function
+SHA512_256_Init:
+	movabsq	$2463787394917988140, %rax
+	movq	%rax, (%rdi)
+	movabsq	$-6965556091613846334, %rax
+	movq	%rax, 8(%rdi)
+	movabsq	$2563595384472711505, %rax
+	movq	%rax, 16(%rdi)
+	movabsq	$-7622211418569250115, %rax
+	movq	%rax, 24(%rdi)
+	movabsq	$-7626776825740460061, %rax
+	movq	%rax, 32(%rdi)
+	movabsq	$-4729309413028513390, %rax
+	movq	%rax, 40(%rdi)
+	movabsq	$3098927326965381290, %rax
+	movq	%rax, 48(%rdi)
+	movabsq	$1060366662362279074, %rax
+	movq	%rax, 56(%rdi)
+	movabsq	$137438953472, %rax
+	movq	%rax, 208(%rdi)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 64(%rdi)
+	movl	$1, %eax
+	retq
+.Lfunc_end40:
+	.size	SHA512_256_Init, .Lfunc_end40-SHA512_256_Init
+	.globl	SHA384                          # -- Begin function SHA384
+	.p2align	4, 0x90
+	.type	SHA384,@function
+SHA384:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	subq	$224, %rsp
+	movq	%rdx, %rbx
+	movabsq	$-3766243637369397544, %rax
+	movq	%rax, 8(%rsp)
+	movabsq	$7105036623409894663, %rax
+	movq	%rax, 16(%rsp)
+	movabsq	$-7973340178411365097, %rax
+	movq	%rax, 24(%rsp)
+	movabsq	$1526699215303891257, %rax
+	movq	%rax, 32(%rsp)
+	movabsq	$7436329637833083697, %rax
+	movq	%rax, 40(%rsp)
+	movabsq	$-8163818279084223215, %rax
+	movq	%rax, 48(%rsp)
+	movabsq	$-2662702644619276377, %rax
+	movq	%rax, 56(%rsp)
+	movabsq	$5167115440072839076, %rax
+	movq	%rax, 64(%rsp)
+	movabsq	$206158430208, %rax
+	movq	%rax, 216(%rsp)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 72(%rsp)
+	leaq	88(%rsp), %r14
+	testq	%rsi, %rsi
+	je	.LBB41_1
+	movq	%rsi, %r12
+	movq	%rdi, %r15
+	leaq	(,%rsi,8), %rax
+	movq	%rsi, %rcx
+	shrq	$61, %rcx
+	movq	%rcx, 80(%rsp)
+	movq	%rax, 72(%rsp)
+	cmpq	$128, %rsi
+	jb	.LBB41_3
+	movq	%r12, %rdx
+	shrq	$7, %rdx
+	leaq	8(%rsp), %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	movl	%r12d, %r13d
+	andl	$127, %r13d
+	je	.LBB41_16
+	addq	%r12, %r15
+	subq	%r13, %r15
+	jmp	.LBB41_6
+.LBB41_1:
+	movb	$-128, 88(%rsp)
+	movl	$1, %edi
+	jmp	.LBB41_12
+.LBB41_3:
+	movq	%r12, %r13
+.LBB41_6:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+	movl	%r13d, 216(%rsp)
+	jmp	.LBB41_7
+.LBB41_16:
+	movl	216(%rsp), %r13d
+.LBB41_7:
+	movl	%r13d, %eax
+	movb	$-128, 88(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r13d
+	jb	.LBB41_11
+	cmpl	$127, %eax
+	je	.LBB41_10
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB41_10:
+	leaq	8(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB41_12
+.LBB41_11:
+	cmpq	$112, %rdi
+	je	.LBB41_13
+.LBB41_12:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB41_13:
+	movq	72(%rsp), %rax
+	movq	80(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 200(%rsp)
+	bswapq	%rax
+	movq	%rax, 208(%rsp)
+	leaq	8(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB41_15
+	movq	8(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, (%rbx)
+	movq	16(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 8(%rbx)
+	movq	24(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 16(%rbx)
+	movq	32(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 24(%rbx)
+	movq	40(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 32(%rbx)
+	movq	48(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 40(%rbx)
+.LBB41_15:
+	movq	%rbx, %rax
+	addq	$224, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end41:
+	.size	SHA384, .Lfunc_end41-SHA384
+	.globl	SHA384_Update                   # -- Begin function SHA384_Update
+	.p2align	4, 0x90
+	.type	SHA384_Update,@function
+SHA384_Update:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	testq	%rdx, %rdx
+	je	.LBB42_12
+	movq	%rdx, %rbx
+	movq	%rsi, %r15
+	movq	%rdi, %r14
+	leaq	(,%rdx,8), %rax
+	movq	%rdx, %rcx
+	shrq	$61, %rcx
+	addq	%rax, 64(%rdi)
+	adcq	%rcx, 72(%rdi)
+	leaq	80(%rdi), %r12
+	movl	208(%rdi), %edi
+	testq	%rdi, %rdi
+	je	.LBB42_7
+	movl	$128, %r13d
+	subq	%rdi, %r13
+	cmpq	%rbx, %r13
+	jbe	.LBB42_4
+	addq	%rdi, %r12
+	movq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+	addl	208(%r14), %ebx
+	jmp	.LBB42_11
+.LBB42_4:
+	cmpl	$128, %edi
+	je	.LBB42_6
+	addq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+.LBB42_6:
+	movl	$0, 208(%r14)
+	subq	%r13, %rbx
+	addq	%r13, %r15
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r12, %rsi
+	callq	sha512_block_data_order
+.LBB42_7:
+	cmpq	$128, %rbx
+	jb	.LBB42_9
+	movq	%rbx, %rdx
+	shrq	$7, %rdx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	addq	%rbx, %r15
+	andl	$127, %ebx
+	subq	%rbx, %r15
+.LBB42_9:
+	testq	%rbx, %rbx
+	je	.LBB42_12
+	movq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+.LBB42_11:
+	movl	%ebx, 208(%r14)
+.LBB42_12:
+	movl	$1, %eax
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end42:
+	.size	SHA384_Update, .Lfunc_end42-SHA384_Update
+	.globl	SHA384_Final                    # -- Begin function SHA384_Final
+	.p2align	4, 0x90
+	.type	SHA384_Final,@function
+SHA384_Final:
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
+	movq	%rsi, %r14
+	movq	%rdi, %rbx
+	leaq	80(%rsi), %r15
+	movl	208(%rsi), %eax
+	leaq	1(%rax), %rdi
+	movb	$-128, 80(%rsi,%rax)
+	cmpq	$112, %rax
+	jb	.LBB43_4
+	cmpl	$127, %eax
+	je	.LBB43_3
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB43_3:
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB43_5
+.LBB43_4:
+	cmpq	$112, %rdi
+	je	.LBB43_6
+.LBB43_5:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB43_6:
+	movq	64(%r14), %rax
+	movq	72(%r14), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%r14)
+	bswapq	%rax
+	movq	%rax, 200(%r14)
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB43_7
+	movq	(%r14), %rax
+	bswapq	%rax
+	movq	%rax, (%rbx)
+	movq	8(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 8(%rbx)
+	movq	16(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 16(%rbx)
+	movq	24(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 24(%rbx)
+	movq	32(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 32(%rbx)
+	movq	40(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 40(%rbx)
+	movl	$1, %eax
+	jmp	.LBB43_9
+.LBB43_7:
+	xorl	%eax, %eax
+.LBB43_9:
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end43:
+	.size	SHA384_Final, .Lfunc_end43-SHA384_Final
+	.globl	SHA512                          # -- Begin function SHA512
+	.p2align	4, 0x90
+	.type	SHA512,@function
+SHA512:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	subq	$224, %rsp
+	movq	%rdx, %rbx
+	movabsq	$7640891576956012808, %rax
+	movq	%rax, 8(%rsp)
+	movabsq	$-4942790177534073029, %rax
+	movq	%rax, 16(%rsp)
+	movabsq	$4354685564936845355, %rax
+	movq	%rax, 24(%rsp)
+	movabsq	$-6534734903238641935, %rax
+	movq	%rax, 32(%rsp)
+	movabsq	$5840696475078001361, %rax
+	movq	%rax, 40(%rsp)
+	movabsq	$-7276294671716946913, %rax
+	movq	%rax, 48(%rsp)
+	movabsq	$2270897969802886507, %rax
+	movq	%rax, 56(%rsp)
+	movabsq	$6620516959819538809, %rax
+	movq	%rax, 64(%rsp)
+	movabsq	$274877906944, %rax
+	movq	%rax, 216(%rsp)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 72(%rsp)
+	leaq	88(%rsp), %r14
+	testq	%rsi, %rsi
+	je	.LBB44_1
+	movq	%rsi, %r12
+	movq	%rdi, %r15
+	leaq	(,%rsi,8), %rax
+	movq	%rsi, %rcx
+	shrq	$61, %rcx
+	movq	%rcx, 80(%rsp)
+	movq	%rax, 72(%rsp)
+	cmpq	$128, %rsi
+	jb	.LBB44_3
+	movq	%r12, %rdx
+	shrq	$7, %rdx
+	leaq	8(%rsp), %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	movl	%r12d, %r13d
+	andl	$127, %r13d
+	je	.LBB44_23
+	addq	%r12, %r15
+	subq	%r13, %r15
+	jmp	.LBB44_6
+.LBB44_1:
+	movl	220(%rsp), %r15d
+	movb	$-128, 88(%rsp)
+	movl	$1, %edi
+	jmp	.LBB44_12
+.LBB44_3:
+	movq	%r12, %r13
+.LBB44_6:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+	movl	%r13d, 216(%rsp)
+	jmp	.LBB44_7
+.LBB44_23:
+	movl	216(%rsp), %r13d
+.LBB44_7:
+	movl	220(%rsp), %r15d
+	movl	%r13d, %eax
+	movb	$-128, 88(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r13d
+	jb	.LBB44_11
+	cmpl	$127, %eax
+	je	.LBB44_10
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB44_10:
+	leaq	8(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB44_12
+.LBB44_11:
+	cmpq	$112, %rdi
+	je	.LBB44_13
+.LBB44_12:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB44_13:
+	movq	72(%rsp), %rax
+	movq	80(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 200(%rsp)
+	bswapq	%rax
+	movq	%rax, 208(%rsp)
+	leaq	8(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB44_22
+	cmpl	$8, %r15d
+	jb	.LBB44_22
+	shrl	$3, %r15d
+	leaq	-1(%r15), %rcx
+	movl	%r15d, %eax
+	andl	$3, %eax
+	cmpq	$3, %rcx
+	jae	.LBB44_17
+	xorl	%edx, %edx
+	movq	%rbx, %rcx
+	jmp	.LBB44_19
+.LBB44_17:
+	andl	$-4, %r15d
+	xorl	%edx, %edx
+	movq	%rbx, %rcx
+	.p2align	4, 0x90
+.LBB44_18:
+	movq	8(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rcx)
+	movq	16(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 8(%rcx)
+	movq	24(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 16(%rcx)
+	movq	32(%rsp,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 24(%rcx)
+	addq	$32, %rcx
+	addq	$4, %rdx
+	cmpq	%rdx, %r15
+	jne	.LBB44_18
+.LBB44_19:
+	testq	%rax, %rax
+	je	.LBB44_22
+	leaq	(%rsp,%rdx,8), %rdx
+	addq	$8, %rdx
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB44_21:
+	movq	(%rdx,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rcx,%rsi,8)
+	incq	%rsi
+	cmpq	%rsi, %rax
+	jne	.LBB44_21
+.LBB44_22:
+	movq	%rbx, %rax
+	addq	$224, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end44:
+	.size	SHA512, .Lfunc_end44-SHA512
+	.globl	SHA512_Update                   # -- Begin function SHA512_Update
+	.p2align	4, 0x90
+	.type	SHA512_Update,@function
+SHA512_Update:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	testq	%rdx, %rdx
+	je	.LBB45_12
+	movq	%rdx, %rbx
+	movq	%rsi, %r15
+	movq	%rdi, %r14
+	leaq	(,%rdx,8), %rax
+	movq	%rdx, %rcx
+	shrq	$61, %rcx
+	addq	%rax, 64(%rdi)
+	adcq	%rcx, 72(%rdi)
+	leaq	80(%rdi), %r12
+	movl	208(%rdi), %edi
+	testq	%rdi, %rdi
+	je	.LBB45_7
+	movl	$128, %r13d
+	subq	%rdi, %r13
+	cmpq	%rbx, %r13
+	jbe	.LBB45_4
+	addq	%rdi, %r12
+	movq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+	addl	208(%r14), %ebx
+	jmp	.LBB45_11
+.LBB45_4:
+	cmpl	$128, %edi
+	je	.LBB45_6
+	addq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+.LBB45_6:
+	movl	$0, 208(%r14)
+	subq	%r13, %rbx
+	addq	%r13, %r15
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r12, %rsi
+	callq	sha512_block_data_order
+.LBB45_7:
+	cmpq	$128, %rbx
+	jb	.LBB45_9
+	movq	%rbx, %rdx
+	shrq	$7, %rdx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	addq	%rbx, %r15
+	andl	$127, %ebx
+	subq	%rbx, %r15
+.LBB45_9:
+	testq	%rbx, %rbx
+	je	.LBB45_12
+	movq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+.LBB45_11:
+	movl	%ebx, 208(%r14)
+.LBB45_12:
+	movl	$1, %eax
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end45:
+	.size	SHA512_Update, .Lfunc_end45-SHA512_Update
+	.globl	SHA512_Final                    # -- Begin function SHA512_Final
+	.p2align	4, 0x90
+	.type	SHA512_Final,@function
+SHA512_Final:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r12
+	pushq	%rbx
+	pushq	%rax
+	movq	%rsi, %r14
+	movq	%rdi, %rbx
+	movl	208(%rsi), %eax
+	movl	212(%rsi), %r12d
+	leaq	80(%rsi), %r15
+	leaq	1(%rax), %rdi
+	movb	$-128, 80(%rsi,%rax)
+	cmpq	$112, %rax
+	jb	.LBB46_4
+	cmpl	$127, %eax
+	je	.LBB46_3
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB46_3:
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB46_5
+.LBB46_4:
+	cmpq	$112, %rdi
+	je	.LBB46_6
+.LBB46_5:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB46_6:
+	movq	64(%r14), %rax
+	movq	72(%r14), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%r14)
+	bswapq	%rax
+	movq	%rax, 200(%r14)
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB46_7
+	movl	$1, %eax
+	cmpl	$8, %r12d
+	jb	.LBB46_16
+	shrq	$3, %r12
+	leaq	-1(%r12), %rdx
+	movl	%r12d, %ecx
+	andl	$3, %ecx
+	cmpq	$3, %rdx
+	jae	.LBB46_11
+	xorl	%edx, %edx
+	jmp	.LBB46_13
+.LBB46_7:
+	xorl	%eax, %eax
+	jmp	.LBB46_16
+.LBB46_11:
+	andl	$-4, %r12d
+	xorl	%edx, %edx
+	.p2align	4, 0x90
+.LBB46_12:
+	movq	(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, (%rbx)
+	movq	8(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 8(%rbx)
+	movq	16(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 16(%rbx)
+	movq	24(%r14,%rdx,8), %rsi
+	bswapq	%rsi
+	movq	%rsi, 24(%rbx)
+	addq	$32, %rbx
+	addq	$4, %rdx
+	cmpq	%rdx, %r12
+	jne	.LBB46_12
+.LBB46_13:
+	testq	%rcx, %rcx
+	je	.LBB46_16
+	leaq	(%r14,%rdx,8), %rdx
+	xorl	%esi, %esi
+	.p2align	4, 0x90
+.LBB46_15:
+	movq	(%rdx,%rsi,8), %rdi
+	bswapq	%rdi
+	movq	%rdi, (%rbx,%rsi,8)
+	incq	%rsi
+	cmpq	%rsi, %rcx
+	jne	.LBB46_15
+.LBB46_16:
+	addq	$8, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end46:
+	.size	SHA512_Final, .Lfunc_end46-SHA512_Final
+	.globl	SHA512_256                      # -- Begin function SHA512_256
+	.p2align	4, 0x90
+	.type	SHA512_256,@function
+SHA512_256:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	subq	$224, %rsp
+	movq	%rdx, %rbx
+	movabsq	$2463787394917988140, %rax
+	movq	%rax, 8(%rsp)
+	movabsq	$-6965556091613846334, %rax
+	movq	%rax, 16(%rsp)
+	movabsq	$2563595384472711505, %rax
+	movq	%rax, 24(%rsp)
+	movabsq	$-7622211418569250115, %rax
+	movq	%rax, 32(%rsp)
+	movabsq	$-7626776825740460061, %rax
+	movq	%rax, 40(%rsp)
+	movabsq	$-4729309413028513390, %rax
+	movq	%rax, 48(%rsp)
+	movabsq	$3098927326965381290, %rax
+	movq	%rax, 56(%rsp)
+	movabsq	$1060366662362279074, %rax
+	movq	%rax, 64(%rsp)
+	movabsq	$137438953472, %rax
+	movq	%rax, 216(%rsp)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 72(%rsp)
+	leaq	88(%rsp), %r14
+	testq	%rsi, %rsi
+	je	.LBB47_1
+	movq	%rsi, %r12
+	movq	%rdi, %r15
+	leaq	(,%rsi,8), %rax
+	movq	%rsi, %rcx
+	shrq	$61, %rcx
+	movq	%rcx, 80(%rsp)
+	movq	%rax, 72(%rsp)
+	cmpq	$128, %rsi
+	jb	.LBB47_3
+	movq	%r12, %rdx
+	shrq	$7, %rdx
+	leaq	8(%rsp), %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	movl	%r12d, %r13d
+	andl	$127, %r13d
+	je	.LBB47_16
+	addq	%r12, %r15
+	subq	%r13, %r15
+	jmp	.LBB47_6
+.LBB47_1:
+	movb	$-128, 88(%rsp)
+	movl	$1, %edi
+	jmp	.LBB47_12
+.LBB47_3:
+	movq	%r12, %r13
+.LBB47_6:
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+	movl	%r13d, 216(%rsp)
+	jmp	.LBB47_7
+.LBB47_16:
+	movl	216(%rsp), %r13d
+.LBB47_7:
+	movl	%r13d, %eax
+	movb	$-128, 88(%rsp,%rax)
+	leaq	1(%rax), %rdi
+	cmpl	$112, %r13d
+	jb	.LBB47_11
+	cmpl	$127, %eax
+	je	.LBB47_10
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB47_10:
+	leaq	8(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB47_12
+.LBB47_11:
+	cmpq	$112, %rdi
+	je	.LBB47_13
+.LBB47_12:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r14, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB47_13:
+	movq	72(%rsp), %rax
+	movq	80(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rcx, 200(%rsp)
+	bswapq	%rax
+	movq	%rax, 208(%rsp)
+	leaq	8(%rsp), %rdi
+	movl	$1, %edx
+	movq	%r14, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB47_15
+	movq	8(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, (%rbx)
+	movq	16(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 8(%rbx)
+	movq	24(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 16(%rbx)
+	movq	32(%rsp), %rax
+	bswapq	%rax
+	movq	%rax, 24(%rbx)
+.LBB47_15:
+	movq	%rbx, %rax
+	addq	$224, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end47:
+	.size	SHA512_256, .Lfunc_end47-SHA512_256
+	.globl	SHA512_256_Update               # -- Begin function SHA512_256_Update
+	.p2align	4, 0x90
+	.type	SHA512_256_Update,@function
+SHA512_256_Update:
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	testq	%rdx, %rdx
+	je	.LBB48_12
+	movq	%rdx, %rbx
+	movq	%rsi, %r15
+	movq	%rdi, %r14
+	leaq	(,%rdx,8), %rax
+	movq	%rdx, %rcx
+	shrq	$61, %rcx
+	addq	%rax, 64(%rdi)
+	adcq	%rcx, 72(%rdi)
+	leaq	80(%rdi), %r12
+	movl	208(%rdi), %edi
+	testq	%rdi, %rdi
+	je	.LBB48_7
+	movl	$128, %r13d
+	subq	%rdi, %r13
+	cmpq	%rbx, %r13
+	jbe	.LBB48_4
+	addq	%rdi, %r12
+	movq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+	addl	208(%r14), %ebx
+	jmp	.LBB48_11
+.LBB48_4:
+	cmpl	$128, %edi
+	je	.LBB48_6
+	addq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%r13, %rdx
+	callq	memcpy@PLT
+.LBB48_6:
+	movl	$0, 208(%r14)
+	subq	%r13, %rbx
+	addq	%r13, %r15
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r12, %rsi
+	callq	sha512_block_data_order
+.LBB48_7:
+	cmpq	$128, %rbx
+	jb	.LBB48_9
+	movq	%rbx, %rdx
+	shrq	$7, %rdx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	addq	%rbx, %r15
+	andl	$127, %ebx
+	subq	%rbx, %r15
+.LBB48_9:
+	testq	%rbx, %rbx
+	je	.LBB48_12
+	movq	%r12, %rdi
+	movq	%r15, %rsi
+	movq	%rbx, %rdx
+	callq	memcpy@PLT
+.LBB48_11:
+	movl	%ebx, 208(%r14)
+.LBB48_12:
+	movl	$1, %eax
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end48:
+	.size	SHA512_256_Update, .Lfunc_end48-SHA512_256_Update
+	.globl	SHA512_256_Final                # -- Begin function SHA512_256_Final
+	.p2align	4, 0x90
+	.type	SHA512_256_Final,@function
+SHA512_256_Final:
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
+	movq	%rsi, %r14
+	movq	%rdi, %rbx
+	leaq	80(%rsi), %r15
+	movl	208(%rsi), %eax
+	leaq	1(%rax), %rdi
+	movb	$-128, 80(%rsi,%rax)
+	cmpq	$112, %rax
+	jb	.LBB49_4
+	cmpl	$127, %eax
+	je	.LBB49_3
+	movl	$127, %edx
+	subq	%rax, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB49_3:
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	xorl	%edi, %edi
+	jmp	.LBB49_5
+.LBB49_4:
+	cmpq	$112, %rdi
+	je	.LBB49_6
+.LBB49_5:
+	movl	$112, %edx
+	subq	%rdi, %rdx
+	addq	%r15, %rdi
+	xorl	%esi, %esi
+	callq	memset@PLT
+.LBB49_6:
+	movq	64(%r14), %rax
+	movq	72(%r14), %rcx
+	bswapq	%rcx
+	movq	%rcx, 192(%r14)
+	bswapq	%rax
+	movq	%rax, 200(%r14)
+	movl	$1, %edx
+	movq	%r14, %rdi
+	movq	%r15, %rsi
+	callq	sha512_block_data_order
+	testq	%rbx, %rbx
+	je	.LBB49_7
+	movq	(%r14), %rax
+	bswapq	%rax
+	movq	%rax, (%rbx)
+	movq	8(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 8(%rbx)
+	movq	16(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 16(%rbx)
+	movq	24(%r14), %rax
+	bswapq	%rax
+	movq	%rax, 24(%rbx)
+	movl	$1, %eax
+	jmp	.LBB49_9
+.LBB49_7:
+	xorl	%eax, %eax
+.LBB49_9:
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end49:
+	.size	SHA512_256_Final, .Lfunc_end49-SHA512_256_Final
+	.globl	SHA512_Transform                # -- Begin function SHA512_Transform
+	.p2align	4, 0x90
+	.type	SHA512_Transform,@function
+SHA512_Transform:
+	pushq	%rax
+	movl	$1, %edx
+	callq	sha512_block_data_order
+	popq	%rax
+	retq
+.Lfunc_end50:
+	.size	SHA512_Transform, .Lfunc_end50-SHA512_Transform
+	.p2align	4, 0x90                         # -- Begin function sha512_block_data_order
+	.type	sha512_block_data_order,@function
+sha512_block_data_order:
+#   pushq	%rbp
+	mov		%rbp, -8388616(%rsp)
+
+#   pushq	%r15
+	mov		%r15, -8388624(%rsp)
+
+#   pushq	%r14
+	mov		%r14, -8388632(%rsp)
+
+#   pushq	%r13
+	mov		%r13, -8388640(%rsp)
+
+#   pushq	%r12
+	mov		%r12, -8388648(%rsp)
+
+#   pushq	%rbx
+	mov		%rbx, -8388656(%rsp)
+	add		$-48, %rsp
+
+	subq	$192, %rsp
+	movq	%rdi, 40(%rsp)
+	testq	%rdx, %rdx
+	je	.LBB51_5
+	movq	40(%rsp), %rax
+	movq	(%rax), %r13
+	movq	8(%rax), %rbx
+	movq	16(%rax), %r10
+	movq	24(%rax), %rdi
+	movq	32(%rax), %rbp
+	movq	40(%rax), %r14
+	movq	48(%rax), %r11
+	movq	56(%rax), %r8
+	.p2align	4, 0x90
+.LBB51_2:
+	movq	%rdx, 152(%rsp)
+	movq	(%rsi), %rdx
+	bswapq	%rdx
+	movq	%rbp, %rax
+	rolq	$50, %rax
+	movq	8(%rsi), %r12
+	movq	%rbp, %rcx
+	rolq	$46, %rcx
+	xorq	%rax, %rcx
+	movq	%rbp, %rax
+	rolq	$23, %rax
+	xorq	%rcx, %rax
+	movq	%rsi, %r15
+	movq	%rbp, %rsi
+	andq	%r14, %rsi
+	movq	%rbp, %rcx
+	notq	%rcx
+	andq	%r11, %rcx
+
+#   movq	%r8, 80(%rsp)
+	movq	%r8, -8388528(%rsp)
+
+	addq	%r8, %rsi
+	addq	%rcx, %rsi
+	addq	%rax, %rsi
+	movq	%r13, %rax
+	rolq	$36, %rax
+	movabsq	$4794697086780616226, %rcx
+	addq	%rcx, %rsi
+	movq	%r13, %rcx
+	rolq	$30, %rcx
+
+#   movq	%rdx, -8(%rsp)
+	movq	%rdx, -8388616(%rsp)
+
+	addq	%rdx, %rsi
+	movq	%r13, %rdx
+	rolq	$25, %rdx
+	xorq	%rax, %rcx
+	xorq	%rcx, %rdx
+	movq	%rbx, %rax
+	xorq	%r10, %rax
+	andq	%r13, %rax
+	movq	%rbx, %r9
+	andq	%r10, %r9
+	xorq	%rax, %r9
+	addq	%rdx, %r9
+	addq	%rsi, %r9
+	bswapq	%r12
+
+#   movq	%rdi, 112(%rsp)
+	movq	%rdi, -8388496(%rsp)
+
+	addq	%rdi, %rsi
+	movq	%rsi, %rcx
+	rolq	$50, %rcx
+	movq	%r13, %rax
+	movq	%rsi, %rdx
+	rolq	$46, %rdx
+	andq	%rbx, %rax
+	movq	%rsi, %rdi
+	rolq	$23, %rdi
+	xorq	%rcx, %rdx
+	xorq	%rdx, %rdi
+	movq	%rsi, %r8
+	andq	%rbp, %r8
+	movq	%rsi, %rcx
+	notq	%rcx
+	andq	%r14, %rcx
+
+#   movq	%r11, 88(%rsp)
+	movq	%r11, -8388520(%rsp)
+
+#   movq	%r12, -16(%rsp)
+	movq	%r12, -8388624(%rsp)
+
+	addq	%r11, %r8
+	addq	%r12, %r8
+	addq	%rcx, %r8
+	movabsq	$8158064640168781261, %rcx
+	addq	%rcx, %r8
+	addq	%rdi, %r8
+	movq	%r9, %rcx
+	rolq	$36, %rcx
+	movq	%r9, %rdx
+	rolq	$30, %rdx
+	xorq	%rcx, %rdx
+	movq	%r9, %rcx
+	rolq	$25, %rcx
+	xorq	%rdx, %rcx
+	movq	%r13, %rdi
+	xorq	%rbx, %rdi
+	andq	%r9, %rdi
+	xorq	%rax, %rdi
+	addq	%rcx, %rdi
+	addq	%r8, %rdi
+	movq	16(%r15), %r12
+	bswapq	%r12
+
+#   movq	%r10, 120(%rsp)
+	movq	%r10, -8388488(%rsp)
+
+	addq	%r10, %r8
+	movq	%r8, %rcx
+	rolq	$50, %rcx
+	movq	%r9, %rax
+	movq	%r8, %rdx
+	rolq	$46, %rdx
+	andq	%r13, %rax
+	movq	%r8, %r10
+	rolq	$23, %r10
+	xorq	%rcx, %rdx
+	xorq	%rdx, %r10
+	movq	%r8, %r11
+	andq	%rsi, %r11
+	movq	%r8, %rcx
+	notq	%rcx
+	andq	%rbp, %rcx
+
+#   movq	%r14, 96(%rsp)
+	movq	%r14, -8388512(%rsp)
+
+#   movq	%r12, 32(%rsp)
+	movq	%r12, -8388576(%rsp)
+
+	addq	%r14, %r11
+	addq	%r12, %r11
+	addq	%rcx, %r11
+	movabsq	$-5349999486874862801, %rcx
+	addq	%rcx, %r11
+	addq	%r10, %r11
+	movq	%rdi, %rcx
+	rolq	$36, %rcx
+	movq	%rdi, %rdx
+	rolq	$30, %rdx
+	xorq	%rcx, %rdx
+	movq	%rdi, %r10
+	rolq	$25, %r10
+	xorq	%rdx, %r10
+	movq	%r9, %rcx
+	xorq	%r13, %rcx
+	andq	%rdi, %rcx
+	xorq	%rax, %rcx
+	addq	%r10, %rcx
+	addq	%r11, %rcx
+	movq	24(%r15), %r14
+	bswapq	%r14
+
+#   movq	%rbx, 128(%rsp)
+	movq	%rbx, -8388480(%rsp)
+
+	addq	%rbx, %r11
+	movq	%r11, %rax
+	rolq	$50, %rax
+	movq	%rdi, %rdx
+	movq	%r11, %r10
+	rolq	$46, %r10
+	andq	%r9, %rdx
+	movq	%r11, %rbx
+	rolq	$23, %rbx
+	xorq	%rax, %r10
+	xorq	%r10, %rbx
+	movq	%r11, %r10
+	andq	%r8, %r10
+	movq	%r11, %rax
+	notq	%rax
+	andq	%rsi, %rax
+
+#   movq	%rbp, 104(%rsp)
+	movq	%rbp, -8388504(%rsp)
+
+#   movq	%r14, -24(%rsp)
+	movq	%r14, -8388632(%rsp)
+
+	addq	%rbp, %r14
+	addq	%r14, %r10
+	addq	%rax, %r10
+	movabsq	$-1606136188198331460, %rax
+	addq	%rax, %r10
+	addq	%rbx, %r10
+	movq	%rcx, %rax
+	rolq	$36, %rax
+	movq	%rcx, %rbx
+	rolq	$30, %rbx
+	xorq	%rax, %rbx
+	movq	%rcx, %r14
+	rolq	$25, %r14
+	xorq	%rbx, %r14
+	movq	%rdi, %rax
+	xorq	%r9, %rax
+	andq	%rcx, %rax
+	xorq	%rdx, %rax
+	addq	%r14, %rax
+	addq	%r10, %rax
+	movq	%r15, %r12
+	movq	32(%r15), %r14
+	bswapq	%r14
+
+#   movq	%r13, 136(%rsp)
+	movq	%r13, -8388472(%rsp)
+
+	addq	%r13, %r10
+	movq	%r10, %rdx
+	rolq	$50, %rdx
+	movq	%r10, %rbx
+	rolq	$46, %rbx
+	xorq	%rdx, %rbx
+	movq	%r10, %rdx
+	rolq	$23, %rdx
+	xorq	%rbx, %rdx
+	movq	%r10, %rbx
+	andq	%r11, %rbx
+
+#   movq	%r14, -48(%rsp)
+	movq	%r14, -8388656(%rsp)
+
+	addq	%r14, %rsi
+	addq	%rbx, %rsi
+	movq	%r10, %rbx
+	notq	%rbx
+	andq	%r8, %rbx
+	addq	%rbx, %rsi
+	movq	%rax, %rbx
+	rolq	$36, %rbx
+	movabsq	$4131703408338449720, %r14
+	addq	%r14, %rsi
+	movq	%rax, %r14
+	rolq	$30, %r14
+	addq	%rdx, %rsi
+	movq	%rax, %r15
+	rolq	$25, %r15
+	xorq	%rbx, %r14
+	xorq	%r14, %r15
+	movq	%rcx, %rbx
+	andq	%rdi, %rbx
+	movq	%rcx, %rdx
+	xorq	%rdi, %rdx
+	andq	%rax, %rdx
+	xorq	%rbx, %rdx
+	addq	%r15, %rdx
+	movq	40(%r12), %r14
+	bswapq	%r14
+	addq	%rsi, %r9
+	movq	%r9, %rbx
+	rolq	$50, %rbx
+	addq	%rsi, %rdx
+	movq	%r9, %rsi
+	rolq	$46, %rsi
+	xorq	%rbx, %rsi
+	movq	%r9, %rbx
+	rolq	$23, %rbx
+	xorq	%rsi, %rbx
+	movq	%r9, %rsi
+	andq	%r10, %rsi
+
+#   movq	%r14, -32(%rsp)
+	movq	%r14, -8388640(%rsp)
+
+	addq	%r14, %r8
+	addq	%rsi, %r8
+	movq	%r9, %rsi
+	notq	%rsi
+	andq	%r11, %rsi
+	addq	%rsi, %r8
+	movq	%rdx, %rsi
+	rolq	$36, %rsi
+	movabsq	$6480981068601479193, %r14
+	addq	%r14, %r8
+	movq	%rdx, %r14
+	rolq	$30, %r14
+	addq	%rbx, %r8
+	movq	%rdx, %rbx
+	rolq	$25, %rbx
+	xorq	%rsi, %r14
+	xorq	%r14, %rbx
+	movq	%rax, %r14
+	andq	%rcx, %r14
+	movq	%rax, %rsi
+	xorq	%rcx, %rsi
+	andq	%rdx, %rsi
+	xorq	%r14, %rsi
+	addq	%rbx, %rsi
+	movq	48(%r12), %r14
+	bswapq	%r14
+	addq	%r8, %rdi
+	movq	%rdi, %rbx
+	rolq	$50, %rbx
+	addq	%r8, %rsi
+	movq	%rdi, %r8
+	rolq	$46, %r8
+	xorq	%rbx, %r8
+	movq	%rdi, %rbx
+	rolq	$23, %rbx
+	xorq	%r8, %rbx
+	movq	%rdi, %r8
+	andq	%r9, %r8
+
+#   movq	%r14, -56(%rsp)
+	movq	%r14, -8388664(%rsp)
+
+	addq	%r14, %r11
+	addq	%r8, %r11
+	movq	%rdi, %r8
+	notq	%r8
+	andq	%r10, %r8
+	addq	%r8, %r11
+	movq	%rsi, %r8
+	rolq	$36, %r8
+	movabsq	$-7908458776815382629, %r14
+	addq	%r14, %r11
+	movq	%rsi, %r14
+	rolq	$30, %r14
+	addq	%rbx, %r11
+	movq	%rsi, %rbx
+	rolq	$25, %rbx
+	xorq	%r8, %r14
+	xorq	%r14, %rbx
+	movq	%rdx, %r8
+	andq	%rax, %r8
+	movq	%rdx, %rbp
+	xorq	%rax, %rbp
+	andq	%rsi, %rbp
+	xorq	%r8, %rbp
+	addq	%rbx, %rbp
+	movq	56(%r12), %rbx
+	bswapq	%rbx
+
+#   movq	%rbx, 48(%rsp)
+	movq	%rbx, -8388560(%rsp)
+
+	addq	%r11, %rcx
+	movq	%rcx, %r8
+	rolq	$50, %r8
+	addq	%r11, %rbp
+	movq	%rcx, %r11
+	rolq	$46, %r11
+	xorq	%r8, %r11
+	movq	%rcx, %r8
+	rolq	$23, %r8
+	xorq	%r11, %r8
+	movq	%rcx, %r11
+	andq	%rdi, %r11
+	addq	%rbx, %r10
+	addq	%r11, %r10
+	movq	%rcx, %r11
+	notq	%r11
+	andq	%r9, %r11
+	addq	%r11, %r10
+	movq	%rbp, %r11
+	rolq	$36, %r11
+	movabsq	$-6116909921290321640, %rbx
+	addq	%rbx, %r10
+	movq	%rbp, %rbx
+	rolq	$30, %rbx
+	addq	%r8, %r10
+	movq	%rbp, %r8
+	rolq	$25, %r8
+	xorq	%r11, %rbx
+	xorq	%rbx, %r8
+	movq	%rsi, %r11
+	andq	%rdx, %r11
+	movq	%rsi, %rbx
+	xorq	%rdx, %rbx
+	andq	%rbp, %rbx
+	xorq	%r11, %rbx
+	addq	%r8, %rbx
+	movq	64(%r12), %r11
+	bswapq	%r11
+
+#   movq	%r11, -40(%rsp)
+	movq	%r11, -8388648(%rsp)
+
+	addq	%r10, %rax
+	movq	%rax, %r8
+	rolq	$50, %r8
+	addq	%r10, %rbx
+	movq	%rax, %r10
+	rolq	$46, %r10
+	xorq	%r8, %r10
+	movq	%rax, %r8
+	rolq	$23, %r8
+	xorq	%r10, %r8
+	movq	%rax, %r10
+	andq	%rcx, %r10
+	addq	%r11, %r9
+	addq	%r10, %r9
+	movq	%rax, %r10
+	notq	%r10
+	andq	%rdi, %r10
+	addq	%r10, %r9
+	movq	%rbx, %r10
+	rolq	$36, %r10
+	movabsq	$-2880145864133508542, %r11
+	addq	%r11, %r9
+	movq	%rbx, %r11
+	rolq	$30, %r11
+	addq	%r8, %r9
+	movq	%rbx, %r15
+	rolq	$25, %r15
+	xorq	%r10, %r11
+	xorq	%r11, %r15
+	movq	%rbp, %r10
+	andq	%rsi, %r10
+	movq	%rbp, %r13
+	xorq	%rsi, %r13
+	andq	%rbx, %r13
+	xorq	%r10, %r13
+	addq	%r15, %r13
+	movq	%r12, %r15
+	movq	72(%r12), %r8
+	bswapq	%r8
+
+#   movq	%r8, -64(%rsp)
+	movq	%r8, -8388672(%rsp)
+
+	addq	%r9, %rdx
+	movq	%rdx, %r10
+	rolq	$50, %r10
+	addq	%r9, %r13
+	movq	%rdx, %r9
+	rolq	$46, %r9
+	xorq	%r10, %r9
+	movq	%rdx, %r10
+	rolq	$23, %r10
+	xorq	%r9, %r10
+	movq	%rdx, %r9
+	andq	%rax, %r9
+	addq	%r8, %rdi
+	addq	%r9, %rdi
+	movq	%rdx, %r9
+	notq	%r9
+	andq	%rcx, %r9
+	addq	%r9, %rdi
+	movq	%r13, %r9
+	rolq	$36, %r9
+	movabsq	$1334009975649890238, %r8
+	addq	%r8, %rdi
+	movq	%r13, %r11
+	rolq	$30, %r11
+	addq	%r10, %rdi
+	movq	%r13, %r10
+	rolq	$25, %r10
+	xorq	%r9, %r11
+	xorq	%r11, %r10
+	movq	%rbx, %r9
+	andq	%rbp, %r9
+	movq	%rbx, %r12
+	xorq	%rbp, %r12
+	andq	%r13, %r12
+	xorq	%r9, %r12
+	addq	%r10, %r12
+	movq	80(%r15), %r8
+	bswapq	%r8
+	addq	%rdi, %rsi
+	movq	%rsi, %r9
+	rolq	$50, %r9
+	addq	%rdi, %r12
+	movq	%rsi, %rdi
+	rolq	$46, %rdi
+	xorq	%r9, %rdi
+	movq	%rsi, %r9
+	rolq	$23, %r9
+	xorq	%rdi, %r9
+	movq	%rsi, %rdi
+	andq	%rdx, %rdi
+
+#   movq	%r8, -96(%rsp)
+	movq	%r8, -8388704(%rsp)
+
+	addq	%r8, %rcx
+	addq	%rdi, %rcx
+	movq	%rsi, %rdi
+	notq	%rdi
+	andq	%rax, %rdi
+	addq	%rdi, %rcx
+	movq	%r12, %rdi
+	rolq	$36, %rdi
+	movabsq	$2608012711638119052, %r8
+	addq	%r8, %rcx
+	movq	%r12, %r10
+	rolq	$30, %r10
+	addq	%r9, %rcx
+	movq	%r12, %r9
+	rolq	$25, %r9
+	xorq	%rdi, %r10
+	xorq	%r10, %r9
+	movq	%r13, %r10
+	andq	%rbx, %r10
+	movq	%r13, %r14
+	xorq	%rbx, %r14
+	andq	%r12, %r14
+	xorq	%r10, %r14
+	addq	%r9, %r14
+	movq	88(%r15), %rdi
+	bswapq	%rdi
+	addq	%rcx, %rbp
+	movq	%rbp, %r9
+	rolq	$50, %r9
+	addq	%rcx, %r14
+	movq	%rbp, %rcx
+	rolq	$46, %rcx
+	xorq	%r9, %rcx
+	movq	%rbp, %r9
+	rolq	$23, %r9
+	xorq	%rcx, %r9
+	movq	%rbp, %rcx
+	andq	%rsi, %rcx
+
+#   movq	%rdi, -104(%rsp)
+	movq	%rdi, -8388712(%rsp)
+
+	addq	%rdi, %rax
+	addq	%rcx, %rax
+	movq	%rbp, %rcx
+	notq	%rcx
+	andq	%rdx, %rcx
+	addq	%rcx, %rax
+	movq	%r14, %rcx
+	rolq	$36, %rcx
+	movabsq	$6128411473006802146, %rdi
+	addq	%rdi, %rax
+	movq	%r14, %r10
+	rolq	$30, %r10
+	addq	%r9, %rax
+	movq	%r14, %r11
+	rolq	$25, %r11
+	xorq	%rcx, %r10
+	xorq	%r10, %r11
+	movq	%r12, %rcx
+	andq	%r13, %rcx
+	movq	%r12, %r9
+	xorq	%r13, %r9
+	andq	%r14, %r9
+	xorq	%rcx, %r9
+	addq	%r11, %r9
+	movq	96(%r15), %rdi
+	bswapq	%rdi
+	addq	%rax, %rbx
+	movq	%rbx, %rcx
+	rolq	$50, %rcx
+	addq	%rax, %r9
+	movq	%rbx, %rax
+	rolq	$46, %rax
+	xorq	%rcx, %rax
+	movq	%rbx, %rcx
+	rolq	$23, %rcx
+	xorq	%rax, %rcx
+	movq	%rbx, %rax
+	andq	%rbp, %rax
+
+#   movq	%rdi, -120(%rsp)
+	movq	%rdi, -8388728(%rsp)
+
+	addq	%rdi, %rdx
+	addq	%rax, %rdx
+	movq	%rbx, %rax
+	notq	%rax
+	andq	%rsi, %rax
+	addq	%rax, %rdx
+	movq	%r9, %rax
+	rolq	$36, %rax
+	movabsq	$8268148722764581231, %rdi
+	addq	%rdi, %rdx
+	movq	%r9, %r10
+	rolq	$30, %r10
+	addq	%rcx, %rdx
+	movq	%r9, %r11
+	rolq	$25, %r11
+	xorq	%rax, %r10
+	xorq	%r10, %r11
+	movq	%r14, %rax
+	andq	%r12, %rax
+	movq	%r14, %rcx
+	xorq	%r12, %rcx
+	andq	%r9, %rcx
+	xorq	%rax, %rcx
+	addq	%r11, %rcx
+	movq	104(%r15), %rdi
+	bswapq	%rdi
+	addq	%rdx, %r13
+	movq	%r13, %rax
+	rolq	$50, %rax
+	addq	%rdx, %rcx
+	movq	%r13, %rdx
+	rolq	$46, %rdx
+	xorq	%rax, %rdx
+	movq	%r13, %rax
+	rolq	$23, %rax
+	xorq	%rdx, %rax
+	movq	%r13, %rdx
+	andq	%rbx, %rdx
+
+#   movq	%rdi, -88(%rsp)
+	movq	%rdi, -8388696(%rsp)
+
+	addq	%rdi, %rsi
+	addq	%rdx, %rsi
+	movq	%r13, %rdx
+	notq	%rdx
+	andq	%rbp, %rdx
+	addq	%rdx, %rsi
+	movq	%rcx, %rdx
+	rolq	$36, %rdx
+	movabsq	$-9160688886553864527, %rdi
+	addq	%rdi, %rsi
+	movq	%rcx, %r10
+	rolq	$30, %r10
+	addq	%rax, %rsi
+	movq	%rcx, %rax
+	rolq	$25, %rax
+	xorq	%rdx, %r10
+	xorq	%r10, %rax
+	movq	%r9, %rdx
+	andq	%r14, %rdx
+	movq	%r9, %r11
+	xorq	%r14, %r11
+	andq	%rcx, %r11
+	xorq	%rdx, %r11
+	addq	%rax, %r11
+	movq	112(%r15), %r10
+	bswapq	%r10
+	addq	%rsi, %r12
+	movq	%r12, %rax
+	rolq	$50, %rax
+	addq	%rsi, %r11
+	movq	%r12, %rdx
+	rolq	$46, %rdx
+	xorq	%rax, %rdx
+	movq	%r12, %rax
+	rolq	$23, %rax
+	xorq	%rdx, %rax
+	movq	%r12, %rdx
+	andq	%r13, %rdx
+
+#   movq	%r10, -112(%rsp)
+	movq	%r10, -8388720(%rsp)
+
+	addq	%r10, %rbp
+	addq	%rdx, %rbp
+	movq	%r12, %rdx
+	notq	%rdx
+	andq	%rbx, %rdx
+	addq	%rdx, %rbp
+	movq	%r11, %rdx
+	rolq	$36, %rdx
+	movabsq	$-7215885187991268811, %rsi
+	addq	%rsi, %rbp
+	movq	%r11, %rsi
+	rolq	$30, %rsi
+	addq	%rax, %rbp
+	movq	%r11, %rax
+	rolq	$25, %rax
+	xorq	%rdx, %rsi
+	xorq	%rsi, %rax
+	movq	%rcx, %rdx
+	andq	%r9, %rdx
+	movq	%rcx, %r10
+	xorq	%r9, %r10
+	andq	%r11, %r10
+	xorq	%rdx, %r10
+	addq	%rax, %r10
+	movq	%r15, %rax
+	movq	%r15, 144(%rsp)
+	movq	120(%r15), %rsi
+	bswapq	%rsi
+	addq	%rbp, %r14
+	movq	%r14, %rax
+	rolq	$50, %rax
+	addq	%rbp, %r10
+	movq	%r14, %rdx
+	rolq	$46, %rdx
+	xorq	%rax, %rdx
+	movq	%r14, %rax
+	rolq	$23, %rax
+	xorq	%rdx, %rax
+	movq	%r14, %rdx
+	andq	%r12, %rdx
+
+#   movq	%rsi, -80(%rsp)
+	movq	%rsi, -8388688(%rsp)
+
+	addq	%rsi, %rbx
+	addq	%rdx, %rbx
+	movq	%r14, %rdx
+	notq	%rdx
+	andq	%r13, %rdx
+	addq	%rdx, %rbx
+	movq	%r10, %rdx
+	rolq	$36, %rdx
+	movabsq	$-4495734319001033068, %rsi
+	addq	%rsi, %rbx
+	movq	%r10, %rsi
+	rolq	$30, %rsi
+	addq	%rax, %rbx
+	movq	%r10, %rax
+	rolq	$25, %rax
+	xorq	%rdx, %rsi
+	xorq	%rsi, %rax
+	movq	%r11, %rdx
+	andq	%rcx, %rdx
+	movq	%r11, %r8
+	xorq	%rcx, %r8
+	movq	%r10, %r15
+	andq	%r10, %r8
+	xorq	%rdx, %r8
+	addq	%rax, %r8
+	addq	%rbx, %r9
+	addq	%rbx, %r8
+	xorl	%eax, %eax
+	movq	%rax, -72(%rsp)
+	.p2align	4, 0x90
+.LBB51_3:
+#   movq	%r11, -128(%rsp)
+	movq	%r11, -8388736(%rsp)
+
+#   movq	-16(%rsp), %rbp
+	movq	-8388624(%rsp), %rbp
+
+	movq	%rbp, %rax
+	rorq	%rax
+	movq	%rbp, %rdx
+	rolq	$56, %rdx
+	xorq	%rax, %rdx
+	movq	%r9, %rax
+	rolq	$50, %rax
+	movq	%rbp, %rsi
+	shrq	$7, %rsi
+	movq	%r9, %r10
+	rolq	$46, %r10
+	xorq	%rdx, %rsi
+	movq	%r9, %rdx
+	rolq	$23, %rdx
+	xorq	%rax, %r10
+	xorq	%r10, %rdx
+
+#   movq	-8(%rsp), %rdi
+	movq	-8388616(%rsp), %rdi
+
+#   addq	-64(%rsp), %rdi
+	addq	-8388672(%rsp), %rdi
+
+	addq	%rsi, %rdi
+	movq	%r9, %rsi
+	andq	%r14, %rsi
+	addq	%r13, %rsi
+	movq	%r9, %rax
+	notq	%rax
+	andq	%r12, %rax
+	addq	%rsi, %rax
+	addq	%rdx, %rax
+	movq	%r8, %rdx
+	rolq	$36, %rdx
+	movq	%r8, %rsi
+	rolq	$30, %rsi
+	xorq	%rdx, %rsi
+	movq	%r8, %rdx
+	rolq	$25, %rdx
+	xorq	%rsi, %rdx
+
+#   movq	%r15, 8(%rsp)
+	movq	%r15, -8388600(%rsp)
+
+	movq	%r15, %rsi
+	xorq	%r11, %rsi
+	andq	%r11, %r15
+	andq	%r8, %rsi
+	xorq	%rsi, %r15
+
+#   movq	-112(%rsp), %r11
+	movq	-8388720(%rsp), %r11
+
+	movq	%r11, %rsi
+	rolq	$45, %rsi
+	movq	%r11, %r10
+	rolq	$3, %r10
+	xorq	%rsi, %r10
+	addq	%rdx, %r15
+	movq	%r11, %rdx
+	shrq	$6, %rdx
+	xorq	%r10, %rdx
+
+#   movq	32(%rsp), %r13
+	movq	-8388576(%rsp), %r13
+
+	movq	%r13, %rsi
+	rorq	%rsi
+	movq	%r13, %r10
+	rolq	$56, %r10
+	xorq	%rsi, %r10
+	addq	%rdx, %rdi
+	movq	%r13, %rdx
+	shrq	$7, %rdx
+	xorq	%r10, %rdx
+	addq	%rdi, %rax
+	movq	-72(%rsp), %rbx
+	leaq	K512(%rip), %rsi
+	addq	128(%rsi,%rbx,8), %rax
+	addq	%rax, %rcx
+	addq	%rax, %r15
+
+#   movq	-80(%rsp), %r10
+	movq	-8388688(%rsp), %r10
+
+	movq	%r10, %rax
+	rolq	$45, %rax
+	movq	%r10, %rsi
+
+#   movq	%r10, -80(%rsp)
+	movq	%r10, -8388688(%rsp)
+
+	rolq	$3, %rsi
+	xorq	%rax, %rsi
+
+#   addq	-96(%rsp), %rbp
+	addq	-8388704(%rsp), %rbp
+
+	addq	%rdx, %rbp
+	movq	%r10, %rax
+	shrq	$6, %rax
+	xorq	%rsi, %rax
+	addq	%rax, %rbp
+
+#   movq	%rbp, -16(%rsp)
+	movq	%rbp, -8388624(%rsp)
+
+	movq	%rcx, %rax
+	rolq	$50, %rax
+	movq	%rcx, %rdx
+	rolq	$46, %rdx
+	xorq	%rax, %rdx
+	movq	%rcx, %rax
+	rolq	$23, %rax
+	xorq	%rdx, %rax
+	movq	%r15, %rdx
+	rolq	$36, %rdx
+	movq	%r15, %rsi
+	rolq	$30, %rsi
+	xorq	%rdx, %rsi
+	movq	%r15, %rdx
+	rolq	$25, %rdx
+	xorq	%rsi, %rdx
+	movq	%r8, %r11
+
+#   movq	%r8, 16(%rsp)
+	movq	%r8, -8388592(%rsp)
+
+	movq	%r8, %rsi
+
+#   movq	8(%rsp), %r8
+	movq	-8388600(%rsp), %r8
+
+	andq	%r8, %rsi
+	xorq	%r8, %r11
+	andq	%r15, %r11
+	xorq	%rsi, %r11
+	addq	%rdx, %r11
+	movq	%rcx, %rdx
+	andq	%r9, %rdx
+	addq	%rbp, %r12
+	leaq	K512(%rip), %rbp
+	addq	136(%rbp,%rbx,8), %r12
+	movq	%rbx, -72(%rsp)
+	addq	%rdx, %r12
+	movq	%rcx, %rdx
+	notq	%rdx
+	andq	%r14, %rdx
+	addq	%rdx, %r12
+
+#   movq	-24(%rsp), %r8
+	movq	-8388632(%rsp), %r8
+
+	movq	%r8, %rdx
+	rorq	%rdx
+	movq	%r8, %rsi
+	rolq	$56, %rsi
+	xorq	%rdx, %rsi
+	addq	%rax, %r12
+
+#   movq	%rdi, -8(%rsp)
+	movq	%rdi, -8388616(%rsp)
+
+	movq	%rdi, %rax
+	rolq	$45, %rax
+	movq	%r8, %rdx
+	shrq	$7, %rdx
+	movq	%rdi, %r10
+	rolq	$3, %r10
+	xorq	%rsi, %rdx
+	xorq	%rax, %r10
+
+#   movq	-128(%rsp), %rsi
+	movq	-8388736(%rsp), %rsi
+
+	addq	%r12, %rsi
+	addq	%r12, %r11
+	shrq	$6, %rdi
+	xorq	%r10, %rdi
+
+#   addq	-104(%rsp), %r13
+	addq	-8388712(%rsp), %r13
+
+	addq	%rdx, %r13
+	movq	%rsi, %rdx
+	rolq	$50, %rdx
+	addq	%rdi, %r13
+	movq	%rsi, %rax
+	rolq	$46, %rax
+	xorq	%rdx, %rax
+	addq	%r13, %r14
+	movq	%rsi, %rdx
+	andq	%rcx, %rdx
+	addq	144(%rbp,%rbx,8), %r14
+	addq	%rdx, %r14
+	movq	%rsi, %rdx
+	movq	%rsi, %r10
+
+#   movq	%rsi, -128(%rsp)
+	movq	%rsi, -8388736(%rsp)
+
+	notq	%rdx
+	andq	%r9, %rdx
+	addq	%rdx, %r14
+	movq	%r15, %rdx
+
+#   movq	16(%rsp), %rdi
+	movq	-8388592(%rsp), %rdi
+
+	andq	%rdi, %rdx
+	movq	%r15, %r12
+	xorq	%rdi, %r12
+	andq	%r11, %r12
+	xorq	%rdx, %r12
+	movq	%r11, %rdx
+	rolq	$36, %rdx
+	movq	%r11, %rsi
+	rolq	$30, %rsi
+	xorq	%rdx, %rsi
+	movq	%r10, %rdx
+	rolq	$23, %rdx
+	xorq	%rax, %rdx
+	movq	%r11, %rax
+	movq	%r11, %rdi
+	rolq	$25, %rax
+	xorq	%rsi, %rax
+
+#   movq	-48(%rsp), %r11
+	movq	-8388656(%rsp), %r11
+
+	movq	%r11, %rsi
+	rorq	%rsi
+	movq	%r11, %r10
+	rolq	$56, %r10
+	xorq	%rsi, %r10
+	addq	%rdx, %r14
+	movq	%r11, %rdx
+	shrq	$7, %rdx
+	xorq	%r10, %rdx
+	addq	%rax, %r12
+
+#   movq	-16(%rsp), %rbp
+	movq	-8388624(%rsp), %rbp
+
+	movq	%rbp, %rax
+	rolq	$45, %rax
+	movq	%rbp, %rsi
+	rolq	$3, %rsi
+	xorq	%rax, %rsi
+	movq	%rbp, %rax
+	shrq	$6, %rax
+	xorq	%rsi, %rax
+
+#   movq	8(%rsp), %rsi
+	movq	-8388600(%rsp), %rsi
+
+	addq	%r14, %rsi
+	addq	%r14, %r12
+
+#   addq	-120(%rsp), %r8
+	addq	-8388728(%rsp), %r8
+
+	addq	%rdx, %r8
+	addq	%rax, %r8
+
+#   movq	%r8, -24(%rsp)
+	movq	%r8, -8388632(%rsp)
+
+	addq	%r8, %r9
+	movq	-72(%rsp), %r10
+	leaq	K512(%rip), %rax
+	addq	152(%rax,%r10,8), %r9
+	movq	%rsi, %rbx
+	movq	%rsi, %rax
+
+#   movq	-128(%rsp), %r11
+	movq	-8388736(%rsp), %r11
+
+	andq	%r11, %rax
+	addq	%rax, %r9
+	movq	%rsi, %rdx
+	rolq	$50, %rdx
+	movq	%rsi, %rax
+	rolq	$46, %rax
+	xorq	%rdx, %rax
+	movq	%rsi, %rdx
+	notq	%rdx
+	andq	%rcx, %rdx
+	addq	%rdx, %r9
+
+#   movq	%rdi, 72(%rsp)
+	movq	%rdi, -8388536(%rsp)
+
+	movq	%rdi, %rdx
+	andq	%r15, %rdx
+	movq	%rdi, %r14
+	xorq	%r15, %r14
+
+#   movq	-32(%rsp), %rbp
+	movq	-8388640(%rsp), %rbp
+
+	movq	%rbp, %rsi
+	rorq	%rsi
+	andq	%r12, %r14
+	xorq	%rdx, %r14
+	movq	%rbp, %rdx
+	rolq	$56, %rdx
+	xorq	%rsi, %rdx
+	movq	%r12, %rsi
+	rolq	$36, %rsi
+	movq	%r12, %rdi
+	rolq	$30, %rdi
+	xorq	%rsi, %rdi
+	movq	%rbx, %rsi
+	rolq	$23, %rsi
+	xorq	%rax, %rsi
+	movq	%r12, %rax
+	rolq	$25, %rax
+	xorq	%rdi, %rax
+	movq	%rbp, %rdi
+	shrq	$7, %rdi
+	xorq	%rdx, %rdi
+	addq	%rsi, %r9
+
+#   movq	%r13, 32(%rsp)
+	movq	%r13, -8388576(%rsp)
+
+	movq	%r13, %rdx
+	rolq	$45, %rdx
+	movq	%r13, %rsi
+	rolq	$3, %rsi
+	xorq	%rdx, %rsi
+	addq	%rax, %r14
+	movq	%r13, %rax
+	shrq	$6, %rax
+	xorq	%rsi, %rax
+
+#   movq	-48(%rsp), %rdx
+	movq	-8388656(%rsp), %rdx
+
+#   addq	-88(%rsp), %rdx
+	addq	-8388696(%rsp), %rdx
+
+	addq	%rdi, %rdx
+	addq	%rax, %rdx
+	movq	%rdx, %rsi
+
+#   movq	%rdx, -48(%rsp)
+	movq	%rdx, -8388656(%rsp)
+
+#   movq	16(%rsp), %r8
+	movq	-8388592(%rsp), %r8
+
+	addq	%r9, %r8
+	addq	%r9, %r14
+	movq	%r8, %rdx
+	rolq	$50, %rdx
+	movq	%r8, %rax
+	rolq	$46, %rax
+	xorq	%rdx, %rax
+	addq	%rsi, %rcx
+	leaq	K512(%rip), %rdx
+	addq	160(%rdx,%r10,8), %rcx
+	movq	%r8, %rdx
+	movq	%rbx, %r13
+
+#   movq	%rbx, 8(%rsp)
+	movq	%rbx, -8388600(%rsp)
+
+	andq	%rbx, %rdx
+	addq	%rdx, %rcx
+	movq	%r8, %rdx
+	movq	%r8, %rbx
+	notq	%rdx
+	andq	%r11, %rdx
+	addq	%rdx, %rcx
+	movq	%r12, %rdx
+
+#   movq	72(%rsp), %r11
+	movq	-8388536(%rsp), %r11
+
+	andq	%r11, %rdx
+
+#   movq	-56(%rsp), %r8
+	movq	-8388664(%rsp), %r8
+
+	movq	%r8, %rsi
+	rorq	%rsi
+	movq	%r12, %r9
+	xorq	%r11, %r9
+	movq	%r8, %rdi
+	rolq	$56, %rdi
+	andq	%r14, %r9
+	xorq	%rdx, %r9
+	movq	%r9, %r11
+	xorq	%rsi, %rdi
+	movq	%r8, %rdx
+	shrq	$7, %rdx
+	xorq	%rdi, %rdx
+	movq	%r14, %rsi
+	rolq	$36, %rsi
+	movq	%r14, %rdi
+	rolq	$30, %rdi
+	xorq	%rsi, %rdi
+
+#   movq	%rbx, 16(%rsp)
+	movq	%rbx, -8388592(%rsp)
+
+	movq	%rbx, %rsi
+	rolq	$23, %rsi
+	xorq	%rax, %rsi
+	movq	%r14, %rax
+	rolq	$25, %rax
+	xorq	%rdi, %rax
+
+#   movq	-24(%rsp), %r8
+	movq	-8388632(%rsp), %r8
+
+	movq	%r8, %rdi
+	rolq	$45, %rdi
+	movq	%r8, %r9
+	rolq	$3, %r9
+	xorq	%rdi, %r9
+	addq	%rsi, %rcx
+	movq	%r8, %rsi
+	shrq	$6, %rsi
+	xorq	%r9, %rsi
+	addq	%rax, %r11
+
+#   addq	-112(%rsp), %rbp
+	addq	-8388720(%rsp), %rbp
+
+	addq	%rdx, %rbp
+	addq	%rcx, %r15
+	addq	%rcx, %r11
+
+#   movq	%r11, (%rsp)
+	movq	%r11, -8388608(%rsp)
+
+	addq	%rsi, %rbp
+	movq	%rbp, %rdx
+
+#   movq	%rbp, -32(%rsp)
+	movq	%rbp, -8388640(%rsp)
+
+	movq	%r15, %rcx
+	rolq	$50, %rcx
+	movq	%r15, %rax
+
+#   movq	%r15, 184(%rsp)
+	movq	%r15, -8388424(%rsp)
+
+	rolq	$46, %rax
+	xorq	%rcx, %rax
+
+#   movq	%rax, 24(%rsp)
+	movq	%rax, -8388584(%rsp)
+
+	leaq	K512(%rip), %rax
+	movq	168(%rax,%r10,8), %rbp
+	addq	%rdx, %rbp
+
+#   addq	-128(%rsp), %rbp
+	addq	-8388736(%rsp), %rbp
+
+	movq	%r15, %rcx
+	andq	%rbx, %rcx
+	addq	%rcx, %rbp
+	movq	%r15, %rcx
+	notq	%rcx
+
+#   movq	48(%rsp), %r15
+	movq	-8388560(%rsp), %r15
+
+	movq	%r15, %rdx
+	rolq	$56, %rdx
+
+#   movq	%rdx, 56(%rsp)
+	movq	%rdx, -8388552(%rsp)
+
+	andq	%r13, %rcx
+	addq	%rcx, %rbp
+
+#   movq	-40(%rsp), %rbx
+	movq	-8388648(%rsp), %rbx
+
+	movq	%rbx, %rcx
+	rolq	$56, %rcx
+
+#   movq	%rcx, 64(%rsp)
+	movq	%rcx, -8388544(%rsp)
+
+#   movq	%rbx, -40(%rsp)
+	movq	%rbx, -8388648(%rsp)
+
+#   movq	-64(%rsp), %r10
+	movq	-8388672(%rsp), %r10
+
+	movq	%r10, %rax
+	rolq	$56, %rax
+
+#   movq	-96(%rsp), %r13
+	movq	-8388704(%rsp), %r13
+
+	movq	%r13, %rcx
+	rolq	$56, %rcx
+
+#   movq	%rcx, -128(%rsp)
+	movq	%rcx, -8388736(%rsp)
+
+	movq	%r14, %r11
+
+#   movq	%r14, 168(%rsp)
+	movq	%r14, -8388440(%rsp)
+
+	movq	%r14, %rsi
+
+#   movq	%r12, 176(%rsp)
+	movq	%r12, -8388432(%rsp)
+
+	andq	%r12, %rsi
+
+#   movq	-104(%rsp), %rdi
+	movq	-8388712(%rsp), %rdi
+
+	movq	%rdi, %rdx
+	rolq	$56, %rdx
+
+#   movq	-120(%rsp), %r8
+	movq	-8388728(%rsp), %r8
+
+	movq	%r8, %r14
+	rolq	$56, %r14
+	xorq	%r12, %r11
+
+#   movq	-88(%rsp), %r12
+	movq	-8388696(%rsp), %r12
+
+	movq	%r12, %r9
+	rolq	$56, %r9
+
+#   movq	(%rsp), %rcx
+	movq	-8388608(%rsp), %rcx
+
+	andq	%rcx, %r11
+	xorq	%rsi, %r11
+	movq	%r15, %rsi
+	rorq	%rsi
+
+#   xorq	%rsi, 56(%rsp)
+	xorq	%rsi, -8388552(%rsp)
+
+	rorq	%rbx
+
+#   xorq	%rbx, 64(%rsp)
+	xorq	%rbx, -8388544(%rsp)
+
+	movq	%r10, %rsi
+	rorq	%rsi
+	xorq	%rsi, %rax
+
+#   movq	%rax, 160(%rsp)
+	movq	%rax, -8388448(%rsp)
+
+	movq	%r13, %rsi
+	rorq	%rsi
+
+#   movq	-128(%rsp), %r13
+	movq	-8388736(%rsp), %r13
+
+	xorq	%rsi, %r13
+	movq	%rdi, %rsi
+	rorq	%rsi
+	movq	%rdx, %rdi
+	xorq	%rsi, %rdi
+	movq	%r8, %rsi
+	rorq	%rsi
+	xorq	%rsi, %r14
+	movq	%r12, %rsi
+	rorq	%rsi
+	xorq	%rsi, %r9
+	movq	%rcx, %rsi
+	rolq	$36, %rsi
+	movq	%rcx, %rbx
+	rolq	$30, %rbx
+	xorq	%rsi, %rbx
+
+#   movq	184(%rsp), %r12
+	movq	-8388424(%rsp), %r12
+
+	movq	%r12, %r10
+	rolq	$23, %r10
+
+#   xorq	24(%rsp), %r10
+	xorq	-8388584(%rsp), %r10
+
+	movq	%rcx, %rsi
+	rolq	$25, %rsi
+	xorq	%rbx, %rsi
+
+#   movq	-112(%rsp), %rcx
+	movq	-8388720(%rsp), %rcx
+
+	movq	%rcx, %rax
+	rorq	%rax
+	movq	%rcx, %rdx
+	rolq	$56, %rdx
+	xorq	%rax, %rdx
+	addq	%r10, %rbp
+
+#   movq	-80(%rsp), %rax
+	movq	-8388688(%rsp), %rax
+
+	movq	%rax, %rbx
+	rorq	%rbx
+	movq	%rax, %r10
+	rolq	$56, %r10
+	xorq	%rbx, %r10
+	addq	%rsi, %r11
+
+#   movq	-8(%rsp), %rsi
+	movq	-8388616(%rsp), %rsi
+
+	movq	%rsi, %r8
+	rorq	%r8
+	movq	%rsi, %rbx
+	rolq	$56, %rbx
+	xorq	%r8, %rbx
+	shrq	$7, %rsi
+	xorq	%rbx, %rsi
+
+#   movq	-56(%rsp), %r8
+	movq	-8388664(%rsp), %r8
+
+	addq	%rax, %r8
+	addq	%rax, %rsi
+
+#   movq	%rsi, 24(%rsp)
+	movq	%rsi, -8388584(%rsp)
+
+	shrq	$7, %rax
+	xorq	%r10, %rax
+	addq	%rcx, %rax
+
+#   movq	%rax, -128(%rsp)
+	movq	%rax, -8388736(%rsp)
+
+	shrq	$7, %rcx
+	xorq	%rdx, %rcx
+
+#   movq	-88(%rsp), %rax
+	movq	-8388696(%rsp), %rax
+
+	addq	%rax, %rcx
+
+#   movq	%rcx, -112(%rsp)
+	movq	%rcx, -8388720(%rsp)
+
+	movq	%rax, %rcx
+	shrq	$7, %rcx
+	xorq	%r9, %rcx
+
+#   movq	-120(%rsp), %rax
+	movq	-8388728(%rsp), %rax
+
+	addq	%rax, %rcx
+
+#   movq	%rcx, -80(%rsp)
+	movq	%rcx, -8388688(%rsp)
+
+	movq	%rax, %rcx
+	shrq	$7, %rcx
+	xorq	%r14, %rcx
+
+#   movq	-104(%rsp), %rax
+	movq	-8388712(%rsp), %rax
+
+	addq	%rax, %rcx
+
+#   movq	%rcx, -88(%rsp)
+	movq	%rcx, -8388696(%rsp)
+
+	shrq	$7, %rax
+	xorq	%rdi, %rax
+
+#   movq	-96(%rsp), %r10
+	movq	-8388704(%rsp), %r10
+
+	addq	%r10, %rax
+
+#   movq	%rax, -104(%rsp)
+	movq	%rax, -8388712(%rsp)
+
+	shrq	$7, %r10
+	xorq	%r13, %r10
+
+#   movq	-64(%rsp), %rsi
+	movq	-8388672(%rsp), %rsi
+
+	addq	%rsi, %r10
+
+#   movq	%r10, -96(%rsp)
+	movq	%r10, -8388704(%rsp)
+
+	movq	%rsi, %rax
+	shrq	$7, %rax
+
+#   xorq	160(%rsp), %rax
+	xorq	-8388448(%rsp), %rax
+
+#   movq	-40(%rsp), %rsi
+	movq	-8388648(%rsp), %rsi
+
+	addq	%rsi, %rax
+
+#   movq	%rax, -120(%rsp)
+	movq	%rax, -8388728(%rsp)
+
+	shrq	$7, %rsi
+
+#   xorq	64(%rsp), %rsi
+	xorq	-8388544(%rsp), %rsi
+
+	addq	%r15, %rsi
+
+#   movq	-48(%rsp), %rax
+	movq	-8388656(%rsp), %rax
+
+	movq	%rax, %rdi
+	rolq	$45, %rdi
+	shrq	$7, %r15
+	movq	%rax, %r9
+	rolq	$3, %r9
+
+#   xorq	56(%rsp), %r15
+	xorq	-8388552(%rsp), %r15
+
+	xorq	%rdi, %r9
+	movq	%rax, %rdi
+	shrq	$6, %rdi
+	xorq	%r9, %rdi
+	addq	%r15, %r8
+
+#   movq	72(%rsp), %rbx
+	movq	-8388536(%rsp), %rbx
+
+	addq	%rbp, %rbx
+	addq	%rbp, %r11
+	addq	%rdi, %r8
+
+#   movq	%r8, -56(%rsp)
+	movq	%r8, -8388664(%rsp)
+
+	movq	%rbx, %rcx
+	rolq	$50, %rcx
+	movq	%rbx, %rdi
+	rolq	$46, %rdi
+	xorq	%rcx, %rdi
+	movq	%rbx, %rcx
+	rolq	$23, %rcx
+	xorq	%rdi, %rcx
+	movq	-72(%rsp), %rdx
+	leaq	K512(%rip), %rax
+	movq	176(%rax,%rdx,8), %rdi
+	addq	%r8, %rdi
+
+#   addq	8(%rsp), %rdi
+	addq	-8388600(%rsp), %rdi
+
+	movq	%rbx, %r9
+	movq	%r12, %rax
+	andq	%r12, %r9
+	addq	%r9, %rdi
+	movq	%rbx, %r9
+	notq	%r9
+	movq	%r11, %r15
+	rolq	$36, %r15
+
+#   movq	16(%rsp), %r13
+	movq	-8388592(%rsp), %r13
+
+	andq	%r13, %r9
+	addq	%r9, %rdi
+	movq	%r11, %r9
+	rolq	$30, %r9
+	xorq	%r15, %r9
+	movq	%r11, %r15
+	rolq	$25, %r15
+	xorq	%r9, %r15
+
+#   movq	(%rsp), %rbp
+	movq	-8388608(%rsp), %rbp
+
+	movq	%rbp, %r9
+
+#   movq	168(%rsp), %r8
+	movq	-8388440(%rsp), %r8
+
+	andq	%r8, %r9
+	xorq	%r8, %rbp
+	andq	%r11, %rbp
+	xorq	%r9, %rbp
+	addq	%rcx, %rdi
+	addq	%r15, %rbp
+
+#   movq	-32(%rsp), %r14
+	movq	-8388640(%rsp), %r14
+
+	movq	%r14, %rcx
+	rolq	$45, %rcx
+	movq	%r14, %r9
+	rolq	$3, %r9
+
+#   movq	176(%rsp), %r12
+	movq	-8388432(%rsp), %r12
+
+	addq	%rdi, %r12
+	addq	%rdi, %rbp
+	xorq	%rcx, %r9
+	movq	%r14, %rcx
+	shrq	$6, %rcx
+	xorq	%r9, %rcx
+	movq	%rsi, %rdi
+
+#   addq	-8(%rsp), %rdi
+	addq	-8388616(%rsp), %rdi
+
+	addq	%rcx, %rdi
+	leaq	K512(%rip), %rcx
+	movq	184(%rcx,%rdx,8), %rcx
+	movq	%rdx, %rsi
+	addq	%rdi, %rcx
+	movq	%rdi, %r10
+	addq	%r13, %rcx
+	movq	%r12, %rdi
+	andq	%rbx, %rdi
+	addq	%rdi, %rcx
+	movq	%r12, %rdi
+	rolq	$50, %rdi
+	movq	%r12, %r9
+	rolq	$46, %r9
+	xorq	%rdi, %r9
+	movq	%r12, %rdi
+	notq	%rdi
+	movq	%rax, %r13
+	andq	%rax, %rdi
+	addq	%rdi, %rcx
+	movq	%r12, %rdi
+	movq	%r12, %r14
+	rolq	$23, %rdi
+	xorq	%r9, %rdi
+	movq	%rbp, %r9
+	rolq	$36, %r9
+	movq	%rbp, %r15
+	rolq	$30, %r15
+	xorq	%r9, %r15
+	movq	%rbp, %r9
+	rolq	$25, %r9
+	xorq	%r15, %r9
+	addq	%rdi, %rcx
+	movq	%r11, %rdi
+
+#   movq	(%rsp), %rax
+	movq	-8388608(%rsp), %rax
+
+	andq	%rax, %rdi
+	movq	%r11, %r15
+	xorq	%rax, %r15
+
+#   movq	-56(%rsp), %rax
+	movq	-8388664(%rsp), %rax
+
+	movq	%rax, %r12
+	rolq	$45, %r12
+	andq	%rbp, %r15
+	xorq	%rdi, %r15
+	movq	%rax, %rdi
+	rolq	$3, %rdi
+	addq	%r9, %r15
+	xorq	%r12, %rdi
+	movq	%r8, %r9
+	addq	%rcx, %r9
+	addq	%rcx, %r15
+	movq	%rax, %rcx
+	shrq	$6, %rcx
+	xorq	%rdi, %rcx
+
+#   movq	-120(%rsp), %rax
+	movq	-8388728(%rsp), %rax
+
+#   addq	-16(%rsp), %rax
+	addq	-8388624(%rsp), %rax
+
+	addq	%rcx, %rax
+
+#   movq	%rax, -120(%rsp)
+	movq	%rax, -8388728(%rsp)
+
+	movq	%r9, %rcx
+	rolq	$50, %rcx
+	movq	%r9, %rdi
+	rolq	$46, %rdi
+	xorq	%rcx, %rdi
+	movq	%r9, %rcx
+	rolq	$23, %rcx
+	xorq	%rdi, %rcx
+	leaq	K512(%rip), %rdx
+	movq	192(%rdx,%rsi,8), %rdi
+	addq	%rax, %rdi
+	addq	%r13, %rdi
+	movq	%r9, %r8
+	andq	%r14, %r8
+	addq	%r8, %rdi
+	movq	%r9, %r8
+	movq	%r9, %rsi
+	notq	%r8
+	movq	%r15, %r9
+	rolq	$36, %r9
+	andq	%rbx, %r8
+	addq	%r8, %rdi
+	movq	%r15, %r8
+	rolq	$30, %r8
+	xorq	%r9, %r8
+	movq	%r15, %r9
+	rolq	$25, %r9
+	xorq	%r8, %r9
+	movq	%rbp, %r12
+	andq	%r11, %r12
+	movq	%rbp, %r13
+	xorq	%r11, %r13
+	andq	%r15, %r13
+	xorq	%r12, %r13
+	addq	%rcx, %rdi
+	addq	%r9, %r13
+
+#   movq	%r10, -64(%rsp)
+	movq	%r10, -8388672(%rsp)
+
+	movq	%r10, %rcx
+	rolq	$45, %rcx
+	movq	%r10, %r9
+	rolq	$3, %r9
+
+#   movq	(%rsp), %rdx
+	movq	-8388608(%rsp), %rdx
+
+	addq	%rdi, %rdx
+	addq	%rdi, %r13
+	xorq	%rcx, %r9
+	movq	%r10, %rcx
+	shrq	$6, %rcx
+	xorq	%r9, %rcx
+
+#   movq	-96(%rsp), %rax
+	movq	-8388704(%rsp), %rax
+
+#   addq	32(%rsp), %rax
+	addq	-8388576(%rsp), %rax
+
+	addq	%rcx, %rax
+
+#   movq	%rax, -96(%rsp)
+	movq	%rax, -8388704(%rsp)
+
+	leaq	K512(%rip), %rcx
+	movq	-72(%rsp), %r8
+	movq	200(%rcx,%r8,8), %rcx
+	addq	%rax, %rcx
+	addq	%rbx, %rcx
+	movq	%rdx, %rdi
+	andq	%rsi, %rdi
+	movq	%rsi, %r10
+	addq	%rdi, %rcx
+	movq	%rdx, %rdi
+	rolq	$50, %rdi
+	movq	%rdx, %r9
+	rolq	$46, %r9
+	xorq	%rdi, %r9
+	movq	%rdx, %rdi
+	notq	%rdi
+	andq	%r14, %rdi
+	addq	%rdi, %rcx
+	movq	%rdx, %rdi
+	movq	%rdx, %rax
+	rolq	$23, %rdi
+	xorq	%r9, %rdi
+	movq	%r13, %r9
+	rolq	$36, %r9
+	movq	%r13, %r12
+	rolq	$30, %r12
+	xorq	%r9, %r12
+	movq	%r13, %r9
+	rolq	$25, %r9
+	xorq	%r12, %r9
+	addq	%rdi, %rcx
+	movq	%r15, %rdi
+	andq	%rbp, %rdi
+	movq	%r15, %r12
+	xorq	%rbp, %r12
+
+#   movq	-120(%rsp), %rsi
+	movq	-8388728(%rsp), %rsi
+
+	movq	%rsi, %rdx
+	rolq	$45, %rdx
+	andq	%r13, %r12
+	xorq	%rdi, %r12
+	movq	%rsi, %rdi
+	rolq	$3, %rdi
+	addq	%r9, %r12
+	xorq	%rdx, %rdi
+	addq	%rcx, %r11
+	addq	%rcx, %r12
+	movq	%rsi, %rcx
+	shrq	$6, %rcx
+	xorq	%rdi, %rcx
+
+#   movq	-104(%rsp), %rsi
+	movq	-8388712(%rsp), %rsi
+
+#   addq	-24(%rsp), %rsi
+	addq	-8388632(%rsp), %rsi
+
+	addq	%rcx, %rsi
+
+#   movq	%rsi, -104(%rsp)
+	movq	%rsi, -8388712(%rsp)
+
+	movq	%r11, %rcx
+	rolq	$50, %rcx
+	movq	%r11, %rdx
+	rolq	$46, %rdx
+	xorq	%rcx, %rdx
+	movq	%r11, %rcx
+	rolq	$23, %rcx
+	xorq	%rdx, %rcx
+	leaq	K512(%rip), %rdx
+	movq	208(%rdx,%r8,8), %rdx
+	movq	%r8, %rbx
+	addq	%rsi, %rdx
+	addq	%r14, %rdx
+	movq	%r11, %rdi
+	movq	%rax, %rsi
+	andq	%rax, %rdi
+	addq	%rdi, %rdx
+	movq	%r11, %rdi
+	notq	%rdi
+	movq	%r12, %r9
+	rolq	$36, %r9
+	andq	%r10, %rdi
+	addq	%rdi, %rdx
+	movq	%r12, %rdi
+	rolq	$30, %rdi
+	xorq	%r9, %rdi
+	movq	%r12, %r9
+	rolq	$25, %r9
+	xorq	%rdi, %r9
+	movq	%r13, %r8
+	andq	%r15, %r8
+	movq	%r13, %r14
+	xorq	%r15, %r14
+	andq	%r12, %r14
+	xorq	%r8, %r14
+	addq	%rcx, %rdx
+	addq	%r9, %r14
+
+#   movq	-96(%rsp), %rax
+	movq	-8388704(%rsp), %rax
+
+	movq	%rax, %rcx
+	rolq	$45, %rcx
+	movq	%rax, %r8
+	rolq	$3, %r8
+	addq	%rdx, %rbp
+	addq	%rdx, %r14
+	xorq	%rcx, %r8
+	movq	%rax, %rcx
+	shrq	$6, %rcx
+	xorq	%r8, %rcx
+
+#   movq	-88(%rsp), %rax
+	movq	-8388696(%rsp), %rax
+
+#   addq	-48(%rsp), %rax
+	addq	-8388656(%rsp), %rax
+
+	addq	%rcx, %rax
+
+#   movq	%rax, -88(%rsp)
+	movq	%rax, -8388696(%rsp)
+
+	leaq	K512(%rip), %rcx
+	movq	%rbx, %rdi
+	movq	216(%rcx,%rbx,8), %rcx
+	addq	%rax, %rcx
+	addq	%r10, %rcx
+	movq	%rbp, %rdx
+	andq	%r11, %rdx
+	addq	%rdx, %rcx
+	movq	%rbp, %rdx
+	rolq	$50, %rdx
+	movq	%rbp, %r8
+	rolq	$46, %r8
+	xorq	%rdx, %r8
+	movq	%rbp, %rdx
+	notq	%rdx
+	andq	%rsi, %rdx
+	addq	%rdx, %rcx
+	movq	%rbp, %rdx
+	rolq	$23, %rdx
+	xorq	%r8, %rdx
+	movq	%r14, %r8
+	rolq	$36, %r8
+	movq	%r14, %r9
+	rolq	$30, %r9
+	xorq	%r8, %r9
+	movq	%r14, %r8
+	rolq	$25, %r8
+	xorq	%r9, %r8
+	addq	%rdx, %rcx
+	movq	%r12, %rdx
+	andq	%r13, %rdx
+	movq	%r12, %r9
+	xorq	%r13, %r9
+
+#   movq	-104(%rsp), %rax
+	movq	-8388712(%rsp), %rax
+
+	movq	%rax, %rbx
+	rolq	$45, %rbx
+	andq	%r14, %r9
+	xorq	%rdx, %r9
+	movq	%rax, %rdx
+	rolq	$3, %rdx
+	addq	%r8, %r9
+	xorq	%rbx, %rdx
+	addq	%rcx, %r15
+	addq	%rcx, %r9
+	movq	%rax, %rcx
+	shrq	$6, %rcx
+	xorq	%rdx, %rcx
+
+#   movq	-80(%rsp), %rax
+	movq	-8388688(%rsp), %rax
+
+#   addq	-32(%rsp), %rax
+	addq	-8388640(%rsp), %rax
+
+	addq	%rcx, %rax
+	movq	%r15, %rcx
+	rolq	$50, %rcx
+	movq	%r15, %rdx
+	rolq	$46, %rdx
+	xorq	%rcx, %rdx
+	movq	%r15, %r8
+	rolq	$23, %r8
+	xorq	%rdx, %r8
+	leaq	K512(%rip), %rcx
+	movq	224(%rcx,%rdi,8), %rdx
+	addq	%rax, %rdx
+	movq	%rax, %r10
+	addq	%rsi, %rdx
+	movq	%r15, %rcx
+	andq	%rbp, %rcx
+	addq	%rcx, %rdx
+	movq	%r15, %rcx
+	notq	%rcx
+	movq	%r9, %rbx
+	rolq	$36, %rbx
+	andq	%r11, %rcx
+	addq	%rcx, %rdx
+	movq	%r9, %rcx
+	rolq	$30, %rcx
+	xorq	%rbx, %rcx
+	movq	%r9, %rbx
+	rolq	$25, %rbx
+	xorq	%rcx, %rbx
+	movq	%r14, %rdi
+	andq	%r12, %rdi
+	movq	%r14, %rcx
+	xorq	%r12, %rcx
+	andq	%r9, %rcx
+	xorq	%rdi, %rcx
+	addq	%r8, %rdx
+	addq	%rbx, %rcx
+
+#   movq	-88(%rsp), %rax
+	movq	-8388696(%rsp), %rax
+
+	movq	%rax, %rdi
+	rolq	$45, %rdi
+	movq	%rax, %r8
+	rolq	$3, %r8
+	addq	%rdx, %r13
+	addq	%rdx, %rcx
+	xorq	%rdi, %r8
+	movq	%rax, %rdx
+	shrq	$6, %rdx
+	xorq	%r8, %rdx
+
+#   movq	-112(%rsp), %rax
+	movq	-8388720(%rsp), %rax
+
+#   addq	-56(%rsp), %rax
+	addq	-8388664(%rsp), %rax
+
+	addq	%rdx, %rax
+
+#   movq	%rax, -112(%rsp)
+	movq	%rax, -8388720(%rsp)
+
+	leaq	K512(%rip), %rdx
+	movq	-72(%rsp), %rsi
+	movq	232(%rdx,%rsi,8), %rdx
+	addq	%rax, %rdx
+	addq	%r11, %rdx
+	movq	%r13, %rdi
+	andq	%r15, %rdi
+	addq	%rdi, %rdx
+	movq	%r13, %rdi
+	rolq	$50, %rdi
+	movq	%r13, %r8
+	rolq	$46, %r8
+	xorq	%rdi, %r8
+	movq	%r13, %rdi
+	notq	%rdi
+	andq	%rbp, %rdi
+	addq	%rdi, %rdx
+	movq	%r13, %rdi
+	rolq	$23, %rdi
+	xorq	%r8, %rdi
+	movq	%rcx, %r8
+	rolq	$36, %r8
+	movq	%rcx, %r11
+	rolq	$30, %r11
+	xorq	%r8, %r11
+	movq	%rcx, %r8
+	rolq	$25, %r8
+	xorq	%r11, %r8
+	addq	%rdi, %rdx
+	movq	%r9, %rdi
+	andq	%r14, %rdi
+	movq	%r9, %r11
+	xorq	%r14, %r11
+	movq	%r10, %rax
+
+#   movq	%r10, -80(%rsp)
+	movq	%r10, -8388688(%rsp)
+
+	movq	%r10, %rbx
+	rolq	$45, %rbx
+	andq	%rcx, %r11
+	xorq	%rdi, %r11
+	movq	%r10, %rdi
+	rolq	$3, %rdi
+	addq	%r8, %r11
+	xorq	%rbx, %rdi
+	addq	%rdx, %r12
+	addq	%rdx, %r11
+	movq	%r10, %rdx
+	shrq	$6, %rdx
+	xorq	%rdi, %rdx
+
+#   movq	-128(%rsp), %rax
+	movq	-8388736(%rsp), %rax
+
+#   movq	-64(%rsp), %r10
+	movq	-8388672(%rsp), %r10
+
+	addq	%r10, %rax
+	addq	%rdx, %rax
+
+#   movq	%rax, -128(%rsp)
+	movq	%rax, -8388736(%rsp)
+
+	movq	%r12, %rdx
+	rolq	$50, %rdx
+	movq	%r12, %rdi
+	rolq	$46, %rdi
+	xorq	%rdx, %rdi
+	movq	%r12, %rdx
+	rolq	$23, %rdx
+	xorq	%rdi, %rdx
+	leaq	K512(%rip), %rdi
+	movq	240(%rdi,%rsi,8), %rdi
+	addq	%rax, %rdi
+	addq	%rbp, %rdi
+	movq	%r12, %r8
+	andq	%r13, %r8
+	addq	%r8, %rdi
+	movq	%r12, %r8
+	notq	%r8
+	movq	%r11, %rbx
+	rolq	$36, %rbx
+	andq	%r15, %r8
+	addq	%r8, %rdi
+	movq	%r11, %r8
+	rolq	$30, %r8
+	xorq	%rbx, %r8
+	movq	%r11, %rbx
+	rolq	$25, %rbx
+	xorq	%r8, %rbx
+	movq	%rcx, %r8
+	andq	%r9, %r8
+	movq	%rcx, %rbp
+	xorq	%r9, %rbp
+	andq	%r11, %rbp
+	xorq	%r8, %rbp
+	addq	%rdx, %rdi
+	addq	%rbx, %rbp
+
+#   movq	-112(%rsp), %rax
+	movq	-8388720(%rsp), %rax
+
+	movq	%rax, %rdx
+	rolq	$45, %rdx
+	movq	%rax, %r8
+	rolq	$3, %r8
+	addq	%rdi, %r14
+	addq	%rdi, %rbp
+	xorq	%rdx, %r8
+	movq	%rax, %rdx
+	shrq	$6, %rdx
+	xorq	%r8, %rdx
+
+#   movq	24(%rsp), %rax
+	movq	-8388584(%rsp), %rax
+
+#   addq	-120(%rsp), %rax
+	addq	-8388728(%rsp), %rax
+
+	addq	%rdx, %rax
+	leaq	K512(%rip), %rdx
+	movq	248(%rdx,%rsi,8), %rdx
+	addq	%rax, %rdx
+	movq	%rax, %rsi
+	addq	%r15, %rdx
+	movq	%r14, %rdi
+	andq	%r12, %rdi
+	addq	%rdi, %rdx
+	movq	%r14, %rdi
+	rolq	$50, %rdi
+	movq	%r14, %r8
+	rolq	$46, %r8
+	xorq	%rdi, %r8
+	movq	%r14, %rdi
+	notq	%rdi
+	andq	%r13, %rdi
+	addq	%rdi, %rdx
+	movq	%r14, %rdi
+	rolq	$23, %rdi
+	xorq	%r8, %rdi
+	movq	%rbp, %r8
+	rolq	$36, %r8
+	movq	%rbp, %rbx
+	rolq	$30, %rbx
+	xorq	%r8, %rbx
+	movq	%rbp, %r8
+	rolq	$25, %r8
+	xorq	%rbx, %r8
+	addq	%rdi, %rdx
+	movq	%r11, %rdi
+	andq	%rcx, %rdi
+	movq	%r11, %rbx
+	xorq	%rcx, %rbx
+	movq	%rbp, %r15
+	andq	%rbp, %rbx
+	xorq	%rdi, %rbx
+	addq	%r8, %rbx
+	addq	%rdx, %r9
+	addq	%rdx, %rbx
+	movq	%rbx, %r8
+
+#   movq	%r10, 48(%rsp)
+	movq	%r10, -8388560(%rsp)
+
+#   movq	-120(%rsp), %rax
+	movq	-8388728(%rsp), %rax
+
+#   movq	%rax, -40(%rsp)
+	movq	%rax, -8388648(%rsp)
+
+#   movq	-96(%rsp), %rax
+	movq	-8388704(%rsp), %rax
+
+#   movq	%rax, -64(%rsp)
+	movq	%rax, -8388672(%rsp)
+
+#   movq	-104(%rsp), %rax
+	movq	-8388712(%rsp), %rax
+
+#   movq	%rax, -96(%rsp)
+	movq	%rax, -8388704(%rsp)
+
+#   movq	-88(%rsp), %rax
+	movq	-8388696(%rsp), %rax
+
+#   movq	%rax, -104(%rsp)
+	movq	%rax, -8388712(%rsp)
+
+#   movq	-80(%rsp), %rax
+	movq	-8388688(%rsp), %rax
+
+#   movq	%rax, -120(%rsp)
+	movq	%rax, -8388728(%rsp)
+
+#   movq	-112(%rsp), %rax
+	movq	-8388720(%rsp), %rax
+
+#   movq	%rax, -88(%rsp)
+	movq	%rax, -8388696(%rsp)
+
+	movq	-72(%rsp), %rax
+	addq	$16, %rax
+
+#   movq	-128(%rsp), %rdx
+	movq	-8388736(%rsp), %rdx
+
+#   movq	%rdx, -112(%rsp)
+	movq	%rdx, -8388720(%rsp)
+
+#   movq	%rsi, -80(%rsp)
+	movq	%rsi, -8388688(%rsp)
+
+	movq	%rax, %rdx
+	movq	%rax, -72(%rsp)
+	cmpq	$64, %rax
+	jb	.LBB51_3
+
+#   movq	136(%rsp), %rdx
+	movq	-8388472(%rsp), %rdx
+
+	addq	%r8, %rdx
+
+#   movq	128(%rsp), %rbx
+	movq	-8388480(%rsp), %rbx
+
+	addq	%r15, %rbx
+
+#   movq	120(%rsp), %r10
+	movq	-8388488(%rsp), %r10
+
+	addq	%r11, %r10
+
+#   movq	112(%rsp), %rdi
+	movq	-8388496(%rsp), %rdi
+
+	addq	%rcx, %rdi
+
+#   movq	104(%rsp), %rbp
+	movq	-8388504(%rsp), %rbp
+
+	addq	%r9, %rbp
+
+#   movq	96(%rsp), %rax
+	movq	-8388512(%rsp), %rax
+
+	addq	%r14, %rax
+	movq	%rax, %r14
+
+#   movq	88(%rsp), %r11
+	movq	-8388520(%rsp), %r11
+
+	addq	%r12, %r11
+
+#   movq	80(%rsp), %r8
+	movq	-8388528(%rsp), %r8
+
+	addq	%r13, %r8
+	movq	%rdx, %r13
+	movq	144(%rsp), %rsi
+	subq	$-128, %rsi
+	movq	40(%rsp), %rax
+	movq	%rdx, (%rax)
+	movq	%rbx, 8(%rax)
+	movq	%r10, 16(%rax)
+	movq	%rdi, 24(%rax)
+	movq	%rbp, 32(%rax)
+	movq	%r14, 40(%rax)
+	movq	%r11, 48(%rax)
+	movq	%r8, 56(%rax)
+	movq	152(%rsp), %rdx
+	decq	%rdx
+	jne	.LBB51_2
+.LBB51_5:
+	addq	$192, %rsp
+
+#   popq	%rbx
+	mov		-8388608(%rsp), %rbx
+
+#   popq	%r12
+	mov		-8388600(%rsp), %r12
+
+#   popq	%r13
+	mov		-8388592(%rsp), %r13
+
+#   popq	%r14
+	mov		-8388584(%rsp), %r14
+
+#   popq	%r15
+	mov		-8388576(%rsp), %r15
+
+#   popq	%rbp
+	mov		-8388568(%rsp), %rbp
+	add		$48, %rsp
+
+	retq
+.Lfunc_end51:
+	.size	sha512_block_data_order, .Lfunc_end51-sha512_block_data_order
 	.globl	x25519_ge_tobytes               # -- Begin function x25519_ge_tobytes
 	.p2align	4, 0x90
 	.type	x25519_ge_tobytes,@function
@@ -3507,8 +4954,8 @@ x25519_ge_tobytes:
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end82:
-	.size	x25519_ge_tobytes, .Lfunc_end82-x25519_ge_tobytes
+.Lfunc_end52:
+	.size	x25519_ge_tobytes, .Lfunc_end52-x25519_ge_tobytes
 	.p2align	4, 0x90                         # -- Begin function fe_tobytes
 	.type	fe_tobytes,@function
 fe_tobytes:
@@ -3779,11 +5226,11 @@ fe_tobytes:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end83:
-	.size	fe_tobytes, .Lfunc_end83-fe_tobytes
+.Lfunc_end53:
+	.size	fe_tobytes, .Lfunc_end53-fe_tobytes
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_frombytes_vartime
-.LCPI84_0:
+.LCPI54_0:
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.text
@@ -4471,7 +5918,7 @@ x25519_ge_frombytes_vartime:
 	movq	%rax, 152(%rsp)
 	movq	%rdx, 160(%rsp)
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI84_0(%rip), %xmm1
+	pand	.LCPI54_0(%rip), %xmm1
 	movdqu	%xmm1, 168(%rsp)
 	leaq	144(%rsp), %rbx
 	movq	%rbx, %rdi
@@ -4611,7 +6058,7 @@ x25519_ge_frombytes_vartime:
 	movq	%rdx, 200(%rsp)
 	movq	%rsi, 208(%rsp)
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI84_0(%rip), %xmm1
+	pand	.LCPI54_0(%rip), %xmm1
 	movdqu	%xmm1, 216(%rsp)
 	leaq	192(%rsp), %rdi
 	leaq	144(%rsp), %rsi
@@ -5245,7 +6692,7 @@ x25519_ge_frombytes_vartime:
 	shrq	$51, %rsi
 	addq	%rcx, %rsi
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI84_0(%rip), %xmm1
+	pand	.LCPI54_0(%rip), %xmm1
 	movdqu	%xmm1, 168(%rsp)
 	movq	%rsi, 160(%rsp)
 	andq	%r13, %rax
@@ -5383,7 +6830,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %rbx
 	movl	$9, %eax
 	.p2align	4, 0x90
-.LBB84_1:
+.LBB54_1:
 	movl	%eax, 8(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -5507,7 +6954,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %r9
 	andq	%rdx, %rbx
 	decl	%eax
-	jne	.LBB84_1
+	jne	.LBB54_1
 	movq	%rsi, 176(%rsp)
 	movq	%rcx, 168(%rsp)
 	movq	%r11, 160(%rsp)
@@ -5644,7 +7091,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %rbx
 	movl	$19, %eax
 	.p2align	4, 0x90
-.LBB84_3:
+.LBB54_3:
 	movl	%eax, 8(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -5768,7 +7215,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %r9
 	andq	%rdx, %rbx
 	decl	%eax
-	jne	.LBB84_3
+	jne	.LBB54_3
 	movq	%rsi, 408(%rsp)
 	movq	%rcx, 400(%rsp)
 	movq	%r11, 392(%rsp)
@@ -5905,7 +7352,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %rbx
 	movl	$9, %eax
 	.p2align	4, 0x90
-.LBB84_5:
+.LBB54_5:
 	movl	%eax, 8(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -6029,7 +7476,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %r9
 	andq	%rdx, %rbx
 	decl	%eax
-	jne	.LBB84_5
+	jne	.LBB54_5
 	movq	%rsi, 176(%rsp)
 	movq	%rcx, 168(%rsp)
 	movq	%r11, 160(%rsp)
@@ -6166,7 +7613,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %rbx
 	movl	$49, %eax
 	.p2align	4, 0x90
-.LBB84_7:
+.LBB54_7:
 	movl	%eax, 8(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -6290,7 +7737,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %r9
 	andq	%rdx, %rbx
 	decl	%eax
-	jne	.LBB84_7
+	jne	.LBB54_7
 	movq	%rsi, 176(%rsp)
 	movq	%rcx, 168(%rsp)
 	movq	%r11, 160(%rsp)
@@ -6427,7 +7874,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %rbx
 	movl	$99, %eax
 	.p2align	4, 0x90
-.LBB84_9:
+.LBB54_9:
 	movl	%eax, 8(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -6551,7 +7998,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %r9
 	andq	%rdx, %rbx
 	decl	%eax
-	jne	.LBB84_9
+	jne	.LBB54_9
 	movq	%rsi, 408(%rsp)
 	movq	%rcx, 400(%rsp)
 	movq	%r11, 392(%rsp)
@@ -6688,7 +8135,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %rbx
 	movl	$49, %eax
 	.p2align	4, 0x90
-.LBB84_11:
+.LBB54_11:
 	movl	%eax, 8(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -6812,7 +8259,7 @@ x25519_ge_frombytes_vartime:
 	andq	%rdx, %r9
 	andq	%rdx, %rbx
 	decl	%eax
-	jne	.LBB84_11
+	jne	.LBB54_11
 	movq	%rsi, 176(%rsp)
 	movq	%rcx, 168(%rsp)
 	movq	%r11, 160(%rsp)
@@ -7078,7 +8525,7 @@ x25519_ge_frombytes_vartime:
 	movq	%rax, 200(%rsp)
 	movq	%rdx, 208(%rsp)
 	punpcklqdq	%xmm0, %xmm1
-	movdqa	.LCPI84_0(%rip), %xmm0
+	movdqa	.LCPI54_0(%rip), %xmm0
 	pand	%xmm0, %xmm1
 	movdqu	%xmm1, 216(%rsp)
 	leaq	336(%rsp), %rdx
@@ -7219,7 +8666,7 @@ x25519_ge_frombytes_vartime:
 	movq	%rdx, 304(%rsp)
 	movq	%rsi, 312(%rsp)
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI84_0(%rip), %xmm1
+	pand	.LCPI54_0(%rip), %xmm1
 	movdqu	%xmm1, 320(%rsp)
 	leaq	296(%rsp), %rdi
 	leaq	496(%rsp), %rdx
@@ -7258,7 +8705,7 @@ x25519_ge_frombytes_vartime:
 	leaq	192(%rsp), %rdi
 	callq	fe_isnonzero
 	testl	%eax, %eax
-	je	.LBB84_15
+	je	.LBB54_15
 	movq	8(%rsp), %rax
 	addq	280(%rsp), %rax
 	addq	272(%rsp), %r14
@@ -7275,12 +8722,12 @@ x25519_ge_frombytes_vartime:
 	movl	%eax, %ecx
 	xorl	%eax, %eax
 	testl	%ecx, %ecx
-	jne	.LBB84_18
+	jne	.LBB54_18
 	leaq	sqrtm1(%rip), %rdx
 	movq	240(%rsp), %rdi
 	movq	%rdi, %rsi
 	callq	fe_mul_impl
-.LBB84_15:
+.LBB54_15:
 	leaq	144(%rsp), %rdi
 	movq	240(%rsp), %rbx
 	movq	%rbx, %rsi
@@ -7291,7 +8738,7 @@ x25519_ge_frombytes_vartime:
 	movzbl	31(%rcx), %ecx
 	shrb	$7, %cl
 	cmpb	%cl, %al
-	je	.LBB84_17
+	je	.LBB54_17
 	movabsq	$4503599627370494, %r9
 	movq	%r9, %rdi
 	subq	(%rbx), %rdi
@@ -7339,13 +8786,13 @@ x25519_ge_frombytes_vartime:
 	movq	%rax, 16(%rbx)
 	movq	%rdx, 24(%rbx)
 	movq	%r10, 32(%rbx)
-.LBB84_17:
+.LBB54_17:
 	leaq	120(%rbx), %rdi
 	movq	%rbx, %rsi
 	movq	416(%rsp), %rdx
 	callq	fe_mul_impl
 	movl	$1, %eax
-.LBB84_18:
+.LBB54_18:
 	addq	$536, %rsp
 	popq	%rbx
 	popq	%r12
@@ -7354,8 +8801,8 @@ x25519_ge_frombytes_vartime:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end84:
-	.size	x25519_ge_frombytes_vartime, .Lfunc_end84-x25519_ge_frombytes_vartime
+.Lfunc_end54:
+	.size	x25519_ge_frombytes_vartime, .Lfunc_end54-x25519_ge_frombytes_vartime
 	.p2align	4, 0x90                         # -- Begin function fe_isnonzero
 	.type	fe_isnonzero,@function
 fe_isnonzero:
@@ -7410,14 +8857,14 @@ fe_isnonzero:
 	setne	%al
 	addq	$88, %rsp
 	retq
-.Lfunc_end85:
-	.size	fe_isnonzero, .Lfunc_end85-fe_isnonzero
+.Lfunc_end55:
+	.size	fe_isnonzero, .Lfunc_end55-fe_isnonzero
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_p3_to_cached
-.LCPI86_0:
+.LCPI56_0:
 	.quad	4503599627370458                # 0xfffffffffffda
 	.quad	4503599627370494                # 0xffffffffffffe
-.LCPI86_1:
+.LCPI56_1:
 	.quad	4503599627370494                # 0xffffffffffffe
 	.quad	4503599627370494                # 0xffffffffffffe
 	.text
@@ -7446,8 +8893,8 @@ x25519_ge_p3_to_cached:
 	psubq	%xmm0, %xmm2
 	movdqu	56(%rsi), %xmm0
 	psubq	%xmm1, %xmm0
-	paddq	.LCPI86_0(%rip), %xmm2
-	paddq	.LCPI86_1(%rip), %xmm0
+	paddq	.LCPI56_0(%rip), %xmm2
+	paddq	.LCPI56_1(%rip), %xmm0
 	addq	%rax, %rcx
 	movdqu	%xmm2, 40(%rdi)
 	movdqu	%xmm0, 56(%rdi)
@@ -7464,8 +8911,8 @@ x25519_ge_p3_to_cached:
 	callq	fe_mul_impl
 	popq	%rax
 	retq
-.Lfunc_end86:
-	.size	x25519_ge_p3_to_cached, .Lfunc_end86-x25519_ge_p3_to_cached
+.Lfunc_end56:
+	.size	x25519_ge_p3_to_cached, .Lfunc_end56-x25519_ge_p3_to_cached
 	.globl	x25519_ge_p1p1_to_p2            # -- Begin function x25519_ge_p1p1_to_p2
 	.p2align	4, 0x90
 	.type	x25519_ge_p1p1_to_p2,@function
@@ -7492,8 +8939,8 @@ x25519_ge_p1p1_to_p2:
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end87:
-	.size	x25519_ge_p1p1_to_p2, .Lfunc_end87-x25519_ge_p1p1_to_p2
+.Lfunc_end57:
+	.size	x25519_ge_p1p1_to_p2, .Lfunc_end57-x25519_ge_p1p1_to_p2
 	.globl	x25519_ge_p1p1_to_p3            # -- Begin function x25519_ge_p1p1_to_p3
 	.p2align	4, 0x90
 	.type	x25519_ge_p1p1_to_p3,@function
@@ -7529,14 +8976,14 @@ x25519_ge_p1p1_to_p3:
 	popq	%r14
 	popq	%r15
 	retq
-.Lfunc_end88:
-	.size	x25519_ge_p1p1_to_p3, .Lfunc_end88-x25519_ge_p1p1_to_p3
+.Lfunc_end58:
+	.size	x25519_ge_p1p1_to_p3, .Lfunc_end58-x25519_ge_p1p1_to_p3
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_add
-.LCPI89_0:
+.LCPI59_0:
 	.quad	4503599627370458                # 0xfffffffffffda
 	.quad	4503599627370494                # 0xffffffffffffe
-.LCPI89_1:
+.LCPI59_1:
 	.quad	4503599627370494                # 0xffffffffffffe
 	.quad	4503599627370494                # 0xffffffffffffe
 	.text
@@ -7575,8 +9022,8 @@ x25519_ge_add:
 	psubq	%xmm0, %xmm2
 	movdqu	56(%rsi), %xmm0
 	psubq	%xmm1, %xmm0
-	paddq	.LCPI89_0(%rip), %xmm2
-	paddq	.LCPI89_1(%rip), %xmm0
+	paddq	.LCPI59_0(%rip), %xmm2
+	paddq	.LCPI59_1(%rip), %xmm0
 	leaq	40(%rdi), %r12
 	movdqu	%xmm2, 40(%rdi)
 	movdqu	%xmm0, 56(%rdi)
@@ -7717,14 +9164,14 @@ x25519_ge_add:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end89:
-	.size	x25519_ge_add, .Lfunc_end89-x25519_ge_add
+.Lfunc_end59:
+	.size	x25519_ge_add, .Lfunc_end59-x25519_ge_add
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_sub
-.LCPI90_0:
+.LCPI60_0:
 	.quad	4503599627370458                # 0xfffffffffffda
 	.quad	4503599627370494                # 0xffffffffffffe
-.LCPI90_1:
+.LCPI60_1:
 	.quad	4503599627370494                # 0xffffffffffffe
 	.quad	4503599627370494                # 0xffffffffffffe
 	.text
@@ -7764,8 +9211,8 @@ x25519_ge_sub:
 	psubq	%xmm0, %xmm2
 	movdqu	56(%rsi), %xmm0
 	psubq	%xmm1, %xmm0
-	paddq	.LCPI90_0(%rip), %xmm2
-	paddq	.LCPI90_1(%rip), %xmm0
+	paddq	.LCPI60_0(%rip), %xmm2
+	paddq	.LCPI60_1(%rip), %xmm0
 	movdqu	%xmm2, 40(%rdi)
 	movdqu	%xmm0, 56(%rdi)
 	movq	%rax, 72(%rdi)
@@ -7906,11 +9353,11 @@ x25519_ge_sub:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end90:
-	.size	x25519_ge_sub, .Lfunc_end90-x25519_ge_sub
+.Lfunc_end60:
+	.size	x25519_ge_sub, .Lfunc_end60-x25519_ge_sub
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_scalarmult_small_precomp
-.LCPI91_0:
+.LCPI61_0:
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
@@ -7927,7 +9374,7 @@ x25519_ge_sub:
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
-.LCPI91_1:
+.LCPI61_1:
 	.quad	1                               # 0x1
 	.quad	0                               # 0x0
 	.text
@@ -7951,7 +9398,7 @@ x25519_ge_scalarmult_small_precomp:
 	addq	$58720256, %rax
 	movq	%rax, 8(%rsp)
 	.p2align	4, 0x90
-.LBB91_1:
+.LBB61_1:
 	movl	-32(%r15,%r13), %eax
 	shlq	$20, %rax
 	movzbl	-33(%r15,%r13), %ecx
@@ -8156,7 +9603,7 @@ x25519_ge_scalarmult_small_precomp:
 	addq	$64, %r13
 	addq	$120, %r12
 	cmpq	$1020, %r13
-	jne	.LBB91_1
+	jne	.LBB61_1
 	pxor	%xmm0, %xmm0
 	movq	32(%rsp), %rax
 	movdqu	%xmm0, 16(%rax)
@@ -8180,7 +9627,7 @@ x25519_ge_scalarmult_small_precomp:
 	movl	$63, %ecx
 	movq	16(%rsp), %r15
 	.p2align	4, 0x90
-.LBB91_3:
+.LBB61_3:
 	movl	%ecx, %eax
 	shrq	$3, %rax
 	movq	40(%rsp), %r8
@@ -8206,15 +9653,15 @@ x25519_ge_scalarmult_small_precomp:
 	movl	$1, %ecx
 	leaq	608(%rsp), %rdx
 	xorl	%r8d, %r8d
-	movdqa	.LCPI91_1(%rip), %xmm0
+	movdqa	.LCPI61_1(%rip), %xmm0
 	pxor	%xmm6, %xmm6
-	movdqa	.LCPI91_0(%rip), %xmm5
+	movdqa	.LCPI61_0(%rip), %xmm5
 	pxor	%xmm4, %xmm4
 	pxor	%xmm2, %xmm2
 	pxor	%xmm3, %xmm3
 	pxor	%xmm1, %xmm1
 	.p2align	4, 0x90
-.LBB91_4:
+.LBB61_4:
 	movq	%r8, %rsi
 	movq	%rcx, %rdi
 	xorq	%rax, %rdi
@@ -8266,7 +9713,7 @@ x25519_ge_scalarmult_small_precomp:
 	incq	%rcx
 	addq	$120, %rdx
 	cmpq	$16, %rcx
-	jne	.LBB91_4
+	jne	.LBB61_4
 	movdqa	%xmm0, 368(%rsp)
 	movdqa	%xmm6, 384(%rsp)
 	movdqa	%xmm5, 400(%rsp)
@@ -8375,7 +9822,7 @@ x25519_ge_scalarmult_small_precomp:
 	movl	(%rsp), %ecx
 	decl	%ecx
 	cmpl	$64, %ecx
-	jb	.LBB91_3
+	jb	.LBB61_3
 	addq	$2296, %rsp
 	popq	%rbx
 	popq	%r12
@@ -8384,14 +9831,14 @@ x25519_ge_scalarmult_small_precomp:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end91:
-	.size	x25519_ge_scalarmult_small_precomp, .Lfunc_end91-x25519_ge_scalarmult_small_precomp
+.Lfunc_end61:
+	.size	x25519_ge_scalarmult_small_precomp, .Lfunc_end61-x25519_ge_scalarmult_small_precomp
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function ge_madd
-.LCPI92_0:
+.LCPI62_0:
 	.quad	4503599627370458                # 0xfffffffffffda
 	.quad	4503599627370494                # 0xffffffffffffe
-.LCPI92_1:
+.LCPI62_1:
 	.quad	4503599627370494                # 0xffffffffffffe
 	.quad	4503599627370494                # 0xffffffffffffe
 	.text
@@ -8442,8 +9889,8 @@ ge_madd:
 	psubq	%xmm0, %xmm2
 	movdqu	56(%rsi), %xmm0
 	psubq	%xmm1, %xmm0
-	paddq	.LCPI92_0(%rip), %xmm2
-	paddq	.LCPI92_1(%rip), %xmm0
+	paddq	.LCPI62_0(%rip), %xmm2
+	paddq	.LCPI62_1(%rip), %xmm0
 	leaq	40(%rdi), %r12
 	movdqu	%xmm2, 40(%rdi)
 	movdqu	%xmm0, 56(%rdi)
@@ -8687,11 +10134,11 @@ ge_madd:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end92:
-	.size	ge_madd, .Lfunc_end92-ge_madd
+.Lfunc_end62:
+	.size	ge_madd, .Lfunc_end62-ge_madd
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_scalarmult_base
-.LCPI93_0:
+.LCPI63_0:
 	.byte	15                              # 0xf
 	.byte	15                              # 0xf
 	.byte	15                              # 0xf
@@ -8708,7 +10155,7 @@ ge_madd:
 	.zero	1
 	.zero	1
 	.zero	1
-.LCPI93_1:
+.LCPI63_1:
 	.zero	16,15
 	.text
 	.globl	x25519_ge_scalarmult_base
@@ -8737,11 +10184,11 @@ x25519_ge_scalarmult_base:
 	subq	$504, %rsp
 	movq	%rdi, %rbx
 	movq	(%rsi), %xmm1
-	movdqa	.LCPI93_0(%rip), %xmm0
+	movdqa	.LCPI63_0(%rip), %xmm0
 	movdqa	%xmm1, %xmm2
 	pand	%xmm0, %xmm2
 	psrlw	$4, %xmm1
-	movdqa	.LCPI93_1(%rip), %xmm3
+	movdqa	.LCPI63_1(%rip), %xmm3
 	pand	%xmm3, %xmm1
 	punpcklbw	%xmm1, %xmm2
 
@@ -8780,7 +10227,7 @@ x25519_ge_scalarmult_base:
 	movl	$1, %eax
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB93_1:
+.LBB63_1:
 #   addb	31(%rsp,%rax), %cl
 	addb	-8388577(%rsp, %rax, ), %cl
 
@@ -8794,7 +10241,7 @@ x25519_ge_scalarmult_base:
 	movb	%cl, -8388577(%rsp, %rax, )
 
 	cmpq	$63, %rax
-	je	.LBB93_3
+	je	.LBB63_3
 
 #   addb	32(%rsp,%rax), %dl
 	addb	-8388576(%rsp, %rax, ), %dl
@@ -8809,8 +10256,8 @@ x25519_ge_scalarmult_base:
 	movb	%dl, -8388576(%rsp, %rax, )
 
 	addq	$2, %rax
-	jmp	.LBB93_1
-.LBB93_3:
+	jmp	.LBB63_1
+.LBB63_3:
 #   addb	%dl, 95(%rsp)
 	addb	%dl, -8388513(%rsp)
 
@@ -8838,7 +10285,7 @@ x25519_ge_scalarmult_base:
 	leaq	224(%rsp), %rbp
 	movq	%rbx, 24(%rsp)
 	.p2align	4, 0x90
-.LBB93_4:
+.LBB63_4:
 #   movsbl	34(%rsp,%r13), %edx
 	movsbl	-8388574(%rsp, %r13, ), %edx
 
@@ -8970,7 +10417,7 @@ x25519_ge_scalarmult_base:
 	addq	$2, %r13
 	incl	%r14d
 	cmpq	$62, %r13
-	jb	.LBB93_4
+	jb	.LBB63_4
 	movq	32(%rbx), %rax
 
 #   movq	%rax, 128(%rsp)
@@ -9385,7 +10832,7 @@ x25519_ge_scalarmult_base:
 	movq	$-2, %r13
 	xorl	%r15d, %r15d
 	.p2align	4, 0x90
-.LBB93_6:
+.LBB63_6:
 #   movsbl	34(%rsp,%r13), %edx
 	movsbl	-8388574(%rsp, %r13, ), %edx
 
@@ -9522,7 +10969,7 @@ x25519_ge_scalarmult_base:
 	addq	$2, %r13
 	incl	%r15d
 	cmpq	$62, %r13
-	jb	.LBB93_6
+	jb	.LBB63_6
 	addq	$504, %rsp
 
 #   popq	%rbx
@@ -9545,8 +10992,8 @@ x25519_ge_scalarmult_base:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end93:
-	.size	x25519_ge_scalarmult_base, .Lfunc_end93-x25519_ge_scalarmult_base
+.Lfunc_end63:
+	.size	x25519_ge_scalarmult_base, .Lfunc_end63-x25519_ge_scalarmult_base
 	.p2align	4, 0x90                         # -- Begin function table_select
 	.type	table_select,@function
 table_select:
@@ -10552,14 +11999,14 @@ table_select:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end94:
-	.size	table_select, .Lfunc_end94-table_select
+.Lfunc_end64:
+	.size	table_select, .Lfunc_end64-table_select
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function ge_p2_dbl
-.LCPI95_0:
+.LCPI65_0:
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.quad	2251799813685247                # 0x7ffffffffffff
-.LCPI95_1:
+.LCPI65_1:
 	.quad	4503599627370494                # 0xffffffffffffe
 	.quad	4503599627370494                # 0xffffffffffffe
 	.text
@@ -11873,12 +13320,12 @@ ge_p2_dbl:
 	addq	-8388736(%rsp), %rax
 
 	punpcklqdq	%xmm1, %xmm0
-	movdqa	.LCPI95_0(%rip), %xmm1
+	movdqa	.LCPI65_0(%rip), %xmm1
 	pand	%xmm1, %xmm0
 	punpcklqdq	%xmm3, %xmm2
 	pand	%xmm1, %xmm2
 	psubq	%xmm2, %xmm0
-	paddq	.LCPI95_1(%rip), %xmm0
+	paddq	.LCPI65_1(%rip), %xmm0
 	movdqu	%xmm0, 24(%rdi)
 	movq	%r10, 120(%rdi)
 	movq	%r11, 128(%rdi)
@@ -11907,11 +13354,11 @@ ge_p2_dbl:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end95:
-	.size	ge_p2_dbl, .Lfunc_end95-ge_p2_dbl
+.Lfunc_end65:
+	.size	ge_p2_dbl, .Lfunc_end65-ge_p2_dbl
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function x25519_ge_scalarmult
-.LCPI96_0:
+.LCPI66_0:
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
@@ -11928,7 +13375,7 @@ ge_p2_dbl:
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
 	.byte	0                               # 0x0
-.LCPI96_1:
+.LCPI66_1:
 	.quad	1                               # 0x1
 	.quad	0                               # 0x0
 	.text
@@ -12034,9 +13481,9 @@ x25519_ge_scalarmult:
 	leaq	208(%rsp), %rbp
 	leaq	48(%rsp), %r13
 	xorl	%r15d, %r15d
-	jmp	.LBB96_1
+	jmp	.LBB66_1
 	.p2align	4, 0x90
-.LBB96_5:
+.LBB66_5:
 	addq	$240, (%rsp)
 	addq	$320, %rbx
 	movq	8(%rsp), %rax
@@ -12044,8 +13491,8 @@ x25519_ge_scalarmult:
 	cmpq	$14, %r15
 	leaq	208(%rsp), %rbp
 	leaq	48(%rsp), %r13
-	jae	.LBB96_6
-.LBB96_1:
+	jae	.LBB66_6
+.LBB66_1:
 	addq	$2, %r15
 	movq	%rax, 8(%rsp)
 	leaq	(%rsp,%rax), %rsi
@@ -12122,7 +13569,7 @@ x25519_ge_scalarmult:
 	movq	%r15, 16(%rsp)
 	cmpq	$7, %r15
 	leaq	288(%rsp), %r15
-	ja	.LBB96_3
+	ja	.LBB66_3
 	movq	(%rsp), %r13
 	leaq	(%rsp,%r13), %rdi
 	addq	$768, %rdi
@@ -12140,7 +13587,7 @@ x25519_ge_scalarmult:
 	movq	%r15, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-.LBB96_3:
+.LBB66_3:
 	movq	%rbp, %rdi
 	movq	32(%rsp), %rsi
 	movq	%rbx, %rdx
@@ -12213,7 +13660,7 @@ x25519_ge_scalarmult:
 	callq	fe_mul_impl
 	movq	16(%rsp), %r15
 	cmpq	$6, %r15
-	ja	.LBB96_5
+	ja	.LBB66_5
 	movq	(%rsp), %rbp
 	leaq	(%rsp,%rbp), %rdi
 	addq	$888, %rdi
@@ -12231,8 +13678,8 @@ x25519_ge_scalarmult:
 	movq	%r13, %rsi
 	movq	%r14, %rdx
 	callq	fe_mul_impl
-	jmp	.LBB96_5
-.LBB96_6:
+	jmp	.LBB66_5
+.LBB66_6:
 	pxor	%xmm0, %xmm0
 	movq	24(%rsp), %rax
 	movdqu	%xmm0, 16(%rax)
@@ -12253,7 +13700,7 @@ x25519_ge_scalarmult:
 	leaq	288(%rsp), %rbx
 	movq	%rbp, 16(%rsp)
 	.p2align	4, 0x90
-.LBB96_7:
+.LBB66_7:
 	movq	%rax, (%rsp)
 	movq	%r12, %rdi
 	movq	%r13, %rsi
@@ -12336,10 +13783,10 @@ x25519_ge_scalarmult:
 	andl	$15, %eax
 	leaq	1632(%rsp), %rcx
 	xorl	%edx, %edx
-	movdqa	.LCPI96_1(%rip), %xmm5
+	movdqa	.LCPI66_1(%rip), %xmm5
 	movdqa	%xmm5, %xmm0
 	pxor	%xmm1, %xmm1
-	movdqa	.LCPI96_0(%rip), %xmm2
+	movdqa	.LCPI66_0(%rip), %xmm2
 	pxor	%xmm3, %xmm3
 	pxor	%xmm4, %xmm4
 	pxor	%xmm6, %xmm6
@@ -12348,7 +13795,7 @@ x25519_ge_scalarmult:
 	pxor	%xmm9, %xmm9
 	movq	%r12, %rbx
 	.p2align	4, 0x90
-.LBB96_8:
+.LBB66_8:
 	movl	%eax, %edi
 	xorl	%edx, %edi
 	decq	%rdi
@@ -12409,7 +13856,7 @@ x25519_ge_scalarmult:
 	incq	%rdx
 	addq	$160, %rcx
 	cmpq	$16, %rdx
-	jne	.LBB96_8
+	jne	.LBB66_8
 	movdqa	%xmm0, 368(%rsp)
 	movdqa	%xmm1, 384(%rsp)
 	movdqa	%xmm2, 400(%rsp)
@@ -12443,7 +13890,7 @@ x25519_ge_scalarmult:
 	movq	(%rsp), %rcx
 	leal	4(%rcx), %eax
 	cmpl	$252, %ecx
-	jb	.LBB96_7
+	jb	.LBB66_7
 	addq	$4056, %rsp
 	popq	%rbx
 	popq	%r12
@@ -12452,8 +13899,8 @@ x25519_ge_scalarmult:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end96:
-	.size	x25519_ge_scalarmult, .Lfunc_end96-x25519_ge_scalarmult
+.Lfunc_end66:
+	.size	x25519_ge_scalarmult, .Lfunc_end66-x25519_ge_scalarmult
 	.globl	x25519_sc_reduce                # -- Begin function x25519_sc_reduce
 	.p2align	4, 0x90
 	.type	x25519_sc_reduce,@function
@@ -13349,8 +14796,166 @@ x25519_sc_reduce:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end97:
-	.size	x25519_sc_reduce, .Lfunc_end97-x25519_sc_reduce
+.Lfunc_end67:
+	.size	x25519_sc_reduce, .Lfunc_end67-x25519_sc_reduce
+	.globl	ED25519_keypair                 # -- Begin function ED25519_keypair
+	.p2align	4, 0x90
+	.type	ED25519_keypair,@function
+ED25519_keypair:
+	pushq	%r15
+	pushq	%r14
+	pushq	%rbx
+	subq	$32, %rsp
+	movq	%rsi, %rbx
+	movq	%rdi, %r14
+	movq	%rsp, %r15
+	movl	$32, %esi
+	movq	%r15, %rdi
+	callq	RAND_bytes@PLT
+	movq	%r14, %rdi
+	movq	%rbx, %rsi
+	movq	%r15, %rdx
+	callq	ED25519_keypair_from_seed
+	addq	$32, %rsp
+	popq	%rbx
+	popq	%r14
+	popq	%r15
+	retq
+.Lfunc_end68:
+	.size	ED25519_keypair, .Lfunc_end68-ED25519_keypair
+	.globl	ED25519_keypair_from_seed       # -- Begin function ED25519_keypair_from_seed
+	.p2align	4, 0x90
+	.type	ED25519_keypair_from_seed,@function
+ED25519_keypair_from_seed:
+	pushq	%rbp
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	subq	$456, %rsp
+	movq	%rdx, %r15
+	movq	%rsi, %rbx
+	movq	%rdi, %r14
+	movabsq	$7640891576956012808, %rax
+	movq	%rax, 72(%rsp)
+	movabsq	$-4942790177534073029, %rax
+	movq	%rax, 80(%rsp)
+	movabsq	$4354685564936845355, %rax
+	movq	%rax, 88(%rsp)
+	movabsq	$-6534734903238641935, %rax
+	movq	%rax, 96(%rsp)
+	movabsq	$5840696475078001361, %rax
+	movq	%rax, 104(%rsp)
+	movabsq	$-7276294671716946913, %rax
+	movq	%rax, 112(%rsp)
+	movabsq	$2270897969802886507, %rax
+	movq	%rax, 120(%rsp)
+	movabsq	$6620516959819538809, %rax
+	movq	%rax, 128(%rsp)
+	movl	$64, 284(%rsp)
+	leaq	152(%rsp), %rsi
+	movq	$0, 144(%rsp)
+	movq	$256, 136(%rsp)
+	movups	(%rdx), %xmm0
+	movups	16(%rdx), %xmm1
+	movups	%xmm0, 152(%rsp)
+	movups	%xmm1, 168(%rsp)
+	movl	$32, 280(%rsp)
+	movb	$-128, 184(%rsp)
+	xorps	%xmm0, %xmm0
+	movups	%xmm0, 185(%rsp)
+	movups	%xmm0, 201(%rsp)
+	movups	%xmm0, 217(%rsp)
+	movups	%xmm0, 233(%rsp)
+	movups	%xmm0, 249(%rsp)
+	movq	$0, 264(%rsp)
+	movabsq	$281474976710656, %rax
+	movq	%rax, 272(%rsp)
+	leaq	72(%rsp), %rdi
+	movl	$1, %edx
+	callq	sha512_block_data_order
+	movq	72(%rsp), %rax
+	movq	80(%rsp), %rcx
+	bswapq	%rax
+	bswapq	%rcx
+	movq	%rax, (%rsp)
+	movq	88(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rcx, 8(%rsp)
+	movq	96(%rsp), %rcx
+	bswapq	%rcx
+	movq	%rdx, 16(%rsp)
+	movq	104(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rcx, 24(%rsp)
+	movq	112(%rsp), %rsi
+	bswapq	%rsi
+	movq	%rdx, 32(%rsp)
+	movq	120(%rsp), %rdx
+	bswapq	%rdx
+	movq	%rsi, 40(%rsp)
+	movq	128(%rsp), %rsi
+	bswapq	%rsi
+	movq	%rdx, 48(%rsp)
+	movq	%rsi, 56(%rsp)
+	andb	$-8, %al
+	movb	%al, (%rsp)
+	shrq	$56, %rcx
+	andb	$63, %cl
+	orb	$64, %cl
+	movb	%cl, 31(%rsp)
+	leaq	72(%rsp), %r12
+	movq	%rsp, %rsi
+	movq	%r12, %rdi
+	callq	x25519_ge_scalarmult_base
+	movq	184(%rsp), %rax
+	movq	%rax, 320(%rsp)
+	movups	152(%rsp), %xmm0
+	movups	168(%rsp), %xmm1
+	movaps	%xmm1, 304(%rsp)
+	movaps	%xmm0, 288(%rsp)
+	leaq	416(%rsp), %r13
+	leaq	288(%rsp), %rsi
+	movq	%r13, %rdi
+	callq	fe_loose_invert
+	leaq	288(%rsp), %rbp
+	movq	%rbp, %rdi
+	movq	%r12, %rsi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	leaq	112(%rsp), %rsi
+	leaq	376(%rsp), %r12
+	movq	%r12, %rdi
+	movq	%r13, %rdx
+	callq	fe_mul_impl
+	movq	%r14, %rdi
+	movq	%r12, %rsi
+	callq	fe_tobytes
+	leaq	336(%rsp), %rdi
+	movq	%rbp, %rsi
+	callq	fe_tobytes
+	movzbl	336(%rsp), %eax
+	shlb	$7, %al
+	xorb	%al, 31(%r14)
+	movups	(%r15), %xmm0
+	movups	16(%r15), %xmm1
+	movups	%xmm1, 16(%rbx)
+	movups	%xmm0, (%rbx)
+	movups	(%r14), %xmm0
+	movups	16(%r14), %xmm1
+	movups	%xmm0, 32(%rbx)
+	movups	%xmm1, 48(%rbx)
+	addq	$456, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	popq	%rbp
+	retq
+.Lfunc_end69:
+	.size	ED25519_keypair_from_seed, .Lfunc_end69-ED25519_keypair_from_seed
 	.globl	ED25519_sign                    # -- Begin function ED25519_sign
 	.p2align	4, 0x90
 	.type	ED25519_sign,@function
@@ -13386,7 +14991,7 @@ ED25519_sign:
 	movabsq	$6620516959819538809, %rcx
 	movabsq	$5840696475078001361, %rdi
 	movabsq	$4354685564936845355, %r14
-	movabsq	$2270897969802886507, %r8
+	movabsq	$2270897969802886507, %rbp
 
 #   movq	%r13, 240(%rsp)
 	movq	%r13, -8388368(%rsp)
@@ -13406,8 +15011,8 @@ ED25519_sign:
 #   movq	%rax, 280(%rsp)
 	movq	%rax, -8388328(%rsp)
 
-#   movq	%r8, 288(%rsp)
-	movq	%r8, -8388320(%rsp)
+#   movq	%rbp, 288(%rsp)
+	movq	%rbp, -8388320(%rsp)
 
 #   movq	%rcx, 296(%rsp)
 	movq	%rcx, -8388312(%rsp)
@@ -13419,11 +15024,11 @@ ED25519_sign:
 	movups	(%rbx), %xmm0
 	movups	16(%rbx), %xmm1
 
-#   movaps	%xmm0, 320(%rsp)
-	movaps	%xmm0, -8388288(%rsp)
+#   movups	%xmm0, 320(%rsp)
+	movups	%xmm0, -8388288(%rsp)
 
-#   movaps	%xmm1, 336(%rsp)
-	movaps	%xmm1, -8388272(%rsp)
+#   movups	%xmm1, 336(%rsp)
+	movups	%xmm1, -8388272(%rsp)
 
 	movl	$32, 448(%rsp)
 
@@ -13455,9 +15060,8 @@ ED25519_sign:
 #   movq	%rax, 440(%rsp)
 	movq	%rax, -8388168(%rsp)
 
-	leaq	240(%rsp), %rbp
+	leaq	240(%rsp), %rdi
 	movl	$1, %edx
-	movq	%rbp, %rdi
 
 #   callq	sha512_block_data_order
 	mov		%rbx, 1048(%rsp)
@@ -13476,16 +15080,16 @@ ED25519_sign:
 	mov		1080(%rsp), %r15
 	mov		1088(%rsp), %rbp
 
-#   movq	240(%rsp), %r8
-	movq	-8388368(%rsp), %r8
-
-	bswapq	%r8
+#   movq	240(%rsp), %rsi
+	movq	-8388368(%rsp), %rsi
 
 #   movq	248(%rsp), %rax
 	movq	-8388360(%rsp), %rax
 
-#   movq	%r8, 192(%rsp)
-	movq	%r8, -8388416(%rsp)
+	bswapq	%rsi
+
+#   movq	%rsi, 192(%rsp)
+	movq	%rsi, -8388416(%rsp)
 
 	bswapq	%rax
 
@@ -13500,82 +15104,42 @@ ED25519_sign:
 #   movq	%rax, 208(%rsp)
 	movq	%rax, -8388400(%rsp)
 
-#   movq	264(%rsp), %rdi
-	movq	-8388344(%rsp), %rdi
+#   movq	264(%rsp), %rdx
+	movq	-8388344(%rsp), %rdx
 
-	bswapq	%rdi
+	bswapq	%rdx
 
-#   movq	%rdi, 216(%rsp)
-	movq	%rdi, -8388392(%rsp)
+#   movq	%rdx, 216(%rsp)
+	movq	%rdx, -8388392(%rsp)
 
 #   movq	272(%rsp), %rax
 	movq	-8388336(%rsp), %rax
 
+	bswapq	%rax
+
 #   movq	280(%rsp), %rcx
 	movq	-8388328(%rsp), %rcx
 
-#   movq	288(%rsp), %rdx
-	movq	-8388320(%rsp), %rdx
+#   movq	%rsi, 32(%rsp)
+	movq	%rsi, -8388576(%rsp)
 
-#   movq	296(%rsp), %rsi
-	movq	-8388312(%rsp), %rsi
+	andb	$-8, %sil
 
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 304(%rsp)
+#   movb	%sil, 192(%rsp)
+	movb	%sil, -8388416(%rsp)
 
-#   movaps	%xmm0, 320(%rsp)
-	movaps	%xmm0, -8388288(%rsp)
+#   movq	288(%rsp), %rsi
+	movq	-8388320(%rsp), %rsi
 
-#   movaps	%xmm0, 336(%rsp)
-	movaps	%xmm0, -8388272(%rsp)
+	shrq	$56, %rdx
+	andb	$63, %dl
+	orb	$64, %dl
 
-#   movaps	%xmm0, 352(%rsp)
-	movaps	%xmm0, -8388256(%rsp)
+#   movb	%dl, 223(%rsp)
+	movb	%dl, -8388385(%rsp)
 
-#   movaps	%xmm0, 368(%rsp)
-	movaps	%xmm0, -8388240(%rsp)
-
-#   movaps	%xmm0, 384(%rsp)
-	movaps	%xmm0, -8388224(%rsp)
-
-#   movaps	%xmm0, 400(%rsp)
-	movaps	%xmm0, -8388208(%rsp)
-
-#   movaps	%xmm0, 416(%rsp)
-	movaps	%xmm0, -8388192(%rsp)
-
-#   movaps	%xmm0, 432(%rsp)
-	movaps	%xmm0, -8388176(%rsp)
-
-#   movaps	%xmm0, 240(%rsp)
-	movaps	%xmm0, -8388368(%rsp)
-
-#   movaps	%xmm0, 256(%rsp)
-	movaps	%xmm0, -8388352(%rsp)
-
-#   movaps	%xmm0, 272(%rsp)
-	movaps	%xmm0, -8388336(%rsp)
-
-#   movaps	%xmm0, 288(%rsp)
-	movaps	%xmm0, -8388320(%rsp)
-
-	movq	$0, 448(%rsp)
-	bswapq	%rax
-
-#   movq	%r8, 32(%rsp)
-	movq	%r8, -8388576(%rsp)
-
-	andb	$-8, %r8b
-
-#   movb	%r8b, 192(%rsp)
-	movb	%r8b, -8388416(%rsp)
-
-	shrq	$56, %rdi
-	andb	$63, %dil
-	orb	$64, %dil
-
-#   movb	%dil, 223(%rsp)
-	movb	%dil, -8388385(%rsp)
+#   movq	296(%rsp), %rdx
+	movq	-8388312(%rsp), %rdx
 
 #   movq	%r13, 240(%rsp)
 	movq	%r13, -8388368(%rsp)
@@ -13603,10 +15167,8 @@ ED25519_sign:
 #   movq	%rdi, 280(%rsp)
 	movq	%rdi, -8388328(%rsp)
 
-	movabsq	$2270897969802886507, %rdi
-
-#   movq	%rdi, 288(%rsp)
-	movq	%rdi, -8388320(%rsp)
+#   movq	%rbp, 288(%rsp)
+	movq	%rbp, -8388320(%rsp)
 
 	movabsq	$6620516959819538809, %rdi
 
@@ -13620,23 +15182,23 @@ ED25519_sign:
 	movq	%rax, -8388288(%rsp)
 
 	bswapq	%rcx
-	bswapq	%rdx
+	bswapq	%rsi
 
 #   movq	%rcx, 328(%rsp)
 	movq	%rcx, -8388280(%rsp)
 
-#   movq	%rdx, 336(%rsp)
-	movq	%rdx, -8388272(%rsp)
+#   movq	%rsi, 336(%rsp)
+	movq	%rsi, -8388272(%rsp)
 
-	bswapq	%rsi
+	bswapq	%rdx
 
-#   movq	%rsi, 344(%rsp)
-	movq	%rsi, -8388264(%rsp)
+#   movq	%rdx, 344(%rsp)
+	movq	%rdx, -8388264(%rsp)
 
 	movabsq	$274877906976, %rax
 	movq	%rax, 448(%rsp)
 	testq	%r15, %r15
-	je	.LBB98_1
+	je	.LBB70_1
 	leaq	(,%r15,8), %rax
 	leaq	256(,%r15,8), %rcx
 	movq	%r15, %rdx
@@ -13647,7 +15209,7 @@ ED25519_sign:
 	movq	%rcx, 304(%rsp)
 	leaq	352(%rsp), %rdi
 	cmpq	$95, %r15
-	ja	.LBB98_4
+	ja	.LBB70_4
 	movq	%r12, %rsi
 	movq	%r15, %rdx
 
@@ -13671,16 +15233,16 @@ ED25519_sign:
 	addl	%r15d, %ebp
 	movl	%ebp, 448(%rsp)
 	leaq	320(%rsp), %r13
-	jmp	.LBB98_9
-.LBB98_1:
+	jmp	.LBB70_9
+.LBB70_1:
 #   movb	$-128, 352(%rsp)
 	movb	$-128, -8388256(%rsp)
 
 	movl	$33, %edi
 	movl	$64, %r14d
 	leaq	320(%rsp), %r13
-	jmp	.LBB98_14
-.LBB98_4:
+	jmp	.LBB70_14
+.LBB70_4:
 	movups	80(%r12), %xmm0
 
 #   movups	%xmm0, 80(%rdi)
@@ -13734,7 +15296,7 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	cmpq	$128, %rbp
-	jb	.LBB98_6
+	jb	.LBB70_6
 	movq	%rbp, %rdx
 	shrq	$7, %rdx
 	leaq	240(%rsp), %rdi
@@ -13759,9 +15321,9 @@ ED25519_sign:
 	leaq	(%r12,%r15), %r14
 	andl	$127, %ebp
 	subq	%rbp, %r14
-.LBB98_6:
+.LBB70_6:
 	testq	%rbp, %rbp
-	je	.LBB98_8
+	je	.LBB70_8
 	movq	%r13, %rdi
 	movq	%r14, %rsi
 	movq	%rbp, %rdx
@@ -13783,10 +15345,10 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	movl	%ebp, 448(%rsp)
-	jmp	.LBB98_9
-.LBB98_8:
+	jmp	.LBB70_9
+.LBB70_8:
 	movl	448(%rsp), %ebp
-.LBB98_9:
+.LBB70_9:
 	movl	452(%rsp), %r14d
 	movl	%ebp, %eax
 
@@ -13795,9 +15357,9 @@ ED25519_sign:
 
 	leaq	1(%rax), %rdi
 	cmpl	$112, %ebp
-	jb	.LBB98_13
+	jb	.LBB70_13
 	cmpl	$127, %eax
-	je	.LBB98_12
+	je	.LBB70_12
 	movl	$127, %edx
 	subq	%rax, %rdx
 	addq	%r13, %rdi
@@ -13819,7 +15381,7 @@ ED25519_sign:
 	mov		1080(%rsp), %r15
 	mov		1088(%rsp), %rbp
 
-.LBB98_12:
+.LBB70_12:
 	leaq	240(%rsp), %rdi
 	movl	$1, %edx
 	movq	%r13, %rsi
@@ -13842,11 +15404,11 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	xorl	%edi, %edi
-	jmp	.LBB98_14
-.LBB98_13:
+	jmp	.LBB70_14
+.LBB70_13:
 	cmpq	$112, %rdi
-	je	.LBB98_15
-.LBB98_14:
+	je	.LBB70_15
+.LBB70_14:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r13, %rdi
@@ -13868,7 +15430,7 @@ ED25519_sign:
 	mov		1080(%rsp), %r15
 	mov		1088(%rsp), %rbp
 
-.LBB98_15:
+.LBB70_15:
 	movq	304(%rsp), %rax
 	movq	312(%rsp), %rcx
 	bswapq	%rcx
@@ -13903,19 +15465,19 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	cmpl	$8, %r14d
-	jb	.LBB98_23
+	jb	.LBB70_23
 	shrl	$3, %r14d
 	leaq	-1(%r14), %rcx
 	movl	%r14d, %eax
 	andl	$3, %eax
 	cmpq	$3, %rcx
-	jae	.LBB98_18
-.LBB98_18:
+	jae	.LBB70_18
+.LBB70_18:
 	andl	$-4, %r14d
 	leaq	576(%rsp), %rcx
 	xorl	%edx, %edx
 	.p2align	4, 0x90
-.LBB98_19:
+.LBB70_19:
 #   movq	240(%rsp,%rdx,8), %rsi
 	movq	-8388368(%rsp, %rdx, 8), %rsi
 
@@ -13951,22 +15513,22 @@ ED25519_sign:
 	addq	$32, %rcx
 	addq	$4, %rdx
 	cmpq	%rdx, %r14
-	jne	.LBB98_19
-.LBB98_20:
+	jne	.LBB70_19
+.LBB70_20:
 	testq	%rax, %rax
-	je	.LBB98_23
+	je	.LBB70_23
 	leaq	(%rsp,%rdx,8), %rdx
 	addq	$240, %rdx
 	xorl	%esi, %esi
 	.p2align	4, 0x90
-.LBB98_22:
+.LBB70_22:
 	movq	(%rdx,%rsi,8), %rdi
 	bswapq	%rdi
 	movq	%rdi, (%rcx,%rsi,8)
 	incq	%rsi
 	cmpq	%rsi, %rax
-	jne	.LBB98_22
-.LBB98_23:
+	jne	.LBB70_22
+.LBB70_23:
 	leaq	576(%rsp), %r14
 	movq	%r14, %rdi
 
@@ -14201,7 +15763,7 @@ ED25519_sign:
 
 	movl	$64, 448(%rsp)
 	testq	%r15, %r15
-	je	.LBB98_24
+	je	.LBB70_24
 	leaq	(,%r15,8), %rax
 	leaq	512(,%r15,8), %rcx
 	movq	%r15, %rdx
@@ -14212,7 +15774,7 @@ ED25519_sign:
 	movq	%rcx, 304(%rsp)
 	leaq	384(%rsp), %rdi
 	cmpq	$63, %r15
-	ja	.LBB98_27
+	ja	.LBB70_27
 	movq	%r12, %rsi
 	movq	%r15, %rdx
 
@@ -14233,16 +15795,16 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	addl	448(%rsp), %r15d
-	jmp	.LBB98_32
-.LBB98_24:
+	jmp	.LBB70_32
+.LBB70_24:
 	movl	452(%rsp), %ebx
 
 #   movb	$-128, 384(%rsp)
 	movb	$-128, -8388224(%rsp)
 
 	movl	$65, %edi
-	jmp	.LBB98_38
-.LBB98_27:
+	jmp	.LBB70_38
+.LBB70_27:
 	movups	(%r12), %xmm0
 	movups	16(%r12), %xmm1
 	movups	32(%r12), %xmm2
@@ -14285,7 +15847,7 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	cmpq	$128, %r13
-	jb	.LBB98_29
+	jb	.LBB70_29
 	movq	%r13, %rdx
 	shrq	$7, %rdx
 	leaq	240(%rsp), %rdi
@@ -14311,9 +15873,9 @@ ED25519_sign:
 	andl	$127, %r13d
 	subq	%r13, %r12
 	movq	%r12, %r14
-.LBB98_29:
+.LBB70_29:
 	testq	%r13, %r13
-	je	.LBB98_30
+	je	.LBB70_30
 	leaq	320(%rsp), %rbx
 	movq	%rbx, %rdi
 	movq	%r14, %rsi
@@ -14337,13 +15899,13 @@ ED25519_sign:
 
 	movl	%r13d, %r15d
 	movq	%rbx, %r14
-.LBB98_32:
+.LBB70_32:
 	movl	%r15d, 448(%rsp)
-	jmp	.LBB98_33
-.LBB98_30:
+	jmp	.LBB70_33
+.LBB70_30:
 	movl	448(%rsp), %r15d
 	leaq	320(%rsp), %r14
-.LBB98_33:
+.LBB70_33:
 	movl	452(%rsp), %ebx
 	movl	%r15d, %eax
 
@@ -14352,9 +15914,9 @@ ED25519_sign:
 
 	leaq	1(%rax), %rdi
 	cmpl	$112, %r15d
-	jb	.LBB98_37
+	jb	.LBB70_37
 	cmpl	$127, %eax
-	je	.LBB98_36
+	je	.LBB70_36
 	movl	$127, %edx
 	subq	%rax, %rdx
 	addq	%r14, %rdi
@@ -14376,7 +15938,7 @@ ED25519_sign:
 	mov		1080(%rsp), %r15
 	mov		1088(%rsp), %rbp
 
-.LBB98_36:
+.LBB70_36:
 	leaq	240(%rsp), %rdi
 	movl	$1, %edx
 	movq	%r14, %rsi
@@ -14399,11 +15961,11 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	xorl	%edi, %edi
-	jmp	.LBB98_38
-.LBB98_37:
+	jmp	.LBB70_38
+.LBB70_37:
 	cmpq	$112, %rdi
-	je	.LBB98_39
-.LBB98_38:
+	je	.LBB70_39
+.LBB70_38:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r14, %rdi
@@ -14425,7 +15987,7 @@ ED25519_sign:
 	mov		1080(%rsp), %r15
 	mov		1088(%rsp), %rbp
 
-.LBB98_39:
+.LBB70_39:
 	movq	304(%rsp), %rax
 	movq	312(%rsp), %rcx
 	bswapq	%rcx
@@ -14460,19 +16022,19 @@ ED25519_sign:
 	mov		1088(%rsp), %rbp
 
 	cmpl	$8, %ebx
-	jb	.LBB98_47
+	jb	.LBB70_47
 	shrl	$3, %ebx
 	leaq	-1(%rbx), %rcx
 	movl	%ebx, %eax
 	andl	$3, %eax
 	cmpq	$3, %rcx
-	jae	.LBB98_42
-.LBB98_42:
+	jae	.LBB70_42
+.LBB70_42:
 	andl	$-4, %ebx
 	leaq	496(%rsp), %rbp
 	xorl	%ecx, %ecx
 	.p2align	4, 0x90
-.LBB98_43:
+.LBB70_43:
 #   movq	240(%rsp,%rcx,8), %rdx
 	movq	-8388368(%rsp, %rcx, 8), %rdx
 
@@ -14508,22 +16070,22 @@ ED25519_sign:
 	addq	$32, %rbp
 	addq	$4, %rcx
 	cmpq	%rcx, %rbx
-	jne	.LBB98_43
-.LBB98_44:
+	jne	.LBB70_43
+.LBB70_44:
 	testq	%rax, %rax
-	je	.LBB98_47
+	je	.LBB70_47
 	leaq	(%rsp,%rcx,8), %rcx
 	addq	$240, %rcx
 	xorl	%edx, %edx
 	.p2align	4, 0x90
-.LBB98_46:
+.LBB70_46:
 	movq	(%rcx,%rdx,8), %rsi
 	bswapq	%rsi
 	movq	%rsi, (%rbp,%rdx,8)
 	incq	%rdx
 	cmpq	%rdx, %rax
-	jne	.LBB98_46
-.LBB98_47:
+	jne	.LBB70_46
+.LBB70_47:
 #   movq	32(%rsp), %r14
 	movq	-8388576(%rsp), %r14
 
@@ -17056,412 +18618,8 @@ ED25519_sign:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end98:
-	.size	ED25519_sign, .Lfunc_end98-ED25519_sign
-	.globl	SHA512                          # -- Begin function SHA512
-	.p2align	4, 0x90
-	.type	SHA512,@function
-SHA512:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$224, %rsp
-	movq	%rdx, %rbx
-	movabsq	$7640891576956012808, %rax
-	movq	%rax, (%rsp)
-	movabsq	$-4942790177534073029, %rax
-	movq	%rax, 8(%rsp)
-	movabsq	$4354685564936845355, %rax
-	movq	%rax, 16(%rsp)
-	movabsq	$-6534734903238641935, %rax
-	movq	%rax, 24(%rsp)
-	movabsq	$5840696475078001361, %rax
-	movq	%rax, 32(%rsp)
-	movabsq	$-7276294671716946913, %rax
-	movq	%rax, 40(%rsp)
-	movabsq	$2270897969802886507, %rax
-	movq	%rax, 48(%rsp)
-	movabsq	$6620516959819538809, %rax
-	movq	%rax, 56(%rsp)
-	movabsq	$274877906944, %rax
-	movq	%rax, 208(%rsp)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rsp)
-	leaq	80(%rsp), %r14
-	testq	%rsi, %rsi
-	je	.LBB99_1
-	movq	%rsi, %r12
-	movq	%rdi, %r15
-	leaq	(,%rsi,8), %rax
-	movq	%rsi, %rcx
-	shrq	$61, %rcx
-	movq	%rcx, 72(%rsp)
-	movq	%rax, 64(%rsp)
-	cmpq	$128, %rsi
-	jb	.LBB99_3
-	movq	%r12, %rdx
-	shrq	$7, %rdx
-	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	movl	%r12d, %r13d
-	andl	$127, %r13d
-	je	.LBB99_23
-	addq	%r12, %r15
-	subq	%r13, %r15
-	jmp	.LBB99_6
-.LBB99_1:
-	movl	212(%rsp), %r12d
-	movb	$-128, 80(%rsp)
-	movl	$1, %edi
-	jmp	.LBB99_12
-.LBB99_3:
-	movq	%r12, %r13
-.LBB99_6:
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-	movl	%r13d, 208(%rsp)
-	jmp	.LBB99_7
-.LBB99_23:
-	movl	208(%rsp), %r13d
-.LBB99_7:
-	movl	212(%rsp), %r12d
-	movl	%r13d, %eax
-	movb	$-128, 80(%rsp,%rax)
-	leaq	1(%rax), %rdi
-	cmpl	$112, %r13d
-	jb	.LBB99_11
-	cmpl	$127, %eax
-	je	.LBB99_10
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB99_10:
-	movq	%rsp, %rdi
-	movl	$1, %edx
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB99_12
-.LBB99_11:
-	cmpq	$112, %rdi
-	je	.LBB99_13
-.LBB99_12:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB99_13:
-	movq	64(%rsp), %rax
-	movq	72(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%rsp)
-	bswapq	%rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r15
-	movl	$1, %edx
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB99_22
-	cmpl	$8, %r12d
-	jb	.LBB99_22
-	shrl	$3, %r12d
-	leaq	-1(%r12), %rcx
-	movl	%r12d, %eax
-	andl	$3, %eax
-	cmpq	$3, %rcx
-	jae	.LBB99_17
-	xorl	%edx, %edx
-	movq	%rbx, %rcx
-	jmp	.LBB99_19
-.LBB99_17:
-	andl	$-4, %r12d
-	xorl	%edx, %edx
-	movq	%rbx, %rcx
-	.p2align	4, 0x90
-.LBB99_18:
-	movq	(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, (%rcx)
-	movq	8(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 8(%rcx)
-	movq	16(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 16(%rcx)
-	movq	24(%rsp,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 24(%rcx)
-	addq	$32, %rcx
-	addq	$4, %rdx
-	cmpq	%rdx, %r12
-	jne	.LBB99_18
-.LBB99_19:
-	testq	%rax, %rax
-	je	.LBB99_22
-	leaq	(%rsp,%rdx,8), %rdx
-	xorl	%esi, %esi
-	.p2align	4, 0x90
-.LBB99_21:
-	movq	(%rdx,%rsi,8), %rdi
-	bswapq	%rdi
-	movq	%rdi, (%rcx,%rsi,8)
-	incq	%rsi
-	cmpq	%rsi, %rax
-	jne	.LBB99_21
-.LBB99_22:
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, (%rsp)
-	movq	$0, 208(%rsp)
-	movq	%rbx, %rax
-	addq	$224, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end99:
-	.size	SHA512, .Lfunc_end99-SHA512
-	.globl	SHA512_Init                     # -- Begin function SHA512_Init
-	.p2align	4, 0x90
-	.type	SHA512_Init,@function
-SHA512_Init:
-	movabsq	$7640891576956012808, %rax
-	movq	%rax, (%rdi)
-	movabsq	$-4942790177534073029, %rax
-	movq	%rax, 8(%rdi)
-	movabsq	$4354685564936845355, %rax
-	movq	%rax, 16(%rdi)
-	movabsq	$-6534734903238641935, %rax
-	movq	%rax, 24(%rdi)
-	movabsq	$5840696475078001361, %rax
-	movq	%rax, 32(%rdi)
-	movabsq	$-7276294671716946913, %rax
-	movq	%rax, 40(%rdi)
-	movabsq	$2270897969802886507, %rax
-	movq	%rax, 48(%rdi)
-	movabsq	$6620516959819538809, %rax
-	movq	%rax, 56(%rdi)
-	movabsq	$274877906944, %rax
-	movq	%rax, 208(%rdi)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rdi)
-	movl	$1, %eax
-	retq
-.Lfunc_end100:
-	.size	SHA512_Init, .Lfunc_end100-SHA512_Init
-	.globl	SHA512_Update                   # -- Begin function SHA512_Update
-	.p2align	4, 0x90
-	.type	SHA512_Update,@function
-SHA512_Update:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	testq	%rdx, %rdx
-	je	.LBB101_12
-	movq	%rdx, %rbx
-	movq	%rsi, %r15
-	movq	%rdi, %r14
-	leaq	(,%rdx,8), %rax
-	movq	%rdx, %rcx
-	shrq	$61, %rcx
-	addq	%rax, 64(%rdi)
-	adcq	%rcx, 72(%rdi)
-	leaq	80(%rdi), %r12
-	movl	208(%rdi), %edi
-	testq	%rdi, %rdi
-	je	.LBB101_7
-	movl	$128, %r13d
-	subq	%rdi, %r13
-	cmpq	%rbx, %r13
-	jbe	.LBB101_4
-	addq	%rdi, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-	addl	208(%r14), %ebx
-	jmp	.LBB101_11
-.LBB101_4:
-	cmpl	$128, %edi
-	je	.LBB101_6
-	addq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-.LBB101_6:
-	movl	$0, 208(%r14)
-	subq	%r13, %rbx
-	addq	%r13, %r15
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-.LBB101_7:
-	cmpq	$128, %rbx
-	jb	.LBB101_9
-	movq	%rbx, %rdx
-	shrq	$7, %rdx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	addq	%rbx, %r15
-	andl	$127, %ebx
-	subq	%rbx, %r15
-.LBB101_9:
-	testq	%rbx, %rbx
-	je	.LBB101_12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-.LBB101_11:
-	movl	%ebx, 208(%r14)
-.LBB101_12:
-	movl	$1, %eax
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end101:
-	.size	SHA512_Update, .Lfunc_end101-SHA512_Update
-	.globl	SHA512_Final                    # -- Begin function SHA512_Final
-	.p2align	4, 0x90
-	.type	SHA512_Final,@function
-SHA512_Final:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r12
-	pushq	%rbx
-	pushq	%rax
-	movq	%rsi, %r14
-	movq	%rdi, %rbx
-	movl	208(%rsi), %eax
-	movl	212(%rsi), %r12d
-	leaq	80(%rsi), %r15
-	leaq	1(%rax), %rdi
-	movb	$-128, 80(%rsi,%rax)
-	cmpq	$112, %rax
-	jb	.LBB102_4
-	cmpl	$127, %eax
-	je	.LBB102_3
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r15, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB102_3:
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB102_5
-.LBB102_4:
-	cmpq	$112, %rdi
-	je	.LBB102_6
-.LBB102_5:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r15, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB102_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
-	bswapq	%rax
-	movq	%rax, 200(%r14)
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB102_7
-	movl	$1, %eax
-	cmpl	$8, %r12d
-	jb	.LBB102_16
-	shrq	$3, %r12
-	leaq	-1(%r12), %rdx
-	movl	%r12d, %ecx
-	andl	$3, %ecx
-	cmpq	$3, %rdx
-	jae	.LBB102_11
-	xorl	%edx, %edx
-	jmp	.LBB102_13
-.LBB102_7:
-	xorl	%eax, %eax
-	jmp	.LBB102_16
-.LBB102_11:
-	andl	$-4, %r12d
-	xorl	%edx, %edx
-	.p2align	4, 0x90
-.LBB102_12:
-	movq	(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, (%rbx)
-	movq	8(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 8(%rbx)
-	movq	16(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 16(%rbx)
-	movq	24(%r14,%rdx,8), %rsi
-	bswapq	%rsi
-	movq	%rsi, 24(%rbx)
-	addq	$32, %rbx
-	addq	$4, %rdx
-	cmpq	%rdx, %r12
-	jne	.LBB102_12
-.LBB102_13:
-	testq	%rcx, %rcx
-	je	.LBB102_16
-	leaq	(%r14,%rdx,8), %rdx
-	xorl	%esi, %esi
-	.p2align	4, 0x90
-.LBB102_15:
-	movq	(%rdx,%rsi,8), %rdi
-	bswapq	%rdi
-	movq	%rdi, (%rbx,%rsi,8)
-	incq	%rsi
-	cmpq	%rsi, %rcx
-	jne	.LBB102_15
-.LBB102_16:
-	addq	$8, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end102:
-	.size	SHA512_Final, .Lfunc_end102-SHA512_Final
+.Lfunc_end70:
+	.size	ED25519_sign, .Lfunc_end70-ED25519_sign
 	.globl	ED25519_verify                  # -- Begin function ED25519_verify
 	.p2align	4, 0x90
 	.type	ED25519_verify,@function
@@ -17475,7 +18633,7 @@ ED25519_verify:
 	subq	$3048, %rsp
 	xorl	%ebp, %ebp
 	cmpb	$31, 63(%rdx)
-	ja	.LBB103_170
+	ja	.LBB71_170
 	movq	%rcx, %r12
 	movq	%rdx, %r13
 	movq	%rsi, %rbx
@@ -17484,7 +18642,7 @@ ED25519_verify:
 	movq	%rcx, %rsi
 	callq	x25519_ge_frombytes_vartime
 	testl	%eax, %eax
-	je	.LBB103_170
+	je	.LBB71_170
 	movabsq	$4503599627370494, %r11
 	leaq	-36(%r11), %rax
 	movq	%rax, %r8
@@ -17586,18 +18744,18 @@ ED25519_verify:
 	movdqa	%xmm0, 496(%rsp)
 	xorl	%ebp, %ebp
 	cmpq	%rcx, 520(%rsp)
-	ja	.LBB103_170
-	jne	.LBB103_8
+	ja	.LBB71_170
+	jne	.LBB71_8
 	cmpq	$0, 512(%rsp)
-	jne	.LBB103_170
+	jne	.LBB71_170
 	movabsq	$1503914060200516822, %rax
 	cmpq	%rax, 504(%rsp)
-	ja	.LBB103_170
-	jne	.LBB103_8
+	ja	.LBB71_170
+	jne	.LBB71_8
 	movabsq	$6346243789798364140, %rax
 	cmpq	%rax, 496(%rsp)
-	ja	.LBB103_170
-.LBB103_8:
+	ja	.LBB71_170
+.LBB71_8:
 	movabsq	$7640891576956012808, %rax
 	movq	%rax, 1040(%rsp)
 	movabsq	$-4942790177534073029, %rax
@@ -17630,7 +18788,7 @@ ED25519_verify:
 	testq	%rbx, %rbx
 	movaps	%xmm2, 1520(%rsp)
 	movaps	%xmm3, 1504(%rsp)
-	je	.LBB103_9
+	je	.LBB71_9
 	leaq	(,%rbx,8), %rax
 	leaq	512(,%rbx,8), %rcx
 	movq	%rbx, %rdx
@@ -17641,18 +18799,18 @@ ED25519_verify:
 	movq	%rcx, 1104(%rsp)
 	leaq	1184(%rsp), %rdi
 	cmpq	$63, %rbx
-	ja	.LBB103_12
+	ja	.LBB71_12
 	movq	%r14, %rsi
 	movq	%rbx, %rdx
 	callq	memcpy@PLT
 	addl	1248(%rsp), %ebx
-	jmp	.LBB103_17
-.LBB103_9:
+	jmp	.LBB71_17
+.LBB71_9:
 	movl	1252(%rsp), %r14d
 	movb	$-128, 1184(%rsp)
 	movl	$65, %edi
-	jmp	.LBB103_23
-.LBB103_12:
+	jmp	.LBB71_23
+.LBB71_12:
 	movups	(%r14), %xmm0
 	movups	16(%r14), %xmm1
 	movups	32(%r14), %xmm2
@@ -17669,7 +18827,7 @@ ED25519_verify:
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	cmpq	$128, %r12
-	jb	.LBB103_14
+	jb	.LBB71_14
 	movq	%r12, %rdx
 	shrq	$7, %rdx
 	leaq	1040(%rsp), %rdi
@@ -17679,47 +18837,47 @@ ED25519_verify:
 	andl	$127, %r12d
 	subq	%r12, %r14
 	movq	%r14, %r13
-.LBB103_14:
+.LBB71_14:
 	testq	%r12, %r12
-	je	.LBB103_15
+	je	.LBB71_15
 	movq	%r15, %rdi
 	movq	%r13, %rsi
 	movq	%r12, %rdx
 	callq	memcpy@PLT
 	movl	%r12d, %ebx
-.LBB103_17:
+.LBB71_17:
 	movl	%ebx, 1248(%rsp)
-.LBB103_18:
+.LBB71_18:
 	movl	1252(%rsp), %r14d
 	movl	%ebx, %eax
 	movb	$-128, 1120(%rsp,%rax)
 	leaq	1(%rax), %rdi
 	cmpl	$112, %ebx
-	jb	.LBB103_22
+	jb	.LBB71_22
 	cmpl	$127, %eax
-	je	.LBB103_21
+	je	.LBB71_21
 	movl	$127, %edx
 	subq	%rax, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB103_21:
+.LBB71_21:
 	leaq	1040(%rsp), %rdi
 	movl	$1, %edx
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	xorl	%edi, %edi
-	jmp	.LBB103_23
-.LBB103_22:
+	jmp	.LBB71_23
+.LBB71_22:
 	cmpq	$112, %rdi
-	je	.LBB103_24
-.LBB103_23:
+	je	.LBB71_24
+.LBB71_23:
 	movl	$112, %edx
 	subq	%rdi, %rdx
 	addq	%r15, %rdi
 	xorl	%esi, %esi
 	callq	memset@PLT
-.LBB103_24:
+.LBB71_24:
 	movq	1104(%rsp), %rax
 	movq	1112(%rsp), %rcx
 	bswapq	%rcx
@@ -17731,22 +18889,22 @@ ED25519_verify:
 	movq	%r15, %rsi
 	callq	sha512_block_data_order
 	cmpl	$8, %r14d
-	jb	.LBB103_32
+	jb	.LBB71_32
 	shrl	$3, %r14d
 	leaq	-1(%r14), %rcx
 	movl	%r14d, %eax
 	andl	$3, %eax
 	cmpq	$3, %rcx
-	jae	.LBB103_27
+	jae	.LBB71_27
 	leaq	2816(%rsp), %rcx
 	xorl	%edx, %edx
-	jmp	.LBB103_29
-.LBB103_27:
+	jmp	.LBB71_29
+.LBB71_27:
 	andl	$-4, %r14d
 	leaq	2816(%rsp), %rcx
 	xorl	%edx, %edx
 	.p2align	4, 0x90
-.LBB103_28:
+.LBB71_28:
 	movq	1040(%rsp,%rdx,8), %rsi
 	bswapq	%rsi
 	movq	%rsi, (%rcx)
@@ -17762,28 +18920,28 @@ ED25519_verify:
 	addq	$32, %rcx
 	addq	$4, %rdx
 	cmpq	%rdx, %r14
-	jne	.LBB103_28
-.LBB103_29:
+	jne	.LBB71_28
+.LBB71_29:
 	testq	%rax, %rax
-	je	.LBB103_32
+	je	.LBB71_32
 	leaq	(%rsp,%rdx,8), %rdx
 	addq	$1040, %rdx
 	xorl	%esi, %esi
 	.p2align	4, 0x90
-.LBB103_31:
+.LBB71_31:
 	movq	(%rdx,%rsi,8), %rdi
 	bswapq	%rdi
 	movq	%rdi, (%rcx,%rsi,8)
 	incq	%rsi
 	cmpq	%rsi, %rax
-	jne	.LBB103_31
-.LBB103_32:
+	jne	.LBB71_31
+.LBB71_32:
 	leaq	448(%rsp), %rbx
 	leaq	2816(%rsp), %rdi
 	callq	x25519_sc_reduce
 	xorl	%eax, %eax
 	.p2align	4, 0x90
-.LBB103_33:
+.LBB71_33:
 	movl	%eax, %ecx
 	shrl	$3, %ecx
 	movl	%eax, %edx
@@ -17798,22 +18956,22 @@ ED25519_verify:
 	setb	785(%rsp,%rax)
 	addq	$2, %rax
 	cmpq	$256, %rax
-	jne	.LBB103_33
+	jne	.LBB71_33
 	movl	$1, %eax
 	movl	$2, %ecx
 	movl	$3, %edx
 	movl	$4, %esi
 	movl	$5, %edi
 	xorl	%r8d, %r8d
-	jmp	.LBB103_35
-.LBB103_15:
+	jmp	.LBB71_35
+.LBB71_15:
 	movl	1248(%rsp), %ebx
-	jmp	.LBB103_18
-.LBB103_89:
+	jmp	.LBB71_18
+.LBB71_89:
 	movb	%r11b, 784(%rsp,%r8)
 	movb	$0, 789(%rsp,%rax)
 	.p2align	4, 0x90
-.LBB103_90:
+.LBB71_90:
 	incq	%r8
 	incq	%rax
 	incq	%rcx
@@ -17821,205 +18979,205 @@ ED25519_verify:
 	incq	%rsi
 	incq	%rdi
 	cmpq	$256, %r8
-	je	.LBB103_91
-.LBB103_35:
+	je	.LBB71_91
+.LBB71_35:
 	cmpb	$0, 784(%rsp,%r8)
-	je	.LBB103_90
+	je	.LBB71_90
 	cmpq	$254, %r8
-	ja	.LBB103_90
+	ja	.LBB71_90
 	movsbl	784(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_45
+	je	.LBB71_45
 	movsbl	784(%rsp,%r8), %r9d
 	leal	(%r9,%r10,2), %r11d
 	cmpl	$15, %r11d
-	jg	.LBB103_40
+	jg	.LBB71_40
 	movb	%r11b, 784(%rsp,%r8)
 	movb	$0, 784(%rsp,%rax)
 	cmpq	$253, %r8
-	ja	.LBB103_90
-	jmp	.LBB103_46
-.LBB103_40:
+	ja	.LBB71_90
+	jmp	.LBB71_46
+.LBB71_40:
 	addl	%r10d, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_90
+	jl	.LBB71_90
 	movb	%r9b, 784(%rsp,%r8)
 	movq	%r8, %r9
 	.p2align	4, 0x90
-.LBB103_42:
+.LBB71_42:
 	cmpb	$0, 785(%rsp,%r9)
-	je	.LBB103_43
+	je	.LBB71_43
 	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_42
+	jb	.LBB71_42
 	.p2align	4, 0x90
-.LBB103_45:
+.LBB71_45:
 	cmpq	$253, %r8
-	ja	.LBB103_90
-.LBB103_46:
+	ja	.LBB71_90
+.LBB71_46:
 	movsbl	785(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_54
+	je	.LBB71_54
 	movsbl	784(%rsp,%r8), %r9d
 	leal	(%r9,%r10,4), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_48
+	jge	.LBB71_48
 	movb	%r11b, 784(%rsp,%r8)
 	movb	$0, 785(%rsp,%rax)
 	cmpq	$252, %r8
-	ja	.LBB103_90
-	jmp	.LBB103_55
-.LBB103_48:
+	ja	.LBB71_90
+	jmp	.LBB71_55
+.LBB71_48:
 	shll	$2, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_90
+	jl	.LBB71_90
 	movb	%r9b, 784(%rsp,%r8)
 	movq	%rax, %r9
 	.p2align	4, 0x90
-.LBB103_50:
+.LBB71_50:
 	cmpb	$0, 785(%rsp,%r9)
-	je	.LBB103_52
+	je	.LBB71_52
 	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_50
-.LBB103_54:
+	jb	.LBB71_50
+.LBB71_54:
 	cmpq	$252, %r8
-	ja	.LBB103_90
-.LBB103_55:
+	ja	.LBB71_90
+.LBB71_55:
 	movsbl	786(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_63
+	je	.LBB71_63
 	movsbl	784(%rsp,%r8), %r9d
 	leal	(%r9,%r10,8), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_57
+	jge	.LBB71_57
 	movb	%r11b, 784(%rsp,%r8)
 	movb	$0, 786(%rsp,%rax)
-	jmp	.LBB103_63
-.LBB103_43:
+	jmp	.LBB71_63
+.LBB71_43:
 	movb	$1, 785(%rsp,%r9)
 	cmpq	$253, %r8
-	ja	.LBB103_90
-	jmp	.LBB103_46
-.LBB103_57:
+	ja	.LBB71_90
+	jmp	.LBB71_46
+.LBB71_57:
 	shll	$3, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_90
+	jl	.LBB71_90
 	movb	%r9b, 784(%rsp,%r8)
 	movq	%rcx, %r9
 	.p2align	4, 0x90
-.LBB103_59:
+.LBB71_59:
 	cmpb	$0, 785(%rsp,%r9)
-	je	.LBB103_61
+	je	.LBB71_61
 	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_59
-	jmp	.LBB103_63
-.LBB103_52:
+	jb	.LBB71_59
+	jmp	.LBB71_63
+.LBB71_52:
 	movb	$1, 785(%rsp,%r9)
 	cmpq	$252, %r8
-	ja	.LBB103_90
-	jmp	.LBB103_55
-.LBB103_61:
+	ja	.LBB71_90
+	jmp	.LBB71_55
+.LBB71_61:
 	movb	$1, 785(%rsp,%r9)
-.LBB103_63:
+.LBB71_63:
 	cmpq	$251, %r8
-	ja	.LBB103_90
+	ja	.LBB71_90
 	movsbl	787(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_72
+	je	.LBB71_72
 	movsbl	784(%rsp,%r8), %r9d
 	shll	$4, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_66
+	jge	.LBB71_66
 	movb	%r11b, 784(%rsp,%r8)
 	movb	$0, 787(%rsp,%rax)
-	jmp	.LBB103_72
-.LBB103_66:
+	jmp	.LBB71_72
+.LBB71_66:
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_90
+	jl	.LBB71_90
 	movb	%r9b, 784(%rsp,%r8)
 	movq	%rdx, %r9
 	.p2align	4, 0x90
-.LBB103_68:
+.LBB71_68:
 	cmpb	$0, 785(%rsp,%r9)
-	je	.LBB103_70
+	je	.LBB71_70
 	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_68
-	jmp	.LBB103_72
-.LBB103_70:
+	jb	.LBB71_68
+	jmp	.LBB71_72
+.LBB71_70:
 	movb	$1, 785(%rsp,%r9)
-.LBB103_72:
+.LBB71_72:
 	cmpq	$250, %r8
-	ja	.LBB103_90
+	ja	.LBB71_90
 	movsbl	788(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_81
+	je	.LBB71_81
 	movsbl	784(%rsp,%r8), %r9d
 	shll	$5, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_75
+	jge	.LBB71_75
 	movb	%r11b, 784(%rsp,%r8)
 	movb	$0, 788(%rsp,%rax)
-	jmp	.LBB103_81
-.LBB103_75:
+	jmp	.LBB71_81
+.LBB71_75:
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_90
+	jl	.LBB71_90
 	movb	%r9b, 784(%rsp,%r8)
 	movq	%rsi, %r9
-.LBB103_77:
+.LBB71_77:
 	cmpb	$0, 785(%rsp,%r9)
-	je	.LBB103_79
+	je	.LBB71_79
 	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_77
-	jmp	.LBB103_81
-.LBB103_79:
+	jb	.LBB71_77
+	jmp	.LBB71_81
+.LBB71_79:
 	movb	$1, 785(%rsp,%r9)
-.LBB103_81:
+.LBB71_81:
 	cmpq	$249, %r8
-	ja	.LBB103_90
+	ja	.LBB71_90
 	movsbl	789(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_90
+	je	.LBB71_90
 	movsbl	784(%rsp,%r8), %r9d
 	shll	$6, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jl	.LBB103_89
+	jl	.LBB71_89
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_90
+	jl	.LBB71_90
 	movb	%r9b, 784(%rsp,%r8)
 	movq	%rdi, %r9
-.LBB103_86:
+.LBB71_86:
 	cmpb	$0, 785(%rsp,%r9)
-	je	.LBB103_88
+	je	.LBB71_88
 	movb	$0, 785(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_86
-	jmp	.LBB103_90
-.LBB103_88:
+	jb	.LBB71_86
+	jmp	.LBB71_90
+.LBB71_88:
 	movb	$1, 785(%rsp,%r9)
-	jmp	.LBB103_90
-.LBB103_91:
+	jmp	.LBB71_90
+.LBB71_91:
 	xorl	%eax, %eax
 	.p2align	4, 0x90
-.LBB103_92:
+.LBB71_92:
 	movl	%eax, %ecx
 	shrl	$3, %ecx
 	movl	%eax, %edx
@@ -18034,19 +19192,19 @@ ED25519_verify:
 	setb	529(%rsp,%rax)
 	addq	$2, %rax
 	cmpq	$256, %rax
-	jne	.LBB103_92
+	jne	.LBB71_92
 	movl	$1, %eax
 	movl	$2, %ecx
 	movl	$3, %edx
 	movl	$4, %esi
 	movl	$5, %edi
 	xorl	%r8d, %r8d
-	jmp	.LBB103_94
-.LBB103_148:
+	jmp	.LBB71_94
+.LBB71_148:
 	movb	%r11b, 528(%rsp,%r8)
 	movb	$0, 533(%rsp,%rax)
 	.p2align	4, 0x90
-.LBB103_149:
+.LBB71_149:
 	incq	%r8
 	incq	%rax
 	incq	%rcx
@@ -18054,202 +19212,202 @@ ED25519_verify:
 	incq	%rsi
 	incq	%rdi
 	cmpq	$256, %r8
-	je	.LBB103_150
-.LBB103_94:
+	je	.LBB71_150
+.LBB71_94:
 	cmpb	$0, 528(%rsp,%r8)
-	je	.LBB103_149
+	je	.LBB71_149
 	cmpq	$254, %r8
-	ja	.LBB103_149
+	ja	.LBB71_149
 	movsbl	528(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_104
+	je	.LBB71_104
 	movsbl	528(%rsp,%r8), %r9d
 	leal	(%r9,%r10,2), %r11d
 	cmpl	$15, %r11d
-	jg	.LBB103_99
+	jg	.LBB71_99
 	movb	%r11b, 528(%rsp,%r8)
 	movb	$0, 528(%rsp,%rax)
 	cmpq	$253, %r8
-	ja	.LBB103_149
-	jmp	.LBB103_105
-.LBB103_99:
+	ja	.LBB71_149
+	jmp	.LBB71_105
+.LBB71_99:
 	addl	%r10d, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_149
+	jl	.LBB71_149
 	movb	%r9b, 528(%rsp,%r8)
 	movq	%r8, %r9
 	.p2align	4, 0x90
-.LBB103_101:
+.LBB71_101:
 	cmpb	$0, 529(%rsp,%r9)
-	je	.LBB103_102
+	je	.LBB71_102
 	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_101
+	jb	.LBB71_101
 	.p2align	4, 0x90
-.LBB103_104:
+.LBB71_104:
 	cmpq	$253, %r8
-	ja	.LBB103_149
-.LBB103_105:
+	ja	.LBB71_149
+.LBB71_105:
 	movsbl	529(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_113
+	je	.LBB71_113
 	movsbl	528(%rsp,%r8), %r9d
 	leal	(%r9,%r10,4), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_107
+	jge	.LBB71_107
 	movb	%r11b, 528(%rsp,%r8)
 	movb	$0, 529(%rsp,%rax)
 	cmpq	$252, %r8
-	ja	.LBB103_149
-	jmp	.LBB103_114
-.LBB103_107:
+	ja	.LBB71_149
+	jmp	.LBB71_114
+.LBB71_107:
 	shll	$2, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_149
+	jl	.LBB71_149
 	movb	%r9b, 528(%rsp,%r8)
 	movq	%rax, %r9
 	.p2align	4, 0x90
-.LBB103_109:
+.LBB71_109:
 	cmpb	$0, 529(%rsp,%r9)
-	je	.LBB103_111
+	je	.LBB71_111
 	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_109
-.LBB103_113:
+	jb	.LBB71_109
+.LBB71_113:
 	cmpq	$252, %r8
-	ja	.LBB103_149
-.LBB103_114:
+	ja	.LBB71_149
+.LBB71_114:
 	movsbl	530(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_122
+	je	.LBB71_122
 	movsbl	528(%rsp,%r8), %r9d
 	leal	(%r9,%r10,8), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_116
+	jge	.LBB71_116
 	movb	%r11b, 528(%rsp,%r8)
 	movb	$0, 530(%rsp,%rax)
-	jmp	.LBB103_122
-.LBB103_102:
+	jmp	.LBB71_122
+.LBB71_102:
 	movb	$1, 529(%rsp,%r9)
 	cmpq	$253, %r8
-	ja	.LBB103_149
-	jmp	.LBB103_105
-.LBB103_116:
+	ja	.LBB71_149
+	jmp	.LBB71_105
+.LBB71_116:
 	shll	$3, %r10d
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_149
+	jl	.LBB71_149
 	movb	%r9b, 528(%rsp,%r8)
 	movq	%rcx, %r9
 	.p2align	4, 0x90
-.LBB103_118:
+.LBB71_118:
 	cmpb	$0, 529(%rsp,%r9)
-	je	.LBB103_120
+	je	.LBB71_120
 	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_118
-	jmp	.LBB103_122
-.LBB103_111:
+	jb	.LBB71_118
+	jmp	.LBB71_122
+.LBB71_111:
 	movb	$1, 529(%rsp,%r9)
 	cmpq	$252, %r8
-	ja	.LBB103_149
-	jmp	.LBB103_114
-.LBB103_120:
+	ja	.LBB71_149
+	jmp	.LBB71_114
+.LBB71_120:
 	movb	$1, 529(%rsp,%r9)
-.LBB103_122:
+.LBB71_122:
 	cmpq	$251, %r8
-	ja	.LBB103_149
+	ja	.LBB71_149
 	movsbl	531(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_131
+	je	.LBB71_131
 	movsbl	528(%rsp,%r8), %r9d
 	shll	$4, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_125
+	jge	.LBB71_125
 	movb	%r11b, 528(%rsp,%r8)
 	movb	$0, 531(%rsp,%rax)
-	jmp	.LBB103_131
-.LBB103_125:
+	jmp	.LBB71_131
+.LBB71_125:
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_149
+	jl	.LBB71_149
 	movb	%r9b, 528(%rsp,%r8)
 	movq	%rdx, %r9
 	.p2align	4, 0x90
-.LBB103_127:
+.LBB71_127:
 	cmpb	$0, 529(%rsp,%r9)
-	je	.LBB103_129
+	je	.LBB71_129
 	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_127
-	jmp	.LBB103_131
-.LBB103_129:
+	jb	.LBB71_127
+	jmp	.LBB71_131
+.LBB71_129:
 	movb	$1, 529(%rsp,%r9)
-.LBB103_131:
+.LBB71_131:
 	cmpq	$250, %r8
-	ja	.LBB103_149
+	ja	.LBB71_149
 	movsbl	532(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_140
+	je	.LBB71_140
 	movsbl	528(%rsp,%r8), %r9d
 	shll	$5, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jge	.LBB103_134
+	jge	.LBB71_134
 	movb	%r11b, 528(%rsp,%r8)
 	movb	$0, 532(%rsp,%rax)
-	jmp	.LBB103_140
-.LBB103_134:
+	jmp	.LBB71_140
+.LBB71_134:
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_149
+	jl	.LBB71_149
 	movb	%r9b, 528(%rsp,%r8)
 	movq	%rsi, %r9
-.LBB103_136:
+.LBB71_136:
 	cmpb	$0, 529(%rsp,%r9)
-	je	.LBB103_138
+	je	.LBB71_138
 	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_136
-	jmp	.LBB103_140
-.LBB103_138:
+	jb	.LBB71_136
+	jmp	.LBB71_140
+.LBB71_138:
 	movb	$1, 529(%rsp,%r9)
-.LBB103_140:
+.LBB71_140:
 	cmpq	$249, %r8
-	ja	.LBB103_149
+	ja	.LBB71_149
 	movsbl	533(%rsp,%rax), %r10d
 	testl	%r10d, %r10d
-	je	.LBB103_149
+	je	.LBB71_149
 	movsbl	528(%rsp,%r8), %r9d
 	shll	$6, %r10d
 	leal	(%r10,%r9), %r11d
 	cmpl	$16, %r11d
-	jl	.LBB103_148
+	jl	.LBB71_148
 	subl	%r10d, %r9d
 	cmpl	$-15, %r9d
-	jl	.LBB103_149
+	jl	.LBB71_149
 	movb	%r9b, 528(%rsp,%r8)
 	movq	%rdi, %r9
-.LBB103_145:
+.LBB71_145:
 	cmpb	$0, 529(%rsp,%r9)
-	je	.LBB103_147
+	je	.LBB71_147
 	movb	$0, 529(%rsp,%r9)
 	incq	%r9
 	cmpq	$255, %r9
-	jb	.LBB103_145
-	jmp	.LBB103_149
-.LBB103_147:
+	jb	.LBB71_145
+	jmp	.LBB71_149
+.LBB71_147:
 	movb	$1, 529(%rsp,%r9)
-	jmp	.LBB103_149
-.LBB103_150:
+	jmp	.LBB71_149
+.LBB71_150:
 	movq	368(%rsp), %rsi
 	movq	328(%rsp), %rdi
 	movq	336(%rsp), %r8
@@ -18851,28 +20009,28 @@ ED25519_verify:
 	movq	$1, 1456(%rsp)
 	movl	$255, %eax
 	.p2align	4, 0x90
-.LBB103_151:
+.LBB71_151:
 	cmpb	$0, 784(%rsp,%rax)
-	jne	.LBB103_158
+	jne	.LBB71_158
 	cmpb	$0, 528(%rsp,%rax)
-	jne	.LBB103_158
+	jne	.LBB71_158
 	leal	-1(%rax), %ecx
 	cmpb	$0, 784(%rsp,%rcx)
-	jne	.LBB103_154
+	jne	.LBB71_154
 	cmpb	$0, 528(%rsp,%rcx)
-	jne	.LBB103_157
+	jne	.LBB71_157
 	addq	$-2, %rax
 	cmpl	$-1, %eax
-	jne	.LBB103_151
-	jmp	.LBB103_169
-.LBB103_154:
+	jne	.LBB71_151
+	jmp	.LBB71_169
+.LBB71_154:
 	decl	%eax
-	jmp	.LBB103_158
-.LBB103_157:
+	jmp	.LBB71_158
+.LBB71_157:
 	decl	%eax
-.LBB103_158:
+.LBB71_158:
 	testl	%eax, %eax
-	js	.LBB103_169
+	js	.LBB71_169
 	movl	%eax, %ebp
 	incq	%rbp
 	leaq	160(%rsp), %r12
@@ -18880,9 +20038,9 @@ ED25519_verify:
 	movabsq	$2251799813685247, %rax
 	decq	%rax
 	movq	%rax, 488(%rsp)
-	jmp	.LBB103_160
+	jmp	.LBB71_160
 	.p2align	4, 0x90
-.LBB103_165:
+.LBB71_165:
 	movq	%rsp, %rbx
 	movq	%rbx, %rdi
 	movq	%r12, %rsi
@@ -18910,7 +20068,7 @@ ED25519_verify:
 	movq	%r12, %rdi
 	movq	%rbx, %rsi
 	callq	ge_madd
-.LBB103_168:
+.LBB71_168:
 	leaq	1376(%rsp), %r14
 	movq	%r14, %rdi
 	movq	%r12, %rsi
@@ -18926,14 +20084,14 @@ ED25519_verify:
 	movq	%rbx, %rdx
 	callq	fe_mul_impl
 	decq	%rbp
-	jle	.LBB103_169
-.LBB103_160:
+	jle	.LBB71_169
+.LBB71_160:
 	movq	%r12, %rdi
 	movq	%r14, %rsi
 	callq	ge_p2_dbl
 	movzbl	783(%rsp,%rbp), %r14d
 	testb	%r14b, %r14b
-	jle	.LBB103_162
+	jle	.LBB71_162
 	movq	%rsp, %r15
 	movq	%r15, %rdi
 	movq	%r12, %rsi
@@ -18962,11 +20120,11 @@ ED25519_verify:
 	movq	%r12, %rdi
 	movq	%r15, %rsi
 	callq	x25519_ge_add
-	jmp	.LBB103_164
+	jmp	.LBB71_164
 	.p2align	4, 0x90
-.LBB103_162:
+.LBB71_162:
 	testb	%r14b, %r14b
-	jns	.LBB103_164
+	jns	.LBB71_164
 	movq	%rsp, %rdi
 	movq	%r12, %rsi
 	leaq	280(%rsp), %rbx
@@ -18996,12 +20154,12 @@ ED25519_verify:
 	movq	%rsp, %rsi
 	callq	x25519_ge_sub
 	.p2align	4, 0x90
-.LBB103_164:
+.LBB71_164:
 	movzbl	527(%rsp,%rbp), %r14d
 	testb	%r14b, %r14b
-	jg	.LBB103_165
+	jg	.LBB71_165
 	testb	%r14b, %r14b
-	jns	.LBB103_168
+	jns	.LBB71_168
 	movq	%rsp, %rdi
 	movq	%r12, %rsi
 	leaq	280(%rsp), %rbx
@@ -19182,8 +20340,8 @@ ED25519_verify:
 	movq	%rax, 296(%rsp)
 	movq	%rcx, 304(%rsp)
 	movq	%rdx, 312(%rsp)
-	jmp	.LBB103_168
-.LBB103_169:
+	jmp	.LBB71_168
+.LBB71_169:
 	leaq	1456(%rsp), %rcx
 	movq	32(%rcx), %rax
 	movq	%rax, 1568(%rsp)
@@ -19225,7 +20383,7 @@ ED25519_verify:
 	xorl	%ebp, %ebp
 	cmpl	$65535, %eax
 	sete	%bpl
-.LBB103_170:
+.LBB71_170:
 	movl	%ebp, %eax
 	addq	$3048, %rsp
 	popq	%rbx
@@ -19235,148 +20393,98 @@ ED25519_verify:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end103:
-	.size	ED25519_verify, .Lfunc_end103-ED25519_verify
-	.globl	ED25519_keypair_from_seed       # -- Begin function ED25519_keypair_from_seed
+.Lfunc_end71:
+	.size	ED25519_verify, .Lfunc_end71-ED25519_verify
+	.globl	X25519_keypair                  # -- Begin function X25519_keypair
 	.p2align	4, 0x90
-	.type	ED25519_keypair_from_seed,@function
-ED25519_keypair_from_seed:
+	.type	X25519_keypair,@function
+X25519_keypair:
 	pushq	%rbp
 	pushq	%r15
 	pushq	%r14
 	pushq	%r13
 	pushq	%r12
 	pushq	%rbx
-	subq	$456, %rsp
-	movq	%rdx, %r15
-	movq	%rsi, %rbx
-	movq	%rdi, %r14
-	movabsq	$7640891576956012808, %rax
-	movq	%rax, (%rsp)
-	movabsq	$-4942790177534073029, %rax
-	movq	%rax, 8(%rsp)
-	movabsq	$4354685564936845355, %rax
-	movq	%rax, 16(%rsp)
-	movabsq	$-6534734903238641935, %rax
-	movq	%rax, 24(%rsp)
-	movabsq	$5840696475078001361, %rax
-	movq	%rax, 32(%rsp)
-	movabsq	$-7276294671716946913, %rax
-	movq	%rax, 40(%rsp)
-	movabsq	$2270897969802886507, %rax
-	movq	%rax, 48(%rsp)
-	movabsq	$6620516959819538809, %rax
-	movq	%rax, 56(%rsp)
-	movl	$64, 212(%rsp)
-	leaq	80(%rsp), %rsi
-	movq	$0, 72(%rsp)
-	movq	$256, 64(%rsp)
-	movups	(%rdx), %xmm0
-	movups	16(%rdx), %xmm1
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm1, 96(%rsp)
-	movl	$32, 208(%rsp)
-	movb	$-128, 112(%rsp)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 113(%rsp)
-	movups	%xmm0, 129(%rsp)
-	movups	%xmm0, 145(%rsp)
-	movups	%xmm0, 161(%rsp)
-	movups	%xmm0, 177(%rsp)
-	movq	$0, 192(%rsp)
-	movabsq	$281474976710656, %rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r12
-	movl	$1, %edx
-	movq	%r12, %rdi
-	callq	sha512_block_data_order
-	movq	(%rsp), %rax
-	movq	8(%rsp), %rcx
-	bswapq	%rax
-	movq	%rax, 224(%rsp)
-	bswapq	%rcx
-	movq	%rcx, 232(%rsp)
-	movq	16(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 240(%rsp)
-	movq	24(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 248(%rsp)
-	movq	32(%rsp), %rdx
-	bswapq	%rdx
-	movq	%rdx, 256(%rsp)
-	movq	40(%rsp), %rdx
-	bswapq	%rdx
-	movq	%rdx, 264(%rsp)
-	movq	48(%rsp), %rdx
-	bswapq	%rdx
-	movq	%rdx, 272(%rsp)
-	movq	56(%rsp), %rdx
-	bswapq	%rdx
-	movq	%rdx, 280(%rsp)
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, (%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movq	$0, 208(%rsp)
-	andb	$-8, %al
-	movb	%al, 224(%rsp)
-	shrq	$56, %rcx
-	andb	$63, %cl
-	orb	$64, %cl
-	movb	%cl, 255(%rsp)
-	movq	%rsp, %r12
-	leaq	224(%rsp), %rsi
-	movq	%r12, %rdi
-	callq	x25519_ge_scalarmult_base
-	movq	112(%rsp), %rax
-	movq	%rax, 320(%rsp)
-	movups	80(%rsp), %xmm0
-	movups	96(%rsp), %xmm1
-	movaps	%xmm1, 304(%rsp)
-	movaps	%xmm0, 288(%rsp)
-	leaq	416(%rsp), %r13
-	leaq	288(%rsp), %rsi
-	movq	%r13, %rdi
-	callq	fe_loose_invert
-	leaq	288(%rsp), %rbp
-	movq	%rbp, %rdi
-	movq	%r12, %rsi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
-	leaq	40(%rsp), %rsi
-	leaq	376(%rsp), %r12
-	movq	%r12, %rdi
-	movq	%r13, %rdx
-	callq	fe_mul_impl
+	subq	$328, %rsp
+	movq	%rsi, %r14
+	movq	%rdi, 40(%rsp)
+	movl	$32, %esi
 	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	fe_tobytes
-	leaq	336(%rsp), %rdi
-	movq	%rbp, %rsi
-	callq	fe_tobytes
-	movzbl	336(%rsp), %eax
-	shlb	$7, %al
-	xorb	%al, 31(%r14)
-	movups	(%r15), %xmm0
-	movups	16(%r15), %xmm1
-	movups	%xmm1, 16(%rbx)
-	movups	%xmm0, (%rbx)
+	callq	RAND_bytes@PLT
+	orb	$7, (%r14)
+	movzbl	31(%r14), %eax
+	andb	$63, %al
+	orb	$-128, %al
+	movb	%al, 31(%r14)
 	movups	(%r14), %xmm0
-	movups	16(%r14), %xmm1
-	movups	%xmm0, 32(%rbx)
-	movups	%xmm1, 48(%rbx)
-	addq	$456, %rsp
+	movq	16(%r14), %rax
+	movl	24(%r14), %ecx
+	movzwl	28(%r14), %edx
+	movzbl	30(%r14), %esi
+	movzbl	31(%r14), %edi
+	movaps	%xmm0, (%rsp)
+	movq	%rax, 16(%rsp)
+	movl	%ecx, 24(%rsp)
+	movw	%dx, 28(%rsp)
+	movb	%sil, 30(%rsp)
+	movb	%dil, 31(%rsp)
+	andb	$-8, (%rsp)
+	movzbl	31(%rsp), %eax
+	andb	$63, %al
+	orb	$64, %al
+	movb	%al, 31(%rsp)
+	leaq	128(%rsp), %rdi
+	movq	%rsp, %rsi
+	callq	x25519_ge_scalarmult_base
+	movq	208(%rsp), %rax
+	movq	168(%rsp), %r9
+	movq	176(%rsp), %r10
+	leaq	(%r9,%rax), %rbx
+	movq	216(%rsp), %rcx
+	leaq	(%r10,%rcx), %r11
+	movq	224(%rsp), %rdx
+	movq	184(%rsp), %r14
+	leaq	(%r14,%rdx), %r15
+	movq	232(%rsp), %rsi
+	movq	192(%rsp), %r12
+	leaq	(%r12,%rsi), %r13
+	movq	240(%rsp), %rdi
+	movq	200(%rsp), %rbp
+	leaq	(%rbp,%rdi), %r8
+	movq	%rbx, 88(%rsp)
+	movq	%r11, 96(%rsp)
+	movq	%r15, 104(%rsp)
+	movq	%r13, 112(%rsp)
+	movq	%r8, 120(%rsp)
+	movabsq	$4503599627370494, %r8
+	addq	%r8, %rax
+	subq	%r9, %rax
+	addq	$-36, %rax
+	addq	%r8, %rcx
+	subq	%r10, %rcx
+	addq	%r8, %rdx
+	subq	%r14, %rdx
+	addq	%r8, %rsi
+	subq	%r12, %rsi
+	addq	%r8, %rdi
+	subq	%rbp, %rdi
+	movq	%rax, 48(%rsp)
+	movq	%rcx, 56(%rsp)
+	movq	%rdx, 64(%rsp)
+	movq	%rsi, 72(%rsp)
+	movq	%rdi, 80(%rsp)
+	leaq	288(%rsp), %r14
+	leaq	48(%rsp), %rsi
+	movq	%r14, %rdi
+	callq	fe_loose_invert
+	leaq	88(%rsp), %rsi
+	movq	%r14, %rdi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	40(%rsp), %rdi
+	movq	%r14, %rsi
+	callq	fe_tobytes
+	addq	$328, %rsp
 	popq	%rbx
 	popq	%r12
 	popq	%r13
@@ -19384,11 +20492,93 @@ ED25519_keypair_from_seed:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end104:
-	.size	ED25519_keypair_from_seed, .Lfunc_end104-ED25519_keypair_from_seed
+.Lfunc_end72:
+	.size	X25519_keypair, .Lfunc_end72-X25519_keypair
+	.globl	X25519_public_from_private      # -- Begin function X25519_public_from_private
+	.p2align	4, 0x90
+	.type	X25519_public_from_private,@function
+X25519_public_from_private:
+	pushq	%rbp
+	pushq	%r15
+	pushq	%r14
+	pushq	%r13
+	pushq	%r12
+	pushq	%rbx
+	subq	$328, %rsp
+	movq	%rdi, 8(%rsp)
+	movups	(%rsi), %xmm0
+	movups	16(%rsi), %xmm1
+	movaps	%xmm0, 16(%rsp)
+	movaps	%xmm1, 32(%rsp)
+	andb	$-8, 16(%rsp)
+	movzbl	47(%rsp), %eax
+	andb	$63, %al
+	orb	$64, %al
+	movb	%al, 47(%rsp)
+	leaq	128(%rsp), %rdi
+	leaq	16(%rsp), %rsi
+	callq	x25519_ge_scalarmult_base
+	movq	208(%rsp), %rax
+	movq	168(%rsp), %r9
+	movq	176(%rsp), %r10
+	leaq	(%r9,%rax), %rbx
+	movq	216(%rsp), %rcx
+	leaq	(%r10,%rcx), %r11
+	movq	224(%rsp), %rdx
+	movq	184(%rsp), %r14
+	leaq	(%r14,%rdx), %r15
+	movq	232(%rsp), %rsi
+	movq	192(%rsp), %r12
+	leaq	(%r12,%rsi), %r13
+	movq	240(%rsp), %rdi
+	movq	200(%rsp), %rbp
+	leaq	(%rbp,%rdi), %r8
+	movq	%rbx, 88(%rsp)
+	movq	%r11, 96(%rsp)
+	movq	%r15, 104(%rsp)
+	movq	%r13, 112(%rsp)
+	movq	%r8, 120(%rsp)
+	movabsq	$4503599627370494, %r8
+	addq	%r8, %rax
+	subq	%r9, %rax
+	addq	$-36, %rax
+	addq	%r8, %rcx
+	subq	%r10, %rcx
+	addq	%r8, %rdx
+	subq	%r14, %rdx
+	addq	%r8, %rsi
+	subq	%r12, %rsi
+	addq	%r8, %rdi
+	subq	%rbp, %rdi
+	movq	%rax, 48(%rsp)
+	movq	%rcx, 56(%rsp)
+	movq	%rdx, 64(%rsp)
+	movq	%rsi, 72(%rsp)
+	movq	%rdi, 80(%rsp)
+	leaq	288(%rsp), %r14
+	leaq	48(%rsp), %rsi
+	movq	%r14, %rdi
+	callq	fe_loose_invert
+	leaq	88(%rsp), %rsi
+	movq	%r14, %rdi
+	movq	%r14, %rdx
+	callq	fe_mul_impl
+	movq	8(%rsp), %rdi
+	movq	%r14, %rsi
+	callq	fe_tobytes
+	addq	$328, %rsp
+	popq	%rbx
+	popq	%r12
+	popq	%r13
+	popq	%r14
+	popq	%r15
+	popq	%rbp
+	retq
+.Lfunc_end73:
+	.size	X25519_public_from_private, .Lfunc_end73-X25519_public_from_private
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function X25519
-.LCPI105_0:
+.LCPI74_0:
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.text
@@ -19504,7 +20694,7 @@ X25519:
 	movl	$254, %eax
 	xorl	%edx, %edx
 	.p2align	4, 0x90
-.LBB105_1:
+.LBB74_1:
 	movq	%rbp, 144(%rsp)
 	movl	%eax, 252(%rsp)
 	movl	%eax, %eax
@@ -20366,7 +21556,7 @@ X25519:
 	movq	%rax, 456(%rsp)
 	movq	%rcx, 464(%rsp)
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI105_0(%rip), %xmm1
+	pand	.LCPI74_0(%rip), %xmm1
 	movdqu	%xmm1, 216(%rsp)
 	andq	%rdi, %rbp
 	andq	%rdi, %r15
@@ -20383,7 +21573,7 @@ X25519:
 	movl	252(%rsp), %eax
 	movq	536(%rsp), %rdx
 	addl	$-1, %eax
-	jb	.LBB105_1
+	jb	.LBB74_1
 	negq	%rdx
 	movq	296(%rsp), %rax
 	movq	304(%rsp), %rcx
@@ -20473,93 +21663,11 @@ X25519:
 	popq	%r15
 	popq	%rbp
 	retq
-.Lfunc_end105:
-	.size	X25519, .Lfunc_end105-X25519
-	.globl	X25519_public_from_private      # -- Begin function X25519_public_from_private
-	.p2align	4, 0x90
-	.type	X25519_public_from_private,@function
-X25519_public_from_private:
-	pushq	%rbp
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$328, %rsp
-	movq	%rdi, 8(%rsp)
-	movups	(%rsi), %xmm0
-	movups	16(%rsi), %xmm1
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm1, 32(%rsp)
-	andb	$-8, 16(%rsp)
-	movzbl	47(%rsp), %eax
-	andb	$63, %al
-	orb	$64, %al
-	movb	%al, 47(%rsp)
-	leaq	128(%rsp), %rdi
-	leaq	16(%rsp), %rsi
-	callq	x25519_ge_scalarmult_base
-	movq	208(%rsp), %rax
-	movq	168(%rsp), %r9
-	movq	176(%rsp), %r10
-	leaq	(%r9,%rax), %rbx
-	movq	216(%rsp), %rcx
-	leaq	(%r10,%rcx), %r11
-	movq	224(%rsp), %rdx
-	movq	184(%rsp), %r14
-	leaq	(%r14,%rdx), %r15
-	movq	232(%rsp), %rsi
-	movq	192(%rsp), %r12
-	leaq	(%r12,%rsi), %r13
-	movq	240(%rsp), %rdi
-	movq	200(%rsp), %rbp
-	leaq	(%rbp,%rdi), %r8
-	movq	%rbx, 88(%rsp)
-	movq	%r11, 96(%rsp)
-	movq	%r15, 104(%rsp)
-	movq	%r13, 112(%rsp)
-	movq	%r8, 120(%rsp)
-	movabsq	$4503599627370494, %r8
-	addq	%r8, %rax
-	subq	%r9, %rax
-	addq	$-36, %rax
-	addq	%r8, %rcx
-	subq	%r10, %rcx
-	addq	%r8, %rdx
-	subq	%r14, %rdx
-	addq	%r8, %rsi
-	subq	%r12, %rsi
-	addq	%r8, %rdi
-	subq	%rbp, %rdi
-	movq	%rax, 48(%rsp)
-	movq	%rcx, 56(%rsp)
-	movq	%rdx, 64(%rsp)
-	movq	%rsi, 72(%rsp)
-	movq	%rdi, 80(%rsp)
-	leaq	288(%rsp), %r14
-	leaq	48(%rsp), %rsi
-	movq	%r14, %rdi
-	callq	fe_loose_invert
-	leaq	88(%rsp), %rsi
-	movq	%r14, %rdi
-	movq	%r14, %rdx
-	callq	fe_mul_impl
-	movq	8(%rsp), %rdi
-	movq	%r14, %rsi
-	callq	fe_tobytes
-	addq	$328, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	popq	%rbp
-	retq
-.Lfunc_end106:
-	.size	X25519_public_from_private, .Lfunc_end106-X25519_public_from_private
+.Lfunc_end74:
+	.size	X25519, .Lfunc_end74-X25519
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function fe_loose_invert
-.LCPI107_0:
+.LCPI75_0:
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.text
@@ -21291,7 +22399,7 @@ fe_loose_invert:
 	movq	%rdx, -8388392(%rsp)
 
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI107_0(%rip), %xmm1
+	pand	.LCPI75_0(%rip), %xmm1
 
 #   movdqu	%xmm1, 224(%rsp)
 	movdqu	%xmm1, -8388384(%rsp)
@@ -21550,7 +22658,7 @@ fe_loose_invert:
 	movq	%rsi, -8388440(%rsp)
 
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI107_0(%rip), %xmm1
+	pand	.LCPI75_0(%rip), %xmm1
 
 #   movdqu	%xmm1, 176(%rsp)
 	movdqu	%xmm1, -8388432(%rsp)
@@ -22638,7 +23746,7 @@ fe_loose_invert:
 	shrq	$51, %rsi
 	addq	%rcx, %rsi
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI107_0(%rip), %xmm1
+	pand	.LCPI75_0(%rip), %xmm1
 
 #   movdqu	%xmm1, 176(%rsp)
 	movdqu	%xmm1, -8388432(%rsp)
@@ -22889,7 +23997,7 @@ fe_loose_invert:
 	andq	%rdx, %r14
 	movl	$9, %eax
 	.p2align	4, 0x90
-.LBB107_1:
+.LBB75_1:
 	movl	%eax, 128(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -23091,7 +24199,7 @@ fe_loose_invert:
 	andq	%rdx, %r9
 	andq	%rdx, %r14
 	decl	%eax
-	jne	.LBB107_1
+	jne	.LBB75_1
 
 #   movq	%rsi, 184(%rsp)
 	movq	%rsi, -8388424(%rsp)
@@ -23338,7 +24446,7 @@ fe_loose_invert:
 	andq	%rdx, %r14
 	movl	$19, %eax
 	.p2align	4, 0x90
-.LBB107_3:
+.LBB75_3:
 	movl	%eax, 128(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -23540,7 +24648,7 @@ fe_loose_invert:
 	andq	%rdx, %r9
 	andq	%rdx, %r14
 	decl	%eax
-	jne	.LBB107_3
+	jne	.LBB75_3
 
 #   movq	%rsi, 312(%rsp)
 	movq	%rsi, -8388296(%rsp)
@@ -23787,7 +24895,7 @@ fe_loose_invert:
 	andq	%rdx, %r14
 	movl	$9, %eax
 	.p2align	4, 0x90
-.LBB107_5:
+.LBB75_5:
 	movl	%eax, 128(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -23989,7 +25097,7 @@ fe_loose_invert:
 	andq	%rdx, %r9
 	andq	%rdx, %r14
 	decl	%eax
-	jne	.LBB107_5
+	jne	.LBB75_5
 
 #   movq	%rsi, 184(%rsp)
 	movq	%rsi, -8388424(%rsp)
@@ -24236,7 +25344,7 @@ fe_loose_invert:
 	andq	%rdx, %r14
 	movl	$49, %eax
 	.p2align	4, 0x90
-.LBB107_7:
+.LBB75_7:
 	movl	%eax, 128(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -24438,7 +25546,7 @@ fe_loose_invert:
 	andq	%rdx, %r9
 	andq	%rdx, %r14
 	decl	%eax
-	jne	.LBB107_7
+	jne	.LBB75_7
 
 #   movq	%rsi, 184(%rsp)
 	movq	%rsi, -8388424(%rsp)
@@ -24685,7 +25793,7 @@ fe_loose_invert:
 	andq	%rdx, %r14
 	movl	$99, %eax
 	.p2align	4, 0x90
-.LBB107_9:
+.LBB75_9:
 	movl	%eax, 128(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -24887,7 +25995,7 @@ fe_loose_invert:
 	andq	%rdx, %r9
 	andq	%rdx, %r14
 	decl	%eax
-	jne	.LBB107_9
+	jne	.LBB75_9
 
 #   movq	%rsi, 312(%rsp)
 	movq	%rsi, -8388296(%rsp)
@@ -25134,7 +26242,7 @@ fe_loose_invert:
 	andq	%rdx, %r14
 	movl	$49, %eax
 	.p2align	4, 0x90
-.LBB107_11:
+.LBB75_11:
 	movl	%eax, 128(%rsp)
 	leaq	(%rsi,%rsi,8), %rax
 	leaq	(%rsi,%rax,2), %rax
@@ -25336,7 +26444,7 @@ fe_loose_invert:
 	andq	%rdx, %r9
 	andq	%rdx, %r14
 	decl	%eax
-	jne	.LBB107_11
+	jne	.LBB75_11
 
 #   movq	%rsi, 184(%rsp)
 	movq	%rsi, -8388424(%rsp)
@@ -26447,7 +27555,7 @@ fe_loose_invert:
 	andq	%rbx, %rax
 	andq	%rbx, %rdx
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI107_0(%rip), %xmm1
+	pand	.LCPI75_0(%rip), %xmm1
 
 #   movdqu	%xmm1, 224(%rsp)
 	movdqu	%xmm1, -8388384(%rsp)
@@ -26494,2982 +27602,8 @@ fe_loose_invert:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end107:
-	.size	fe_loose_invert, .Lfunc_end107-fe_loose_invert
-	.globl	SHA384_Init                     # -- Begin function SHA384_Init
-	.p2align	4, 0x90
-	.type	SHA384_Init,@function
-SHA384_Init:
-	movabsq	$-3766243637369397544, %rax
-	movq	%rax, (%rdi)
-	movabsq	$7105036623409894663, %rax
-	movq	%rax, 8(%rdi)
-	movabsq	$-7973340178411365097, %rax
-	movq	%rax, 16(%rdi)
-	movabsq	$1526699215303891257, %rax
-	movq	%rax, 24(%rdi)
-	movabsq	$7436329637833083697, %rax
-	movq	%rax, 32(%rdi)
-	movabsq	$-8163818279084223215, %rax
-	movq	%rax, 40(%rdi)
-	movabsq	$-2662702644619276377, %rax
-	movq	%rax, 48(%rdi)
-	movabsq	$5167115440072839076, %rax
-	movq	%rax, 56(%rdi)
-	movabsq	$206158430208, %rax
-	movq	%rax, 208(%rdi)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rdi)
-	movl	$1, %eax
-	retq
-.Lfunc_end108:
-	.size	SHA384_Init, .Lfunc_end108-SHA384_Init
-	.globl	SHA512_256_Init                 # -- Begin function SHA512_256_Init
-	.p2align	4, 0x90
-	.type	SHA512_256_Init,@function
-SHA512_256_Init:
-	movabsq	$2463787394917988140, %rax
-	movq	%rax, (%rdi)
-	movabsq	$-6965556091613846334, %rax
-	movq	%rax, 8(%rdi)
-	movabsq	$2563595384472711505, %rax
-	movq	%rax, 16(%rdi)
-	movabsq	$-7622211418569250115, %rax
-	movq	%rax, 24(%rdi)
-	movabsq	$-7626776825740460061, %rax
-	movq	%rax, 32(%rdi)
-	movabsq	$-4729309413028513390, %rax
-	movq	%rax, 40(%rdi)
-	movabsq	$3098927326965381290, %rax
-	movq	%rax, 48(%rdi)
-	movabsq	$1060366662362279074, %rax
-	movq	%rax, 56(%rdi)
-	movabsq	$137438953472, %rax
-	movq	%rax, 208(%rdi)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rdi)
-	movl	$1, %eax
-	retq
-.Lfunc_end109:
-	.size	SHA512_256_Init, .Lfunc_end109-SHA512_256_Init
-	.globl	SHA384                          # -- Begin function SHA384
-	.p2align	4, 0x90
-	.type	SHA384,@function
-SHA384:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$224, %rsp
-	movq	%rdx, %rbx
-	movabsq	$-3766243637369397544, %rax
-	movq	%rax, (%rsp)
-	movabsq	$7105036623409894663, %rax
-	movq	%rax, 8(%rsp)
-	movabsq	$-7973340178411365097, %rax
-	movq	%rax, 16(%rsp)
-	movabsq	$1526699215303891257, %rax
-	movq	%rax, 24(%rsp)
-	movabsq	$7436329637833083697, %rax
-	movq	%rax, 32(%rsp)
-	movabsq	$-8163818279084223215, %rax
-	movq	%rax, 40(%rsp)
-	movabsq	$-2662702644619276377, %rax
-	movq	%rax, 48(%rsp)
-	movabsq	$5167115440072839076, %rax
-	movq	%rax, 56(%rsp)
-	movabsq	$206158430208, %rax
-	movq	%rax, 208(%rsp)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rsp)
-	leaq	80(%rsp), %r14
-	testq	%rsi, %rsi
-	je	.LBB110_1
-	movq	%rsi, %r12
-	movq	%rdi, %r15
-	leaq	(,%rsi,8), %rax
-	movq	%rsi, %rcx
-	shrq	$61, %rcx
-	movq	%rcx, 72(%rsp)
-	movq	%rax, 64(%rsp)
-	cmpq	$128, %rsi
-	jb	.LBB110_3
-	movq	%r12, %rdx
-	shrq	$7, %rdx
-	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	movl	%r12d, %r13d
-	andl	$127, %r13d
-	je	.LBB110_16
-	addq	%r12, %r15
-	subq	%r13, %r15
-	jmp	.LBB110_6
-.LBB110_1:
-	movb	$-128, 80(%rsp)
-	movl	$1, %edi
-	jmp	.LBB110_12
-.LBB110_3:
-	movq	%r12, %r13
-.LBB110_6:
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-	movl	%r13d, 208(%rsp)
-	jmp	.LBB110_7
-.LBB110_16:
-	movl	208(%rsp), %r13d
-.LBB110_7:
-	movl	%r13d, %eax
-	movb	$-128, 80(%rsp,%rax)
-	leaq	1(%rax), %rdi
-	cmpl	$112, %r13d
-	jb	.LBB110_11
-	cmpl	$127, %eax
-	je	.LBB110_10
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB110_10:
-	movq	%rsp, %rdi
-	movl	$1, %edx
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB110_12
-.LBB110_11:
-	cmpq	$112, %rdi
-	je	.LBB110_13
-.LBB110_12:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB110_13:
-	movq	64(%rsp), %rax
-	movq	72(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%rsp)
-	bswapq	%rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r15
-	movl	$1, %edx
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB110_15
-	movq	(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, (%rbx)
-	movq	8(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 8(%rbx)
-	movq	16(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 16(%rbx)
-	movq	24(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 24(%rbx)
-	movq	32(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 32(%rbx)
-	movq	40(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 40(%rbx)
-.LBB110_15:
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, (%rsp)
-	movq	$0, 208(%rsp)
-	movq	%rbx, %rax
-	addq	$224, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end110:
-	.size	SHA384, .Lfunc_end110-SHA384
-	.globl	SHA384_Update                   # -- Begin function SHA384_Update
-	.p2align	4, 0x90
-	.type	SHA384_Update,@function
-SHA384_Update:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	testq	%rdx, %rdx
-	je	.LBB111_12
-	movq	%rdx, %rbx
-	movq	%rsi, %r15
-	movq	%rdi, %r14
-	leaq	(,%rdx,8), %rax
-	movq	%rdx, %rcx
-	shrq	$61, %rcx
-	addq	%rax, 64(%rdi)
-	adcq	%rcx, 72(%rdi)
-	leaq	80(%rdi), %r12
-	movl	208(%rdi), %edi
-	testq	%rdi, %rdi
-	je	.LBB111_7
-	movl	$128, %r13d
-	subq	%rdi, %r13
-	cmpq	%rbx, %r13
-	jbe	.LBB111_4
-	addq	%rdi, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-	addl	208(%r14), %ebx
-	jmp	.LBB111_11
-.LBB111_4:
-	cmpl	$128, %edi
-	je	.LBB111_6
-	addq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-.LBB111_6:
-	movl	$0, 208(%r14)
-	subq	%r13, %rbx
-	addq	%r13, %r15
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-.LBB111_7:
-	cmpq	$128, %rbx
-	jb	.LBB111_9
-	movq	%rbx, %rdx
-	shrq	$7, %rdx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	addq	%rbx, %r15
-	andl	$127, %ebx
-	subq	%rbx, %r15
-.LBB111_9:
-	testq	%rbx, %rbx
-	je	.LBB111_12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-.LBB111_11:
-	movl	%ebx, 208(%r14)
-.LBB111_12:
-	movl	$1, %eax
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end111:
-	.size	SHA384_Update, .Lfunc_end111-SHA384_Update
-	.globl	SHA384_Final                    # -- Begin function SHA384_Final
-	.p2align	4, 0x90
-	.type	SHA384_Final,@function
-SHA384_Final:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	movq	%rsi, %r14
-	movq	%rdi, %rbx
-	leaq	80(%rsi), %r15
-	movl	208(%rsi), %eax
-	leaq	1(%rax), %rdi
-	movb	$-128, 80(%rsi,%rax)
-	cmpq	$112, %rax
-	jb	.LBB112_4
-	cmpl	$127, %eax
-	je	.LBB112_3
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r15, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB112_3:
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB112_5
-.LBB112_4:
-	cmpq	$112, %rdi
-	je	.LBB112_6
-.LBB112_5:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r15, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB112_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
-	bswapq	%rax
-	movq	%rax, 200(%r14)
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB112_7
-	movq	(%r14), %rax
-	bswapq	%rax
-	movq	%rax, (%rbx)
-	movq	8(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 8(%rbx)
-	movq	16(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 16(%rbx)
-	movq	24(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 24(%rbx)
-	movq	32(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 32(%rbx)
-	movq	40(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 40(%rbx)
-	movl	$1, %eax
-	jmp	.LBB112_9
-.LBB112_7:
-	xorl	%eax, %eax
-.LBB112_9:
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end112:
-	.size	SHA384_Final, .Lfunc_end112-SHA384_Final
-	.globl	SHA512_256                      # -- Begin function SHA512_256
-	.p2align	4, 0x90
-	.type	SHA512_256,@function
-SHA512_256:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	subq	$224, %rsp
-	movq	%rdx, %rbx
-	movabsq	$2463787394917988140, %rax
-	movq	%rax, (%rsp)
-	movabsq	$-6965556091613846334, %rax
-	movq	%rax, 8(%rsp)
-	movabsq	$2563595384472711505, %rax
-	movq	%rax, 16(%rsp)
-	movabsq	$-7622211418569250115, %rax
-	movq	%rax, 24(%rsp)
-	movabsq	$-7626776825740460061, %rax
-	movq	%rax, 32(%rsp)
-	movabsq	$-4729309413028513390, %rax
-	movq	%rax, 40(%rsp)
-	movabsq	$3098927326965381290, %rax
-	movq	%rax, 48(%rsp)
-	movabsq	$1060366662362279074, %rax
-	movq	%rax, 56(%rsp)
-	movabsq	$137438953472, %rax
-	movq	%rax, 208(%rsp)
-	xorps	%xmm0, %xmm0
-	movups	%xmm0, 64(%rsp)
-	leaq	80(%rsp), %r14
-	testq	%rsi, %rsi
-	je	.LBB113_1
-	movq	%rsi, %r12
-	movq	%rdi, %r15
-	leaq	(,%rsi,8), %rax
-	movq	%rsi, %rcx
-	shrq	$61, %rcx
-	movq	%rcx, 72(%rsp)
-	movq	%rax, 64(%rsp)
-	cmpq	$128, %rsi
-	jb	.LBB113_3
-	movq	%r12, %rdx
-	shrq	$7, %rdx
-	movq	%rsp, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	movl	%r12d, %r13d
-	andl	$127, %r13d
-	je	.LBB113_16
-	addq	%r12, %r15
-	subq	%r13, %r15
-	jmp	.LBB113_6
-.LBB113_1:
-	movb	$-128, 80(%rsp)
-	movl	$1, %edi
-	jmp	.LBB113_12
-.LBB113_3:
-	movq	%r12, %r13
-.LBB113_6:
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-	movl	%r13d, 208(%rsp)
-	jmp	.LBB113_7
-.LBB113_16:
-	movl	208(%rsp), %r13d
-.LBB113_7:
-	movl	%r13d, %eax
-	movb	$-128, 80(%rsp,%rax)
-	leaq	1(%rax), %rdi
-	cmpl	$112, %r13d
-	jb	.LBB113_11
-	cmpl	$127, %eax
-	je	.LBB113_10
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB113_10:
-	movq	%rsp, %rdi
-	movl	$1, %edx
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB113_12
-.LBB113_11:
-	cmpq	$112, %rdi
-	je	.LBB113_13
-.LBB113_12:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r14, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB113_13:
-	movq	64(%rsp), %rax
-	movq	72(%rsp), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%rsp)
-	bswapq	%rax
-	movq	%rax, 200(%rsp)
-	movq	%rsp, %r15
-	movl	$1, %edx
-	movq	%r15, %rdi
-	movq	%r14, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB113_15
-	movq	(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, (%rbx)
-	movq	8(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 8(%rbx)
-	movq	16(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 16(%rbx)
-	movq	24(%rsp), %rax
-	bswapq	%rax
-	movq	%rax, 24(%rbx)
-.LBB113_15:
-	xorps	%xmm0, %xmm0
-	movaps	%xmm0, 192(%rsp)
-	movaps	%xmm0, 176(%rsp)
-	movaps	%xmm0, 160(%rsp)
-	movaps	%xmm0, 144(%rsp)
-	movaps	%xmm0, 128(%rsp)
-	movaps	%xmm0, 112(%rsp)
-	movaps	%xmm0, 96(%rsp)
-	movaps	%xmm0, 80(%rsp)
-	movaps	%xmm0, 64(%rsp)
-	movaps	%xmm0, 48(%rsp)
-	movaps	%xmm0, 32(%rsp)
-	movaps	%xmm0, 16(%rsp)
-	movaps	%xmm0, (%rsp)
-	movq	$0, 208(%rsp)
-	movq	%rbx, %rax
-	addq	$224, %rsp
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end113:
-	.size	SHA512_256, .Lfunc_end113-SHA512_256
-	.globl	SHA512_256_Update               # -- Begin function SHA512_256_Update
-	.p2align	4, 0x90
-	.type	SHA512_256_Update,@function
-SHA512_256_Update:
-	pushq	%r15
-	pushq	%r14
-	pushq	%r13
-	pushq	%r12
-	pushq	%rbx
-	testq	%rdx, %rdx
-	je	.LBB114_12
-	movq	%rdx, %rbx
-	movq	%rsi, %r15
-	movq	%rdi, %r14
-	leaq	(,%rdx,8), %rax
-	movq	%rdx, %rcx
-	shrq	$61, %rcx
-	addq	%rax, 64(%rdi)
-	adcq	%rcx, 72(%rdi)
-	leaq	80(%rdi), %r12
-	movl	208(%rdi), %edi
-	testq	%rdi, %rdi
-	je	.LBB114_7
-	movl	$128, %r13d
-	subq	%rdi, %r13
-	cmpq	%rbx, %r13
-	jbe	.LBB114_4
-	addq	%rdi, %r12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-	addl	208(%r14), %ebx
-	jmp	.LBB114_11
-.LBB114_4:
-	cmpl	$128, %edi
-	je	.LBB114_6
-	addq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%r13, %rdx
-	callq	memcpy@PLT
-.LBB114_6:
-	movl	$0, 208(%r14)
-	subq	%r13, %rbx
-	addq	%r13, %r15
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r12, %rsi
-	callq	sha512_block_data_order
-.LBB114_7:
-	cmpq	$128, %rbx
-	jb	.LBB114_9
-	movq	%rbx, %rdx
-	shrq	$7, %rdx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	addq	%rbx, %r15
-	andl	$127, %ebx
-	subq	%rbx, %r15
-.LBB114_9:
-	testq	%rbx, %rbx
-	je	.LBB114_12
-	movq	%r12, %rdi
-	movq	%r15, %rsi
-	movq	%rbx, %rdx
-	callq	memcpy@PLT
-.LBB114_11:
-	movl	%ebx, 208(%r14)
-.LBB114_12:
-	movl	$1, %eax
-	popq	%rbx
-	popq	%r12
-	popq	%r13
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end114:
-	.size	SHA512_256_Update, .Lfunc_end114-SHA512_256_Update
-	.globl	SHA512_256_Final                # -- Begin function SHA512_256_Final
-	.p2align	4, 0x90
-	.type	SHA512_256_Final,@function
-SHA512_256_Final:
-	pushq	%r15
-	pushq	%r14
-	pushq	%rbx
-	movq	%rsi, %r14
-	movq	%rdi, %rbx
-	leaq	80(%rsi), %r15
-	movl	208(%rsi), %eax
-	leaq	1(%rax), %rdi
-	movb	$-128, 80(%rsi,%rax)
-	cmpq	$112, %rax
-	jb	.LBB115_4
-	cmpl	$127, %eax
-	je	.LBB115_3
-	movl	$127, %edx
-	subq	%rax, %rdx
-	addq	%r15, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB115_3:
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	xorl	%edi, %edi
-	jmp	.LBB115_5
-.LBB115_4:
-	cmpq	$112, %rdi
-	je	.LBB115_6
-.LBB115_5:
-	movl	$112, %edx
-	subq	%rdi, %rdx
-	addq	%r15, %rdi
-	xorl	%esi, %esi
-	callq	memset@PLT
-.LBB115_6:
-	movq	64(%r14), %rax
-	movq	72(%r14), %rcx
-	bswapq	%rcx
-	movq	%rcx, 192(%r14)
-	bswapq	%rax
-	movq	%rax, 200(%r14)
-	movl	$1, %edx
-	movq	%r14, %rdi
-	movq	%r15, %rsi
-	callq	sha512_block_data_order
-	testq	%rbx, %rbx
-	je	.LBB115_7
-	movq	(%r14), %rax
-	bswapq	%rax
-	movq	%rax, (%rbx)
-	movq	8(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 8(%rbx)
-	movq	16(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 16(%rbx)
-	movq	24(%r14), %rax
-	bswapq	%rax
-	movq	%rax, 24(%rbx)
-	movl	$1, %eax
-	jmp	.LBB115_9
-.LBB115_7:
-	xorl	%eax, %eax
-.LBB115_9:
-	popq	%rbx
-	popq	%r14
-	popq	%r15
-	retq
-.Lfunc_end115:
-	.size	SHA512_256_Final, .Lfunc_end115-SHA512_256_Final
-	.globl	SHA512_Transform                # -- Begin function SHA512_Transform
-	.p2align	4, 0x90
-	.type	SHA512_Transform,@function
-SHA512_Transform:
-	pushq	%rax
-	movl	$1, %edx
-	callq	sha512_block_data_order
-	popq	%rax
-	retq
-.Lfunc_end116:
-	.size	SHA512_Transform, .Lfunc_end116-SHA512_Transform
-	.p2align	4, 0x90                         # -- Begin function sha512_block_data_order
-	.type	sha512_block_data_order,@function
-sha512_block_data_order:
-#   pushq	%rbp
-	mov		%rbp, -8388616(%rsp)
-
-#   pushq	%r15
-	mov		%r15, -8388624(%rsp)
-
-#   pushq	%r14
-	mov		%r14, -8388632(%rsp)
-
-#   pushq	%r13
-	mov		%r13, -8388640(%rsp)
-
-#   pushq	%r12
-	mov		%r12, -8388648(%rsp)
-
-#   pushq	%rbx
-	mov		%rbx, -8388656(%rsp)
-	add		$-48, %rsp
-
-	subq	$192, %rsp
-	movq	%rdi, 64(%rsp)
-	testq	%rdx, %rdx
-	je	.LBB117_5
-	movq	64(%rsp), %rax
-	movq	(%rax), %r15
-	movq	8(%rax), %rbx
-	movq	16(%rax), %r10
-	movq	24(%rax), %rdi
-	movq	32(%rax), %r13
-	movq	40(%rax), %r14
-	movq	48(%rax), %r8
-	movq	56(%rax), %r9
-	.p2align	4, 0x90
-.LBB117_2:
-	movq	%rdx, 168(%rsp)
-	movq	(%rsi), %rdx
-	bswapq	%rdx
-	movq	%r13, %rax
-	rolq	$50, %rax
-	movq	8(%rsi), %rbp
-	movq	%r13, %rcx
-	rolq	$46, %rcx
-	xorq	%rax, %rcx
-	movq	%r13, %rax
-	rolq	$23, %rax
-	xorq	%rcx, %rax
-	movq	%r14, %r12
-	andq	%r13, %r12
-	movq	%r13, %rcx
-	notq	%rcx
-	andq	%r8, %rcx
-
-#   movq	%r9, 96(%rsp)
-	movq	%r9, -8388512(%rsp)
-
-	addq	%r9, %r12
-	addq	%rcx, %r12
-	addq	%rax, %r12
-	movq	%r15, %rax
-	rolq	$36, %rax
-	movabsq	$4794697086780616226, %rcx
-	addq	%rcx, %r12
-	movq	%r15, %rcx
-	rolq	$30, %rcx
-
-#   movq	%rdx, 16(%rsp)
-	movq	%rdx, -8388592(%rsp)
-
-	addq	%rdx, %r12
-	movq	%r15, %rdx
-	rolq	$25, %rdx
-	xorq	%rax, %rcx
-	xorq	%rcx, %rdx
-	movq	%r10, %rax
-	xorq	%rbx, %rax
-	andq	%r15, %rax
-	movq	%r10, %r9
-	andq	%rbx, %r9
-	xorq	%rax, %r9
-	addq	%rdx, %r9
-	addq	%r12, %r9
-	bswapq	%rbp
-
-#   movq	%rdi, 128(%rsp)
-	movq	%rdi, -8388480(%rsp)
-
-	addq	%rdi, %r12
-	movq	%r12, %rcx
-	rolq	$50, %rcx
-	movq	%rbx, %rax
-	movq	%r12, %rdx
-	rolq	$46, %rdx
-	andq	%r15, %rax
-	movq	%r12, %rdi
-	rolq	$23, %rdi
-	xorq	%rcx, %rdx
-	xorq	%rdx, %rdi
-	movq	%r12, %r11
-	andq	%r13, %r11
-	movq	%r12, %rcx
-	notq	%rcx
-	andq	%r14, %rcx
-
-#   movq	%r8, 104(%rsp)
-	movq	%r8, -8388504(%rsp)
-
-#   movq	%rbp, 56(%rsp)
-	movq	%rbp, -8388552(%rsp)
-
-	addq	%r8, %r11
-	addq	%rbp, %r11
-	addq	%rcx, %r11
-	movabsq	$8158064640168781261, %rcx
-	addq	%rcx, %r11
-	addq	%rdi, %r11
-	movq	%r9, %rcx
-	rolq	$36, %rcx
-	movq	%r9, %rdx
-	rolq	$30, %rdx
-	xorq	%rcx, %rdx
-	movq	%r9, %rcx
-	rolq	$25, %rcx
-	xorq	%rdx, %rcx
-	movq	%rbx, %rdi
-	xorq	%r15, %rdi
-	andq	%r9, %rdi
-	xorq	%rax, %rdi
-	addq	%rcx, %rdi
-	addq	%r11, %rdi
-	movq	16(%rsi), %rbp
-	bswapq	%rbp
-
-#   movq	%r10, 136(%rsp)
-	movq	%r10, -8388472(%rsp)
-
-	addq	%r10, %r11
-	movq	%r11, %rcx
-	rolq	$50, %rcx
-	movq	%r9, %rax
-	movq	%r11, %rdx
-	rolq	$46, %rdx
-	andq	%r15, %rax
-	movq	%r11, %r8
-	rolq	$23, %r8
-	xorq	%rcx, %rdx
-	xorq	%rdx, %r8
-	movq	%r11, %r10
-	andq	%r12, %r10
-	movq	%r11, %rcx
-	notq	%rcx
-	andq	%r13, %rcx
-
-#   movq	%r14, 112(%rsp)
-	movq	%r14, -8388496(%rsp)
-
-#   movq	%rbp, 48(%rsp)
-	movq	%rbp, -8388560(%rsp)
-
-	addq	%r14, %r10
-	addq	%rbp, %r10
-	addq	%rcx, %r10
-	movabsq	$-5349999486874862801, %rcx
-	addq	%rcx, %r10
-	addq	%r8, %r10
-	movq	%rdi, %rcx
-	rolq	$36, %rcx
-	movq	%rdi, %rdx
-	rolq	$30, %rdx
-	xorq	%rcx, %rdx
-	movq	%rdi, %rcx
-	rolq	$25, %rcx
-	xorq	%rdx, %rcx
-	movq	%r9, %r8
-	xorq	%r15, %r8
-	andq	%rdi, %r8
-	xorq	%rax, %r8
-	addq	%rcx, %r8
-	addq	%r10, %r8
-	movq	24(%rsi), %r14
-	bswapq	%r14
-
-#   movq	%rbx, 144(%rsp)
-	movq	%rbx, -8388464(%rsp)
-
-	addq	%rbx, %r10
-	movq	%r10, %rax
-	rolq	$50, %rax
-	movq	%rdi, %rdx
-	movq	%r10, %rcx
-	rolq	$46, %rcx
-	andq	%r9, %rdx
-	movq	%r10, %rbx
-	rolq	$23, %rbx
-	xorq	%rax, %rcx
-	xorq	%rcx, %rbx
-	movq	%r10, %rcx
-	andq	%r11, %rcx
-	movq	%r10, %rax
-	notq	%rax
-	andq	%r12, %rax
-
-#   movq	%r13, 120(%rsp)
-	movq	%r13, -8388488(%rsp)
-
-#   movq	%r14, 8(%rsp)
-	movq	%r14, -8388600(%rsp)
-
-	addq	%r13, %r14
-	addq	%r14, %rcx
-	addq	%rax, %rcx
-	movabsq	$-1606136188198331460, %rax
-	addq	%rax, %rcx
-	addq	%rbx, %rcx
-	movq	%r8, %rax
-	rolq	$36, %rax
-	movq	%r8, %rbx
-	rolq	$30, %rbx
-	xorq	%rax, %rbx
-	movq	%r8, %r14
-	rolq	$25, %r14
-	xorq	%rbx, %r14
-	movq	%rdi, %rax
-	xorq	%r9, %rax
-	andq	%r8, %rax
-	xorq	%rdx, %rax
-	addq	%r14, %rax
-	addq	%rcx, %rax
-	movq	32(%rsi), %r14
-	bswapq	%r14
-
-#   movq	%r15, 152(%rsp)
-	movq	%r15, -8388456(%rsp)
-
-	addq	%r15, %rcx
-	movq	%rcx, %rdx
-	rolq	$50, %rdx
-	movq	%rcx, %rbx
-	rolq	$46, %rbx
-	xorq	%rdx, %rbx
-	movq	%rcx, %rdx
-	rolq	$23, %rdx
-	xorq	%rbx, %rdx
-	movq	%rcx, %rbx
-	andq	%r10, %rbx
-
-#   movq	%r14, -24(%rsp)
-	movq	%r14, -8388632(%rsp)
-
-	addq	%r14, %r12
-	addq	%rbx, %r12
-	movq	%rcx, %rbx
-	notq	%rbx
-	andq	%r11, %rbx
-	addq	%rbx, %r12
-	movq	%rax, %rbx
-	rolq	$36, %rbx
-	movabsq	$4131703408338449720, %r14
-	addq	%r14, %r12
-	movq	%rax, %r14
-	rolq	$30, %r14
-	addq	%rdx, %r12
-	movq	%rax, %r15
-	rolq	$25, %r15
-	xorq	%rbx, %r14
-	xorq	%r14, %r15
-	movq	%r8, %rbx
-	andq	%rdi, %rbx
-	movq	%r8, %rdx
-	xorq	%rdi, %rdx
-	andq	%rax, %rdx
-	xorq	%rbx, %rdx
-	addq	%r15, %rdx
-	movq	40(%rsi), %r15
-	bswapq	%r15
-	addq	%r12, %r9
-	movq	%r9, %rbx
-	rolq	$50, %rbx
-	addq	%r12, %rdx
-	movq	%r9, %r14
-	rolq	$46, %r14
-	xorq	%rbx, %r14
-	movq	%r9, %rbx
-	rolq	$23, %rbx
-	xorq	%r14, %rbx
-	movq	%r9, %r14
-	andq	%rcx, %r14
-
-#   movq	%r15, (%rsp)
-	movq	%r15, -8388608(%rsp)
-
-	addq	%r15, %r11
-	addq	%r14, %r11
-	movq	%r9, %r14
-	notq	%r14
-	andq	%r10, %r14
-	addq	%r14, %r11
-	movq	%rdx, %r15
-	rolq	$36, %r15
-	movabsq	$6480981068601479193, %r14
-	addq	%r14, %r11
-	movq	%rdx, %r14
-	rolq	$30, %r14
-	addq	%rbx, %r11
-	movq	%rdx, %rbx
-	rolq	$25, %rbx
-	xorq	%r15, %r14
-	xorq	%r14, %rbx
-	movq	%rax, %r14
-	andq	%r8, %r14
-	movq	%rax, %r13
-	xorq	%r8, %r13
-	andq	%rdx, %r13
-	xorq	%r14, %r13
-	addq	%rbx, %r13
-	movq	48(%rsi), %r14
-	bswapq	%r14
-	addq	%r11, %rdi
-	movq	%rdi, %rbx
-	rolq	$50, %rbx
-	addq	%r11, %r13
-	movq	%rdi, %r11
-	rolq	$46, %r11
-	xorq	%rbx, %r11
-	movq	%rdi, %rbx
-	rolq	$23, %rbx
-	xorq	%r11, %rbx
-	movq	%rdi, %r11
-	andq	%r9, %r11
-
-#   movq	%r14, 40(%rsp)
-	movq	%r14, -8388568(%rsp)
-
-	addq	%r14, %r10
-	addq	%r11, %r10
-	movq	%rdi, %r11
-	notq	%r11
-	andq	%rcx, %r11
-	addq	%r11, %r10
-	movq	%r13, %r11
-	rolq	$36, %r11
-	movabsq	$-7908458776815382629, %r14
-	addq	%r14, %r10
-	movq	%r13, %r14
-	rolq	$30, %r14
-	addq	%rbx, %r10
-	movq	%r13, %rbx
-	rolq	$25, %rbx
-	xorq	%r11, %r14
-	xorq	%r14, %rbx
-	movq	%rdx, %r11
-	andq	%rax, %r11
-	movq	%rsi, %r14
-	movq	%rdx, %rsi
-	xorq	%rax, %rsi
-	andq	%r13, %rsi
-	xorq	%r11, %rsi
-	addq	%rbx, %rsi
-	movq	56(%r14), %rbx
-	bswapq	%rbx
-
-#   movq	%rbx, -16(%rsp)
-	movq	%rbx, -8388624(%rsp)
-
-	addq	%r10, %r8
-	movq	%r8, %r11
-	rolq	$50, %r11
-	addq	%r10, %rsi
-	movq	%r8, %r10
-	rolq	$46, %r10
-	xorq	%r11, %r10
-	movq	%r8, %r11
-	rolq	$23, %r11
-	xorq	%r10, %r11
-	movq	%r8, %r10
-	andq	%rdi, %r10
-	addq	%rbx, %rcx
-	addq	%r10, %rcx
-	movq	%r8, %r10
-	notq	%r10
-	andq	%r9, %r10
-	addq	%r10, %rcx
-	movq	%rsi, %r10
-	rolq	$36, %r10
-	movabsq	$-6116909921290321640, %rbx
-	addq	%rbx, %rcx
-	movq	%rsi, %rbx
-	rolq	$30, %rbx
-	addq	%r11, %rcx
-	movq	%rsi, %r11
-	rolq	$25, %r11
-	xorq	%r10, %rbx
-	xorq	%rbx, %r11
-	movq	%r13, %r10
-	andq	%rdx, %r10
-	movq	%r13, %rbx
-	xorq	%rdx, %rbx
-	andq	%rsi, %rbx
-	xorq	%r10, %rbx
-	addq	%r11, %rbx
-	movq	64(%r14), %r11
-	bswapq	%r11
-	addq	%rcx, %rax
-	movq	%rax, %r10
-	rolq	$50, %r10
-	addq	%rcx, %rbx
-	movq	%rax, %rcx
-	rolq	$46, %rcx
-	xorq	%r10, %rcx
-	movq	%rax, %r10
-	rolq	$23, %r10
-	xorq	%rcx, %r10
-	movq	%rax, %rcx
-	andq	%r8, %rcx
-
-#   movq	%r11, -8(%rsp)
-	movq	%r11, -8388616(%rsp)
-
-	addq	%r11, %r9
-	addq	%rcx, %r9
-	movq	%rax, %rcx
-	notq	%rcx
-	andq	%rdi, %rcx
-	addq	%rcx, %r9
-	movq	%rbx, %rcx
-	rolq	$36, %rcx
-	movabsq	$-2880145864133508542, %r11
-	addq	%r11, %r9
-	movq	%rbx, %r11
-	rolq	$30, %r11
-	addq	%r10, %r9
-	movq	%rbx, %r10
-	rolq	$25, %r10
-	xorq	%rcx, %r11
-	xorq	%r11, %r10
-	movq	%rsi, %rcx
-	andq	%r13, %rcx
-	movq	%rsi, %r12
-	xorq	%r13, %r12
-	andq	%rbx, %r12
-	xorq	%rcx, %r12
-	addq	%r10, %r12
-	movq	72(%r14), %r10
-	bswapq	%r10
-
-#   movq	%r10, -72(%rsp)
-	movq	%r10, -8388680(%rsp)
-
-	addq	%r9, %rdx
-	movq	%rdx, %rcx
-	rolq	$50, %rcx
-	addq	%r9, %r12
-	movq	%rdx, %r9
-	rolq	$46, %r9
-	xorq	%rcx, %r9
-	movq	%rdx, %rcx
-	rolq	$23, %rcx
-	xorq	%r9, %rcx
-	movq	%rdx, %r9
-	andq	%rax, %r9
-	addq	%r10, %rdi
-	addq	%r9, %rdi
-	movq	%rdx, %r9
-	notq	%r9
-	andq	%r8, %r9
-	addq	%r9, %rdi
-	movq	%r12, %r9
-	rolq	$36, %r9
-	movabsq	$1334009975649890238, %r10
-	addq	%r10, %rdi
-	movq	%r12, %r10
-	rolq	$30, %r10
-	addq	%rcx, %rdi
-	movq	%r12, %rcx
-	rolq	$25, %rcx
-	xorq	%r9, %r10
-	xorq	%r10, %rcx
-	movq	%rbx, %r9
-	andq	%rsi, %r9
-	movq	%rbx, %rbp
-	xorq	%rsi, %rbp
-	andq	%r12, %rbp
-	xorq	%r9, %rbp
-	addq	%rcx, %rbp
-	movq	80(%r14), %rcx
-	movq	%r14, %r10
-	bswapq	%rcx
-	movq	%rcx, %r9
-
-#   movq	%rcx, -80(%rsp)
-	movq	%rcx, -8388688(%rsp)
-
-	addq	%rdi, %r13
-	movq	%r13, %rcx
-	rolq	$50, %rcx
-	addq	%rdi, %rbp
-	movq	%r13, %rdi
-	rolq	$46, %rdi
-	xorq	%rcx, %rdi
-	movq	%r13, %rcx
-	rolq	$23, %rcx
-	xorq	%rdi, %rcx
-	movq	%r13, %rdi
-	andq	%rdx, %rdi
-	addq	%r9, %r8
-	addq	%rdi, %r8
-	movq	%r13, %rdi
-	notq	%rdi
-	andq	%rax, %rdi
-	addq	%rdi, %r8
-	movq	%rbp, %rdi
-	rolq	$36, %rdi
-	movabsq	$2608012711638119052, %r9
-	addq	%r9, %r8
-	movq	%rbp, %r9
-	rolq	$30, %r9
-	addq	%rcx, %r8
-	movq	%rbp, %rcx
-	rolq	$25, %rcx
-	xorq	%rdi, %r9
-	xorq	%r9, %rcx
-	movq	%r12, %r9
-	andq	%rbx, %r9
-	movq	%r12, %r14
-	xorq	%rbx, %r14
-	andq	%rbp, %r14
-	xorq	%r9, %r14
-	addq	%rcx, %r14
-	movq	88(%r10), %rdi
-	bswapq	%rdi
-	addq	%r8, %rsi
-	movq	%rsi, %rcx
-	rolq	$50, %rcx
-	addq	%r8, %r14
-	movq	%rsi, %r8
-	rolq	$46, %r8
-	xorq	%rcx, %r8
-	movq	%rsi, %rcx
-	rolq	$23, %rcx
-	xorq	%r8, %rcx
-	movq	%rsi, %r8
-	andq	%r13, %r8
-
-#   movq	%rdi, -128(%rsp)
-	movq	%rdi, -8388736(%rsp)
-
-	addq	%rdi, %rax
-	addq	%r8, %rax
-	movq	%rsi, %r8
-	notq	%r8
-	andq	%rdx, %r8
-	addq	%r8, %rax
-	movq	%r14, %r8
-	rolq	$36, %r8
-	movabsq	$6128411473006802146, %rdi
-	addq	%rdi, %rax
-	movq	%r14, %r9
-	rolq	$30, %r9
-	addq	%rcx, %rax
-	movq	%r14, %rcx
-	rolq	$25, %rcx
-	xorq	%r8, %r9
-	xorq	%r9, %rcx
-	movq	%rbp, %r8
-	andq	%r12, %r8
-	movq	%rbp, %r9
-	xorq	%r12, %r9
-	andq	%r14, %r9
-	xorq	%r8, %r9
-	addq	%rcx, %r9
-	movq	96(%r10), %rdi
-	bswapq	%rdi
-	addq	%rax, %rbx
-	movq	%rbx, %rcx
-	rolq	$50, %rcx
-	addq	%rax, %r9
-	movq	%rbx, %rax
-	rolq	$46, %rax
-	xorq	%rcx, %rax
-	movq	%rbx, %rcx
-	rolq	$23, %rcx
-	xorq	%rax, %rcx
-	movq	%rbx, %rax
-	andq	%rsi, %rax
-
-#   movq	%rdi, -112(%rsp)
-	movq	%rdi, -8388720(%rsp)
-
-	addq	%rdi, %rdx
-	addq	%rax, %rdx
-	movq	%rbx, %rax
-	notq	%rax
-	andq	%r13, %rax
-	addq	%rax, %rdx
-	movq	%r9, %rax
-	rolq	$36, %rax
-	movabsq	$8268148722764581231, %rdi
-	addq	%rdi, %rdx
-	movq	%r9, %r8
-	rolq	$30, %r8
-	addq	%rcx, %rdx
-	movq	%r9, %rcx
-	rolq	$25, %rcx
-	xorq	%rax, %r8
-	xorq	%r8, %rcx
-	movq	%r14, %rax
-	andq	%rbp, %rax
-	movq	%r14, %r8
-	xorq	%rbp, %r8
-	andq	%r9, %r8
-	xorq	%rax, %r8
-	addq	%rcx, %r8
-	movq	104(%r10), %rdi
-	bswapq	%rdi
-	addq	%rdx, %r12
-	movq	%r12, %rax
-	rolq	$50, %rax
-	addq	%rdx, %r8
-	movq	%r12, %rcx
-	rolq	$46, %rcx
-	xorq	%rax, %rcx
-	movq	%r12, %rax
-	rolq	$23, %rax
-	xorq	%rcx, %rax
-	movq	%r12, %rcx
-	andq	%rbx, %rcx
-
-#   movq	%rdi, -120(%rsp)
-	movq	%rdi, -8388728(%rsp)
-
-	addq	%rdi, %r13
-	addq	%rcx, %r13
-	movq	%r12, %rcx
-	notq	%rcx
-	andq	%rsi, %rcx
-	addq	%rcx, %r13
-	movq	%r8, %rcx
-	rolq	$36, %rcx
-	movabsq	$-9160688886553864527, %rdx
-	addq	%rdx, %r13
-	movq	%r8, %rdx
-	rolq	$30, %rdx
-	addq	%rax, %r13
-	movq	%r8, %rax
-	rolq	$25, %rax
-	xorq	%rcx, %rdx
-	xorq	%rdx, %rax
-	movq	%r9, %rcx
-	andq	%r14, %rcx
-	movq	%r9, %r11
-	xorq	%r14, %r11
-	andq	%r8, %r11
-	xorq	%rcx, %r11
-	addq	%rax, %r11
-	movq	112(%r10), %r15
-	bswapq	%r15
-	addq	%r13, %rbp
-	movq	%rbp, %rax
-	rolq	$50, %rax
-	addq	%r13, %r11
-	movq	%rbp, %rcx
-	rolq	$46, %rcx
-	xorq	%rax, %rcx
-	movq	%rbp, %rax
-	rolq	$23, %rax
-	xorq	%rcx, %rax
-	movq	%rbp, %rcx
-	andq	%r12, %rcx
-	addq	%r15, %rsi
-	addq	%rcx, %rsi
-	movq	%rbp, %rcx
-	notq	%rcx
-	andq	%rbx, %rcx
-	addq	%rcx, %rsi
-	movq	%r11, %rcx
-	rolq	$36, %rcx
-	movabsq	$-7215885187991268811, %rdx
-	addq	%rdx, %rsi
-	movq	%r11, %rdx
-	rolq	$30, %rdx
-	addq	%rax, %rsi
-	movq	%r11, %rax
-	rolq	$25, %rax
-	xorq	%rcx, %rdx
-	xorq	%rdx, %rax
-	movq	%r8, %rcx
-	andq	%r9, %rcx
-	movq	%r8, %rdi
-	xorq	%r9, %rdi
-	andq	%r11, %rdi
-	xorq	%rcx, %rdi
-	addq	%rax, %rdi
-	movq	%r10, 160(%rsp)
-	movq	120(%r10), %rdx
-	bswapq	%rdx
-	addq	%rsi, %r14
-	movq	%r14, %rax
-	rolq	$50, %rax
-	addq	%rsi, %rdi
-	movq	%r14, %rcx
-	rolq	$46, %rcx
-	xorq	%rax, %rcx
-	movq	%r14, %rax
-	rolq	$23, %rax
-	xorq	%rcx, %rax
-	movq	%r14, %rcx
-	andq	%rbp, %rcx
-
-#   movq	%rdx, -96(%rsp)
-	movq	%rdx, -8388704(%rsp)
-
-	addq	%rdx, %rbx
-	addq	%rcx, %rbx
-	movq	%r14, %rcx
-	notq	%rcx
-
-#   movq	%r12, -88(%rsp)
-	movq	%r12, -8388696(%rsp)
-
-	andq	%r12, %rcx
-	addq	%rcx, %rbx
-	movq	%rdi, %rcx
-	rolq	$36, %rcx
-	movabsq	$-4495734319001033068, %rdx
-	addq	%rdx, %rbx
-	movq	%rdi, %rdx
-	rolq	$30, %rdx
-	addq	%rax, %rbx
-	movq	%rdi, %rax
-	rolq	$25, %rax
-	xorq	%rcx, %rdx
-	xorq	%rdx, %rax
-	movq	%r11, %rcx
-	andq	%r8, %rcx
-
-#   movq	%r11, -104(%rsp)
-	movq	%r11, -8388712(%rsp)
-
-	movq	%r11, %rdx
-	xorq	%r8, %rdx
-
-#   movq	%rdi, -64(%rsp)
-	movq	%rdi, -8388672(%rsp)
-
-	andq	%rdi, %rdx
-	xorq	%rcx, %rdx
-	addq	%rax, %rdx
-	addq	%rbx, %r9
-	addq	%rbx, %rdx
-	movq	%rdx, %rbx
-	xorl	%edi, %edi
-	.p2align	4, 0x90
-.LBB117_3:
-#   movq	%r15, -48(%rsp)
-	movq	%r15, -8388656(%rsp)
-
-#   movq	56(%rsp), %r11
-	movq	-8388552(%rsp), %r11
-
-	movq	%r11, %rax
-	rorq	%rax
-	movq	%r11, %rcx
-	rolq	$56, %rcx
-	xorq	%rax, %rcx
-	movq	%r9, %rdx
-	rolq	$50, %rdx
-	movq	%r11, %rax
-	shrq	$7, %rax
-	movq	%r9, %rsi
-	rolq	$46, %rsi
-	xorq	%rcx, %rax
-	movq	%r9, %r10
-	rolq	$23, %r10
-	xorq	%rdx, %rsi
-	xorq	%rsi, %r10
-	movq	%r14, %rdx
-	andq	%r9, %rdx
-
-#   addq	-88(%rsp), %rdx
-	addq	-8388696(%rsp), %rdx
-
-	movq	%r9, %rcx
-	notq	%rcx
-	andq	%rbp, %rcx
-	addq	%rdx, %rcx
-	movq	%r15, %rdx
-	rolq	$45, %rdx
-	movq	%r15, %rsi
-	rolq	$3, %rsi
-	xorq	%rdx, %rsi
-	addq	%r10, %rcx
-	movq	%r15, %rdx
-	shrq	$6, %rdx
-	xorq	%rsi, %rdx
-	movq	%rbx, %rsi
-	rolq	$36, %rsi
-	movq	%rbx, %r10
-	rolq	$30, %r10
-	xorq	%rsi, %r10
-	movq	%rbx, %rsi
-	rolq	$25, %rsi
-	xorq	%r10, %rsi
-
-#   movq	-104(%rsp), %r12
-	movq	-8388712(%rsp), %r12
-
-	movq	%r12, %r10
-
-#   movq	-64(%rsp), %r13
-	movq	-8388672(%rsp), %r13
-
-	xorq	%r13, %r10
-	movq	%rbx, %r15
-
-#   movq	%rbx, -32(%rsp)
-	movq	%rbx, -8388640(%rsp)
-
-	movq	%r12, %rbx
-	andq	%r13, %rbx
-	andq	%r15, %r10
-	xorq	%r10, %rbx
-	addq	%rsi, %rbx
-
-#   movq	16(%rsp), %r15
-	movq	-8388592(%rsp), %r15
-
-#   addq	-72(%rsp), %r15
-	addq	-8388680(%rsp), %r15
-
-	addq	%rdx, %r15
-
-#   movq	48(%rsp), %r10
-	movq	-8388560(%rsp), %r10
-
-	movq	%r10, %rdx
-	rorq	%rdx
-	movq	%r10, %rsi
-	rolq	$56, %rsi
-	xorq	%rdx, %rsi
-	addq	%rax, %r15
-	movq	%r10, %rax
-	shrq	$7, %rax
-	xorq	%rsi, %rax
-	addq	%r15, %rcx
-	movq	%rdi, -56(%rsp)
-	leaq	K512(%rip), %rdx
-	addq	128(%rdx,%rdi,8), %rcx
-	addq	%rcx, %r8
-	addq	%rcx, %rbx
-
-#   movq	-96(%rsp), %rsi
-	movq	-8388704(%rsp), %rsi
-
-	movq	%rsi, %rcx
-	rolq	$45, %rcx
-	movq	%rsi, %rdx
-	rolq	$3, %rdx
-	xorq	%rcx, %rdx
-	movq	%rsi, %rcx
-	shrq	$6, %rcx
-	xorq	%rdx, %rcx
-
-#   addq	-80(%rsp), %r11
-	addq	-8388688(%rsp), %r11
-
-	addq	%rcx, %r11
-	movq	%r8, %rcx
-	rolq	$50, %rcx
-	movq	%r8, %rdx
-	rolq	$46, %rdx
-	xorq	%rcx, %rdx
-	addq	%rax, %r11
-	movq	%r8, %rax
-	rolq	$23, %rax
-	xorq	%rdx, %rax
-	movq	%rbx, %rcx
-	rolq	$36, %rcx
-	movq	%rbx, %rdx
-	rolq	$30, %rdx
-	xorq	%rcx, %rdx
-	movq	%rbx, %rcx
-
-#   movq	%rbx, -88(%rsp)
-	movq	%rbx, -8388696(%rsp)
-
-	rolq	$25, %rcx
-	xorq	%rdx, %rcx
-
-#   movq	%r13, -64(%rsp)
-	movq	%r13, -8388672(%rsp)
-
-	movq	%r13, %rdx
-
-#   movq	-32(%rsp), %rdi
-	movq	-8388640(%rsp), %rdi
-
-	andq	%rdi, %rdx
-	xorq	%rdi, %r13
-	andq	%rbx, %r13
-	xorq	%rdx, %r13
-	addq	%rcx, %r13
-	movq	%r13, %rdi
-	movq	%r8, %rcx
-	andq	%r9, %rcx
-	addq	%r11, %rbp
-	leaq	K512(%rip), %rdx
-	movq	-56(%rsp), %rsi
-	addq	136(%rdx,%rsi,8), %rbp
-	addq	%rcx, %rbp
-	movq	%r8, %rcx
-	notq	%rcx
-	andq	%r14, %rcx
-	addq	%rcx, %rbp
-
-#   movq	8(%rsp), %r13
-	movq	-8388600(%rsp), %r13
-
-	movq	%r13, %rcx
-	rorq	%rcx
-	movq	%r13, %rdx
-	rolq	$56, %rdx
-	xorq	%rcx, %rdx
-	addq	%rax, %rbp
-
-#   movq	%r15, 16(%rsp)
-	movq	%r15, -8388592(%rsp)
-
-	movq	%r15, %rax
-	rolq	$45, %rax
-	movq	%r13, %rcx
-	shrq	$7, %rcx
-	movq	%r15, %rsi
-	rolq	$3, %rsi
-	xorq	%rdx, %rcx
-	xorq	%rax, %rsi
-	addq	%rbp, %r12
-	addq	%rbp, %rdi
-	shrq	$6, %r15
-	xorq	%rsi, %r15
-
-#   addq	-128(%rsp), %r10
-	addq	-8388736(%rsp), %r10
-
-	addq	%rcx, %r10
-	movq	%r12, %rbx
-	movq	%r12, %rcx
-	rolq	$50, %rcx
-	addq	%r15, %r10
-	movq	%r12, %rax
-	rolq	$46, %rax
-	xorq	%rcx, %rax
-	addq	%r10, %r14
-	movq	%r12, %rcx
-	andq	%r8, %rcx
-	leaq	K512(%rip), %r15
-	movq	-56(%rsp), %rbp
-	addq	144(%r15,%rbp,8), %r14
-	addq	%rcx, %r14
-	movq	%r12, %rcx
-	notq	%rcx
-	andq	%r9, %rcx
-	addq	%rcx, %r14
-
-#   movq	-88(%rsp), %r12
-	movq	-8388696(%rsp), %r12
-
-	movq	%r12, %rcx
-
-#   movq	-32(%rsp), %rdx
-	movq	-8388640(%rsp), %rdx
-
-	andq	%rdx, %rcx
-	xorq	%rdx, %r12
-
-#   movq	%rdi, 88(%rsp)
-	movq	%rdi, -8388520(%rsp)
-
-	andq	%rdi, %r12
-	xorq	%rcx, %r12
-	movq	%rdi, %rcx
-	rolq	$36, %rcx
-	movq	%rdi, %rdx
-	rolq	$30, %rdx
-	xorq	%rcx, %rdx
-	movq	%rbx, %rcx
-	rolq	$23, %rcx
-	xorq	%rax, %rcx
-	movq	%rdi, %rax
-	rolq	$25, %rax
-	xorq	%rdx, %rax
-
-#   movq	-24(%rsp), %rdi
-	movq	-8388632(%rsp), %rdi
-
-	movq	%rdi, %rdx
-	rorq	%rdx
-	movq	%rdi, %rsi
-	rolq	$56, %rsi
-	xorq	%rdx, %rsi
-	addq	%rcx, %r14
-	movq	%rdi, %rcx
-	shrq	$7, %rcx
-	xorq	%rsi, %rcx
-	addq	%rax, %r12
-
-#   movq	%r11, 56(%rsp)
-	movq	%r11, -8388552(%rsp)
-
-	movq	%r11, %rax
-	rolq	$45, %rax
-	movq	%r11, %rdx
-	rolq	$3, %rdx
-	xorq	%rax, %rdx
-	shrq	$6, %r11
-	xorq	%rdx, %r11
-
-#   movq	-64(%rsp), %rdx
-	movq	-8388672(%rsp), %rdx
-
-	addq	%r14, %rdx
-	addq	%r14, %r12
-
-#   addq	-112(%rsp), %r13
-	addq	-8388720(%rsp), %r13
-
-	addq	%rcx, %r13
-	addq	%r11, %r13
-
-#   movq	%r13, 8(%rsp)
-	movq	%r13, -8388600(%rsp)
-
-	addq	%r13, %r9
-	addq	152(%r15,%rbp,8), %r9
-	movq	%rdx, %r15
-	movq	%rdx, %rax
-	movq	%rbx, %rdi
-
-#   movq	%rbx, -104(%rsp)
-	movq	%rbx, -8388712(%rsp)
-
-	andq	%rbx, %rax
-	addq	%rax, %r9
-	movq	%rdx, %rcx
-	rolq	$50, %rcx
-	movq	%rdx, %rax
-	rolq	$46, %rax
-	xorq	%rcx, %rax
-	movq	%rdx, %rcx
-	notq	%rcx
-	andq	%r8, %rcx
-	addq	%rcx, %r9
-
-#   movq	88(%rsp), %r13
-	movq	-8388520(%rsp), %r13
-
-	movq	%r13, %rcx
-
-#   movq	-88(%rsp), %rbp
-	movq	-8388696(%rsp), %rbp
-
-	andq	%rbp, %rcx
-	movq	%r13, %r11
-	xorq	%rbp, %r11
-
-#   movq	(%rsp), %r14
-	movq	-8388608(%rsp), %r14
-
-	movq	%r14, %rdx
-	rorq	%rdx
-	andq	%r12, %r11
-	xorq	%rcx, %r11
-	movq	%r14, %rcx
-	rolq	$56, %rcx
-	xorq	%rdx, %rcx
-	movq	%r12, %rdx
-	rolq	$36, %rdx
-	movq	%r12, %rsi
-	rolq	$30, %rsi
-	xorq	%rdx, %rsi
-	movq	%r15, %rdx
-
-#   movq	%r15, -64(%rsp)
-	movq	%r15, -8388672(%rsp)
-
-	rolq	$23, %rdx
-	xorq	%rax, %rdx
-	movq	%r12, %rax
-	rolq	$25, %rax
-	xorq	%rsi, %rax
-	movq	%r14, %rsi
-	shrq	$7, %rsi
-	xorq	%rcx, %rsi
-	addq	%rdx, %r9
-
-#   movq	%r10, 48(%rsp)
-	movq	%r10, -8388560(%rsp)
-
-	movq	%r10, %rcx
-	rolq	$45, %rcx
-	movq	%r10, %rdx
-	rolq	$3, %rdx
-	xorq	%rcx, %rdx
-	addq	%rax, %r11
-	shrq	$6, %r10
-	xorq	%rdx, %r10
-
-#   movq	-24(%rsp), %rcx
-	movq	-8388632(%rsp), %rcx
-
-#   addq	-120(%rsp), %rcx
-	addq	-8388728(%rsp), %rcx
-
-	addq	%rsi, %rcx
-	addq	%r10, %rcx
-	movq	%rcx, %rdx
-
-#   movq	%rcx, -24(%rsp)
-	movq	%rcx, -8388632(%rsp)
-
-#   movq	-32(%rsp), %rbx
-	movq	-8388640(%rsp), %rbx
-
-	addq	%r9, %rbx
-	addq	%r9, %r11
-	movq	%rbx, %rcx
-	rolq	$50, %rcx
-	movq	%rbx, %rax
-	rolq	$46, %rax
-	xorq	%rcx, %rax
-	addq	%rdx, %r8
-	leaq	K512(%rip), %rcx
-	movq	-56(%rsp), %r9
-	addq	160(%rcx,%r9,8), %r8
-	movq	%rbx, %rcx
-	andq	%r15, %rcx
-	addq	%rcx, %r8
-	movq	%rbx, %rcx
-	movq	%rbx, %r15
-	notq	%rcx
-	andq	%rdi, %rcx
-	addq	%rcx, %r8
-	movq	%r12, %rbx
-
-#   movq	%r12, 32(%rsp)
-	movq	%r12, -8388576(%rsp)
-
-	movq	%r12, %rcx
-	andq	%r13, %rcx
-
-#   movq	40(%rsp), %r10
-	movq	-8388568(%rsp), %r10
-
-	movq	%r10, %rdx
-	rorq	%rdx
-	xorq	%r13, %rbx
-	movq	%r10, %rsi
-	rolq	$56, %rsi
-	andq	%r11, %rbx
-	xorq	%rcx, %rbx
-	xorq	%rdx, %rsi
-	movq	%r10, %rcx
-	shrq	$7, %rcx
-	xorq	%rsi, %rcx
-	movq	%r11, %rdx
-	rolq	$36, %rdx
-	movq	%r11, %rsi
-	rolq	$30, %rsi
-	xorq	%rdx, %rsi
-
-#   movq	%r15, -32(%rsp)
-	movq	%r15, -8388640(%rsp)
-
-	movq	%r15, %rdx
-	rolq	$23, %rdx
-	xorq	%rax, %rdx
-	movq	%r11, %rax
-	rolq	$25, %rax
-	xorq	%rsi, %rax
-
-#   movq	8(%rsp), %r10
-	movq	-8388600(%rsp), %r10
-
-	movq	%r10, %rsi
-	rolq	$45, %rsi
-	movq	%r10, %rdi
-	rolq	$3, %rdi
-	xorq	%rsi, %rdi
-	addq	%rdx, %r8
-	movq	%r10, %rdx
-	shrq	$6, %rdx
-	xorq	%rdi, %rdx
-	addq	%rax, %rbx
-
-#   addq	-48(%rsp), %r14
-	addq	-8388656(%rsp), %r14
-
-	addq	%rcx, %r14
-	addq	%r8, %rbp
-	addq	%r8, %rbx
-	addq	%rdx, %r14
-	movq	%r14, %rdx
-
-#   movq	%r14, (%rsp)
-	movq	%r14, -8388608(%rsp)
-
-	movq	%rbp, %rcx
-	rolq	$50, %rcx
-	movq	%rbp, %rax
-
-#   movq	%rbp, -88(%rsp)
-	movq	%rbp, -8388696(%rsp)
-
-	rolq	$46, %rax
-	xorq	%rcx, %rax
-	leaq	K512(%rip), %rcx
-	movq	168(%rcx,%r9,8), %rsi
-	addq	%r14, %rsi
-
-#   addq	-104(%rsp), %rsi
-	addq	-8388712(%rsp), %rsi
-
-	movq	%rbp, %rcx
-	andq	%r15, %rcx
-	addq	%rcx, %rsi
-	movq	%rsi, %rdi
-	movq	%rbp, %rcx
-	notq	%rcx
-
-#   movq	-16(%rsp), %r8
-	movq	-8388624(%rsp), %r8
-
-	movq	%r8, %rsi
-	rolq	$56, %rsi
-
-#   movq	%rsi, -104(%rsp)
-	movq	%rsi, -8388712(%rsp)
-
-#   andq	-64(%rsp), %rcx
-	andq	-8388672(%rsp), %rcx
-
-	addq	%rcx, %rdi
-	movq	%rdi, %r14
-
-#   movq	-8(%rsp), %rcx
-	movq	-8388616(%rsp), %rcx
-
-	rolq	$56, %rcx
-
-#   movq	%rcx, -40(%rsp)
-	movq	%rcx, -8388648(%rsp)
-
-#   movq	%r8, -16(%rsp)
-	movq	%r8, -8388624(%rsp)
-
-#   movq	-72(%rsp), %rcx
-	movq	-8388680(%rsp), %rcx
-
-	rolq	$56, %rcx
-
-#   movq	%rcx, 80(%rsp)
-	movq	%rcx, -8388528(%rsp)
-
-#   movq	-80(%rsp), %r15
-	movq	-8388688(%rsp), %r15
-
-	movq	%r15, %rbp
-	rolq	$56, %rbp
-
-#   movq	%r11, 72(%rsp)
-	movq	%r11, -8388536(%rsp)
-
-	movq	%r11, %rsi
-
-#   movq	32(%rsp), %rdi
-	movq	-8388576(%rsp), %rdi
-
-	andq	%rdi, %rsi
-
-#   movq	-128(%rsp), %rdx
-	movq	-8388736(%rsp), %rdx
-
-	movq	%rdx, %r13
-	rolq	$56, %r13
-
-#   movq	-112(%rsp), %r10
-	movq	-8388720(%rsp), %r10
-
-	movq	%r10, %r9
-	rolq	$56, %r9
-	xorq	%rdi, %r11
-
-#   movq	-120(%rsp), %r12
-	movq	-8388728(%rsp), %r12
-
-	movq	%r12, %rdi
-	rolq	$56, %rdi
-	andq	%rbx, %r11
-	xorq	%rsi, %r11
-	rorq	%r8
-
-#   xorq	%r8, -104(%rsp)
-	xorq	%r8, -8388712(%rsp)
-
-#   movq	-8(%rsp), %rcx
-	movq	-8388616(%rsp), %rcx
-
-	rorq	%rcx
-
-#   movq	-40(%rsp), %r8
-	movq	-8388648(%rsp), %r8
-
-	xorq	%rcx, %r8
-
-#   movq	-72(%rsp), %rcx
-	movq	-8388680(%rsp), %rcx
-
-	rorq	%rcx
-
-#   xorq	%rcx, 80(%rsp)
-	xorq	%rcx, -8388528(%rsp)
-
-	movq	%r15, %rcx
-	rorq	%rcx
-	xorq	%rcx, %rbp
-	movq	%rdx, %rcx
-	rorq	%rcx
-	xorq	%rcx, %r13
-	movq	%r10, %rcx
-	rorq	%rcx
-	xorq	%rcx, %r9
-	movq	%r12, %rcx
-	rorq	%rcx
-	xorq	%rcx, %rdi
-
-#   movq	%rbx, 24(%rsp)
-	movq	%rbx, -8388584(%rsp)
-
-	movq	%rbx, %rcx
-	rolq	$36, %rcx
-	movq	%rbx, %r10
-	rolq	$30, %r10
-	xorq	%rcx, %r10
-
-#   movq	-88(%rsp), %r12
-	movq	-8388696(%rsp), %r12
-
-	movq	%r12, %rsi
-	rolq	$23, %rsi
-	xorq	%rax, %rsi
-	movq	%rbx, %rcx
-	rolq	$25, %rcx
-	xorq	%r10, %rcx
-
-#   movq	-48(%rsp), %rbx
-	movq	-8388656(%rsp), %rbx
-
-	movq	%rbx, %r10
-	rorq	%r10
-	movq	%rbx, %rdx
-	movq	%rbx, %r15
-	rolq	$56, %rdx
-	xorq	%r10, %rdx
-	addq	%rsi, %r14
-
-#   movq	%r14, 176(%rsp)
-	movq	%r14, -8388432(%rsp)
-
-#   movq	-96(%rsp), %rax
-	movq	-8388704(%rsp), %rax
-
-	movq	%rax, %r10
-	rorq	%r10
-	movq	%rax, %rsi
-	rolq	$56, %rsi
-	xorq	%r10, %rsi
-	addq	%rcx, %r11
-
-#   movq	16(%rsp), %rbx
-	movq	-8388592(%rsp), %rbx
-
-	movq	%rbx, %rcx
-	rorq	%rcx
-	movq	%rbx, %r10
-	rolq	$56, %r10
-	xorq	%rcx, %r10
-	movq	%rbx, %rcx
-	shrq	$7, %rcx
-	xorq	%r10, %rcx
-
-#   movq	40(%rsp), %r14
-	movq	-8388568(%rsp), %r14
-
-	addq	%rax, %r14
-	addq	%rax, %rcx
-
-#   movq	%rcx, 184(%rsp)
-	movq	%rcx, -8388424(%rsp)
-
-	shrq	$7, %rax
-	xorq	%rsi, %rax
-	addq	%r15, %rax
-
-#   movq	%rax, -40(%rsp)
-	movq	%rax, -8388648(%rsp)
-
-	shrq	$7, %r15
-	xorq	%rdx, %r15
-
-#   movq	-120(%rsp), %rax
-	movq	-8388728(%rsp), %rax
-
-	addq	%rax, %r15
-
-#   movq	%r15, -96(%rsp)
-	movq	%r15, -8388704(%rsp)
-
-	movq	%rax, %rcx
-	shrq	$7, %rcx
-	xorq	%rdi, %rcx
-
-#   movq	-112(%rsp), %rax
-	movq	-8388720(%rsp), %rax
-
-	addq	%rax, %rcx
-
-#   movq	%rcx, -120(%rsp)
-	movq	%rcx, -8388728(%rsp)
-
-	movq	%rax, %rcx
-	shrq	$7, %rcx
-	xorq	%r9, %rcx
-
-#   movq	-128(%rsp), %rax
-	movq	-8388736(%rsp), %rax
-
-	addq	%rax, %rcx
-
-#   movq	%rcx, -48(%rsp)
-	movq	%rcx, -8388656(%rsp)
-
-	shrq	$7, %rax
-	xorq	%r13, %rax
-
-#   movq	-80(%rsp), %r10
-	movq	-8388688(%rsp), %r10
-
-	addq	%r10, %rax
-
-#   movq	%rax, -112(%rsp)
-	movq	%rax, -8388720(%rsp)
-
-	shrq	$7, %r10
-	xorq	%rbp, %r10
-
-#   movq	-72(%rsp), %rsi
-	movq	-8388680(%rsp), %rsi
-
-	addq	%rsi, %r10
-
-#   movq	%r10, -80(%rsp)
-	movq	%r10, -8388688(%rsp)
-
-	movq	%rsi, %rax
-	shrq	$7, %rax
-
-#   xorq	80(%rsp), %rax
-	xorq	-8388528(%rsp), %rax
-
-#   movq	-8(%rsp), %rsi
-	movq	-8388616(%rsp), %rsi
-
-	addq	%rsi, %rax
-
-#   movq	%rax, -128(%rsp)
-	movq	%rax, -8388736(%rsp)
-
-	shrq	$7, %rsi
-	xorq	%r8, %rsi
-
-#   movq	-16(%rsp), %rcx
-	movq	-8388624(%rsp), %rcx
-
-	addq	%rcx, %rsi
-	movq	%rsi, %r10
-
-#   movq	-24(%rsp), %rax
-	movq	-8388632(%rsp), %rax
-
-	movq	%rax, %rdi
-	rolq	$45, %rdi
-	shrq	$7, %rcx
-	movq	%rax, %r8
-	rolq	$3, %r8
-
-#   xorq	-104(%rsp), %rcx
-	xorq	-8388712(%rsp), %rcx
-
-	xorq	%rdi, %r8
-	movq	%rax, %rdi
-	shrq	$6, %rdi
-	xorq	%r8, %rdi
-	addq	%rcx, %r14
-
-#   movq	88(%rsp), %rsi
-	movq	-8388520(%rsp), %rsi
-
-#   movq	176(%rsp), %rax
-	movq	-8388432(%rsp), %rax
-
-	addq	%rax, %rsi
-	addq	%rax, %r11
-	addq	%rdi, %r14
-	movq	%rsi, %rcx
-	rolq	$50, %rcx
-	movq	%rsi, %rdi
-	rolq	$46, %rdi
-	xorq	%rcx, %rdi
-	movq	%rsi, %r8
-	rolq	$23, %r8
-	xorq	%rdi, %r8
-	movq	-56(%rsp), %rax
-	leaq	K512(%rip), %rcx
-	movq	176(%rcx,%rax,8), %rdi
-	addq	%r14, %rdi
-
-#   addq	-64(%rsp), %rdi
-	addq	-8388672(%rsp), %rdi
-
-	movq	%rsi, %rcx
-	movq	%r12, %r13
-	andq	%r12, %rcx
-	addq	%rcx, %rdi
-	movq	%rsi, %rcx
-	notq	%rcx
-	movq	%r11, %r9
-	rolq	$36, %r9
-
-#   movq	-32(%rsp), %rbp
-	movq	-8388640(%rsp), %rbp
-
-	andq	%rbp, %rcx
-	addq	%rcx, %rdi
-	movq	%r11, %rcx
-	rolq	$30, %rcx
-	xorq	%r9, %rcx
-	movq	%r11, %r9
-	rolq	$25, %r9
-	xorq	%rcx, %r9
-
-#   movq	24(%rsp), %rdx
-	movq	-8388584(%rsp), %rdx
-
-	movq	%rdx, %r15
-
-#   movq	72(%rsp), %rbx
-	movq	-8388536(%rsp), %rbx
-
-	andq	%rbx, %r15
-	movq	%rdx, %rcx
-	xorq	%rbx, %rcx
-	andq	%r11, %rcx
-	xorq	%r15, %rcx
-	addq	%r8, %rdi
-	addq	%r9, %rcx
-
-#   movq	(%rsp), %r15
-	movq	-8388608(%rsp), %r15
-
-	movq	%r15, %r8
-	rolq	$45, %r8
-	movq	%r15, %r9
-	rolq	$3, %r9
-
-#   movq	32(%rsp), %rbx
-	movq	-8388576(%rsp), %rbx
-
-	addq	%rdi, %rbx
-	addq	%rdi, %rcx
-	xorq	%r8, %r9
-	movq	%r15, %rdi
-	shrq	$6, %rdi
-	xorq	%r9, %rdi
-
-#   addq	16(%rsp), %r10
-	addq	-8388592(%rsp), %r10
-
-	addq	%rdi, %r10
-
-#   movq	%r10, -72(%rsp)
-	movq	%r10, -8388680(%rsp)
-
-	leaq	K512(%rip), %rdi
-	movq	184(%rdi,%rax,8), %rdi
-	addq	%r10, %rdi
-	addq	%rbp, %rdi
-	movq	%rbx, %r8
-	andq	%rsi, %r8
-	addq	%r8, %rdi
-	movq	%rbx, %r8
-	rolq	$50, %r8
-	movq	%rbx, %r9
-	rolq	$46, %r9
-	xorq	%r8, %r9
-	movq	%rbx, %r8
-	notq	%r8
-	andq	%r12, %r8
-	addq	%r8, %rdi
-	movq	%rbx, %r8
-
-#   movq	%rbx, 32(%rsp)
-	movq	%rbx, -8388576(%rsp)
-
-	rolq	$23, %r8
-	xorq	%r9, %r8
-	movq	%rcx, %r9
-	rolq	$36, %r9
-	movq	%rcx, %r15
-	rolq	$30, %r15
-	xorq	%r9, %r15
-	movq	%rcx, %r9
-	rolq	$25, %r9
-	xorq	%r15, %r9
-	addq	%r8, %rdi
-	movq	%r11, %r8
-	movq	%rdx, %rax
-	andq	%rdx, %r8
-	movq	%r11, %r15
-	xorq	%rdx, %r15
-	movq	%r14, %r12
-	rolq	$45, %r12
-	andq	%rcx, %r15
-	xorq	%r8, %r15
-	movq	%r14, %r8
-
-#   movq	%r14, 40(%rsp)
-	movq	%r14, -8388568(%rsp)
-
-	rolq	$3, %r8
-	addq	%r9, %r15
-	xorq	%r12, %r8
-
-#   movq	72(%rsp), %rax
-	movq	-8388536(%rsp), %rax
-
-	addq	%rdi, %rax
-	addq	%rdi, %r15
-	shrq	$6, %r14
-	xorq	%r8, %r14
-
-#   movq	-128(%rsp), %rdx
-	movq	-8388736(%rsp), %rdx
-
-#   addq	56(%rsp), %rdx
-	addq	-8388552(%rsp), %rdx
-
-	addq	%r14, %rdx
-
-#   movq	%rdx, -128(%rsp)
-	movq	%rdx, -8388736(%rsp)
-
-	movq	%rax, %rdi
-	rolq	$50, %rdi
-	movq	%rax, %r8
-	rolq	$46, %r8
-	xorq	%rdi, %r8
-	movq	%rax, %rdi
-	rolq	$23, %rdi
-	xorq	%r8, %rdi
-	leaq	K512(%rip), %rbp
-	movq	-56(%rsp), %r10
-	movq	192(%rbp,%r10,8), %r8
-	addq	%rdx, %r8
-	addq	%r13, %r8
-	movq	%rax, %r9
-	andq	%rbx, %r9
-	addq	%r9, %r8
-	movq	%rax, %r9
-	movq	%rax, %r13
-	notq	%r9
-	movq	%r15, %rbx
-	rolq	$36, %rbx
-	andq	%rsi, %r9
-	addq	%r9, %r8
-	movq	%r15, %r9
-	rolq	$30, %r9
-	xorq	%rbx, %r9
-	movq	%r15, %r12
-	rolq	$25, %r12
-	xorq	%r9, %r12
-	movq	%rcx, %r9
-	andq	%r11, %r9
-	movq	%rcx, %rdx
-	xorq	%r11, %rdx
-	andq	%r15, %rdx
-	xorq	%r9, %rdx
-	addq	%rdi, %r8
-	addq	%r12, %rdx
-
-#   movq	-72(%rsp), %rbx
-	movq	-8388680(%rsp), %rbx
-
-	movq	%rbx, %rdi
-	rolq	$45, %rdi
-	movq	%rbx, %r9
-	rolq	$3, %r9
-
-#   movq	24(%rsp), %rax
-	movq	-8388584(%rsp), %rax
-
-	addq	%r8, %rax
-
-#   movq	%rax, 24(%rsp)
-	movq	%rax, -8388584(%rsp)
-
-	addq	%r8, %rdx
-	xorq	%rdi, %r9
-	movq	%rbx, %rdi
-	shrq	$6, %rdi
-	xorq	%r9, %rdi
-
-#   movq	-80(%rsp), %r14
-	movq	-8388688(%rsp), %r14
-
-#   addq	48(%rsp), %r14
-	addq	-8388560(%rsp), %r14
-
-	addq	%rdi, %r14
-	movq	%r10, %rbx
-	movq	200(%rbp,%r10,8), %rdi
-	addq	%r14, %rdi
-	movq	%r14, %r10
-	addq	%rsi, %rdi
-	movq	%rax, %r8
-	andq	%r13, %r8
-	addq	%r8, %rdi
-	movq	%rax, %r8
-	rolq	$50, %r8
-	movq	%rax, %r9
-	rolq	$46, %r9
-	xorq	%r8, %r9
-	movq	%rax, %r8
-	notq	%r8
-
-#   movq	32(%rsp), %r14
-	movq	-8388576(%rsp), %r14
-
-	andq	%r14, %r8
-	addq	%r8, %rdi
-	movq	%rax, %r8
-	rolq	$23, %r8
-	xorq	%r9, %r8
-	movq	%rdx, %r9
-	rolq	$36, %r9
-	movq	%rdx, %r12
-	rolq	$30, %r12
-	xorq	%r9, %r12
-	movq	%rdx, %r9
-	rolq	$25, %r9
-	xorq	%r12, %r9
-	addq	%r8, %rdi
-	movq	%r15, %r8
-	andq	%rcx, %r8
-	movq	%r15, %rbp
-	xorq	%rcx, %rbp
-
-#   movq	-128(%rsp), %rsi
-	movq	-8388736(%rsp), %rsi
-
-	movq	%rsi, %rax
-	rolq	$45, %rax
-	andq	%rdx, %rbp
-	xorq	%r8, %rbp
-	movq	%rsi, %r8
-	rolq	$3, %r8
-	addq	%r9, %rbp
-	xorq	%rax, %r8
-	addq	%rdi, %r11
-	addq	%rdi, %rbp
-	movq	%rsi, %rax
-	shrq	$6, %rax
-	xorq	%r8, %rax
-
-#   movq	-112(%rsp), %rsi
-	movq	-8388720(%rsp), %rsi
-
-#   addq	8(%rsp), %rsi
-	addq	-8388600(%rsp), %rsi
-
-	addq	%rax, %rsi
-
-#   movq	%rsi, -112(%rsp)
-	movq	%rsi, -8388720(%rsp)
-
-	movq	%r11, %rax
-	rolq	$50, %rax
-	movq	%r11, %rdi
-	rolq	$46, %rdi
-	xorq	%rax, %rdi
-	movq	%r11, %rax
-	rolq	$23, %rax
-	xorq	%rdi, %rax
-	movq	%rbx, %r12
-	leaq	K512(%rip), %rdi
-	movq	208(%rdi,%rbx,8), %r8
-	addq	%rsi, %r8
-	addq	%r14, %r8
-	movq	%r11, %rdi
-
-#   movq	24(%rsp), %rsi
-	movq	-8388584(%rsp), %rsi
-
-	andq	%rsi, %rdi
-	addq	%rdi, %r8
-	movq	%r11, %rdi
-	notq	%rdi
-	movq	%rbp, %r9
-	rolq	$36, %r9
-	andq	%r13, %rdi
-	addq	%rdi, %r8
-	movq	%rbp, %rdi
-	rolq	$30, %rdi
-	xorq	%r9, %rdi
-	movq	%rbp, %r9
-	rolq	$25, %r9
-	xorq	%rdi, %r9
-	movq	%rdx, %rbx
-	andq	%r15, %rbx
-	movq	%rdx, %r14
-	xorq	%r15, %r14
-	andq	%rbp, %r14
-	xorq	%rbx, %r14
-	addq	%rax, %r8
-	addq	%r9, %r14
-	movq	%r10, %rdi
-
-#   movq	%r10, -80(%rsp)
-	movq	%r10, -8388688(%rsp)
-
-	movq	%r10, %rax
-	rolq	$45, %rax
-	movq	%r10, %r9
-	rolq	$3, %r9
-	addq	%r8, %rcx
-	addq	%r8, %r14
-	xorq	%rax, %r9
-	movq	%r10, %rax
-	shrq	$6, %rax
-	xorq	%r9, %rax
-
-#   movq	-48(%rsp), %rdi
-	movq	-8388656(%rsp), %rdi
-
-#   addq	-24(%rsp), %rdi
-	addq	-8388632(%rsp), %rdi
-
-	addq	%rax, %rdi
-	leaq	K512(%rip), %rax
-	movq	216(%rax,%r12,8), %rax
-	addq	%rdi, %rax
-	movq	%rdi, %r10
-	addq	%r13, %rax
-	movq	%rcx, %r8
-	andq	%r11, %r8
-	addq	%r8, %rax
-	movq	%rcx, %r8
-	rolq	$50, %r8
-	movq	%rcx, %r9
-	rolq	$46, %r9
-	xorq	%r8, %r9
-	movq	%rcx, %r8
-	notq	%r8
-	andq	%rsi, %r8
-	addq	%r8, %rax
-	movq	%rcx, %r8
-	rolq	$23, %r8
-	xorq	%r9, %r8
-	movq	%r14, %r9
-	rolq	$36, %r9
-	movq	%r14, %rbx
-	rolq	$30, %rbx
-	xorq	%r9, %rbx
-	movq	%r14, %rdi
-	rolq	$25, %rdi
-	xorq	%rbx, %rdi
-	addq	%r8, %rax
-	movq	%rbp, %r8
-	andq	%rdx, %r8
-	movq	%rbp, %r12
-	xorq	%rdx, %r12
-
-#   movq	-112(%rsp), %r9
-	movq	-8388720(%rsp), %r9
-
-	movq	%r9, %rbx
-	rolq	$45, %rbx
-	andq	%r14, %r12
-	xorq	%r8, %r12
-	movq	%r9, %r8
-	rolq	$3, %r8
-	addq	%rdi, %r12
-	xorq	%rbx, %r8
-	addq	%rax, %r15
-	addq	%rax, %r12
-	movq	%r9, %rax
-	shrq	$6, %rax
-	xorq	%r8, %rax
-
-#   movq	-120(%rsp), %r8
-	movq	-8388728(%rsp), %r8
-
-#   addq	(%rsp), %r8
-	addq	-8388608(%rsp), %r8
-
-	addq	%rax, %r8
-
-#   movq	%r8, -120(%rsp)
-	movq	%r8, -8388728(%rsp)
-
-	movq	%r15, %rax
-	rolq	$50, %rax
-	movq	%r15, %rdi
-	rolq	$46, %rdi
-	xorq	%rax, %rdi
-	movq	%r15, %rax
-	rolq	$23, %rax
-	xorq	%rdi, %rax
-	movq	-56(%rsp), %r9
-	leaq	K512(%rip), %rdi
-	movq	224(%rdi,%r9,8), %rdi
-	addq	%r8, %rdi
-	addq	%rsi, %rdi
-	movq	%r15, %r8
-	andq	%rcx, %r8
-	addq	%r8, %rdi
-	movq	%r15, %r8
-	notq	%r8
-	movq	%r12, %rbx
-	rolq	$36, %rbx
-	andq	%r11, %r8
-	addq	%r8, %rdi
-	movq	%r12, %r8
-	rolq	$30, %r8
-	xorq	%rbx, %r8
-	movq	%r12, %rbx
-	rolq	$25, %rbx
-	xorq	%r8, %rbx
-	movq	%r14, %r13
-	andq	%rbp, %r13
-	movq	%r14, %r8
-	xorq	%rbp, %r8
-	andq	%r12, %r8
-	xorq	%r13, %r8
-	addq	%rax, %rdi
-	addq	%rbx, %r8
-	movq	%r10, %r13
-
-#   movq	%r10, -48(%rsp)
-	movq	%r10, -8388656(%rsp)
-
-	movq	%r10, %rax
-	rolq	$45, %rax
-	movq	%r10, %rbx
-	rolq	$3, %rbx
-	addq	%rdi, %rdx
-	addq	%rdi, %r8
-	xorq	%rax, %rbx
-	movq	%r10, %rax
-	shrq	$6, %rax
-	xorq	%rbx, %rax
-
-#   movq	-96(%rsp), %rsi
-	movq	-8388704(%rsp), %rsi
-
-#   addq	40(%rsp), %rsi
-	addq	-8388568(%rsp), %rsi
-
-	addq	%rax, %rsi
-
-#   movq	%rsi, -96(%rsp)
-	movq	%rsi, -8388704(%rsp)
-
-	leaq	K512(%rip), %rax
-	movq	232(%rax,%r9,8), %rax
-	addq	%rsi, %rax
-	addq	%r11, %rax
-	movq	%rdx, %rdi
-	andq	%r15, %rdi
-	addq	%rdi, %rax
-	movq	%rdx, %rdi
-	rolq	$50, %rdi
-	movq	%rdx, %r11
-	rolq	$46, %r11
-	xorq	%rdi, %r11
-	movq	%rdx, %rdi
-	notq	%rdi
-	andq	%rcx, %rdi
-	addq	%rdi, %rax
-	movq	%rdx, %rdi
-	rolq	$23, %rdi
-	xorq	%r11, %rdi
-	movq	%r8, %r11
-	rolq	$36, %r11
-	movq	%r8, %rbx
-	rolq	$30, %rbx
-	xorq	%r11, %rbx
-	movq	%r8, %r13
-	rolq	$25, %r13
-	xorq	%rbx, %r13
-	addq	%rdi, %rax
-	movq	%r12, %rdi
-	andq	%r14, %rdi
-	movq	%r12, %r9
-	xorq	%r14, %r9
-
-#   movq	-120(%rsp), %rsi
-	movq	-8388728(%rsp), %rsi
-
-	movq	%rsi, %rbx
-	rolq	$45, %rbx
-	andq	%r8, %r9
-	xorq	%rdi, %r9
-	movq	%rsi, %rdi
-	rolq	$3, %rdi
-	addq	%r13, %r9
-	leaq	K512(%rip), %r13
-	xorq	%rbx, %rdi
-	addq	%rax, %rbp
-	addq	%rax, %r9
-	movq	%rsi, %rax
-	shrq	$6, %rax
-	xorq	%rdi, %rax
-
-#   movq	-40(%rsp), %r11
-	movq	-8388648(%rsp), %r11
-
-#   movq	-72(%rsp), %r10
-	movq	-8388680(%rsp), %r10
-
-	addq	%r10, %r11
-	addq	%rax, %r11
-
-#   movq	%r11, -40(%rsp)
-	movq	%r11, -8388648(%rsp)
-
-	movq	%rbp, %rax
-	rolq	$50, %rax
-	movq	%rbp, %rdi
-	rolq	$46, %rdi
-	xorq	%rax, %rdi
-	movq	%rbp, %rax
-	rolq	$23, %rax
-	xorq	%rdi, %rax
-	movq	-56(%rsp), %rsi
-	movq	240(%r13,%rsi,8), %rdi
-	addq	%r11, %rdi
-	addq	%rcx, %rdi
-	movq	%rbp, %rcx
-	andq	%rdx, %rcx
-	addq	%rcx, %rdi
-	movq	%rbp, %rcx
-	notq	%rcx
-	movq	%r9, %rbx
-	rolq	$36, %rbx
-	andq	%r15, %rcx
-	addq	%rcx, %rdi
-	movq	%r9, %rcx
-	rolq	$30, %rcx
-	xorq	%rbx, %rcx
-	movq	%r9, %r11
-	rolq	$25, %r11
-	xorq	%rcx, %r11
-	movq	%r8, %rcx
-	andq	%r12, %rcx
-	movq	%r8, %rbx
-	xorq	%r12, %rbx
-	andq	%r9, %rbx
-	xorq	%rcx, %rbx
-	addq	%rax, %rdi
-	addq	%r11, %rbx
-
-#   movq	-96(%rsp), %r11
-	movq	-8388704(%rsp), %r11
-
-	movq	%r11, %rax
-	rolq	$45, %rax
-	movq	%r11, %rcx
-	rolq	$3, %rcx
-	addq	%rdi, %r14
-	addq	%rdi, %rbx
-	xorq	%rax, %rcx
-	movq	%r11, %rax
-	shrq	$6, %rax
-	xorq	%rcx, %rax
-
-#   movq	184(%rsp), %r13
-	movq	-8388424(%rsp), %r13
-
-#   addq	-128(%rsp), %r13
-	addq	-8388736(%rsp), %r13
-
-	addq	%rax, %r13
-	leaq	K512(%rip), %rax
-	movq	248(%rax,%rsi,8), %rax
-	addq	%r13, %rax
-	addq	%r15, %rax
-	movq	%r14, %rcx
-	andq	%rbp, %rcx
-	addq	%rcx, %rax
-	movq	%r14, %rcx
-	rolq	$50, %rcx
-	movq	%r14, %rdi
-	rolq	$46, %rdi
-	xorq	%rcx, %rdi
-	movq	%r14, %rcx
-	notq	%rcx
-
-#   movq	%rdx, -88(%rsp)
-	movq	%rdx, -8388696(%rsp)
-
-	andq	%rdx, %rcx
-	addq	%rcx, %rax
-	movq	%r14, %rcx
-	rolq	$23, %rcx
-	xorq	%rdi, %rcx
-	movq	%rbx, %rdi
-	rolq	$36, %rdi
-	movq	%rbx, %r11
-	rolq	$30, %r11
-	xorq	%rdi, %r11
-	movq	%rbx, %rdi
-	rolq	$25, %rdi
-	xorq	%r11, %rdi
-	addq	%rcx, %rax
-	movq	%r9, %rcx
-	andq	%r8, %rcx
-
-#   movq	%r9, -104(%rsp)
-	movq	%r9, -8388712(%rsp)
-
-	movq	%r9, %r15
-	movq	%r12, %r9
-	xorq	%r8, %r15
-
-#   movq	%rbx, -64(%rsp)
-	movq	%rbx, -8388672(%rsp)
-
-	andq	%rbx, %r15
-	movq	%r15, %rbx
-	xorq	%rcx, %rbx
-	addq	%rdi, %rbx
-	addq	%rax, %r9
-	addq	%rax, %rbx
-
-#   movq	%r10, -16(%rsp)
-	movq	%r10, -8388624(%rsp)
-
-#   movq	-128(%rsp), %rax
-	movq	-8388736(%rsp), %rax
-
-#   movq	%rax, -8(%rsp)
-	movq	%rax, -8388616(%rsp)
-
-#   movq	-80(%rsp), %rax
-	movq	-8388688(%rsp), %rax
-
-#   movq	%rax, -72(%rsp)
-	movq	%rax, -8388680(%rsp)
-
-#   movq	-112(%rsp), %rax
-	movq	-8388720(%rsp), %rax
-
-#   movq	%rax, -80(%rsp)
-	movq	%rax, -8388688(%rsp)
-
-#   movq	-48(%rsp), %rax
-	movq	-8388656(%rsp), %rax
-
-#   movq	%rax, -128(%rsp)
-	movq	%rax, -8388736(%rsp)
-
-#   movq	-120(%rsp), %rax
-	movq	-8388728(%rsp), %rax
-
-#   movq	%rax, -112(%rsp)
-	movq	%rax, -8388720(%rsp)
-
-#   movq	-96(%rsp), %rax
-	movq	-8388704(%rsp), %rax
-
-#   movq	%rax, -120(%rsp)
-	movq	%rax, -8388728(%rsp)
-
-	addq	$16, %rsi
-
-#   movq	-40(%rsp), %r15
-	movq	-8388648(%rsp), %r15
-
-#   movq	%r13, -96(%rsp)
-	movq	%r13, -8388704(%rsp)
-
-	movq	%rsi, %rdi
-	cmpq	$64, %rsi
-	jb	.LBB117_3
-
-#   movq	152(%rsp), %r15
-	movq	-8388456(%rsp), %r15
-
-	addq	%rbx, %r15
-
-#   movq	144(%rsp), %rbx
-	movq	-8388464(%rsp), %rbx
-
-#   addq	-64(%rsp), %rbx
-	addq	-8388672(%rsp), %rbx
-
-#   movq	136(%rsp), %r10
-	movq	-8388472(%rsp), %r10
-
-#   addq	-104(%rsp), %r10
-	addq	-8388712(%rsp), %r10
-
-#   movq	128(%rsp), %rdi
-	movq	-8388480(%rsp), %rdi
-
-	addq	%r8, %rdi
-
-#   movq	120(%rsp), %r13
-	movq	-8388488(%rsp), %r13
-
-	addq	%r9, %r13
-
-#   movq	112(%rsp), %rax
-	movq	-8388496(%rsp), %rax
-
-	addq	%r14, %rax
-	movq	%rax, %r14
-
-#   movq	104(%rsp), %r8
-	movq	-8388504(%rsp), %r8
-
-	addq	%rbp, %r8
-
-#   movq	96(%rsp), %r9
-	movq	-8388512(%rsp), %r9
-
-#   addq	-88(%rsp), %r9
-	addq	-8388696(%rsp), %r9
-
-	movq	160(%rsp), %rsi
-	subq	$-128, %rsi
-	movq	64(%rsp), %rax
-	movq	%r15, (%rax)
-	movq	%rbx, 8(%rax)
-	movq	%r10, 16(%rax)
-	movq	%rdi, 24(%rax)
-	movq	%r13, 32(%rax)
-	movq	%r14, 40(%rax)
-	movq	%r8, 48(%rax)
-	movq	%r9, 56(%rax)
-	movq	168(%rsp), %rdx
-	decq	%rdx
-	jne	.LBB117_2
-.LBB117_5:
-	addq	$192, %rsp
-
-#   popq	%rbx
-	mov		-8388608(%rsp), %rbx
-
-#   popq	%r12
-	mov		-8388600(%rsp), %r12
-
-#   popq	%r13
-	mov		-8388592(%rsp), %r13
-
-#   popq	%r14
-	mov		-8388584(%rsp), %r14
-
-#   popq	%r15
-	mov		-8388576(%rsp), %r15
-
-#   popq	%rbp
-	mov		-8388568(%rsp), %rbp
-	add		$48, %rsp
-
-	retq
-.Lfunc_end117:
-	.size	sha512_block_data_order, .Lfunc_end117-sha512_block_data_order
+.Lfunc_end75:
+	.size	fe_loose_invert, .Lfunc_end75-fe_loose_invert
 	.globl	main                            # -- Begin function main
 	.p2align	4, 0x90
 	.type	main,@function
@@ -29495,7 +27629,7 @@ main:
 	leaq	message(%rip), %r14
 	leaq	private_key(%rip), %r15
 	.p2align	4, 0x90
-.LBB118_1:
+.LBB76_1:
 	movl	%ebp, %eax
 	andl	$15, %eax
 	movl	$256, %edx
@@ -29517,7 +27651,7 @@ main:
 
 	incl	%ebp
 	cmpl	$100, %ebp
-	jne	.LBB118_1
+	jne	.LBB76_1
 	xorl	%eax, %eax
 	addq	$8, %rsp
 
@@ -29535,11 +27669,11 @@ main:
 	add		$32, %rsp
 
 	retq
-.Lfunc_end118:
-	.size	main, .Lfunc_end118-main
+.Lfunc_end76:
+	.size	main, .Lfunc_end76-main
 	.section	.rodata.cst16,"aM",@progbits,16
 	.p2align	4, 0x0                          # -- Begin function fe_mul_impl
-.LCPI119_0:
+.LCPI77_0:
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.quad	2251799813685247                # 0x7ffffffffffff
 	.text
@@ -29973,7 +28107,7 @@ fe_mul_impl:
 	movq	%rsi, 8(%rdi)
 	movq	%r8, 16(%rdi)
 	punpcklqdq	%xmm0, %xmm1
-	pand	.LCPI119_0(%rip), %xmm1
+	pand	.LCPI77_0(%rip), %xmm1
 	movdqu	%xmm1, 24(%rdi)
 	addq	$192, %rsp
 
@@ -29997,836 +28131,13 @@ fe_mul_impl:
 	add		$48, %rsp
 
 	retq
-.Lfunc_end119:
-	.size	fe_mul_impl, .Lfunc_end119-fe_mul_impl
-	.type	global_next_library,@object     # @global_next_library
-	.data
-	.p2align	2, 0x0
-global_next_library:
-	.long	34                              # 0x22
-	.size	global_next_library, 4
+.Lfunc_end77:
+	.size	fe_mul_impl, .Lfunc_end77-fe_mul_impl
 	.type	.L.str,@object                  # @.str
 	.section	.rodata.str1.1,"aMS",@progbits,1
 .L.str:
-	.asciz	"unknown library"
-	.size	.L.str, 16
-	.type	.L.str.1,@object                # @.str.1
-.L.str.1:
-	.asciz	"OPENSSL_internal"
-	.size	.L.str.1, 17
-	.type	.L.str.2,@object                # @.str.2
-.L.str.2:
-	.asciz	"unknown error"
-	.size	.L.str.2, 14
-	.type	ERR_error_string.buf,@object    # @ERR_error_string.buf
-	.local	ERR_error_string.buf
-	.comm	ERR_error_string.buf,120,16
-	.type	.L.str.3,@object                # @.str.3
-.L.str.3:
-	.asciz	"lib(%u)"
-	.size	.L.str.3, 8
-	.type	.L.str.4,@object                # @.str.4
-.L.str.4:
-	.asciz	"reason(%u)"
-	.size	.L.str.4, 11
-	.type	.L.str.5,@object                # @.str.5
-.L.str.5:
-	.asciz	"error:%08x:%s:OPENSSL_internal:%s"
-	.size	.L.str.5, 34
-	.type	.L.str.6,@object                # @.str.6
-.L.str.6:
-	.asciz	"%lu:%s:%s:%d:%s\n"
-	.size	.L.str.6, 17
-	.type	.L.str.7,@object                # @.str.7
-.L.str.7:
-	.zero	1
-	.size	.L.str.7, 1
-	.type	kOpenSSLReasonValues,@object    # @kOpenSSLReasonValues
-	.section	.rodata,"a",@progbits
-	.globl	kOpenSSLReasonValues
-	.p2align	4, 0x0
-kOpenSSLReasonValues:
-	.long	204605573                       # 0xc320885
-	.long	204638367                       # 0xc32889f
-	.long	204671150                       # 0xc3308ae
-	.long	204703934                       # 0xc3388be
-	.long	204736717                       # 0xc3408cd
-	.long	204769510                       # 0xc3488e6
-	.long	204802290                       # 0xc3508f2
-	.long	204835087                       # 0xc35890f
-	.long	204867887                       # 0xc36092f
-	.long	204900669                       # 0xc36893d
-	.long	204933453                       # 0xc37094d
-	.long	204966234                       # 0xc37895a
-	.long	204999018                       # 0xc38096a
-	.long	205031797                       # 0xc388975
-	.long	205064587                       # 0xc39098b
-	.long	205097370                       # 0xc39899a
-	.long	205130158                       # 0xc3a09ae
-	.long	205162642                       # 0xc3a8892
-	.long	205193463                       # 0xc3b00f7
-	.long	205228321                       # 0xc3b8921
-	.long	271714450                       # 0x10320892
-	.long	271750721                       # 0x10329641
-	.long	271783501                       # 0x1033164d
-	.long	271816294                       # 0x10339666
-	.long	271849081                       # 0x10341679
-	.long	271880083                       # 0x10348f93
-	.long	271912140                       # 0x10350ccc
-	.long	271947404                       # 0x1035968c
-	.long	271980214                       # 0x103616b6
-	.long	272013001                       # 0x103696c9
-	.long	272045800                       # 0x103716e8
-	.long	272078593                       # 0x10379701
-	.long	272111382                       # 0x10381716
-	.long	272144180                       # 0x10389734
-	.long	272176963                       # 0x10391743
-	.long	272209759                       # 0x1039975f
-	.long	272242554                       # 0x103a177a
-	.long	272275337                       # 0x103a9789
-	.long	272308133                       # 0x103b17a5
-	.long	272340928                       # 0x103b97c0
-	.long	272373734                       # 0x103c17e6
-	.long	272400631                       # 0x103c80f7
-	.long	272439287                       # 0x103d17f7
-	.long	272472075                       # 0x103d980b
-	.long	272504874                       # 0x103e182a
-	.long	272537657                       # 0x103e9839
-	.long	272570448                       # 0x103f1850
-	.long	272603235                       # 0x103f9863
-	.long	272632976                       # 0x10400c90
-	.long	272668790                       # 0x10409876
-	.long	272701588                       # 0x10411894
-	.long	272734375                       # 0x104198a7
-	.long	272767169                       # 0x104218c1
-	.long	272799953                       # 0x104298d1
-	.long	272832741                       # 0x104318e5
-	.long	272865531                       # 0x104398fb
-	.long	272898323                       # 0x10441913
-	.long	272931112                       # 0x10449928
-	.long	272963900                       # 0x1045193c
-	.long	272996686                       # 0x1045994e
-	.long	273024565                       # 0x10460635
-	.long	273058202                       # 0x1046899a
-	.long	273095011                       # 0x10471963
-	.long	273127802                       # 0x1047997a
-	.long	273160591                       # 0x1048198f
-	.long	273193373                       # 0x1048999d
-	.long	273223391                       # 0x10490edf
-	.long	273258455                       # 0x104997d7
-	.long	273290913                       # 0x104a16a1
-	.long	338824307                       # 0x14320c73
-	.long	338857089                       # 0x14328c81
-	.long	338889872                       # 0x14330c90
-	.long	338922658                       # 0x14338ca2
-	.long	338952377                       # 0x143400b9
-	.long	338985207                       # 0x143480f7
-	.long	405930128                       # 0x18320090
-	.long	405966825                       # 0x18328fe9
-	.long	405995705                       # 0x183300b9
-	.long	406032383                       # 0x18338fff
-	.long	406065171                       # 0x18341013
-	.long	406094071                       # 0x183480f7
-	.long	406130738                       # 0x18351032
-	.long	406163530                       # 0x1835904a
-	.long	406196319                       # 0x1836105f
-	.long	406229107                       # 0x18369073
-	.long	406261931                       # 0x183710ab
-	.long	406294721                       # 0x183790c1
-	.long	406327509                       # 0x183810d5
-	.long	406360293                       # 0x183890e5
-	.long	406391488                       # 0x18390ac0
-	.long	406425845                       # 0x183990f5
-	.long	406458651                       # 0x183a111b
-	.long	406491457                       # 0x183a9141
-	.long	406523115                       # 0x183b0ceb
-	.long	406557072                       # 0x183b9190
-	.long	406589858                       # 0x183c11a2
-	.long	406622637                       # 0x183c91ad
-	.long	406655421                       # 0x183d11bd
-	.long	406688206                       # 0x183d91ce
-	.long	406720991                       # 0x183e11df
-	.long	406753777                       # 0x183e91f1
-	.long	406786586                       # 0x183f121a
-	.long	406819379                       # 0x183f9233
-	.long	406852171                       # 0x1840124b
-	.long	406882061                       # 0x1840870d
-	.long	406917476                       # 0x18411164
-	.long	406950191                       # 0x1841912f
-	.long	406982990                       # 0x1842114e
-	.long	407014616                       # 0x18428cd8
-	.long	407048458                       # 0x1843110a
-	.long	407081334                       # 0x18439176
-	.long	407113768                       # 0x18441028
-	.long	407146647                       # 0x18449097
-	.long	540152453                       # 0x20321285
-	.long	540185202                       # 0x20329272
-	.long	607261329                       # 0x24321291
-	.long	607291872                       # 0x243289e0
-	.long	607326883                       # 0x243312a3
-	.long	607359664                       # 0x243392b0
-	.long	607392445                       # 0x243412bd
-	.long	607425231                       # 0x243492cf
-	.long	607458014                       # 0x243512de
-	.long	607490811                       # 0x243592fb
-	.long	607523592                       # 0x24361308
-	.long	607556374                       # 0x24369316
-	.long	607589156                       # 0x24371324
-	.long	607621938                       # 0x24379332
-	.long	607654715                       # 0x2438133b
-	.long	607687496                       # 0x24389348
-	.long	607720283                       # 0x2439135b
-	.long	674368704                       # 0x28320cc0
-	.long	674401515                       # 0x28328ceb
-	.long	674434192                       # 0x28330c90
-	.long	674467070                       # 0x28338cfe
-	.long	674499788                       # 0x28340ccc
-	.long	674529465                       # 0x283480b9
-	.long	674562295                       # 0x283500f7
-	.long	674598104                       # 0x28358cd8
-	.long	674630042                       # 0x2836099a
-	.long	741487328                       # 0x2c3232e0
-	.long	741512050                       # 0x2c329372
-	.long	741552878                       # 0x2c3332ee
-	.long	741585664                       # 0x2c33b300
-	.long	741618452                       # 0x2c343314
-	.long	741651238                       # 0x2c34b326
-	.long	741684033                       # 0x2c353341
-	.long	741716819                       # 0x2c35b353
-	.long	741749635                       # 0x2c363383
-	.long	741770042                       # 0x2c36833a
-	.long	741815184                       # 0x2c373390
-	.long	741847996                       # 0x2c37b3bc
-	.long	741880826                       # 0x2c3833fa
-	.long	741913617                       # 0x2c38b411
-	.long	741946415                       # 0x2c39342f
-	.long	741979199                       # 0x2c39b43f
-	.long	742011985                       # 0x2c3a3451
-	.long	742044773                       # 0x2c3ab465
-	.long	742077558                       # 0x2c3b3476
-	.long	742110357                       # 0x2c3bb495
-	.long	742134660                       # 0x2c3c1384
-	.long	742167450                       # 0x2c3c939a
-	.long	742208730                       # 0x2c3d34da
-	.long	742233011                       # 0x2c3d93b3
-	.long	742274308                       # 0x2c3e3504
-	.long	742307090                       # 0x2c3eb512
-	.long	742339882                       # 0x2c3f352a
-	.long	742372674                       # 0x2c3fb542
-	.long	742405484                       # 0x2c40356c
-	.long	742429317                       # 0x2c409285
-	.long	742471037                       # 0x2c41357d
-	.long	742503824                       # 0x2c41b590
-	.long	742527563                       # 0x2c42124b
-	.long	742569377                       # 0x2c42b5a1
-	.long	742590317                       # 0x2c43076d
-	.long	742634631                       # 0x2c43b487
-	.long	742667215                       # 0x2c4433cf
-	.long	742700367                       # 0x2c44b54f
-	.long	742732646                       # 0x2c453366
-	.long	742765474                       # 0x2c45b3a2
-	.long	742798367                       # 0x2c46341f
-	.long	742831273                       # 0x2c46b4a9
-	.long	742864062                       # 0x2c4734be
-	.long	742896887                       # 0x2c47b4f7
-	.long	742929377                       # 0x2c4833e1
-	.long	808583168                       # 0x30320000
-	.long	808615957                       # 0x30328015
-	.long	808648735                       # 0x3033001f
-	.long	808681528                       # 0x30338038
-	.long	808714327                       # 0x30340057
-	.long	808747121                       # 0x30348071
-	.long	808779896                       # 0x30350078
-	.long	808812688                       # 0x30358090
-	.long	808845473                       # 0x303600a1
-	.long	808878265                       # 0x303680b9
-	.long	808911046                       # 0x303700c6
-	.long	808943829                       # 0x303780d5
-	.long	808976631                       # 0x303800f7
-	.long	809009412                       # 0x30388104
-	.long	809042199                       # 0x30390117
-	.long	809074994                       # 0x30398132
-	.long	809107783                       # 0x303a0147
-	.long	809140571                       # 0x303a815b
-	.long	809173359                       # 0x303b016f
-	.long	809206144                       # 0x303b8180
-	.long	809238937                       # 0x303c0199
-	.long	809271734                       # 0x303c81b6
-	.long	809304516                       # 0x303d01c4
-	.long	809337304                       # 0x303d81d8
-	.long	809370088                       # 0x303e01e8
-	.long	809402881                       # 0x303e8201
-	.long	809435665                       # 0x303f0211
-	.long	809468452                       # 0x303f8224
-	.long	809501235                       # 0x30400233
-	.long	809534015                       # 0x3040823f
-	.long	809566804                       # 0x30410254
-	.long	809599588                       # 0x30418264
-	.long	809632379                       # 0x3042027b
-	.long	809665160                       # 0x30428288
-	.long	809697947                       # 0x3043029b
-	.long	809730730                       # 0x304382aa
-	.long	809763519                       # 0x304402bf
-	.long	809796320                       # 0x304482e0
-	.long	809829107                       # 0x304502f3
-	.long	809861894                       # 0x30458306
-	.long	809894687                       # 0x3046031f
-	.long	809927482                       # 0x3046833a
-	.long	809960306                       # 0x30470372
-	.long	809993092                       # 0x30478384
-	.long	810025890                       # 0x304803a2
-	.long	810058675                       # 0x304883b3
-	.long	810091458                       # 0x304903c2
-	.long	810124250                       # 0x304983da
-	.long	810157036                       # 0x304a03ec
-	.long	810189824                       # 0x304a8400
-	.long	810222616                       # 0x304b0418
-	.long	810255403                       # 0x304b842b
-	.long	810288182                       # 0x304c0436
-	.long	810320967                       # 0x304c8447
-	.long	810353747                       # 0x304d0453
-	.long	810386537                       # 0x304d8469
-	.long	810419319                       # 0x304e0477
-	.long	810452109                       # 0x304e848d
-	.long	810484895                       # 0x304f049f
-	.long	810517681                       # 0x304f84b1
-	.long	810550484                       # 0x305004d4
-	.long	810583271                       # 0x305084e7
-	.long	810616056                       # 0x305104f8
-	.long	810648840                       # 0x30518508
-	.long	810681632                       # 0x30520520
-	.long	810714421                       # 0x30528535
-	.long	810747213                       # 0x3053054d
-	.long	810780001                       # 0x30538561
-	.long	810812793                       # 0x30540579
-	.long	810845586                       # 0x30548592
-	.long	810878379                       # 0x305505ab
-	.long	810911176                       # 0x305585c8
-	.long	810943955                       # 0x305605d3
-	.long	810976747                       # 0x305685eb
-	.long	811009531                       # 0x305705fb
-	.long	811042316                       # 0x3057860c
-	.long	811075103                       # 0x3058061f
-	.long	811107893                       # 0x30588635
-	.long	811140670                       # 0x3059063e
-	.long	811173459                       # 0x30598653
-	.long	811206246                       # 0x305a0666
-	.long	811239029                       # 0x305a8675
-	.long	811271829                       # 0x305b0695
-	.long	811304612                       # 0x305b86a4
-	.long	811337413                       # 0x305c06c5
-	.long	811370209                       # 0x305c86e1
-	.long	811402989                       # 0x305d06ed
-	.long	811435789                       # 0x305d870d
-	.long	811468585                       # 0x305e0729
-	.long	811501389                       # 0x305e874d
-	.long	811534179                       # 0x305f0763
-	.long	811566957                       # 0x305f876d
-	.long	811599044                       # 0x306004c4
-	.long	811630666                       # 0x3060804a
-	.long	811664215                       # 0x30610357
-	.long	811697978                       # 0x3061873a
-	.long	811729810                       # 0x30620392
-	.long	875695024                       # 0x34320bb0
-	.long	875727812                       # 0x34328bc4
-	.long	875760609                       # 0x34330be1
-	.long	875793396                       # 0x34338bf4
-	.long	875826179                       # 0x34340c03
-	.long	875859037                       # 0x34348c5d
-	.long	875891777                       # 0x34350c41
-	.long	875924512                       # 0x34358c20
-	.long	1009909904                      # 0x3c320090
-	.long	1009945896                      # 0x3c328d28
-	.long	1009978689                      # 0x3c330d41
-	.long	1010011484                      # 0x3c338d5c
-	.long	1010044281                      # 0x3c340d79
-	.long	1010077091                      # 0x3c348da3
-	.long	1010109886                      # 0x3c350dbe
-	.long	1010142692                      # 0x3c358de4
-	.long	1010175485                      # 0x3c360dfd
-	.long	1010208277                      # 0x3c368e15
-	.long	1010241062                      # 0x3c370e26
-	.long	1010273844                      # 0x3c378e34
-	.long	1010306625                      # 0x3c380e41
-	.long	1010339413                      # 0x3c388e55
-	.long	1010371819                      # 0x3c390ceb
-	.long	1010404984                      # 0x3c398e78
-	.long	1010437772                      # 0x3c3a0e8c
-	.long	1010469210                      # 0x3c3a895a
-	.long	1010503324                      # 0x3c3b0e9c
-	.long	1010536119                      # 0x3c3b8eb7
-	.long	1010568905                      # 0x3c3c0ec9
-	.long	1010601724                      # 0x3c3c8efc
-	.long	1010634502                      # 0x3c3d0f06
-	.long	1010667290                      # 0x3c3d8f1a
-	.long	1010700072                      # 0x3c3e0f28
-	.long	1010732877                      # 0x3c3e8f4d
-	.long	1010765076                      # 0x3c3f0d14
-	.long	1010798390                      # 0x3c3f8f36
-	.long	1010827449                      # 0x3c4000b9
-	.long	1010860279                      # 0x3c4080f7
-	.long	1010896276                      # 0x3c410d94
-	.long	1010929107                      # 0x3c418dd3
-	.long	1010962143                      # 0x3c420edf
-	.long	1010994793                      # 0x3c428e69
-	.long	1077025327                      # 0x40321a2f
-	.long	1077058117                      # 0x40329a45
-	.long	1077090931                      # 0x40331a73
-	.long	1077123709                      # 0x40339a7d
-	.long	1077156500                      # 0x40341a94
-	.long	1077189298                      # 0x40349ab2
-	.long	1077222082                      # 0x40351ac2
-	.long	1077254868                      # 0x40359ad4
-	.long	1077287649                      # 0x40361ae1
-	.long	1077320429                      # 0x40369aed
-	.long	1077353218                      # 0x40371b02
-	.long	1077386004                      # 0x40379b14
-	.long	1077418783                      # 0x40381b1f
-	.long	1077451569                      # 0x40389b31
-	.long	1077481363                      # 0x40390f93
-	.long	1077517121                      # 0x40399b41
-	.long	1077549908                      # 0x403a1b54
-	.long	1077582709                      # 0x403a9b75
-	.long	1077615494                      # 0x403b1b86
-	.long	1077648278                      # 0x403b9b96
-	.long	1077674097                      # 0x403c0071
-	.long	1077706896                      # 0x403c8090
-	.long	1077746679                      # 0x403d1bf7
-	.long	1077779469                      # 0x403d9c0d
-	.long	1077812252                      # 0x403e1c1c
-	.long	1077845076                      # 0x403e9c54
-	.long	1077877870                      # 0x403f1c6e
-	.long	1077910678                      # 0x403f9c96
-	.long	1077943467                      # 0x40401cab
-	.long	1077976255                      # 0x40409cbf
-	.long	1078009082                      # 0x40411cfa
-	.long	1078041877                      # 0x40419d15
-	.long	1078074670                      # 0x40421d2e
-	.long	1078107457                      # 0x40429d41
-	.long	1078140245                      # 0x40431d55
-	.long	1078173059                      # 0x40439d83
-	.long	1078205850                      # 0x40441d9a
-	.long	1078231225                      # 0x404480b9
-	.long	1078271407                      # 0x40451daf
-	.long	1078304193                      # 0x40459dc1
-	.long	1078336997                      # 0x40461de5
-	.long	1078369797                      # 0x40469e05
-	.long	1078402579                      # 0x40471e13
-	.long	1078435386                      # 0x40479e3a
-	.long	1078468267                      # 0x40481eab
-	.long	1078501221                      # 0x40489f65
-	.long	1078534012                      # 0x40491f7c
-	.long	1078566806                      # 0x40499f96
-	.long	1078599597                      # 0x404a1fad
-	.long	1078632395                      # 0x404a9fcb
-	.long	1078665187                      # 0x404b1fe3
-	.long	1078698000                      # 0x404ba010
-	.long	1078730790                      # 0x404c2026
-	.long	1078763576                      # 0x404ca038
-	.long	1078796377                      # 0x404d2059
-	.long	1078829202                      # 0x404da092
-	.long	1078861990                      # 0x404e20a6
-	.long	1078894771                      # 0x404ea0b3
-	.long	1078927693                      # 0x404f214d
-	.long	1078960579                      # 0x404fa1c3
-	.long	1078993458                      # 0x40502232
-	.long	1079026246                      # 0x4050a246
-	.long	1079059065                      # 0x40512279
-	.long	1079124617                      # 0x40522289
-	.long	1079157421                      # 0x4052a2ad
-	.long	1079190213                      # 0x405322c5
-	.long	1079223000                      # 0x4053a2d8
-	.long	1079255789                      # 0x405422ed
-	.long	1079288592                      # 0x4054a310
-	.long	1079321403                      # 0x4055233b
-	.long	1079354232                      # 0x4055a378
-	.long	1079387037                      # 0x4056239d
-	.long	1079419830                      # 0x4056a3b6
-	.long	1079452622                      # 0x405723ce
-	.long	1079485409                      # 0x4057a3e1
-	.long	1079518198                      # 0x405823f6
-	.long	1079551005                      # 0x4058a41d
-	.long	1079583820                      # 0x4059244c
-	.long	1079616633                      # 0x4059a479
-	.long	1079649421                      # 0x405a248d
-	.long	1079682205                      # 0x405aa49d
-	.long	1079714997                      # 0x405b24b5
-	.long	1079747782                      # 0x405ba4c6
-	.long	1079780569                      # 0x405c24d9
-	.long	1079813400                      # 0x405ca518
-	.long	1079846181                      # 0x405d2525
-	.long	1079878986                      # 0x405da54a
-	.long	1079911816                      # 0x405e2588
-	.long	1079937790                      # 0x405e8afe
-	.long	1079977385                      # 0x405f25a9
-	.long	1080010166                      # 0x405fa5b6
-	.long	1080042948                      # 0x406025c4
-	.long	1080075750                      # 0x4060a5e6
-	.long	1080108615                      # 0x40612647
-	.long	1080141439                      # 0x4061a67f
-	.long	1080174230                      # 0x40622696
-	.long	1080207015                      # 0x4062a6a7
-	.long	1080239860                      # 0x406326f4
-	.long	1080272649                      # 0x4063a709
-	.long	1080305440                      # 0x40642720
-	.long	1080338252                      # 0x4064a74c
-	.long	1080371047                      # 0x40652767
-	.long	1080403838                      # 0x4065a77e
-	.long	1080436630                      # 0x40662796
-	.long	1080469440                      # 0x4066a7c0
-	.long	1080502251                      # 0x406727eb
-	.long	1080535088                      # 0x4067a830
-	.long	1080567928                      # 0x40682878
-	.long	1080600729                      # 0x4068a899
-	.long	1080633547                      # 0x406928cb
-	.long	1080666361                      # 0x4069a8f9
-	.long	1080699162                      # 0x406a291a
-	.long	1080731962                      # 0x406aa93a
-	.long	1080765122                      # 0x406b2ac2
-	.long	1080797925                      # 0x406baae5
-	.long	1080830715                      # 0x406c2afb
-	.long	1080864261                      # 0x406cae05
-	.long	1080897076                      # 0x406d2e34
-	.long	1080929884                      # 0x406dae5c
-	.long	1080962698                      # 0x406e2e8a
-	.long	1080995543                      # 0x406eaed7
-	.long	1081028400                      # 0x406f2f30
-	.long	1081061224                      # 0x406faf68
-	.long	1081094011                      # 0x40702f7b
-	.long	1081126808                      # 0x4070af98
-	.long	1081149517                      # 0x4071084d
-	.long	1081192362                      # 0x4071afaa
-	.long	1081225149                      # 0x40722fbd
-	.long	1081257971                      # 0x4072aff3
-	.long	1081290763                      # 0x4073300b
-	.long	1081316764                      # 0x4073959c
-	.long	1081356319                      # 0x4074301f
-	.long	1081389113                      # 0x4074b039
-	.long	1081421898                      # 0x4075304a
-	.long	1081454686                      # 0x4075b05e
-	.long	1081487468                      # 0x4076306c
-	.long	1081512776                      # 0x40769348
-	.long	1081553041                      # 0x40773091
-	.long	1081585873                      # 0x4077b0d1
-	.long	1081618668                      # 0x407830ec
-	.long	1081651493                      # 0x4078b125
-	.long	1081684284                      # 0x4079313c
-	.long	1081717074                      # 0x4079b152
-	.long	1081749886                      # 0x407a317e
-	.long	1081782673                      # 0x407ab191
-	.long	1081815462                      # 0x407b31a6
-	.long	1081848248                      # 0x407bb1b8
-	.long	1081881065                      # 0x407c31e9
-	.long	1081913842                      # 0x407cb1f2
-	.long	1081944244                      # 0x407d28b4
-	.long	1081975275                      # 0x407da1eb
-	.long	1082011905                      # 0x407e3101
-	.long	1082041389                      # 0x407ea42d
-	.long	1082072615                      # 0x407f1e27
-	.long	1082105850                      # 0x407f9ffa
-	.long	1082138973                      # 0x4080215d
-	.long	1082170959                      # 0x40809e4f
-	.long	1082204827                      # 0x4081229b
-	.long	1082237185                      # 0x4081a101
-	.long	1082273397                      # 0x40822e75
-	.long	1082301346                      # 0x40829ba2
-	.long	1082336264                      # 0x40832408
-	.long	1082369841                      # 0x4083a731
-	.long	1082400355                      # 0x40841e63
-	.long	1082434661                      # 0x4084a465
-	.long	1082467562                      # 0x408524ea
-	.long	1082500622                      # 0x4085a60e
-	.long	1082533226                      # 0x4086256a
-	.long	1082565125                      # 0x4086a205
-	.long	1082601147                      # 0x40872ebb
-	.long	1082631772                      # 0x4087a65c
-	.long	1082661856                      # 0x40881be0
-	.long	1082697795                      # 0x4088a843
-	.long	1082727471                      # 0x40891c2f
-	.long	1082760124                      # 0x40899bbc
-	.long	1082796851                      # 0x408a2b33
-	.long	1082825140                      # 0x408a99b4
-	.long	1082864077                      # 0x408b31cd
-	.long	1082896197                      # 0x408baf45
-	.long	1082926330                      # 0x408c24fa
-	.long	1082956268                      # 0x408c99ec
-	.long	1082990411                      # 0x408d1f4b
-	.long	1083022997                      # 0x408d9e95
-	.long	1083056251                      # 0x408e207b
-	.long	1083089752                      # 0x408ea358
-	.long	1083123799                      # 0x408f2857
-	.long	1083156010                      # 0x408fa62a
-	.long	1083189260                      # 0x4090280c
-	.long	1083221308                      # 0x4090a53c
-	.long	1083255579                      # 0x40912b1b
-	.long	1083283986                      # 0x40919a12
-	.long	1083317372                      # 0x40921c7c
-	.long	1083354870                      # 0x4092aef6
-	.long	1083387862                      # 0x40932fd6
-	.long	1083417110                      # 0x4093a216
-	.long	1083448951                      # 0x40941e77
-	.long	1083485004                      # 0x4094ab4c
-	.long	1083516600                      # 0x409526b8
-	.long	1083552094                      # 0x4095b15e
-	.long	1083584162                      # 0x40962ea2
-	.long	1083613558                      # 0x4096a176
-	.long	1083646561                      # 0x40972261
-	.long	1083678922                      # 0x4097a0ca
-	.long	1083710684                      # 0x40981cdc
-	.long	1083745996                      # 0x4098a6cc
-	.long	1083780882                      # 0x40992f12
-	.long	1083810693                      # 0x4099a385
-	.long	1083843358                      # 0x409a231e
-	.long	1083873744                      # 0x409a99d0
-	.long	1083907793                      # 0x409b1ed1
-	.long	1083940604                      # 0x409b9efc
-	.long	1083977907                      # 0x409c30b3
-	.long	1084006180                      # 0x409c9f24
-	.long	1084039474                      # 0x409d2132
-	.long	1084072215                      # 0x409da117
-	.long	1084104045                      # 0x409e1d6d
-	.long	1084137899                      # 0x409ea1ab
-	.long	1084170643                      # 0x409f2193
-	.long	1084202692                      # 0x409f9ec4
-	.long	1084236243                      # 0x40a021d3
-	.long	1084268772                      # 0x40a0a0e4
-	.long	1106520557                      # 0x41f429ed
-	.long	1106848383                      # 0x41f92a7f
-	.long	1107175794                      # 0x41fe2972
-	.long	1107209256                      # 0x41feac28
-	.long	1107242326                      # 0x41ff2d56
-	.long	1107503622                      # 0x42032a06
-	.long	1107831336                      # 0x42082a28
-	.long	1107864164                      # 0x4208aa64
-	.long	1107896662                      # 0x42092956
-	.long	1107929758                      # 0x4209aa9e
-	.long	1107962285                      # 0x420a29ad
-	.long	1107995021                      # 0x420aa98d
-	.long	1108027853                      # 0x420b29cd
-	.long	1108060742                      # 0x420baa46
-	.long	1108094322                      # 0x420c2d72
-	.long	1108126556                      # 0x420cab5c
-	.long	1108159503                      # 0x420d2c0f
-	.long	1108192326                      # 0x420dac46
-	.long	1108487289                      # 0x42122c79
-	.long	1108815161                      # 0x42172d39
-	.long	1108847803                      # 0x4217acbb
-	.long	1109142749                      # 0x421c2cdd
-	.long	1109339288                      # 0x421f2c98
-	.long	1109470698                      # 0x42212dea
-	.long	1109798172                      # 0x42262d1c
-	.long	1110126024                      # 0x422b2dc8
-	.long	1110158314                      # 0x422babea
-	.long	1110191530                      # 0x422c2daa
-	.long	1110223773                      # 0x422cab9d
-	.long	1110256502                      # 0x422d2b76
-	.long	1110289801                      # 0x422dad89
-	.long	1110322121                      # 0x422e2bc9
-	.long	1110453496                      # 0x42302cf8
-	.long	1110486112                      # 0x4230ac60
-	.long	1144129400                      # 0x44320778
-	.long	1144162183                      # 0x44328787
-	.long	1144194963                      # 0x44330793
-	.long	1144227745                      # 0x443387a1
-	.long	1144260532                      # 0x443407b4
-	.long	1144293317                      # 0x443487c5
-	.long	1144326092                      # 0x443507cc
-	.long	1144358870                      # 0x443587d6
-	.long	1144391657                      # 0x443607e9
-	.long	1144424447                      # 0x443687ff
-	.long	1144457233                      # 0x44370811
-	.long	1144490014                      # 0x4437881e
-	.long	1144522797                      # 0x4438082d
-	.long	1144555573                      # 0x44388835
-	.long	1144588365                      # 0x4439084d
-	.long	1144621147                      # 0x4439885b
-	.long	1144653934                      # 0x443a086e
-	.long	1211241330                      # 0x48321372
-	.long	1211274116                      # 0x48329384
-	.long	1211306906                      # 0x4833139a
-	.long	1211339699                      # 0x483393b3
-	.long	1278350320                      # 0x4c3213f0
-	.long	1278383104                      # 0x4c329400
-	.long	1278415891                      # 0x4c331413
-	.long	1278448691                      # 0x4c339433
-	.long	1278476473                      # 0x4c3400b9
-	.long	1278509303                      # 0x4c3480f7
-	.long	1278547007                      # 0x4c35143f
-	.long	1278579789                      # 0x4c35944d
-	.long	1278612585                      # 0x4c361469
-	.long	1278645391                      # 0x4c36948f
-	.long	1278678174                      # 0x4c37149e
-	.long	1278710956                      # 0x4c3794ac
-	.long	1278743745                      # 0x4c3814c1
-	.long	1278776525                      # 0x4c3894cd
-	.long	1278809325                      # 0x4c3914ed
-	.long	1278842135                      # 0x4c399517
-	.long	1278874928                      # 0x4c3a1530
-	.long	1278907721                      # 0x4c3a9549
-	.long	1278936629                      # 0x4c3b0635
-	.long	1278973282                      # 0x4c3b9562
-	.long	1279006068                      # 0x4c3c1574
-	.long	1279038851                      # 0x4c3c9583
-	.long	1279071644                      # 0x4c3d159c
-	.long	1279102131                      # 0x4c3d8cb3
-	.long	1279137289                      # 0x4c3e1609
-	.long	1279169963                      # 0x4c3e95ab
-	.long	1279202859                      # 0x4c3f162b
-	.long	1279234888                      # 0x4c3f9348
-	.long	1279268289                      # 0x4c4015c1
-	.long	1279300572                      # 0x4c4093dc
-	.long	1279333881                      # 0x4c4115f9
-	.long	1279366268                      # 0x4c41947c
-	.long	1279399397                      # 0x4c4215e5
-	.long	1279431620                      # 0x4c4293c4
-	.long	1345467827                      # 0x503235b3
-	.long	1345500610                      # 0x5032b5c2
-	.long	1345533389                      # 0x503335cd
-	.long	1345566173                      # 0x5033b5dd
-	.long	1345598966                      # 0x503435f6
-	.long	1345631760                      # 0x5034b610
-	.long	1345664542                      # 0x5035361e
-	.long	1345697332                      # 0x5035b634
-	.long	1345730118                      # 0x50363646
-	.long	1345762908                      # 0x5036b65c
-	.long	1345795701                      # 0x50373675
-	.long	1345828488                      # 0x5037b688
-	.long	1345861280                      # 0x503836a0
-	.long	1345894065                      # 0x5038b6b1
-	.long	1345926854                      # 0x503936c6
-	.long	1345959642                      # 0x5039b6da
-	.long	1345992442                      # 0x503a36fa
-	.long	1346025232                      # 0x503ab710
-	.long	1346058024                      # 0x503b3728
-	.long	1346090810                      # 0x503bb73a
-	.long	1346123606                      # 0x503c3756
-	.long	1346156397                      # 0x503cb76d
-	.long	1346189190                      # 0x503d3786
-	.long	1346221980                      # 0x503db79c
-	.long	1346254761                      # 0x503e37a9
-	.long	1346287551                      # 0x503eb7bf
-	.long	1346320337                      # 0x503f37d1
-	.long	1346339763                      # 0x503f83b3
-	.long	1346385892                      # 0x504037e4
-	.long	1346418676                      # 0x5040b7f4
-	.long	1346451470                      # 0x5041380e
-	.long	1346484253                      # 0x5041b81d
-	.long	1346517047                      # 0x50423837
-	.long	1346549844                      # 0x5042b854
-	.long	1346582628                      # 0x50433864
-	.long	1346615412                      # 0x5043b874
-	.long	1346648209                      # 0x50443891
-	.long	1346667625                      # 0x50448469
-	.long	1346713765                      # 0x504538a5
-	.long	1346746563                      # 0x5045b8c3
-	.long	1346779350                      # 0x504638d6
-	.long	1346812140                      # 0x5046b8ec
-	.long	1346844926                      # 0x504738fe
-	.long	1346877715                      # 0x5047b913
-	.long	1346910521                      # 0x50483939
-	.long	1346943303                      # 0x5048b947
-	.long	1346976090                      # 0x5049395a
-	.long	1347008879                      # 0x5049b96f
-	.long	1347041669                      # 0x504a3985
-	.long	1347074453                      # 0x504ab995
-	.long	1347107253                      # 0x504b39b5
-	.long	1347140040                      # 0x504bb9c8
-	.long	1347172843                      # 0x504c39eb
-	.long	1347205657                      # 0x504cba19
-	.long	1347238470                      # 0x504d3a46
-	.long	1347271267                      # 0x504dba63
-	.long	1347304062                      # 0x504e3a7e
-	.long	1347336858                      # 0x504eba9a
-	.long	1347369644                      # 0x504f3aac
-	.long	1347402435                      # 0x504fbac3
-	.long	1347435218                      # 0x50503ad2
-	.long	1347454761                      # 0x50508729
-	.long	1347500773                      # 0x50513ae5
-	.long	1347532931                      # 0x5051b883
-	.long	1347566123                      # 0x50523a2b
-	.long	1479675857                      # 0x58320fd1
-	.long	1748111251                      # 0x68320f93
-	.long	1748143339                      # 0x68328ceb
-	.long	1748176126                      # 0x68330cfe
-	.long	1748209569                      # 0x68338fa1
-	.long	1748242353                      # 0x68340fb1
-	.long	1748271351                      # 0x683480f7
-	.long	1748306330                      # 0x6835099a
-	.long	1815220057                      # 0x6c320f59
-	.long	1815252130                      # 0x6c328ca2
-	.long	1815285604                      # 0x6c330f64
-	.long	1815318397                      # 0x6c338f7d
-	.long	1949436518                      # 0x74320a66
-	.long	1949466809                      # 0x743280b9
-	.long	1949502643                      # 0x74330cb3
-	.long	2016545227                      # 0x783209cb
-	.long	2016578016                      # 0x783289e0
-	.long	2016610796                      # 0x783309ec
-	.long	2016641168                      # 0x78338090
-	.long	2016676347                      # 0x783409fb
-	.long	2016709136                      # 0x78348a10
-	.long	2016741935                      # 0x78350a2f
-	.long	2016774737                      # 0x78358a51
-	.long	2016807526                      # 0x78360a66
-	.long	2016840316                      # 0x78368a7c
-	.long	2016873100                      # 0x78370a8c
-	.long	2016905901                      # 0x78378aad
-	.long	2016938688                      # 0x78380ac0
-	.long	2016971474                      # 0x78388ad2
-	.long	2017004255                      # 0x78390adf
-	.long	2017037054                      # 0x78398afe
-	.long	2017069843                      # 0x783a0b13
-	.long	2017102625                      # 0x783a8b21
-	.long	2017135403                      # 0x783b0b2b
-	.long	2017168191                      # 0x783b8b3f
-	.long	2017200982                      # 0x783c0b56
-	.long	2017233771                      # 0x783c8b6b
-	.long	2017266562                      # 0x783d0b82
-	.long	2017299351                      # 0x783d8b97
-	.long	2017331949                      # 0x783e0aed
-	.long	2017364639                      # 0x783e8a9f
-	.long	2083656289                      # 0x7c321261
-	.long	2150765711                      # 0x8032148f
-	.long	2150793360                      # 0x80328090
-	.long	2150838959                      # 0x803332af
-	.long	2150858937                      # 0x803380b9
-	.long	2150904510                      # 0x803432be
-	.long	2150937126                      # 0x8034b226
-	.long	2150969924                      # 0x80353244
-	.long	2151002834                      # 0x8035b2d2
-	.long	2151035526                      # 0x80363286
-	.long	2151068213                      # 0x8036b235
-	.long	2151101048                      # 0x80373278
-	.long	2151133715                      # 0x8037b213
-	.long	2151166617                      # 0x80383299
-	.long	2151199317                      # 0x8038b255
-	.long	2151232106                      # 0x8039326a
-	.size	kOpenSSLReasonValues, 3020
-	.type	kOpenSSLReasonValuesLen,@object # @kOpenSSLReasonValuesLen
-	.globl	kOpenSSLReasonValuesLen
-	.p2align	3, 0x0
-kOpenSSLReasonValuesLen:
-	.quad	755                             # 0x2f3
-	.size	kOpenSSLReasonValuesLen, 8
-	.type	kOpenSSLReasonStringData,@object # @kOpenSSLReasonStringData
-	.globl	kOpenSSLReasonStringData
-	.p2align	4, 0x0
-kOpenSSLReasonStringData:
-	.asciz	"ASN1_LENGTH_MISMATCH\000AUX_ERROR\000BAD_GET_ASN1_OBJECT_CALL\000BAD_OBJECT_HEADER\000BAD_TEMPLATE\000BMPSTRING_IS_WRONG_LENGTH\000BN_LIB\000BOOLEAN_IS_WRONG_LENGTH\000BUFFER_TOO_SMALL\000CONTEXT_NOT_INITIALISED\000DECODE_ERROR\000DEPTH_EXCEEDED\000DIGEST_AND_KEY_TYPE_NOT_SUPPORTED\000ENCODE_ERROR\000ERROR_GETTING_TIME\000EXPECTING_AN_ASN1_SEQUENCE\000EXPECTING_AN_INTEGER\000EXPECTING_AN_OBJECT\000EXPECTING_A_BOOLEAN\000EXPECTING_A_TIME\000EXPLICIT_LENGTH_MISMATCH\000EXPLICIT_TAG_NOT_CONSTRUCTED\000FIELD_MISSING\000FIRST_NUM_TOO_LARGE\000HEADER_TOO_LONG\000ILLEGAL_BITSTRING_FORMAT\000ILLEGAL_BOOLEAN\000ILLEGAL_CHARACTERS\000ILLEGAL_FORMAT\000ILLEGAL_HEX\000ILLEGAL_IMPLICIT_TAG\000ILLEGAL_INTEGER\000ILLEGAL_NESTED_TAGGING\000ILLEGAL_NULL\000ILLEGAL_NULL_VALUE\000ILLEGAL_OBJECT\000ILLEGAL_OPTIONAL_ANY\000ILLEGAL_OPTIONS_ON_ITEM_TEMPLATE\000ILLEGAL_TAGGED_ANY\000ILLEGAL_TIME_VALUE\000INTEGER_NOT_ASCII_FORMAT\000INTEGER_TOO_LARGE_FOR_LONG\000INVALID_BIT_STRING_BITS_LEFT\000INVALID_BIT_STRING_PADDING\000INVALID_BMPSTRING\000INVALID_DIGIT\000INVALID_INTEGER\000INVALID_MODIFIER\000INVALID_NUMBER\000INVALID_OBJECT_ENCODING\000INVALID_SEPARATOR\000INVALID_TIME_FORMAT\000INVALID_UNIVERSALSTRING\000INVALID_UTF8STRING\000LIST_ERROR\000MISSING_ASN1_EOS\000MISSING_EOC\000MISSING_SECOND_NUMBER\000MISSING_VALUE\000MSTRING_NOT_UNIVERSAL\000MSTRING_WRONG_TAG\000NESTED_ASN1_ERROR\000NESTED_ASN1_STRING\000NESTED_TOO_DEEP\000NON_HEX_CHARACTERS\000NOT_ASCII_FORMAT\000NOT_ENOUGH_DATA\000NO_MATCHING_CHOICE_TYPE\000NULL_IS_WRONG_LENGTH\000OBJECT_NOT_ASCII_FORMAT\000ODD_NUMBER_OF_CHARS\000SECOND_NUMBER_TOO_LARGE\000SEQUENCE_LENGTH_MISMATCH\000SEQUENCE_NOT_CONSTRUCTED\000SEQUENCE_OR_SET_NEEDS_CONFIG\000SHORT_LINE\000STREAMING_NOT_SUPPORTED\000STRING_TOO_LONG\000STRING_TOO_SHORT\000TAG_VALUE_TOO_HIGH\000TIME_NOT_ASCII_FORMAT\000TOO_LONG\000TYPE_NOT_CONSTRUCTED\000TYPE_NOT_PRIMITIVE\000UNEXPECTED_EOC\000UNIVERSALSTRING_IS_WRONG_LENGTH\000UNKNOWN_FORMAT\000UNKNOWN_MESSAGE_DIGEST_ALGORITHM\000UNKNOWN_SIGNATURE_ALGORITHM\000UNKNOWN_TAG\000UNSUPPORTED_ANY_DEFINED_BY_TYPE\000UNSUPPORTED_PUBLIC_KEY_TYPE\000UNSUPPORTED_TYPE\000WRONG_INTEGER_TYPE\000WRONG_PUBLIC_KEY_TYPE\000WRONG_TAG\000WRONG_TYPE\000BAD_FOPEN_MODE\000BROKEN_PIPE\000CONNECT_ERROR\000ERROR_SETTING_NBIO\000INVALID_ARGUMENT\000IN_USE\000KEEPALIVE\000NBIO_CONNECT_ERROR\000NO_HOSTNAME_SPECIFIED\000NO_PORT_SPECIFIED\000NO_SUCH_FILE\000NULL_PARAMETER\000SYS_LIB\000UNABLE_TO_CREATE_SOCKET\000UNINITIALIZED\000UNSUPPORTED_METHOD\000WRITE_TO_READ_ONLY_BIO\000ARG2_LT_ARG3\000BAD_ENCODING\000BAD_RECIPROCAL\000BIGNUM_TOO_LONG\000BITS_TOO_SMALL\000CALLED_WITH_EVEN_MODULUS\000DIV_BY_ZERO\000EXPAND_ON_STATIC_BIGNUM_DATA\000INPUT_NOT_REDUCED\000INVALID_INPUT\000INVALID_RANGE\000NEGATIVE_NUMBER\000NOT_A_SQUARE\000NOT_INITIALIZED\000NO_INVERSE\000PRIVATE_KEY_TOO_LARGE\000P_IS_NOT_PRIME\000TOO_MANY_ITERATIONS\000TOO_MANY_TEMPORARY_VARIABLES\000AES_KEY_SETUP_FAILED\000BAD_DECRYPT\000BAD_KEY_LENGTH\000CTRL_NOT_IMPLEMENTED\000CTRL_OPERATION_NOT_IMPLEMENTED\000DATA_NOT_MULTIPLE_OF_BLOCK_LENGTH\000INITIALIZATION_ERROR\000INPUT_NOT_INITIALIZED\000INVALID_AD_SIZE\000INVALID_KEY_LENGTH\000INVALID_NONCE\000INVALID_NONCE_SIZE\000INVALID_OPERATION\000IV_TOO_LARGE\000NO_CIPHER_SET\000NO_DIRECTION_SET\000OUTPUT_ALIASES_INPUT\000TAG_TOO_LARGE\000TOO_LARGE\000UNSUPPORTED_AD_SIZE\000UNSUPPORTED_INPUT_SIZE\000UNSUPPORTED_KEY_SIZE\000UNSUPPORTED_NONCE_SIZE\000UNSUPPORTED_TAG_SIZE\000WRONG_FINAL_BLOCK_LENGTH\000LIST_CANNOT_BE_NULL\000MISSING_CLOSE_SQUARE_BRACKET\000MISSING_EQUAL_SIGN\000NO_CLOSE_BRACE\000UNABLE_TO_CREATE_NEW_SECTION\000VARIABLE_EXPANSION_NOT_SUPPORTED\000VARIABLE_EXPANSION_TOO_LONG\000VARIABLE_HAS_NO_VALUE\000BAD_GENERATOR\000INVALID_PUBKEY\000MODULUS_TOO_LARGE\000NO_PRIVATE_VALUE\000UNKNOWN_HASH\000BAD_Q_VALUE\000BAD_VERSION\000INVALID_PARAMETERS\000MISSING_PARAMETERS\000NEED_NEW_SETUP_VALUES\000BIGNUM_OUT_OF_RANGE\000COORDINATES_OUT_OF_RANGE\000D2I_ECPKPARAMETERS_FAILURE\000EC_GROUP_NEW_BY_NAME_FAILURE\000GROUP2PKPARAMETERS_FAILURE\000GROUP_MISMATCH\000I2D_ECPKPARAMETERS_FAILURE\000INCOMPATIBLE_OBJECTS\000INVALID_COFACTOR\000INVALID_COMPRESSED_POINT\000INVALID_COMPRESSION_BIT\000INVALID_ENCODING\000INVALID_FIELD\000INVALID_FORM\000INVALID_GROUP_ORDER\000INVALID_PRIVATE_KEY\000INVALID_SCALAR\000MISSING_PRIVATE_KEY\000NON_NAMED_CURVE\000PKPARAMETERS2GROUP_FAILURE\000POINT_AT_INFINITY\000POINT_IS_NOT_ON_CURVE\000PUBLIC_KEY_VALIDATION_FAILED\000SLOT_FULL\000UNDEFINED_GENERATOR\000UNKNOWN_GROUP\000UNKNOWN_ORDER\000WRONG_CURVE_PARAMETERS\000WRONG_ORDER\000KDF_FAILED\000POINT_ARITHMETIC_FAILURE\000UNKNOWN_DIGEST_LENGTH\000BAD_SIGNATURE\000NOT_IMPLEMENTED\000RANDOM_NUMBER_GENERATION_FAILED\000OPERATION_NOT_SUPPORTED\000COMMAND_NOT_SUPPORTED\000DIFFERENT_KEY_TYPES\000DIFFERENT_PARAMETERS\000EMPTY_PSK\000EXPECTING_AN_EC_KEY_KEY\000EXPECTING_AN_RSA_KEY\000EXPECTING_A_DSA_KEY\000ILLEGAL_OR_UNSUPPORTED_PADDING_MODE\000INVALID_BUFFER_SIZE\000INVALID_DIGEST_LENGTH\000INVALID_DIGEST_TYPE\000INVALID_KEYBITS\000INVALID_MGF1_MD\000INVALID_PADDING_MODE\000INVALID_PEER_KEY\000INVALID_PSS_SALTLEN\000INVALID_SIGNATURE\000KEYS_NOT_SET\000MEMORY_LIMIT_EXCEEDED\000NOT_A_PRIVATE_KEY\000NOT_XOF_OR_INVALID_LENGTH\000NO_DEFAULT_DIGEST\000NO_KEY_SET\000NO_MDC2_SUPPORT\000NO_NID_FOR_CURVE\000NO_OPERATION_SET\000NO_PARAMETERS_SET\000OPERATION_NOT_SUPPORTED_FOR_THIS_KEYTYPE\000OPERATON_NOT_INITIALIZED\000UNKNOWN_PUBLIC_KEY_TYPE\000UNSUPPORTED_ALGORITHM\000OUTPUT_TOO_LARGE\000INVALID_OID_STRING\000UNKNOWN_NID\000BAD_BASE64_DECODE\000BAD_END_LINE\000BAD_IV_CHARS\000BAD_PASSWORD_READ\000CIPHER_IS_NULL\000ERROR_CONVERTING_PRIVATE_KEY\000NOT_DEK_INFO\000NOT_ENCRYPTED\000NOT_PROC_TYPE\000NO_START_LINE\000READ_KEY\000SHORT_HEADER\000UNSUPPORTED_CIPHER\000UNSUPPORTED_ENCRYPTION\000BAD_PKCS7_VERSION\000NOT_PKCS7_SIGNED_DATA\000NO_CERTIFICATES_INCLUDED\000NO_CRLS_INCLUDED\000AMBIGUOUS_FRIENDLY_NAME\000BAD_ITERATION_COUNT\000BAD_PKCS12_DATA\000BAD_PKCS12_VERSION\000CIPHER_HAS_NO_OBJECT_IDENTIFIER\000CRYPT_ERROR\000ENCRYPT_ERROR\000ERROR_SETTING_CIPHER_PARAMS\000INCORRECT_PASSWORD\000INVALID_CHARACTERS\000KEYGEN_FAILURE\000KEY_GEN_ERROR\000METHOD_NOT_SUPPORTED\000MISSING_MAC\000MULTIPLE_PRIVATE_KEYS_IN_PKCS12\000PKCS12_PUBLIC_KEY_INTEGRITY_NOT_SUPPORTED\000PKCS12_TOO_DEEPLY_NESTED\000PRIVATE_KEY_DECODE_ERROR\000PRIVATE_KEY_ENCODE_ERROR\000UNKNOWN_ALGORITHM\000UNKNOWN_CIPHER\000UNKNOWN_CIPHER_ALGORITHM\000UNKNOWN_DIGEST\000UNSUPPORTED_KEYLENGTH\000UNSUPPORTED_KEY_DERIVATION_FUNCTION\000UNSUPPORTED_OPTIONS\000UNSUPPORTED_PRF\000UNSUPPORTED_PRIVATE_KEY_ALGORITHM\000UNSUPPORTED_SALT_TYPE\000BAD_E_VALUE\000BAD_FIXED_HEADER_DECRYPT\000BAD_PAD_BYTE_COUNT\000BAD_RSA_PARAMETERS\000BLOCK_TYPE_IS_NOT_01\000BLOCK_TYPE_IS_NOT_02\000BN_NOT_INITIALIZED\000CANNOT_RECOVER_MULTI_PRIME_KEY\000CRT_PARAMS_ALREADY_GIVEN\000CRT_VALUES_INCORRECT\000DATA_LEN_NOT_EQUAL_TO_MOD_LEN\000DATA_TOO_LARGE\000DATA_TOO_LARGE_FOR_KEY_SIZE\000DATA_TOO_LARGE_FOR_MODULUS\000DATA_TOO_SMALL\000DATA_TOO_SMALL_FOR_KEY_SIZE\000DIGEST_TOO_BIG_FOR_RSA_KEY\000D_E_NOT_CONGRUENT_TO_1\000D_OUT_OF_RANGE\000EMPTY_PUBLIC_KEY\000FIRST_OCTET_INVALID\000INCONSISTENT_SET_OF_CRT_VALUES\000INTERNAL_ERROR\000INVALID_MESSAGE_LENGTH\000KEY_SIZE_TOO_SMALL\000LAST_OCTET_INVALID\000MUST_HAVE_AT_LEAST_TWO_PRIMES\000NO_PUBLIC_EXPONENT\000NULL_BEFORE_BLOCK_MISSING\000N_NOT_EQUAL_P_Q\000OAEP_DECODING_ERROR\000ONLY_ONE_OF_P_Q_GIVEN\000OUTPUT_BUFFER_TOO_SMALL\000PADDING_CHECK_FAILED\000PKCS_DECODING_ERROR\000SLEN_CHECK_FAILED\000SLEN_RECOVERY_FAILED\000UNKNOWN_ALGORITHM_TYPE\000UNKNOWN_PADDING_TYPE\000VALUE_MISSING\000WRONG_SIGNATURE_LENGTH\000ALPN_MISMATCH_ON_EARLY_DATA\000ALPS_MISMATCH_ON_EARLY_DATA\000APPLICATION_DATA_INSTEAD_OF_HANDSHAKE\000APPLICATION_DATA_ON_SHUTDOWN\000APP_DATA_IN_HANDSHAKE\000ATTEMPT_TO_REUSE_SESSION_IN_DIFFERENT_CONTEXT\000BAD_ALERT\000BAD_CHANGE_CIPHER_SPEC\000BAD_DATA_RETURNED_BY_CALLBACK\000BAD_DH_P_LENGTH\000BAD_DIGEST_LENGTH\000BAD_ECC_CERT\000BAD_ECPOINT\000BAD_HANDSHAKE_RECORD\000BAD_HELLO_REQUEST\000BAD_LENGTH\000BAD_PACKET_LENGTH\000BAD_RSA_ENCRYPT\000BAD_SRTP_MKI_VALUE\000BAD_SRTP_PROTECTION_PROFILE_LIST\000BAD_SSL_FILETYPE\000BAD_WRITE_RETRY\000BIO_NOT_SET\000BLOCK_CIPHER_PAD_IS_WRONG\000CANNOT_HAVE_BOTH_PRIVKEY_AND_METHOD\000CANNOT_PARSE_LEAF_CERT\000CA_DN_LENGTH_MISMATCH\000CA_DN_TOO_LONG\000CCS_RECEIVED_EARLY\000CERTIFICATE_AND_PRIVATE_KEY_MISMATCH\000CERTIFICATE_VERIFY_FAILED\000CERT_CB_ERROR\000CERT_DECOMPRESSION_FAILED\000CERT_LENGTH_MISMATCH\000CHANNEL_ID_NOT_P256\000CHANNEL_ID_SIGNATURE_INVALID\000CIPHER_MISMATCH_ON_EARLY_DATA\000CIPHER_OR_HASH_UNAVAILABLE\000CLIENTHELLO_PARSE_FAILED\000CLIENTHELLO_TLSEXT\000CONNECTION_REJECTED\000CONNECTION_TYPE_NOT_SET\000COULD_NOT_PARSE_HINTS\000CUSTOM_EXTENSION_ERROR\000DATA_LENGTH_TOO_LONG\000DECRYPTION_FAILED\000DECRYPTION_FAILED_OR_BAD_RECORD_MAC\000DH_PUBLIC_VALUE_LENGTH_IS_WRONG\000DH_P_TOO_LONG\000DIGEST_CHECK_FAILED\000DOWNGRADE_DETECTED\000DTLS_MESSAGE_TOO_BIG\000DUPLICATE_EXTENSION\000DUPLICATE_KEY_SHARE\000DUPLICATE_SIGNATURE_ALGORITHM\000EARLY_DATA_NOT_IN_USE\000ECC_CERT_NOT_FOR_SIGNING\000ECH_REJECTED\000ECH_SERVER_CONFIG_AND_PRIVATE_KEY_MISMATCH\000ECH_SERVER_CONFIG_UNSUPPORTED_EXTENSION\000ECH_SERVER_WOULD_HAVE_NO_RETRY_CONFIGS\000EMPTY_HELLO_RETRY_REQUEST\000EMS_STATE_INCONSISTENT\000ENCRYPTED_LENGTH_TOO_LONG\000ERROR_ADDING_EXTENSION\000ERROR_IN_RECEIVED_CIPHER_LIST\000ERROR_PARSING_EXTENSION\000EXCESSIVE_MESSAGE_SIZE\000EXCESS_HANDSHAKE_DATA\000EXTRA_DATA_IN_MESSAGE\000FRAGMENT_MISMATCH\000GOT_NEXT_PROTO_WITHOUT_EXTENSION\000HANDSHAKE_FAILURE_ON_CLIENT_HELLO\000HANDSHAKE_NOT_COMPLETE\000HTTPS_PROXY_REQUEST\000HTTP_REQUEST\000INAPPROPRIATE_FALLBACK\000INCONSISTENT_CLIENT_HELLO\000INCONSISTENT_ECH_NEGOTIATION\000INVALID_ALPN_PROTOCOL\000INVALID_ALPN_PROTOCOL_LIST\000INVALID_CLIENT_HELLO_INNER\000INVALID_COMMAND\000INVALID_COMPRESSION_LIST\000INVALID_DELEGATED_CREDENTIAL\000INVALID_ECH_CONFIG_LIST\000INVALID_ECH_PUBLIC_NAME\000INVALID_MESSAGE\000INVALID_OUTER_EXTENSION\000INVALID_OUTER_RECORD_TYPE\000INVALID_SCT_LIST\000INVALID_SIGNATURE_ALGORITHM\000INVALID_SSL_SESSION\000INVALID_TICKET_KEYS_LENGTH\000KEY_USAGE_BIT_INCORRECT\000LENGTH_MISMATCH\000MISSING_EXTENSION\000MISSING_KEY_SHARE\000MISSING_RSA_CERTIFICATE\000MISSING_TMP_DH_KEY\000MISSING_TMP_ECDH_KEY\000MIXED_SPECIAL_OPERATOR_WITH_GROUPS\000MTU_TOO_SMALL\000NEGOTIATED_ALPS_WITHOUT_ALPN\000NEGOTIATED_BOTH_NPN_AND_ALPN\000NEGOTIATED_TB_WITHOUT_EMS_OR_RI\000NESTED_GROUP\000NO_APPLICATION_PROTOCOL\000NO_CERTIFICATES_RETURNED\000NO_CERTIFICATE_ASSIGNED\000NO_CERTIFICATE_SET\000NO_CIPHERS_AVAILABLE\000NO_CIPHERS_PASSED\000NO_CIPHERS_SPECIFIED\000NO_CIPHER_MATCH\000NO_COMMON_SIGNATURE_ALGORITHMS\000NO_COMPRESSION_SPECIFIED\000NO_GROUPS_SPECIFIED\000NO_METHOD_SPECIFIED\000NO_P256_SUPPORT\000NO_PRIVATE_KEY_ASSIGNED\000NO_RENEGOTIATION\000NO_REQUIRED_DIGEST\000NO_SHARED_CIPHER\000NO_SHARED_GROUP\000NO_SUPPORTED_VERSIONS_ENABLED\000NULL_SSL_CTX\000NULL_SSL_METHOD_PASSED\000OCSP_CB_ERROR\000OLD_SESSION_CIPHER_NOT_RETURNED\000OLD_SESSION_PRF_HASH_MISMATCH\000OLD_SESSION_VERSION_NOT_RETURNED\000PARSE_TLSEXT\000PATH_TOO_LONG\000PEER_DID_NOT_RETURN_A_CERTIFICATE\000PEER_ERROR_UNSUPPORTED_CERTIFICATE_TYPE\000PRE_SHARED_KEY_MUST_BE_LAST\000PRIVATE_KEY_OPERATION_FAILED\000PROTOCOL_IS_SHUTDOWN\000PSK_IDENTITY_BINDER_COUNT_MISMATCH\000PSK_IDENTITY_NOT_FOUND\000PSK_NO_CLIENT_CB\000PSK_NO_SERVER_CB\000QUIC_INTERNAL_ERROR\000QUIC_TRANSPORT_PARAMETERS_MISCONFIGURED\000READ_TIMEOUT_EXPIRED\000RECORD_LENGTH_MISMATCH\000RECORD_TOO_LARGE\000RENEGOTIATION_EMS_MISMATCH\000RENEGOTIATION_ENCODING_ERR\000RENEGOTIATION_MISMATCH\000REQUIRED_CIPHER_MISSING\000RESUMED_EMS_SESSION_WITHOUT_EMS_EXTENSION\000RESUMED_NON_EMS_SESSION_WITH_EMS_EXTENSION\000SCSV_RECEIVED_WHEN_RENEGOTIATING\000SECOND_SERVERHELLO_VERSION_MISMATCH\000SERVERHELLO_TLSEXT\000SERVER_CERT_CHANGED\000SERVER_ECHOED_INVALID_SESSION_ID\000SESSION_ID_CONTEXT_UNINITIALIZED\000SESSION_MAY_NOT_BE_CREATED\000SHUTDOWN_WHILE_IN_INIT\000SIGNATURE_ALGORITHMS_EXTENSION_SENT_BY_SERVER\000SRTP_COULD_NOT_ALLOCATE_PROFILES\000SRTP_UNKNOWN_PROTECTION_PROFILE\000SSL3_EXT_INVALID_SERVERNAME\000SSLV3_ALERT_BAD_CERTIFICATE\000SSLV3_ALERT_BAD_RECORD_MAC\000SSLV3_ALERT_CERTIFICATE_EXPIRED\000SSLV3_ALERT_CERTIFICATE_REVOKED\000SSLV3_ALERT_CERTIFICATE_UNKNOWN\000SSLV3_ALERT_CLOSE_NOTIFY\000SSLV3_ALERT_DECOMPRESSION_FAILURE\000SSLV3_ALERT_HANDSHAKE_FAILURE\000SSLV3_ALERT_ILLEGAL_PARAMETER\000SSLV3_ALERT_NO_CERTIFICATE\000SSLV3_ALERT_UNEXPECTED_MESSAGE\000SSLV3_ALERT_UNSUPPORTED_CERTIFICATE\000SSL_CTX_HAS_NO_DEFAULT_SSL_VERSION\000SSL_HANDSHAKE_FAILURE\000SSL_SESSION_ID_CONTEXT_TOO_LONG\000SSL_SESSION_ID_TOO_LONG\000TICKET_ENCRYPTION_FAILED\000TLS13_DOWNGRADE\000TLSV1_ALERT_ACCESS_DENIED\000TLSV1_ALERT_BAD_CERTIFICATE_HASH_VALUE\000TLSV1_ALERT_BAD_CERTIFICATE_STATUS_RESPONSE\000TLSV1_ALERT_CERTIFICATE_REQUIRED\000TLSV1_ALERT_CERTIFICATE_UNOBTAINABLE\000TLSV1_ALERT_DECODE_ERROR\000TLSV1_ALERT_DECRYPTION_FAILED\000TLSV1_ALERT_DECRYPT_ERROR\000TLSV1_ALERT_ECH_REQUIRED\000TLSV1_ALERT_EXPORT_RESTRICTION\000TLSV1_ALERT_INAPPROPRIATE_FALLBACK\000TLSV1_ALERT_INSUFFICIENT_SECURITY\000TLSV1_ALERT_INTERNAL_ERROR\000TLSV1_ALERT_NO_APPLICATION_PROTOCOL\000TLSV1_ALERT_NO_RENEGOTIATION\000TLSV1_ALERT_PROTOCOL_VERSION\000TLSV1_ALERT_RECORD_OVERFLOW\000TLSV1_ALERT_UNKNOWN_CA\000TLSV1_ALERT_UNKNOWN_PSK_IDENTITY\000TLSV1_ALERT_UNRECOGNIZED_NAME\000TLSV1_ALERT_UNSUPPORTED_EXTENSION\000TLSV1_ALERT_USER_CANCELLED\000TLS_PEER_DID_NOT_RESPOND_WITH_CERTIFICATE_LIST\000TLS_RSA_ENCRYPTED_VALUE_LENGTH_IS_WRONG\000TOO_MANY_EMPTY_FRAGMENTS\000TOO_MANY_KEY_UPDATES\000TOO_MANY_WARNING_ALERTS\000TOO_MUCH_READ_EARLY_DATA\000TOO_MUCH_SKIPPED_EARLY_DATA\000UNABLE_TO_FIND_ECDH_PARAMETERS\000UNCOMPRESSED_CERT_TOO_LARGE\000UNEXPECTED_COMPATIBILITY_MODE\000UNEXPECTED_EXTENSION\000UNEXPECTED_EXTENSION_ON_EARLY_DATA\000UNEXPECTED_MESSAGE\000UNEXPECTED_OPERATOR_IN_GROUP\000UNEXPECTED_RECORD\000UNKNOWN_ALERT_TYPE\000UNKNOWN_CERTIFICATE_TYPE\000UNKNOWN_CERT_COMPRESSION_ALG\000UNKNOWN_CIPHER_RETURNED\000UNKNOWN_CIPHER_TYPE\000UNKNOWN_KEY_EXCHANGE_TYPE\000UNKNOWN_PROTOCOL\000UNKNOWN_SSL_VERSION\000UNKNOWN_STATE\000UNSAFE_LEGACY_RENEGOTIATION_DISABLED\000UNSUPPORTED_COMPRESSION_ALGORITHM\000UNSUPPORTED_ECH_SERVER_CONFIG\000UNSUPPORTED_ELLIPTIC_CURVE\000UNSUPPORTED_PROTOCOL\000UNSUPPORTED_PROTOCOL_FOR_CUSTOM_KEY\000WRONG_CERTIFICATE_TYPE\000WRONG_CIPHER_RETURNED\000WRONG_CURVE\000WRONG_ENCRYPTION_LEVEL_RECEIVED\000WRONG_MESSAGE_TYPE\000WRONG_SIGNATURE_TYPE\000WRONG_SSL_VERSION\000WRONG_VERSION_NUMBER\000WRONG_VERSION_ON_EARLY_DATA\000X509_LIB\000X509_VERIFICATION_SETUP_PROBLEMS\000BAD_VALIDITY_CHECK\000DECODE_FAILURE\000INVALID_KEY_ID\000INVALID_METADATA\000INVALID_METADATA_KEY\000INVALID_PROOF\000INVALID_TOKEN\000NO_KEYS_CONFIGURED\000NO_SRR_KEY_CONFIGURED\000OVER_BATCHSIZE\000SRR_SIGNATURE_ERROR\000TOO_MANY_KEYS\000AKID_MISMATCH\000BAD_X509_FILETYPE\000BASE64_DECODE_ERROR\000CANT_CHECK_DH_KEY\000CERT_ALREADY_IN_HASH_TABLE\000CRL_ALREADY_DELTA\000CRL_VERIFY_FAILURE\000DELTA_CRL_WITHOUT_CRL_NUMBER\000IDP_MISMATCH\000INVALID_DIRECTORY\000INVALID_FIELD_FOR_VERSION\000INVALID_FIELD_NAME\000INVALID_PARAMETER\000INVALID_POLICY_EXTENSION\000INVALID_PSS_PARAMETERS\000INVALID_TRUST\000INVALID_VERSION\000ISSUER_MISMATCH\000KEY_TYPE_MISMATCH\000KEY_VALUES_MISMATCH\000LOADING_CERT_DIR\000LOADING_DEFAULTS\000NAME_TOO_LONG\000NEWER_CRL_NOT_NEWER\000NO_CERTIFICATE_FOUND\000NO_CERTIFICATE_OR_CRL_FOUND\000NO_CERT_SET_FOR_US_TO_VERIFY\000NO_CRL_FOUND\000NO_CRL_NUMBER\000PUBLIC_KEY_DECODE_ERROR\000PUBLIC_KEY_ENCODE_ERROR\000SHOULD_RETRY\000SIGNATURE_ALGORITHM_MISMATCH\000UNKNOWN_KEY_TYPE\000UNKNOWN_PURPOSE_ID\000UNKNOWN_TRUST_ID\000WRONG_LOOKUP_TYPE\000BAD_IP_ADDRESS\000BAD_OBJECT\000BN_DEC2BN_ERROR\000BN_TO_ASN1_INTEGER_ERROR\000CANNOT_FIND_FREE_FUNCTION\000DIRNAME_ERROR\000DISTPOINT_ALREADY_SET\000DUPLICATE_ZONE_ID\000ERROR_CONVERTING_ZONE\000ERROR_CREATING_EXTENSION\000ERROR_IN_EXTENSION\000EXPECTED_A_SECTION_NAME\000EXTENSION_EXISTS\000EXTENSION_NAME_ERROR\000EXTENSION_NOT_FOUND\000EXTENSION_SETTING_NOT_SUPPORTED\000EXTENSION_VALUE_ERROR\000ILLEGAL_EMPTY_EXTENSION\000ILLEGAL_HEX_DIGIT\000INCORRECT_POLICY_SYNTAX_TAG\000INVALID_BOOLEAN_STRING\000INVALID_EXTENSION_STRING\000INVALID_MULTIPLE_RDNS\000INVALID_NAME\000INVALID_NULL_ARGUMENT\000INVALID_NULL_NAME\000INVALID_NULL_VALUE\000INVALID_NUMBERS\000INVALID_OBJECT_IDENTIFIER\000INVALID_OPTION\000INVALID_POLICY_IDENTIFIER\000INVALID_PROXY_POLICY_SETTING\000INVALID_PURPOSE\000INVALID_SECTION\000INVALID_SYNTAX\000INVALID_VALUE\000ISSUER_DECODE_ERROR\000NEED_ORGANIZATION_AND_NUMBERS\000NO_CONFIG_DATABASE\000NO_ISSUER_CERTIFICATE\000NO_ISSUER_DETAILS\000NO_POLICY_IDENTIFIER\000NO_PROXY_CERT_POLICY_LANGUAGE_DEFINED\000NO_PUBLIC_KEY\000NO_SUBJECT_DETAILS\000ODD_NUMBER_OF_DIGITS\000OPERATION_NOT_DEFINED\000OTHERNAME_ERROR\000POLICY_LANGUAGE_ALREADY_DEFINED\000POLICY_PATH_LENGTH\000POLICY_PATH_LENGTH_ALREADY_DEFINED\000POLICY_WHEN_PROXY_LANGUAGE_REQUIRES_NO_POLICY\000SECTION_NOT_FOUND\000TRAILING_DATA_IN_EXTENSION\000UNABLE_TO_GET_ISSUER_DETAILS\000UNABLE_TO_GET_ISSUER_KEYID\000UNKNOWN_BIT_STRING_ARGUMENT\000UNKNOWN_EXTENSION\000UNKNOWN_EXTENSION_NAME\000UNKNOWN_OPTION\000UNSUPPORTED_OPTION\000USER_TOO_LONG\000"
-	.size	kOpenSSLReasonStringData, 15092
-	.type	kBoringSSLBinaryTag,@object     # @kBoringSSLBinaryTag
-	.p2align	4, 0x0
-kBoringSSLBinaryTag:
-	.asciz	"\214b \013\322\240rXD\250\226i\255U~\354\003"
-	.size	kBoringSSLBinaryTag, 18
-	.type	.L.str.8,@object                # @.str.8
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.8:
-	.asciz	"src/crypto/mem.c"
-	.size	.L.str.8, 17
-	.type	g_thread_locals,@object         # @g_thread_locals
-	.local	g_thread_locals
-	.comm	g_thread_locals,40,16
+	.asciz	"src/boringssl/crypto/mem.c"
+	.size	.L.str, 27
 	.type	k25519Precomp,@object           # @k25519Precomp
 	.section	.secsep.public.ro,"a",@progbits
 	.globl	k25519Precomp
@@ -31649,203 +28960,91 @@ signature:
 private_key:
 	.ascii	"\006\343\024\201\017\353`\233\361\276\342\0253)\360\206^\002c\252\005\264\364\341x+`\255D\326`\027\331\021\372X\376m\347H\364\356\330|\005\030\375\351\211\022\240\023\340\353\2703<\b\035\267\370\255\235\253"
 	.size	private_key, 64
-	.type	.L.str.9,@object                # @.str.9
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.9:
-	.asciz	"NA"
-	.size	.L.str.9, 3
-	.type	kLibraryNames,@object           # @kLibraryNames
-	.section	.data.rel.ro,"aw",@progbits
+	.type	K512,@object                    # @K512
+	.section	.secsep.public.ro,"a",@progbits
 	.p2align	4, 0x0
-kLibraryNames:
-	.quad	.L.str.10
-	.quad	.L.str
-	.quad	.L.str.11
-	.quad	.L.str.12
-	.quad	.L.str.13
-	.quad	.L.str.14
-	.quad	.L.str.15
-	.quad	.L.str.16
-	.quad	.L.str.17
-	.quad	.L.str.18
-	.quad	.L.str.19
-	.quad	.L.str.20
-	.quad	.L.str.21
-	.quad	.L.str.22
-	.quad	.L.str.23
-	.quad	.L.str.24
-	.quad	.L.str.25
-	.quad	.L.str.26
-	.quad	.L.str.27
-	.quad	.L.str.28
-	.quad	.L.str.29
-	.quad	.L.str.30
-	.quad	.L.str.31
-	.quad	.L.str.32
-	.quad	.L.str.33
-	.quad	.L.str.34
-	.quad	.L.str.35
-	.quad	.L.str.36
-	.quad	.L.str.37
-	.quad	.L.str.38
-	.quad	.L.str.39
-	.quad	.L.str.40
-	.quad	.L.str.41
-	.quad	.L.str.42
-	.size	kLibraryNames, 272
-	.type	.L.str.10,@object               # @.str.10
-	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.10:
-	.asciz	"invalid library (0)"
-	.size	.L.str.10, 20
-	.type	.L.str.11,@object               # @.str.11
-.L.str.11:
-	.asciz	"system library"
-	.size	.L.str.11, 15
-	.type	.L.str.12,@object               # @.str.12
-.L.str.12:
-	.asciz	"bignum routines"
-	.size	.L.str.12, 16
-	.type	.L.str.13,@object               # @.str.13
-.L.str.13:
-	.asciz	"RSA routines"
-	.size	.L.str.13, 13
-	.type	.L.str.14,@object               # @.str.14
-.L.str.14:
-	.asciz	"Diffie-Hellman routines"
-	.size	.L.str.14, 24
-	.type	.L.str.15,@object               # @.str.15
-.L.str.15:
-	.asciz	"public key routines"
-	.size	.L.str.15, 20
-	.type	.L.str.16,@object               # @.str.16
-.L.str.16:
-	.asciz	"memory buffer routines"
-	.size	.L.str.16, 23
-	.type	.L.str.17,@object               # @.str.17
-.L.str.17:
-	.asciz	"object identifier routines"
-	.size	.L.str.17, 27
-	.type	.L.str.18,@object               # @.str.18
-.L.str.18:
-	.asciz	"PEM routines"
-	.size	.L.str.18, 13
-	.type	.L.str.19,@object               # @.str.19
-.L.str.19:
-	.asciz	"DSA routines"
-	.size	.L.str.19, 13
-	.type	.L.str.20,@object               # @.str.20
-.L.str.20:
-	.asciz	"X.509 certificate routines"
-	.size	.L.str.20, 27
-	.type	.L.str.21,@object               # @.str.21
-.L.str.21:
-	.asciz	"ASN.1 encoding routines"
-	.size	.L.str.21, 24
-	.type	.L.str.22,@object               # @.str.22
-.L.str.22:
-	.asciz	"configuration file routines"
-	.size	.L.str.22, 28
-	.type	.L.str.23,@object               # @.str.23
-.L.str.23:
-	.asciz	"common libcrypto routines"
-	.size	.L.str.23, 26
-	.type	.L.str.24,@object               # @.str.24
-.L.str.24:
-	.asciz	"elliptic curve routines"
-	.size	.L.str.24, 24
-	.type	.L.str.25,@object               # @.str.25
-.L.str.25:
-	.asciz	"SSL routines"
-	.size	.L.str.25, 13
-	.type	.L.str.26,@object               # @.str.26
-.L.str.26:
-	.asciz	"BIO routines"
-	.size	.L.str.26, 13
-	.type	.L.str.27,@object               # @.str.27
-.L.str.27:
-	.asciz	"PKCS7 routines"
-	.size	.L.str.27, 15
-	.type	.L.str.28,@object               # @.str.28
-.L.str.28:
-	.asciz	"PKCS8 routines"
-	.size	.L.str.28, 15
-	.type	.L.str.29,@object               # @.str.29
-.L.str.29:
-	.asciz	"X509 V3 routines"
-	.size	.L.str.29, 17
-	.type	.L.str.30,@object               # @.str.30
-.L.str.30:
-	.asciz	"random number generator"
-	.size	.L.str.30, 24
-	.type	.L.str.31,@object               # @.str.31
-.L.str.31:
-	.asciz	"ENGINE routines"
-	.size	.L.str.31, 16
-	.type	.L.str.32,@object               # @.str.32
-.L.str.32:
-	.asciz	"OCSP routines"
-	.size	.L.str.32, 14
-	.type	.L.str.33,@object               # @.str.33
-.L.str.33:
-	.asciz	"UI routines"
-	.size	.L.str.33, 12
-	.type	.L.str.34,@object               # @.str.34
-.L.str.34:
-	.asciz	"COMP routines"
-	.size	.L.str.34, 14
-	.type	.L.str.35,@object               # @.str.35
-.L.str.35:
-	.asciz	"ECDSA routines"
-	.size	.L.str.35, 15
-	.type	.L.str.36,@object               # @.str.36
-.L.str.36:
-	.asciz	"ECDH routines"
-	.size	.L.str.36, 14
-	.type	.L.str.37,@object               # @.str.37
-.L.str.37:
-	.asciz	"HMAC routines"
-	.size	.L.str.37, 14
-	.type	.L.str.38,@object               # @.str.38
-.L.str.38:
-	.asciz	"Digest functions"
-	.size	.L.str.38, 17
-	.type	.L.str.39,@object               # @.str.39
-.L.str.39:
-	.asciz	"Cipher functions"
-	.size	.L.str.39, 17
-	.type	.L.str.40,@object               # @.str.40
-.L.str.40:
-	.asciz	"HKDF functions"
-	.size	.L.str.40, 15
-	.type	.L.str.41,@object               # @.str.41
-.L.str.41:
-	.asciz	"Trust Token functions"
-	.size	.L.str.41, 22
-	.type	.L.str.42,@object               # @.str.42
-.L.str.42:
-	.asciz	"User defined functions"
-	.size	.L.str.42, 23
-	.type	.L.str.43,@object               # @.str.43
-.L.str.43:
-	.asciz	"malloc failure"
-	.size	.L.str.43, 15
-	.type	.L.str.44,@object               # @.str.44
-.L.str.44:
-	.asciz	"function should not have been called"
-	.size	.L.str.44, 37
-	.type	.L.str.45,@object               # @.str.45
-.L.str.45:
-	.asciz	"passed a null parameter"
-	.size	.L.str.45, 24
-	.type	.L.str.46,@object               # @.str.46
-.L.str.46:
-	.asciz	"internal error"
-	.size	.L.str.46, 15
-	.type	.L.str.47,@object               # @.str.47
-.L.str.47:
-	.asciz	"overflow"
-	.size	.L.str.47, 9
+K512:
+	.quad	4794697086780616226             # 0x428a2f98d728ae22
+	.quad	8158064640168781261             # 0x7137449123ef65cd
+	.quad	-5349999486874862801            # 0xb5c0fbcfec4d3b2f
+	.quad	-1606136188198331460            # 0xe9b5dba58189dbbc
+	.quad	4131703408338449720             # 0x3956c25bf348b538
+	.quad	6480981068601479193             # 0x59f111f1b605d019
+	.quad	-7908458776815382629            # 0x923f82a4af194f9b
+	.quad	-6116909921290321640            # 0xab1c5ed5da6d8118
+	.quad	-2880145864133508542            # 0xd807aa98a3030242
+	.quad	1334009975649890238             # 0x12835b0145706fbe
+	.quad	2608012711638119052             # 0x243185be4ee4b28c
+	.quad	6128411473006802146             # 0x550c7dc3d5ffb4e2
+	.quad	8268148722764581231             # 0x72be5d74f27b896f
+	.quad	-9160688886553864527            # 0x80deb1fe3b1696b1
+	.quad	-7215885187991268811            # 0x9bdc06a725c71235
+	.quad	-4495734319001033068            # 0xc19bf174cf692694
+	.quad	-1973867731355612462            # 0xe49b69c19ef14ad2
+	.quad	-1171420211273849373            # 0xefbe4786384f25e3
+	.quad	1135362057144423861             # 0xfc19dc68b8cd5b5
+	.quad	2597628984639134821             # 0x240ca1cc77ac9c65
+	.quad	3308224258029322869             # 0x2de92c6f592b0275
+	.quad	5365058923640841347             # 0x4a7484aa6ea6e483
+	.quad	6679025012923562964             # 0x5cb0a9dcbd41fbd4
+	.quad	8573033837759648693             # 0x76f988da831153b5
+	.quad	-7476448914759557205            # 0x983e5152ee66dfab
+	.quad	-6327057829258317296            # 0xa831c66d2db43210
+	.quad	-5763719355590565569            # 0xb00327c898fb213f
+	.quad	-4658551843659510044            # 0xbf597fc7beef0ee4
+	.quad	-4116276920077217854            # 0xc6e00bf33da88fc2
+	.quad	-3051310485924567259            # 0xd5a79147930aa725
+	.quad	489312712824947311              # 0x6ca6351e003826f
+	.quad	1452737877330783856             # 0x142929670a0e6e70
+	.quad	2861767655752347644             # 0x27b70a8546d22ffc
+	.quad	3322285676063803686             # 0x2e1b21385c26c926
+	.quad	5560940570517711597             # 0x4d2c6dfc5ac42aed
+	.quad	5996557281743188959             # 0x53380d139d95b3df
+	.quad	7280758554555802590             # 0x650a73548baf63de
+	.quad	8532644243296465576             # 0x766a0abb3c77b2a8
+	.quad	-9096487096722542874            # 0x81c2c92e47edaee6
+	.quad	-7894198246740708037            # 0x92722c851482353b
+	.quad	-6719396339535248540            # 0xa2bfe8a14cf10364
+	.quad	-6333637450476146687            # 0xa81a664bbc423001
+	.quad	-4446306890439682159            # 0xc24b8b70d0f89791
+	.quad	-4076793802049405392            # 0xc76c51a30654be30
+	.quad	-3345356375505022440            # 0xd192e819d6ef5218
+	.quad	-2983346525034927856            # 0xd69906245565a910
+	.quad	-860691631967231958             # 0xf40e35855771202a
+	.quad	1182934255886127544             # 0x106aa07032bbd1b8
+	.quad	1847814050463011016             # 0x19a4c116b8d2d0c8
+	.quad	2177327727835720531             # 0x1e376c085141ab53
+	.quad	2830643537854262169             # 0x2748774cdf8eeb99
+	.quad	3796741975233480872             # 0x34b0bcb5e19b48a8
+	.quad	4115178125766777443             # 0x391c0cb3c5c95a63
+	.quad	5681478168544905931             # 0x4ed8aa4ae3418acb
+	.quad	6601373596472566643             # 0x5b9cca4f7763e373
+	.quad	7507060721942968483             # 0x682e6ff3d6b2b8a3
+	.quad	8399075790359081724             # 0x748f82ee5defb2fc
+	.quad	8693463985226723168             # 0x78a5636f43172f60
+	.quad	-8878714635349349518            # 0x84c87814a1f0ab72
+	.quad	-8302665154208450068            # 0x8cc702081a6439ec
+	.quad	-8016688836872298968            # 0x90befffa23631e28
+	.quad	-6606660893046293015            # 0xa4506cebde82bde9
+	.quad	-4685533653050689259            # 0xbef9a3f7b2c67915
+	.quad	-4147400797238176981            # 0xc67178f2e372532b
+	.quad	-3880063495543823972            # 0xca273eceea26619c
+	.quad	-3348786107499101689            # 0xd186b8c721c0c207
+	.quad	-1523767162380948706            # 0xeada7dd6cde0eb1e
+	.quad	-757361751448694408             # 0xf57d4f7fee6ed178
+	.quad	500013540394364858              # 0x6f067aa72176fba
+	.quad	748580250866718886              # 0xa637dc5a2c898a6
+	.quad	1242879168328830382             # 0x113f9804bef90dae
+	.quad	1977374033974150939             # 0x1b710b35131c471b
+	.quad	2944078676154940804             # 0x28db77f523047d84
+	.quad	3659926193048069267             # 0x32caab7b40c72493
+	.quad	4368137639120453308             # 0x3c9ebe0a15c9bebc
+	.quad	4836135668995329356             # 0x431d67c49c100d4c
+	.quad	5532061633213252278             # 0x4cc5d4becb3e42b6
+	.quad	6448918945643986474             # 0x597f299cfc657e2a
+	.quad	6902733635092675308             # 0x5fcb6fab3ad6faec
+	.quad	7801388544844847127             # 0x6c44198c4a475817
+	.size	K512, 640
 	.type	Bi,@object                      # @Bi
 	.section	.rodata,"a",@progbits
 	.p2align	4, 0x0
@@ -31971,104 +29170,9 @@ Bi:
 	.quad	1162190621851337                # 0x42101972d3ec9
 	.quad	1426986007309901                # 0x511d61210ae4d
 	.size	Bi, 960
-	.type	K512,@object                    # @K512
-	.section	.secsep.public.ro,"a",@progbits
-	.p2align	4, 0x0
-K512:
-	.quad	4794697086780616226             # 0x428a2f98d728ae22
-	.quad	8158064640168781261             # 0x7137449123ef65cd
-	.quad	-5349999486874862801            # 0xb5c0fbcfec4d3b2f
-	.quad	-1606136188198331460            # 0xe9b5dba58189dbbc
-	.quad	4131703408338449720             # 0x3956c25bf348b538
-	.quad	6480981068601479193             # 0x59f111f1b605d019
-	.quad	-7908458776815382629            # 0x923f82a4af194f9b
-	.quad	-6116909921290321640            # 0xab1c5ed5da6d8118
-	.quad	-2880145864133508542            # 0xd807aa98a3030242
-	.quad	1334009975649890238             # 0x12835b0145706fbe
-	.quad	2608012711638119052             # 0x243185be4ee4b28c
-	.quad	6128411473006802146             # 0x550c7dc3d5ffb4e2
-	.quad	8268148722764581231             # 0x72be5d74f27b896f
-	.quad	-9160688886553864527            # 0x80deb1fe3b1696b1
-	.quad	-7215885187991268811            # 0x9bdc06a725c71235
-	.quad	-4495734319001033068            # 0xc19bf174cf692694
-	.quad	-1973867731355612462            # 0xe49b69c19ef14ad2
-	.quad	-1171420211273849373            # 0xefbe4786384f25e3
-	.quad	1135362057144423861             # 0xfc19dc68b8cd5b5
-	.quad	2597628984639134821             # 0x240ca1cc77ac9c65
-	.quad	3308224258029322869             # 0x2de92c6f592b0275
-	.quad	5365058923640841347             # 0x4a7484aa6ea6e483
-	.quad	6679025012923562964             # 0x5cb0a9dcbd41fbd4
-	.quad	8573033837759648693             # 0x76f988da831153b5
-	.quad	-7476448914759557205            # 0x983e5152ee66dfab
-	.quad	-6327057829258317296            # 0xa831c66d2db43210
-	.quad	-5763719355590565569            # 0xb00327c898fb213f
-	.quad	-4658551843659510044            # 0xbf597fc7beef0ee4
-	.quad	-4116276920077217854            # 0xc6e00bf33da88fc2
-	.quad	-3051310485924567259            # 0xd5a79147930aa725
-	.quad	489312712824947311              # 0x6ca6351e003826f
-	.quad	1452737877330783856             # 0x142929670a0e6e70
-	.quad	2861767655752347644             # 0x27b70a8546d22ffc
-	.quad	3322285676063803686             # 0x2e1b21385c26c926
-	.quad	5560940570517711597             # 0x4d2c6dfc5ac42aed
-	.quad	5996557281743188959             # 0x53380d139d95b3df
-	.quad	7280758554555802590             # 0x650a73548baf63de
-	.quad	8532644243296465576             # 0x766a0abb3c77b2a8
-	.quad	-9096487096722542874            # 0x81c2c92e47edaee6
-	.quad	-7894198246740708037            # 0x92722c851482353b
-	.quad	-6719396339535248540            # 0xa2bfe8a14cf10364
-	.quad	-6333637450476146687            # 0xa81a664bbc423001
-	.quad	-4446306890439682159            # 0xc24b8b70d0f89791
-	.quad	-4076793802049405392            # 0xc76c51a30654be30
-	.quad	-3345356375505022440            # 0xd192e819d6ef5218
-	.quad	-2983346525034927856            # 0xd69906245565a910
-	.quad	-860691631967231958             # 0xf40e35855771202a
-	.quad	1182934255886127544             # 0x106aa07032bbd1b8
-	.quad	1847814050463011016             # 0x19a4c116b8d2d0c8
-	.quad	2177327727835720531             # 0x1e376c085141ab53
-	.quad	2830643537854262169             # 0x2748774cdf8eeb99
-	.quad	3796741975233480872             # 0x34b0bcb5e19b48a8
-	.quad	4115178125766777443             # 0x391c0cb3c5c95a63
-	.quad	5681478168544905931             # 0x4ed8aa4ae3418acb
-	.quad	6601373596472566643             # 0x5b9cca4f7763e373
-	.quad	7507060721942968483             # 0x682e6ff3d6b2b8a3
-	.quad	8399075790359081724             # 0x748f82ee5defb2fc
-	.quad	8693463985226723168             # 0x78a5636f43172f60
-	.quad	-8878714635349349518            # 0x84c87814a1f0ab72
-	.quad	-8302665154208450068            # 0x8cc702081a6439ec
-	.quad	-8016688836872298968            # 0x90befffa23631e28
-	.quad	-6606660893046293015            # 0xa4506cebde82bde9
-	.quad	-4685533653050689259            # 0xbef9a3f7b2c67915
-	.quad	-4147400797238176981            # 0xc67178f2e372532b
-	.quad	-3880063495543823972            # 0xca273eceea26619c
-	.quad	-3348786107499101689            # 0xd186b8c721c0c207
-	.quad	-1523767162380948706            # 0xeada7dd6cde0eb1e
-	.quad	-757361751448694408             # 0xf57d4f7fee6ed178
-	.quad	500013540394364858              # 0x6f067aa72176fba
-	.quad	748580250866718886              # 0xa637dc5a2c898a6
-	.quad	1242879168328830382             # 0x113f9804bef90dae
-	.quad	1977374033974150939             # 0x1b710b35131c471b
-	.quad	2944078676154940804             # 0x28db77f523047d84
-	.quad	3659926193048069267             # 0x32caab7b40c72493
-	.quad	4368137639120453308             # 0x3c9ebe0a15c9bebc
-	.quad	4836135668995329356             # 0x431d67c49c100d4c
-	.quad	5532061633213252278             # 0x4cc5d4becb3e42b6
-	.quad	6448918945643986474             # 0x597f299cfc657e2a
-	.quad	6902733635092675308             # 0x5fcb6fab3ad6faec
-	.quad	7801388544844847127             # 0x6c44198c4a475817
-	.size	K512, 640
-	.type	.Lswitch.table.ERR_error_string_n,@object # @switch.table.ERR_error_string_n
-	.section	.data.rel.ro,"aw",@progbits
-	.p2align	3, 0x0
-.Lswitch.table.ERR_error_string_n:
-	.quad	.L.str.43
-	.quad	.L.str.44
-	.quad	.L.str.45
-	.quad	.L.str.46
-	.quad	.L.str.47
-	.size	.Lswitch.table.ERR_error_string_n, 40
 	.weak	OPENSSL_memory_alloc
 	.weak	OPENSSL_memory_free
 	.weak	sdallocx
 	.weak	OPENSSL_memory_get_size
-	.ident	"Ubuntu clang version 16.0.6 (23ubuntu4)"
+	.ident	"clang version 16.0.6 (https://github.com/llvm/llvm-project.git 7cbf1a2591520c2491aa35339f227775f4d3adf6)"
 	.section	".note.GNU-stack","",@progbits

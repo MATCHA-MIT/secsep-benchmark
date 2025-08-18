@@ -1,11 +1,8 @@
 #include <stdint.h>
 
-#include "crypto/err/err.c"
-#include "crypto/err/err_data.c"
 #include "crypto/mem.c"
-#include "crypto/thread_none.c"
-#include "curve25519/curve25519.c"
-#include "sha512/sha512.c"
+#include "crypto/fipsmodule/sha/sha512.c"
+#include "crypto/curve25519/curve25519.c"
 
 #include "secsep.h"
 

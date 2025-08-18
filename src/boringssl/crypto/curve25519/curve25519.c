@@ -26,12 +26,19 @@
 #include <openssl/rand.h>
 #include <openssl/sha.h>
 
-#include "crypto/internal.h"
-#include "curve25519/internal.h"
+#include "internal.h"
+#include "../internal.h"
 
 // Various pre-computed constants.
-#include "curve25519/curve25519_tables.h"
-#include "fiat/curve25519_64.h"
+#include "./curve25519_tables.h"
+
+#if defined(BORINGSSL_HAS_UINT128)
+#include "../../third_party/fiat/curve25519_64.h"
+#elif defined(OPENSSL_64_BIT)
+#include "../../third_party/fiat/curve25519_64_msvc.h"
+#else
+#include "../../third_party/fiat/curve25519_32.h"
+#endif
 
 #include "secsep.h"
 
@@ -54,6 +61,7 @@ static uint64_t load_4(const uint8_t *in) {
   return result;
 }
 
+
 // Field operations.
 
 #if defined(OPENSSL_64_BIT)
@@ -71,12 +79,12 @@ typedef uint64_t fe_limb_t;
 //
 // See comments in curve25519_64.h for which functions use these bounds for
 // inputs or outputs.
-#define assert_fe(f)                                                           \
-  do {                                                                         \
-    PUBLIC_VAR unsigned _assert_fe_i;                                          \
-    for (_assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {                 \
-      assert(f[_assert_fe_i] <= UINT64_C(0x8cccccccccccc));                    \
-    }                                                                          \
+#define assert_fe(f)                                                    \
+  do {                                                                  \
+    PUBLIC_VAR unsigned _assert_fe_i;                                   \
+    for (_assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {          \
+      declassify_assert(f[_assert_fe_i] <= UINT64_C(0x8cccccccccccc));  \
+    }                                                                   \
   } while (0)
 
 // assert_fe_loose asserts that |f| satisfies bounds:
@@ -89,12 +97,12 @@ typedef uint64_t fe_limb_t;
 //
 // See comments in curve25519_64.h for which functions use these bounds for
 // inputs or outputs.
-#define assert_fe_loose(f)                                                     \
-  do {                                                                         \
-    PUBLIC_VAR unsigned _assert_fe_i;                                          \
-    for (_assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {                 \
-      assert(f[_assert_fe_i] <= UINT64_C(0x1a666666666664));                   \
-    }                                                                          \
+#define assert_fe_loose(f)                                              \
+  do {                                                                  \
+    PUBLIC_VAR unsigned _assert_fe_i;                                   \
+    for (_assert_fe_i = 0; _assert_fe_i < 5; _assert_fe_i++) {          \
+      declassify_assert(f[_assert_fe_i] <= UINT64_C(0x1a666666666664)); \
+    }                                                                   \
   } while (0)
 
 #else
@@ -112,13 +120,13 @@ typedef uint32_t fe_limb_t;
 //
 // See comments in curve25519_32.h for which functions use these bounds for
 // inputs or outputs.
-#define assert_fe(f)                                                           \
-  do {                                                                         \
-    PUBLIC_VAR unsigned _assert_fe_i;                                          \
-    for (_assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {                \
-      assert(f[_assert_fe_i] <=                                                \
-             ((_assert_fe_i & 1) ? 0x2333333u : 0x4666666u));                  \
-    }                                                                          \
+#define assert_fe(f)                                                     \
+  do {                                                                   \
+    PUBLIC_VAR unsigned _assert_fe_i;                                    \
+    for (_assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {          \
+      declassify_assert(f[_assert_fe_i] <=                               \
+                        ((_assert_fe_i & 1) ? 0x2333333u : 0x4666666u)); \
+    }                                                                    \
   } while (0)
 
 // assert_fe_loose asserts that |f| satisfies bounds:
@@ -131,16 +139,16 @@ typedef uint32_t fe_limb_t;
 //
 // See comments in curve25519_32.h for which functions use these bounds for
 // inputs or outputs.
-#define assert_fe_loose(f)                                                     \
-  do {                                                                         \
-    PUBLIC_VAR unsigned _assert_fe_i;                                          \
-    for (_assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {                \
-      assert(f[_assert_fe_i] <=                                                \
-             ((_assert_fe_i & 1) ? 0x6999999u : 0xd333332u));                  \
-    }                                                                          \
+#define assert_fe_loose(f)                                               \
+  do {                                                                   \
+    PUBLIC_VAR unsigned _assert_fe_i;                                    \
+    for (_assert_fe_i = 0; _assert_fe_i < 10; _assert_fe_i++) {          \
+      declassify_assert(f[_assert_fe_i] <=                               \
+                        ((_assert_fe_i & 1) ? 0x6999999u : 0xd333332u)); \
+    }                                                                    \
   } while (0)
 
-#endif // OPENSSL_64_BIT
+#endif  // OPENSSL_64_BIT
 
 static_assert(sizeof(fe) == sizeof(fe_limb_t) * FE_NUM_LIMBS,
               "fe_limb_t[FE_NUM_LIMBS] is inconsistent with fe");
@@ -150,7 +158,7 @@ static_assert(sizeof(fe) == sizeof(fe_limb_t) * FE_NUM_LIMBS,
  */
 static void fe_frombytes_strict(fe *h, const uint8_t s[32]) {
   // |fiat_25519_from_bytes| requires the top-most bit be clear.
-  assert((s[31] & 0x80) == 0);
+  declassify_assert((s[31] & 0x80) == 0);
   fiat_25519_from_bytes(h->v, s);
   assert_fe(h->v);
 }
@@ -171,9 +179,13 @@ static void fe_tobytes(uint8_t s[32], const fe *f) {
 }
 
 // h = 0
-static void fe_0(fe *h) { OPENSSL_memset(h, 0, sizeof(fe)); }
+static void fe_0(fe *h) {
+  OPENSSL_memset(h, 0, sizeof(fe));
+}
 
-static void fe_loose_0(fe_loose *h) { OPENSSL_memset(h, 0, sizeof(fe_loose)); }
+static void fe_loose_0(fe_loose *h) {
+  OPENSSL_memset(h, 0, sizeof(fe_loose));
+}
 
 // h = 1
 static void fe_1(fe *h) {
@@ -212,7 +224,7 @@ static void fe_sub(fe_loose *h, const fe *f, const fe *g) {
   assert_fe_loose(h->v);
 }
 
-static void fe_carry(fe *h, const fe_loose *f) {
+static void fe_carry(fe *h, const fe_loose* f) {
   assert_fe_loose(f->v);
   fiat_25519_carry(h->v, f->v);
   assert_fe(h->v);
@@ -326,7 +338,9 @@ static void fe_cmov(fe_loose *f, const fe_loose *g, fe_limb_t b) {
 }
 
 // h = f
-static void fe_copy(fe *h, const fe *f) { OPENSSL_memmove(h, f, sizeof(fe)); }
+static void fe_copy(fe *h, const fe *f) {
+  OPENSSL_memmove(h, f, sizeof(fe));
+}
 
 static void fe_copy_lt(fe_loose *h, const fe *f) {
   static_assert(sizeof(fe_loose) == sizeof(fe), "fe and fe_loose mismatch");
@@ -490,6 +504,7 @@ static void fe_pow22523(fe *out, const fe *z) {
   fe_mul_ttt(out, &t0, z);
 }
 
+
 // Group operations.
 
 void x25519_ge_tobytes(uint8_t s[32], const ge_p2 *h) {
@@ -530,13 +545,13 @@ int x25519_ge_frombytes_vartime(ge_p3 *h, const uint8_t s[32]) {
   fe_1(&h->Z);
   fe_sq_tt(&w, &h->Y);
   fe_mul_ttt(&vxx, &w, &d);
-  fe_sub(&v, &w, &h->Z); // u = y^2-1
+  fe_sub(&v, &w, &h->Z);  // u = y^2-1
   fe_carry(&u, &v);
-  fe_add(&v, &vxx, &h->Z); // v = dy^2+1
+  fe_add(&v, &vxx, &h->Z);  // v = dy^2+1
 
-  fe_mul_ttl(&w, &u, &v);       // w = u*v
-  fe_pow22523(&h->X, &w);       // x = w^((q-5)/8)
-  fe_mul_ttt(&h->X, &h->X, &u); // x = u*w^((q-5)/8)
+  fe_mul_ttl(&w, &u, &v);  // w = u*v
+  fe_pow22523(&h->X, &w);  // x = w^((q-5)/8)
+  fe_mul_ttt(&h->X, &h->X, &u);  // x = u*w^((q-5)/8)
 
   fe_sq_tt(&vxx, &h->X);
   fe_mul_ttl(&vxx, &vxx, &v);
@@ -777,7 +792,7 @@ void x25519_ge_scalarmult_small_precomp(
   for (i = 0; i < 15; i++) {
     // The precomputed table is assumed to already clear the top bit, so
     // |fe_frombytes_strict| may be used directly.
-    const uint8_t *bytes = &precomp_table[i * (2 * 32)];
+    const uint8_t *bytes = &precomp_table[i*(2 * 32)];
     fe x, y;
     fe_frombytes_strict(&x, bytes);
     fe_frombytes_strict(&y, bytes + 32);
@@ -807,7 +822,7 @@ void x25519_ge_scalarmult_small_precomp(
     ge_precomp_0(&e);
 
     for (j = 1; j < 16; j++) {
-      cmov(&e, &multiples[j - 1], 1 & constant_time_eq_w(index, j));
+      cmov(&e, &multiples[j-1], 1&constant_time_eq_w(index, j));
     }
 
     ge_cached cached;
@@ -834,8 +849,8 @@ void x25519_ge_scalarmult_base(ge_p3 *h, const uint8_t a[32]) {
  */
 static void table_select(ge_precomp *t, const int pos, const signed char b) {
   SECRET_VAR uint8_t bnegative;
-  SECRET_VAR uint8_t babs;
   bnegative = constant_time_msb_w(b);
+  SECRET_VAR uint8_t babs;
   babs = b - ((bnegative & b) << 1);
 
 #if defined(PROSPECT)
@@ -850,7 +865,7 @@ static void table_select(ge_precomp *t, const int pos, const signed char b) {
 #endif
 
 #if defined(__clang__) // materialize for vectorization, 6% speedup
-  __asm__("" : "+m"(t_bytes) : /*no inputs*/);
+  __asm__("" : "+m" (t_bytes) : /*no inputs*/);
 #endif
   static_assert(sizeof(t_bytes) == sizeof(k25519Precomp[pos][0]), "");
   PUBLIC_VAR int i;
@@ -873,7 +888,7 @@ static void table_select(ge_precomp *t, const int pos, const signed char b) {
   fe_copy_lt(&minust.yplusx, &yminusx);
   fe_copy_lt(&minust.yminusx, &yplusx);
   fe_neg(&minust.xy2d, &xy2d);
-  cmov(t, &minust, bnegative >> 7);
+  cmov(t, &minust, bnegative>>7);
 }
 
 // h = a * B
@@ -992,7 +1007,7 @@ void x25519_ge_scalarmult(ge_p2 *r, const uint8_t *scalar, const ge_p3 *A) {
     ge_p2_dbl(&t, r);
     x25519_ge_p1p1_to_p3(&u, &t);
 
-    uint8_t index = scalar[31 - i / 8];
+    uint8_t index = scalar[31 - i/8];
     index >>= 4 - (i & 4);
     index &= 0xf;
 
@@ -1000,7 +1015,7 @@ void x25519_ge_scalarmult(ge_p2 *r, const uint8_t *scalar, const ge_p3 *A) {
     ge_cached selected;
     ge_cached_0(&selected);
     for (j = 0; j < 16; j++) {
-      cmov_cached(&selected, &Ai[j], 1 & constant_time_eq_w(index, j));
+      cmov_cached(&selected, &Ai[j], 1&constant_time_eq_w(index, j));
     }
 
     x25519_ge_add(&t, &u, &selected);
@@ -1050,7 +1065,7 @@ static void ge_double_scalarmult_vartime(ge_p2 *r, const uint8_t *a,
                                          const ge_p3 *A, const uint8_t *b) {
   signed char aslide[256];
   signed char bslide[256];
-  ge_cached Ai[8]; // A,3A,5A,7A,9A,11A,13A,15A
+  ge_cached Ai[8];  // A,3A,5A,7A,9A,11A,13A,15A
   ge_p1p1 t;
   ge_p3 u;
   ge_p3 A2;
@@ -2016,12 +2031,11 @@ static void sc_muladd(uint8_t *s, const uint8_t *a, const uint8_t *b,
   s[31] = s11 >> 17;
 }
 
-/*void ED25519_keypair(uint8_t out_public_key[32], uint8_t out_private_key[64])
- * {*/
-/*  uint8_t seed[32];*/
-/*  RAND_bytes(seed, 32);*/
-/*  ED25519_keypair_from_seed(out_public_key, out_private_key, seed);*/
-/*}*/
+void ED25519_keypair(uint8_t out_public_key[32], uint8_t out_private_key[64]) {
+  uint8_t seed[32];
+  RAND_bytes(seed, 32);
+  ED25519_keypair_from_seed(out_public_key, out_private_key, seed);
+}
 
 /**
  * @secsep message     : @size(message_len), @valid(0, message_len);
@@ -2065,15 +2079,11 @@ int ED25519_sign(uint8_t out_sig[64], const uint8_t *message,
   x25519_sc_reduce(hram);
   sc_muladd(out_sig + 32, hram, az, nonce);
 
+  // The signature is computed from the private key, but is public.
+  CONSTTIME_DECLASSIFY(out_sig, 64);
   return 1;
 }
 
-/**
- * @secsep message     : @size(message_len), @valid(0, message_len);
- * @secsep message_len : @taint[0];
- * @secsep signature   : @valid(0, 64), @taint[0], @const;
- * @secsep public_key  : @valid(0, 32), @taint[0], @const;
- */
 int ED25519_verify(const uint8_t *message, size_t message_len,
                    const uint8_t signature[64], const uint8_t public_key[32]) {
   ge_p3 A;
@@ -2100,10 +2110,10 @@ int ED25519_verify(const uint8_t *message, size_t message_len,
 
   // kOrder is the order of Curve25519 in little-endian form.
   static const uint64_t kOrder[4] = {
-      UINT64_C(0x5812631a5cf5d3ed),
-      UINT64_C(0x14def9dea2f79cd6),
-      0,
-      UINT64_C(0x1000000000000000),
+    UINT64_C(0x5812631a5cf5d3ed),
+    UINT64_C(0x14def9dea2f79cd6),
+    0,
+    UINT64_C(0x1000000000000000),
   };
   for (size_t i = 3;; i--) {
     uint64_t word = CRYPTO_load_u64_le(scopy + i * 8);
@@ -2148,26 +2158,19 @@ void ED25519_keypair_from_seed(uint8_t out_public_key[32],
   ge_p3 A;
   x25519_ge_scalarmult_base(&A, az);
   ge_p3_tobytes(out_public_key, &A);
+  // The public key is derived from the private key, but it is public.
+  CONSTTIME_DECLASSIFY(out_public_key, 32);
 
   OPENSSL_memcpy(out_private_key, seed, 32);
   OPENSSL_memcpy(out_private_key + 32, out_public_key, 32);
 }
 
+
 static void x25519_scalar_mult_generic(uint8_t out[32],
                                        const uint8_t scalar[32],
                                        const uint8_t point[32]) {
-  SECRET_VAR fe x1;
-  SECRET_VAR fe x2;
-  SECRET_VAR fe z2;
-  SECRET_VAR fe x3;
-  SECRET_VAR fe z3;
-  SECRET_VAR fe tmp0;
-  SECRET_VAR fe tmp1;
-  SECRET_VAR fe_loose x2l;
-  SECRET_VAR fe_loose z2l;
-  SECRET_VAR fe_loose x3l;
-  SECRET_VAR fe_loose tmp0l;
-  SECRET_VAR fe_loose tmp1l;
+  SECRET_VAR fe x1, x2, z2, x3, z3, tmp0, tmp1;
+  SECRET_VAR fe_loose x2l, z2l, x3l, tmp0l, tmp1l;
 
   SECRET_VAR uint8_t e[32];
   OPENSSL_memcpy(e, scalar, 32);
@@ -2217,10 +2220,8 @@ static void x25519_scalar_mult_generic(uint8_t out[32],
     // Coq transcription of ladderstep formula (called from transcribed loop):
     // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZ.v#L89>
     // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L131>
-    // x1 != 0
-    // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L217>
-    // x1  = 0
-    // <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L147>
+    // x1 != 0 <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L217>
+    // x1  = 0 <https://github.com/mit-plv/fiat-crypto/blob/2456d821825521f7e03e65882cc3521795b0320f/src/Curves/Montgomery/XZProofs.v#L147>
     fe_sub(&tmp0l, &x3, &z3);
     fe_sub(&tmp1l, &x2, &z2);
     fe_add(&x2l, &x2, &z2);
@@ -2267,31 +2268,28 @@ static void x25519_scalar_mult(uint8_t out[32], const uint8_t scalar[32],
   x25519_scalar_mult_generic(out, scalar, point);
 }
 
-/*void X25519_keypair(uint8_t out_public_value[32], uint8_t out_private_key[32])
- * {*/
-/*  RAND_bytes(out_private_key, 32);*/
-/**/
-/*  // All X25519 implementations should decode scalars correctly (see*/
-/*  // https://tools.ietf.org/html/rfc7748#section-5). However, if an*/
-/*  // implementation doesn't then it might interoperate with random keys a*/
-/*  // fraction of the time because they'll, randomly, happen to be correctly*/
-/*  // formed.*/
-/*  //*/
-/*  // Thus we do the opposite of the masking here to make sure that our
- * private*/
-/*  // keys are never correctly masked and so, hopefully, any incorrect*/
-/*  // implementations are deterministically broken.*/
-/*  //*/
-/*  // This does not affect security because, although we're throwing away*/
-/*  // entropy, a valid implementation of scalarmult should throw away the
- * exact*/
-/*  // same bits anyway.*/
-/*  out_private_key[0] |= ~248;*/
-/*  out_private_key[31] &= ~64;*/
-/*  out_private_key[31] |= ~127;*/
-/**/
-/*  X25519_public_from_private(out_public_value, out_private_key);*/
-/*}*/
+void X25519_keypair(uint8_t out_public_value[32], uint8_t out_private_key[32]) {
+  RAND_bytes(out_private_key, 32);
+
+  // All X25519 implementations should decode scalars correctly (see
+  // https://tools.ietf.org/html/rfc7748#section-5). However, if an
+  // implementation doesn't then it might interoperate with random keys a
+  // fraction of the time because they'll, randomly, happen to be correctly
+  // formed.
+  //
+  // Thus we do the opposite of the masking here to make sure that our private
+  // keys are never correctly masked and so, hopefully, any incorrect
+  // implementations are deterministically broken.
+  //
+  // This does not affect security because, although we're throwing away
+  // entropy, a valid implementation of scalarmult should throw away the exact
+  // same bits anyway.
+  out_private_key[0] |= ~248;
+  out_private_key[31] &= ~64;
+  out_private_key[31] |= ~127;
+
+  X25519_public_from_private(out_public_value, out_private_key);
+}
 
 /**
  * @secsep private_key       : @valid(0, 32), @const;

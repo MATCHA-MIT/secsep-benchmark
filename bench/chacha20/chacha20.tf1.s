@@ -596,5 +596,5 @@ input:
 output:
 	.zero	1024
 	.size	output, 1024
-	.ident	"Ubuntu clang version 16.0.6 (23ubuntu4)"
+	.ident	"clang version 16.0.6 (https://github.com/llvm/llvm-project.git 7cbf1a2591520c2491aa35339f227775f4d3adf6)"
 	.section	".note.GNU-stack","",@progbits

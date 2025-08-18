@@ -491,5 +491,5 @@ output:
 	.zero	1024
 	.size	output, 1024
 
-	.ident	"Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)"
+	.ident	"clang version 16.0.6 (https://github.com/llvm/llvm-project.git 7cbf1a2591520c2491aa35339f227775f4d3adf6)"
 	.section	".note.GNU-stack","",@progbits

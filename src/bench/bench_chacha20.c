@@ -1,8 +1,6 @@
 #include <stdint.h>
 
-#include <openssl/chacha.h>
-
-#include "chacha20/chacha.c"
+#include "crypto/chacha/chacha.c"
 
 #include "secsep.h"
 

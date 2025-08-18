@@ -1,7 +1,7 @@
 ; ModuleID = 'src/bench/bench_salsa20.c'
 source_filename = "src/bench/bench_salsa20.c"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
-target triple = "x86_64-pc-linux-gnu"
+target triple = "x86_64-unknown-linux-gnu"
 
 @key = dso_local global [32 x i8] c"\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08\08\01\02\03\04\05\06\07\07\06\05\04\03\02\01\08", section ".secsep.secret", align 16
 @nonce = dso_local local_unnamed_addr global i64 0, section ".secsep.secret", align 8
@@ -447,7 +447,7 @@ attributes #6 = { nounwind }
 !0 = !{i32 1, !"wchar_size", i32 4}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"PIE Level", i32 2}
-!3 = !{!"Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)"}
+!3 = !{!"clang version 16.0.6 (https://github.com/llvm/llvm-project.git 7cbf1a2591520c2491aa35339f227775f4d3adf6)"}
 !4 = !{!5, !5, i64 0}
 !5 = !{!"int", !6, i64 0}
 !6 = !{!"omnipotent char", !7, i64 0}

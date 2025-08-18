@@ -60,7 +60,9 @@
 
 #include <openssl/mem.h>
 
-#include "crypto/internal.h"
+#include "../../internal.h"
+#include "../service_indicator/internal.h"
+#include "internal.h"
 
 #include "secsep.h"
 
@@ -88,6 +90,7 @@ int SHA384_Init(SHA512_CTX *sha) {
   sha->md_len = SHA384_DIGEST_LENGTH;
   return 1;
 }
+
 
 int SHA512_Init(SHA512_CTX *sha) {
   sha->h[0] = UINT64_C(0x6a09e667f3bcc908);
@@ -158,9 +161,10 @@ uint8_t *SHA512_256(const uint8_t *data, size_t len,
 }
 
 #if !defined(SHA512_ASM)
-static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
+static void sha512_block_data_order(uint64_t state[8], const uint8_t *in,
                                     size_t num_blocks);
 #endif
+
 
 int SHA384_Final(uint8_t out[SHA384_DIGEST_LENGTH], SHA512_CTX *sha) {
   // This function must be paired with |SHA384_Init|, which sets |sha->md_len|
@@ -202,8 +206,8 @@ void SHA512_Transform(SHA512_CTX *c, const uint8_t block[SHA512_CBLOCK]) {
 int SHA512_Update(SHA512_CTX *c, const void *in_data, size_t len) {
   OVERTAINT_VAR uint64_t l;
   OVERTAINT_VAR uint8_t *p;
-  PUBLIC_VAR const uint8_t *data;
   p = c->p;
+  PUBLIC_VAR const uint8_t *data;
   data = in_data;
 
   if (len == 0) {
@@ -264,11 +268,11 @@ int SHA512_Final(uint8_t out[SHA512_DIGEST_LENGTH], SHA512_CTX *sha) {
  */
 static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
   OVERTAINT_VAR uint8_t *p;
-  OVERTAINT_VAR size_t n;
   p = sha->p;
+  OVERTAINT_VAR size_t n;
   n = sha->num;
 
-  p[n] = 0x80; // There always is a room for one
+  p[n] = 0x80;  // There always is a room for one
   n++;
   if (n > (sizeof(sha->p) - 16)) {
     OPENSSL_memset(p + n, 0, sizeof(sha->p) - n);
@@ -289,17 +293,26 @@ static int sha512_final_impl(uint8_t *out, size_t md_len, SHA512_CTX *sha) {
   }
 
   assert(md_len % 8 == 0);
-  PUBLIC_VAR size_t out_words, i;
+#if defined(PROSPECT)
+  // using ProSpeCT's annotation, we cannot make it const
+  PUBLIC_VAR size_t out_words;
   out_words = md_len / 8;
+#else
+  const size_t out_words = md_len / 8;
+#endif
+  PUBLIC_VAR size_t i;
   for (i = 0; i < out_words; i++) {
     CRYPTO_store_u64_be(out, sha->h[i]);
     out += 8;
   }
 
+  FIPS_service_indicator_update_state();
   return 1;
 }
 
-#ifndef SHA512_ASM
+#if !defined(SHA512_ASM)
+
+#if !defined(SHA512_ASM_NOHW)
 PUBLIC_CONSTSYM
 static uint64_t K512[80] = {
     UINT64_C(0x428a2f98d728ae22), UINT64_C(0x7137449123ef65cd),
@@ -344,25 +357,26 @@ static uint64_t K512[80] = {
     UINT64_C(0x5fcb6fab3ad6faec), UINT64_C(0x6c44198c4a475817),
 };
 
-#define Sigma0(x)                                                              \
-  (CRYPTO_rotr_u64((x), 28) ^ CRYPTO_rotr_u64((x), 34) ^                       \
+#define Sigma0(x)                                        \
+  (CRYPTO_rotr_u64((x), 28) ^ CRYPTO_rotr_u64((x), 34) ^ \
    CRYPTO_rotr_u64((x), 39))
-#define Sigma1(x)                                                              \
-  (CRYPTO_rotr_u64((x), 14) ^ CRYPTO_rotr_u64((x), 18) ^                       \
+#define Sigma1(x)                                        \
+  (CRYPTO_rotr_u64((x), 14) ^ CRYPTO_rotr_u64((x), 18) ^ \
    CRYPTO_rotr_u64((x), 41))
-#define sigma0(x)                                                              \
+#define sigma0(x) \
   (CRYPTO_rotr_u64((x), 1) ^ CRYPTO_rotr_u64((x), 8) ^ ((x) >> 7))
-#define sigma1(x)                                                              \
+#define sigma1(x) \
   (CRYPTO_rotr_u64((x), 19) ^ CRYPTO_rotr_u64((x), 61) ^ ((x) >> 6))
 
 #define Ch(x, y, z) (((x) & (y)) ^ ((~(x)) & (z)))
 #define Maj(x, y, z) (((x) & (y)) ^ ((x) & (z)) ^ ((y) & (z)))
 
+
 #if defined(__i386) || defined(__i386__) || defined(_M_IX86)
 // This code should give better results on 32-bit CPU with less than
 // ~24 registers, both size and performance wise...
-static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
-                                    size_t num) {
+static void sha512_block_data_order_nohw(uint64_t state[8], const uint8_t *in,
+                                         size_t num) {
   uint64_t A, E, T;
   uint64_t X[9 + 80], *F;
   int i;
@@ -416,31 +430,31 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
 
 #else
 
-#define ROUND_00_15(i, a, b, c, d, e, f, g, h)                                 \
-  do {                                                                         \
-    T1 += h + Sigma1(e) + Ch(e, f, g) + K512[i];                               \
-    h = Sigma0(a) + Maj(a, b, c);                                              \
-    d += T1;                                                                   \
-    h += T1;                                                                   \
+#define ROUND_00_15(i, a, b, c, d, e, f, g, h)   \
+  do {                                           \
+    T1 += h + Sigma1(e) + Ch(e, f, g) + K512[i]; \
+    h = Sigma0(a) + Maj(a, b, c);                \
+    d += T1;                                     \
+    h += T1;                                     \
   } while (0)
 
-#define ROUND_16_80(i, j, a, b, c, d, e, f, g, h, X)                           \
-  do {                                                                         \
-    s0 = X[(j + 1) & 0x0f];                                                    \
-    s0 = sigma0(s0);                                                           \
-    s1 = X[(j + 14) & 0x0f];                                                   \
-    s1 = sigma1(s1);                                                           \
-    T1 = X[(j) & 0x0f] += s0 + s1 + X[(j + 9) & 0x0f];                         \
-    ROUND_00_15(i + j, a, b, c, d, e, f, g, h);                                \
+#define ROUND_16_80(i, j, a, b, c, d, e, f, g, h, X)   \
+  do {                                                 \
+    s0 = X[(j + 1) & 0x0f];                            \
+    s0 = sigma0(s0);                                   \
+    s1 = X[(j + 14) & 0x0f];                           \
+    s1 = sigma1(s1);                                   \
+    T1 = X[(j) & 0x0f] += s0 + s1 + X[(j + 9) & 0x0f]; \
+    ROUND_00_15(i + j, a, b, c, d, e, f, g, h);        \
   } while (0)
 
 /**
- * @secsep state : @size(8), @valid(0, 8);
+ * @secsep state : @valid(0, 8);
  * @secsep in    : @size(num * 128), @valid(0, num * 128);
  * @secsep num   : @taint[0];
  */
-static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
-                                    size_t num) {
+static void sha512_block_data_order_nohw(uint64_t state[8], const uint8_t *in,
+                                         size_t num) {
   SECRET_VAR uint64_t a, b, c, d, e, f, g, h, s0, s1, T1;
   SECRET_VAR uint64_t X[16];
   PUBLIC_VAR int i;
@@ -523,7 +537,43 @@ static void sha512_block_data_order(uint64_t *state, const uint8_t *in,
 
 #endif
 
-#endif // !SHA512_ASM
+#endif  // !SHA512_ASM_NOHW
+
+/**
+ * @secsep state : @valid(0, 8);
+ * @secsep data  : @size(num * 128), @valid(0, num * 128);
+ * @secsep num   : @taint[0];
+ */
+static void sha512_block_data_order(uint64_t state[8], const uint8_t *data,
+                                    size_t num) {
+#if defined(SHA512_ASM_HW)
+  if (sha512_hw_capable()) {
+    sha512_block_data_order_hw(state, data, num);
+    return;
+  }
+#endif
+#if defined(SHA512_ASM_AVX)
+  if (sha512_avx_capable()) {
+    sha512_block_data_order_avx(state, data, num);
+    return;
+  }
+#endif
+#if defined(SHA512_ASM_SSSE3)
+  if (sha512_ssse3_capable()) {
+    sha512_block_data_order_ssse3(state, data, num);
+    return;
+  }
+#endif
+#if defined(SHA512_ASM_NEON)
+  if (CRYPTO_is_NEON_capable()) {
+    sha512_block_data_order_neon(state, data, num);
+    return;
+  }
+#endif
+  sha512_block_data_order_nohw(state, data, num);
+}
+
+#endif  // !SHA512_ASM
 
 #undef Sigma0
 #undef Sigma1

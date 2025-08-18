@@ -1,4 +1,181 @@
-((((func_name fe_tobytes)
+((((func_name sha512_block_data_order)
+   (reg_type (
+     ((SingleVar 0) ())
+     ((SingleVar 1) ())
+     ((SingleVar 2) (false))
+     ((SingleVar 3) ())
+     ((SingleVar 4) (false))
+     ((SingleVar 5) ())
+     ((SingleVar 6) (false))
+     ((SingleVar 7) (false))
+     ((SingleVar 8)  ())
+     ((SingleVar 9)  ())
+     ((SingleVar 10) ())
+     ((SingleVar 11) ())
+     ((SingleVar 12) ())
+     ((SingleVar 13) ())
+     ((SingleVar 14) ())
+     ((SingleVar 15) ())
+     ((SingleVar 16) ())
+     ((SingleVar 17) ())
+     ((SingleVar 18) ())
+     ((SingleVar 19) ())
+     ((SingleVar 20) ())
+     ((SingleVar 21) ())
+     ((SingleVar 22) ())
+     ((SingleVar 23) ())
+     ((SingleVar 24) ())
+     ((SingleVar 25) ())
+     ((SingleVar 26) ())
+     ((SingleVar 27) ())
+     ((SingleVar 28) ())
+     ((SingleVar 29) ())
+     ((SingleVar 30) ())
+     ((SingleVar 31) ())))
+   (mem_type (
+     ((4 (Unified (() true true)))
+      ((((SingleConst -368) (SingleConst -360)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -360) (SingleConst -352)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -352) (SingleConst -344)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -344) (SingleConst -336)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -336) (SingleConst -328)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -328) (SingleConst -320)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -320) (SingleConst -312)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -312) (SingleConst -304)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -304) (SingleConst -296)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -296) (SingleConst -288)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -288) (SingleConst -280)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -280) (SingleConst -272)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -272) (SingleConst -264)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -264) (SingleConst -256)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -256) (SingleConst -248)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -248) (SingleConst -240)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -240) (SingleConst -232)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -232) (SingleConst -224)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -224) (SingleConst -216)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -216) (SingleConst -208)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -208) (SingleConst -200)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -200) (SingleConst -192)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -192) (SingleConst -184)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -184) (SingleConst -176)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -176) (SingleConst -168)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -168) (SingleConst -160)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -160) (SingleConst -152)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -152) (SingleConst -144)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -144) (SingleConst -136)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -136) (SingleConst -128)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -128) (SingleConst -120)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -120) (SingleConst -112)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -112) (SingleConst -104)) (RangeConst ()) (SingleTop ()))
+       (((SingleConst -104) (SingleConst -96))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -96)  (SingleConst -88))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -88)  (SingleConst -80))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -80)  (SingleConst -72))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -72)  (SingleConst -64))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -64)  (SingleConst -56))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -56)  (SingleConst -48))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -48)  (SingleConst -40))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -40)  (SingleConst -32))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -32)  (SingleConst -24))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -24)  (SingleConst -16))  (RangeConst ()) (SingleTop ()))
+       (((SingleConst -16)  (SingleConst -8))   (RangeConst ()) (SingleTop ()))
+       (((SingleConst -8)   (SingleConst 0))    (RangeConst ()) (SingleTop ()))
+       (((SingleConst 0)    (SingleConst 8))    (RangeConst ()) (SingleTop ()))))
+     ((7 (Unified (() true true)))
+      ((
+        ((SingleConst 0)
+         (SingleBExp SingleAdd
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 8)
+             (SingleConst 8))))
+        (RangeConst ((
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 8)
+              (SingleConst 0)))
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 8)
+              (SingleConst 8))))))
+        (SingleTop (true)))))
+     ((6 (Unified (() true false)))
+      ((
+        ((SingleConst 0)
+         (SingleBExp SingleAdd
+           (SingleConst 0)
+           (SingleBExp SingleMul
+             (SingleConst 1)
+             (SingleBExp SingleMul
+               (SingleVar   2)
+               (SingleConst 128)))))
+        (RangeConst ((
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 1)
+              (SingleConst 0)))
+          (SingleBExp SingleAdd
+            (SingleConst 0)
+            (SingleBExp SingleMul
+              (SingleConst 1)
+              (SingleBExp SingleMul
+                (SingleVar   2)
+                (SingleConst 128)))))))
+        (SingleTop (true)))))))
+   (stack_spill_info (
+     (-368 -360)
+     (-360 -352)
+     (-352 -344)
+     (-344 -336)
+     (-336 -328)
+     (-328 -320)
+     (-320 -312)
+     (-312 -304)
+     (-304 -296)
+     (-296 -288)
+     (-288 -280)
+     (-280 -272)
+     (-272 -264)
+     (-264 -256)
+     (-256 -248)
+     (-248 -240)
+     (-240 -232)
+     (-232 -224)
+     (-224 -216)
+     (-216 -208)
+     (-208 -200)
+     (-200 -192)
+     (-192 -184)
+     (-184 -176)
+     (-176 -168)
+     (-168 -160)
+     (-160 -152)
+     (-152 -144)
+     (-144 -136)
+     (-136 -128)
+     (-128 -120)
+     (-120 -112)
+     (-112 -104)
+     (-104 -96)
+     (-96  -88)
+     (-88  -80)
+     (-80  -72)
+     (-72  -64)
+     (-64  -56)
+     (-56  -48)
+     (-48  -40)
+     (-40  -32)
+     (-32  -24)
+     (-24  -16)
+     (-16  -8)
+     (-8   0)))
+   (constr_info (
+     (constr_in  ())
+     (constr_out ()))))
+  ((func_name fe_tobytes)
    (reg_type (
      ((SingleVar 0) ())
      ((SingleVar 1) ())
@@ -1430,183 +1607,6 @@
    (constr_info (
      (constr_in  ())
      (constr_out ()))))
-  ((func_name sha512_block_data_order)
-   (reg_type (
-     ((SingleVar 0) ())
-     ((SingleVar 1) ())
-     ((SingleVar 2) (false))
-     ((SingleVar 3) ())
-     ((SingleVar 4) (false))
-     ((SingleVar 5) ())
-     ((SingleVar 6) (false))
-     ((SingleVar 7) (false))
-     ((SingleVar 8)  ())
-     ((SingleVar 9)  ())
-     ((SingleVar 10) ())
-     ((SingleVar 11) ())
-     ((SingleVar 12) ())
-     ((SingleVar 13) ())
-     ((SingleVar 14) ())
-     ((SingleVar 15) ())
-     ((SingleVar 16) ())
-     ((SingleVar 17) ())
-     ((SingleVar 18) ())
-     ((SingleVar 19) ())
-     ((SingleVar 20) ())
-     ((SingleVar 21) ())
-     ((SingleVar 22) ())
-     ((SingleVar 23) ())
-     ((SingleVar 24) ())
-     ((SingleVar 25) ())
-     ((SingleVar 26) ())
-     ((SingleVar 27) ())
-     ((SingleVar 28) ())
-     ((SingleVar 29) ())
-     ((SingleVar 30) ())
-     ((SingleVar 31) ())))
-   (mem_type (
-     ((4 (Unified (() true true)))
-      ((((SingleConst -368) (SingleConst -360)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -360) (SingleConst -352)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -352) (SingleConst -344)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -344) (SingleConst -336)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -336) (SingleConst -328)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -328) (SingleConst -320)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -320) (SingleConst -312)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -312) (SingleConst -304)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -304) (SingleConst -296)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -296) (SingleConst -288)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -288) (SingleConst -280)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -280) (SingleConst -272)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -272) (SingleConst -264)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -264) (SingleConst -256)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -256) (SingleConst -248)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -248) (SingleConst -240)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -240) (SingleConst -232)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -232) (SingleConst -224)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -224) (SingleConst -216)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -216) (SingleConst -208)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -208) (SingleConst -200)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -200) (SingleConst -192)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -192) (SingleConst -184)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -184) (SingleConst -176)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -176) (SingleConst -168)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -168) (SingleConst -160)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -160) (SingleConst -152)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -152) (SingleConst -144)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -144) (SingleConst -136)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -136) (SingleConst -128)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -128) (SingleConst -120)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -120) (SingleConst -112)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -112) (SingleConst -104)) (RangeConst ()) (SingleTop ()))
-       (((SingleConst -104) (SingleConst -96))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -96)  (SingleConst -88))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -88)  (SingleConst -80))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -80)  (SingleConst -72))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -72)  (SingleConst -64))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -64)  (SingleConst -56))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -56)  (SingleConst -48))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -48)  (SingleConst -40))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -40)  (SingleConst -32))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -32)  (SingleConst -24))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -24)  (SingleConst -16))  (RangeConst ()) (SingleTop ()))
-       (((SingleConst -16)  (SingleConst -8))   (RangeConst ()) (SingleTop ()))
-       (((SingleConst -8)   (SingleConst 0))    (RangeConst ()) (SingleTop ()))
-       (((SingleConst 0)    (SingleConst 8))    (RangeConst ()) (SingleTop ()))))
-     ((7 (Unified (() true true)))
-      ((
-        ((SingleConst 0)
-         (SingleBExp SingleAdd
-           (SingleConst 0)
-           (SingleBExp SingleMul
-             (SingleConst 8)
-             (SingleConst 8))))
-        (RangeConst ((
-          (SingleBExp SingleAdd
-            (SingleConst 0)
-            (SingleBExp SingleMul
-              (SingleConst 8)
-              (SingleConst 0)))
-          (SingleBExp SingleAdd
-            (SingleConst 0)
-            (SingleBExp SingleMul
-              (SingleConst 8)
-              (SingleConst 8))))))
-        (SingleTop (true)))))
-     ((6 (Unified (() true false)))
-      ((
-        ((SingleConst 0)
-         (SingleBExp SingleAdd
-           (SingleConst 0)
-           (SingleBExp SingleMul
-             (SingleConst 1)
-             (SingleBExp SingleMul
-               (SingleVar   2)
-               (SingleConst 128)))))
-        (RangeConst ((
-          (SingleBExp SingleAdd
-            (SingleConst 0)
-            (SingleBExp SingleMul
-              (SingleConst 1)
-              (SingleConst 0)))
-          (SingleBExp SingleAdd
-            (SingleConst 0)
-            (SingleBExp SingleMul
-              (SingleConst 1)
-              (SingleBExp SingleMul
-                (SingleVar   2)
-                (SingleConst 128)))))))
-        (SingleTop (true)))))))
-   (stack_spill_info (
-     (-368 -360)
-     (-360 -352)
-     (-352 -344)
-     (-344 -336)
-     (-336 -328)
-     (-328 -320)
-     (-320 -312)
-     (-312 -304)
-     (-304 -296)
-     (-296 -288)
-     (-288 -280)
-     (-280 -272)
-     (-272 -264)
-     (-264 -256)
-     (-256 -248)
-     (-248 -240)
-     (-240 -232)
-     (-232 -224)
-     (-224 -216)
-     (-216 -208)
-     (-208 -200)
-     (-200 -192)
-     (-192 -184)
-     (-184 -176)
-     (-176 -168)
-     (-168 -160)
-     (-160 -152)
-     (-152 -144)
-     (-144 -136)
-     (-136 -128)
-     (-128 -120)
-     (-120 -112)
-     (-112 -104)
-     (-104 -96)
-     (-96  -88)
-     (-88  -80)
-     (-80  -72)
-     (-72  -64)
-     (-64  -56)
-     (-56  -48)
-     (-48  -40)
-     (-40  -32)
-     (-32  -24)
-     (-24  -16)
-     (-16  -8)
-     (-8   0)))
-   (constr_info (
-     (constr_in  ())
-     (constr_out ()))))
   ((func_name main)
    (reg_type (
      ((SingleVar 0) ())
@@ -1656,140 +1656,140 @@
    (constr_info (
      (constr_in  ())
      (constr_out ())))))
- ((.LCPI84_0 ((
+ ((.LCPI54_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI86_0 ((
+  (.LCPI56_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI86_1 ((
+  (.LCPI56_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI89_0 ((
+  (.LCPI59_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI89_1 ((
+  (.LCPI59_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI90_0 ((
+  (.LCPI60_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI90_1 ((
+  (.LCPI60_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI91_0 ((
+  (.LCPI61_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI91_1 ((
+  (.LCPI61_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI92_0 ((
+  (.LCPI62_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI92_1 ((
+  (.LCPI62_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI93_0 ((
+  (.LCPI63_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI93_1 ((
+  (.LCPI63_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI95_0 ((
+  (.LCPI65_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI95_1 ((
+  (.LCPI65_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI96_0 ((
+  (.LCPI66_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI96_1 ((
+  (.LCPI66_1 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI105_0 ((
+  (.LCPI74_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI107_0 ((
+  (.LCPI75_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 16))))
     (SingleTop (false)))))
-  (.LCPI119_0 ((
+  (.LCPI77_0 ((
     ((SingleConst 0)
      (SingleConst 16))
     (RangeConst ((
@@ -1798,101 +1798,24 @@
     (SingleTop (false)))))
   (.L.str ((
     ((SingleConst 0)
-     (SingleConst 16))
+     (SingleConst 27))
     (RangeConst ((
       (SingleConst 0)
-      (SingleConst 16))))
+      (SingleConst 27))))
     (SingleTop (false)))))
-  (.L.str.1 ((
+  (k25519Precomp ((
     ((SingleConst 0)
-     (SingleConst 17))
+     (SingleConst 24576))
     (RangeConst ((
       (SingleConst 0)
-      (SingleConst 17))))
+      (SingleConst 24576))))
     (SingleTop (false)))))
-  (.L.str.2 ((
+  (K512 ((
     ((SingleConst 0)
-     (SingleConst 14))
+     (SingleConst 640))
     (RangeConst ((
       (SingleConst 0)
-      (SingleConst 14))))
-    (SingleTop (false)))))
-  (.L.str.3 ((
-    ((SingleConst 0)
-     (SingleConst 8))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 8))))
-    (SingleTop (false)))))
-  (.L.str.4 ((
-    ((SingleConst 0)
-     (SingleConst 11))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 11))))
-    (SingleTop (false)))))
-  (.L.str.5 ((
-    ((SingleConst 0)
-     (SingleConst 34))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 34))))
-    (SingleTop (false)))))
-  (.L.str.6 ((
-    ((SingleConst 0)
-     (SingleConst 17))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 17))))
-    (SingleTop (false)))))
-  (.L.str.7 ((
-    ((SingleConst 0)
-     (SingleConst 1))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 1))))
-    (SingleTop (false)))))
-  (.L.str.8 ((
-    ((SingleConst 0)
-     (SingleConst 17))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 17))))
-    (SingleTop (false)))))
-  (.L.str.9 ((
-    ((SingleConst 0)
-     (SingleConst 3))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 3))))
-    (SingleTop (false)))))
-  (kOpenSSLReasonValues ((
-    ((SingleConst 0)
-     (SingleConst 3020))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 3020))))
-    (SingleTop (false)))))
-  (kOpenSSLReasonValuesLen ((
-    ((SingleConst 0)
-     (SingleConst 8))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 8))))
-    (SingleTop (false)))))
-  (kOpenSSLReasonStringData ((
-    ((SingleConst 0)
-     (SingleConst 15092))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 15092))))
-    (SingleTop (false)))))
-  (kBoringSSLBinaryTag ((
-    ((SingleConst 0)
-     (SingleConst 18))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 18))))
+      (SingleConst 640))))
     (SingleTop (false)))))
   (d ((
     ((SingleConst 0)
@@ -1921,20 +1844,6 @@
     (RangeConst ((
       (SingleConst 0)
       (SingleConst 960))))
-    (SingleTop (false)))))
-  (k25519Precomp ((
-    ((SingleConst 0)
-     (SingleConst 24576))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 24576))))
-    (SingleTop (false)))))
-  (K512 ((
-    ((SingleConst 0)
-     (SingleConst 640))
-    (RangeConst ((
-      (SingleConst 0)
-      (SingleConst 640))))
     (SingleTop (false)))))
   (message ((
     ((SingleConst 0)

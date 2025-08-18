@@ -1,9 +1,9 @@
 {
-	"loc": 2255,
-	"num_funcs": 70,
-	"num_args": 157,
+	"loc": 2314,
+	"num_funcs": 72,
+	"num_args": 160,
 	"num_local_vars": 512,
 	"num_public_var_anno": 36,
 	"num_secret_var_anno": 476,
-	"num_secsep_anno": 44
+	"num_secsep_anno": 45
 }

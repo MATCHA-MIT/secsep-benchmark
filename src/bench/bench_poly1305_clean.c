@@ -1,8 +1,6 @@
 #include <stdint.h>
 
-#include "openssl/poly1305_clean.h"
-
-#include "poly1305/poly1305_clean.c"
+#include "crypto/poly1305/poly1305_clean.c"
 
 #include "secsep.h"
 

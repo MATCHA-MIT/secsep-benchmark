@@ -21,20 +21,16 @@
 #include <assert.h>
 #include <string.h>
 
-#include "crypto/internal.h"
+#include "internal.h"
+#include "../internal.h"
 
 #include "secsep.h"
 
+// We need the following functions, so we disable this macro
+// #if !defined(BORINGSSL_HAS_UINT128) || !defined(OPENSSL_X86_64)
+
 static uint64_t mul32x32_64(uint32_t a, uint32_t b) { return (uint64_t)a * b; }
 
-//struct poly1305_state_st {
-//  uint32_t r0, r1, r2, r3, r4;
-//  uint32_t s1, s2, s3, s4;
-//  uint32_t h0, h1, h2, h3, h4;
-//  uint8_t buf[16];
-//  size_t buf_used;
-//  uint8_t key[16];
-//};
 
 static_assert(
     sizeof(struct poly1305_state_st) + 63 <= sizeof(poly1305_state),
@@ -43,8 +39,8 @@ static_assert(
 /**
  * @secsep state : @unit(1), @size(512);
  */
-static inline struct poly1305_state_st *
-poly1305_aligned_state(poly1305_state *state) {
+static inline struct poly1305_state_st *poly1305_aligned_state(
+    poly1305_state *state) {
   return align_pointer(state, 64);
 }
 
@@ -69,41 +65,41 @@ poly1305_aligned_state(poly1305_state *state) {
  */
 NOINLINE
 static void poly1305_donna_mul(struct poly1305_state_st *state) {
-    SECRET_VAR uint64_t t[5];
-    SECRET_VAR uint32_t b;
-    SECRET_VAR uint64_t c;
+  SECRET_VAR uint64_t t[5];
+  SECRET_VAR uint32_t b;
+  SECRET_VAR uint64_t c;
 
-    t[0] = mul32x32_64(state->h0, state->r0) + mul32x32_64(state->h1, state->s4) +
-           mul32x32_64(state->h2, state->s3) + mul32x32_64(state->h3, state->s2) +
-           mul32x32_64(state->h4, state->s1);
-    t[1] = mul32x32_64(state->h0, state->r1) + mul32x32_64(state->h1, state->r0) +
-           mul32x32_64(state->h2, state->s4) + mul32x32_64(state->h3, state->s3) +
-           mul32x32_64(state->h4, state->s2);
-    t[2] = mul32x32_64(state->h0, state->r2) + mul32x32_64(state->h1, state->r1) +
-           mul32x32_64(state->h2, state->r0) + mul32x32_64(state->h3, state->s4) +
-           mul32x32_64(state->h4, state->s3);
-    t[3] = mul32x32_64(state->h0, state->r3) + mul32x32_64(state->h1, state->r2) +
-           mul32x32_64(state->h2, state->r1) + mul32x32_64(state->h3, state->r0) +
-           mul32x32_64(state->h4, state->s4);
-    t[4] = mul32x32_64(state->h0, state->r4) + mul32x32_64(state->h1, state->r3) +
-           mul32x32_64(state->h2, state->r2) + mul32x32_64(state->h3, state->r1) +
-           mul32x32_64(state->h4, state->r0);
+  t[0] = mul32x32_64(state->h0, state->r0) + mul32x32_64(state->h1, state->s4) +
+         mul32x32_64(state->h2, state->s3) + mul32x32_64(state->h3, state->s2) +
+         mul32x32_64(state->h4, state->s1);
+  t[1] = mul32x32_64(state->h0, state->r1) + mul32x32_64(state->h1, state->r0) +
+         mul32x32_64(state->h2, state->s4) + mul32x32_64(state->h3, state->s3) +
+         mul32x32_64(state->h4, state->s2);
+  t[2] = mul32x32_64(state->h0, state->r2) + mul32x32_64(state->h1, state->r1) +
+         mul32x32_64(state->h2, state->r0) + mul32x32_64(state->h3, state->s4) +
+         mul32x32_64(state->h4, state->s3);
+  t[3] = mul32x32_64(state->h0, state->r3) + mul32x32_64(state->h1, state->r2) +
+         mul32x32_64(state->h2, state->r1) + mul32x32_64(state->h3, state->r0) +
+         mul32x32_64(state->h4, state->s4);
+  t[4] = mul32x32_64(state->h0, state->r4) + mul32x32_64(state->h1, state->r3) +
+         mul32x32_64(state->h2, state->r2) + mul32x32_64(state->h3, state->r1) +
+         mul32x32_64(state->h4, state->r0);
 
-    state->h0 = (uint32_t)t[0] & 0x3ffffff;
-    c = (t[0] >> 26);
-    t[1] += c;
-    state->h1 = (uint32_t)t[1] & 0x3ffffff;
-    b = (uint32_t)(t[1] >> 26);
-    t[2] += b;
-    state->h2 = (uint32_t)t[2] & 0x3ffffff;
-    b = (uint32_t)(t[2] >> 26);
-    t[3] += b;
-    state->h3 = (uint32_t)t[3] & 0x3ffffff;
-    b = (uint32_t)(t[3] >> 26);
-    t[4] += b;
-    state->h4 = (uint32_t)t[4] & 0x3ffffff;
-    b = (uint32_t)(t[4] >> 26);
-    state->h0 += b * 5;
+  state->h0 = (uint32_t)t[0] & 0x3ffffff;
+  c = (t[0] >> 26);
+  t[1] += c;
+  state->h1 = (uint32_t)t[1] & 0x3ffffff;
+  b = (uint32_t)(t[1] >> 26);
+  t[2] += b;
+  state->h2 = (uint32_t)t[2] & 0x3ffffff;
+  b = (uint32_t)(t[2] >> 26);
+  t[3] += b;
+  state->h3 = (uint32_t)t[3] & 0x3ffffff;
+  b = (uint32_t)(t[3] >> 26);
+  t[4] += b;
+  state->h4 = (uint32_t)t[4] & 0x3ffffff;
+  b = (uint32_t)(t[4] >> 26);
+  state->h0 += b * 5;
 }
 
 // poly1305_blocks updates |state| given some amount of input data. This
@@ -133,11 +129,6 @@ static void poly1305_donna_mul(struct poly1305_state_st *state) {
 static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t len) {
   SECRET_VAR uint32_t t0, t1, t2, t3;
-//  uint64_t t[5];
-//  uint32_t b;
-//  uint64_t c;
-//  size_t j;
-//  uint8_t mp[16];
 
   while (len >= 16) {
     t0 = CRYPTO_load_u32_le(in);
@@ -158,8 +149,6 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
   }
 
 // final bytes
-
-//poly1305_donna_atmost15bytes:
   if (!len) {
     return;
   }
@@ -187,7 +176,6 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
   state->h4 += (t3 >> 8);
 
   poly1305_donna_mul(state);
-
 }
 
 /**
@@ -196,7 +184,6 @@ static void poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
  */
 NOINLINE
 void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]) {
-//  struct poly1305_state_st *state = poly1305_aligned_state(statep);
   SECRET_VAR uint32_t t0, t1, t2, t3;
 
 #if defined(OPENSSL_POLY1305_NEON)
@@ -242,8 +229,6 @@ void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]
 }
 
 /**
- * TODO : come back and calculate valid for statep
- *
  * @secsep state->r0 : @valid(0, 1);
  * @secsep state->r1 : @valid(0, 1);
  * @secsep state->r2 : @valid(0, 1);
@@ -267,7 +252,6 @@ void CRYPTO_poly1305_init(struct poly1305_state_st *state, const uint8_t key[32]
 NOINLINE
 void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
                             size_t in_len) {
-//  struct poly1305_state_st *state = poly1305_aligned_state(statep);
 
   // Work around a C language bug. See https://crbug.com/1019588.
   if (in_len == 0) {
@@ -339,7 +323,6 @@ void CRYPTO_poly1305_update(struct poly1305_state_st *state, const uint8_t *in,
  */
 NOINLINE
 void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {
-//  struct poly1305_state_st *state = poly1305_aligned_state(statep);
   SECRET_VAR uint32_t g0, g1, g2, g3, g4;
   SECRET_VAR uint32_t b, nb;
 
@@ -410,3 +393,5 @@ void CRYPTO_poly1305_finish(struct poly1305_state_st *state, uint8_t mac[16]) {
   f3 += (f2 >> 32);
   CRYPTO_store_u32_le(&mac[12], (uint32_t)f3);
 }
+
+// #endif  // !BORINGSSL_HAS_UINT128 || !OPENSSL_X86_64

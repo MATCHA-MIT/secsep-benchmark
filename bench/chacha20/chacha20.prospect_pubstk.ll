@@ -1,7 +1,7 @@
 ; ModuleID = 'src/bench/bench_chacha20.c'
 source_filename = "src/bench/bench_chacha20.c"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
-target triple = "x86_64-pc-linux-gnu"
+target triple = "x86_64-unknown-linux-gnu"
 
 @CRYPTO_chacha_20.input = internal unnamed_addr global [16 x i32] zeroinitializer, section ".secsep.secret", align 16
 @CRYPTO_chacha_20.buf = internal unnamed_addr global [64 x i8] zeroinitializer, section ".secsep.secret", align 16
@@ -456,7 +456,7 @@ attributes #5 = { nocallback nofree nosync nounwind speculatable willreturn memo
 !0 = !{i32 1, !"wchar_size", i32 4}
 !1 = !{i32 8, !"PIC Level", i32 2}
 !2 = !{i32 7, !"PIE Level", i32 2}
-!3 = !{!"Debian clang version 16.0.6 (++20231112084702+7cbf1a259152-1~exp1~20231112084757.16)"}
+!3 = !{!"clang version 16.0.6 (https://github.com/llvm/llvm-project.git 7cbf1a2591520c2491aa35339f227775f4d3adf6)"}
 !4 = distinct !{!4, !5}
 !5 = !{!"llvm.loop.mustprogress"}
 !6 = !{!7, !7, i64 0}
