@@ -1,5 +1,8 @@
 #include <stdint.h>
 
+#include "crypto/thread_pthread.c"
+#include "crypto/err/err.c"
+#include "crypto/err_data.c"
 #include "crypto/mem.c"
 #include "crypto/fipsmodule/sha/sha512.c"
 

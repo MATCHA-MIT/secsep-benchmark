@@ -1,95 +1,151 @@
 (
-  (.LCPI54_0
+  (.LCPI104_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI56_0
+  (.LCPI106_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI56_1
+  (.LCPI106_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI59_0
+  (.LCPI109_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI59_1
+  (.LCPI109_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI60_0
+  (.LCPI110_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI60_1
+  (.LCPI110_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI61_0
+  (.LCPI111_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI61_1
+  (.LCPI111_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI62_0
+  (.LCPI112_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI62_1
+  (.LCPI112_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI63_0
+  (.LCPI113_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI63_1
+  (.LCPI113_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI65_0
+  (.LCPI115_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI65_1
+  (.LCPI115_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI66_0
+  (.LCPI116_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI66_1
+  (.LCPI116_1
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI74_0
+  (.LCPI121_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
-  (.LCPI75_0
-    ((((SingleConst 0) (SingleConst 16))
-      (RangeConst (((SingleConst 0) (SingleConst 16))))
+  (.LCPI123_0
+    ((((SingleConst 0) (SingleConst 32))
+      (RangeConst (((SingleConst 0) (SingleConst 32))))
       (SingleTop (false)))))
-  (.LCPI77_0
+  (.LCPI127_0
     ((((SingleConst 0) (SingleConst 16))
       (RangeConst (((SingleConst 0) (SingleConst 16))))
       (SingleTop (false)))))
   (.L.str
+    ((((SingleConst 0) (SingleConst 16))
+      (RangeConst (((SingleConst 0) (SingleConst 16))))
+      (SingleTop (false)))))
+  (.L.str.1
+    ((((SingleConst 0) (SingleConst 17))
+      (RangeConst (((SingleConst 0) (SingleConst 17))))
+      (SingleTop (false)))))
+  (.L.str.2
+    ((((SingleConst 0) (SingleConst 14))
+      (RangeConst (((SingleConst 0) (SingleConst 14))))
+      (SingleTop (false)))))
+  (.L.str.3
+    ((((SingleConst 0) (SingleConst 8))
+      (RangeConst (((SingleConst 0) (SingleConst 8))))
+      (SingleTop (false)))))
+  (.L.str.4
+    ((((SingleConst 0) (SingleConst 11))
+      (RangeConst (((SingleConst 0) (SingleConst 11))))
+      (SingleTop (false)))))
+  (.L.str.5
+    ((((SingleConst 0) (SingleConst 34))
+      (RangeConst (((SingleConst 0) (SingleConst 34))))
+      (SingleTop (false)))))
+  (.L.str.6
+    ((((SingleConst 0) (SingleConst 17))
+      (RangeConst (((SingleConst 0) (SingleConst 17))))
+      (SingleTop (false)))))
+  (.L.str.7
+    ((((SingleConst 0) (SingleConst 1))
+      (RangeConst (((SingleConst 0) (SingleConst 1))))
+      (SingleTop (false)))))
+  (.L.str.8
     ((((SingleConst 0) (SingleConst 27))
       (RangeConst (((SingleConst 0) (SingleConst 27))))
       (SingleTop (false)))))
-  (k25519Precomp
-    ((((SingleConst 0) (SingleConst 24576))
-      (RangeConst (((SingleConst 0) (SingleConst 24576))))
+  (.L.str.9
+    ((((SingleConst 0) (SingleConst 3))
+      (RangeConst (((SingleConst 0) (SingleConst 3))))
       (SingleTop (false)))))
-  (K512
-    ((((SingleConst 0) (SingleConst 640))
-      (RangeConst (((SingleConst 0) (SingleConst 640))))
+  (.L.str.111
+    ((((SingleConst 0) (SingleConst 28))
+      (RangeConst (((SingleConst 0) (SingleConst 28))))
+      (SingleTop (false)))))
+  (.L.str.113
+    ((((SingleConst 0) (SingleConst 22))
+      (RangeConst (((SingleConst 0) (SingleConst 22))))
+      (SingleTop (false)))))
+  (.L.str.115
+    ((((SingleConst 0) (SingleConst 15))
+      (RangeConst (((SingleConst 0) (SingleConst 15))))
+      (SingleTop (false)))))
+  (.L.str.117
+    ((((SingleConst 0) (SingleConst 9))
+      (RangeConst (((SingleConst 0) (SingleConst 9))))
+      (SingleTop (false)))))
+  (kOpenSSLReasonValues
+    ((((SingleConst 0) (SingleConst 3028))
+      (RangeConst (((SingleConst 0) (SingleConst 3028))))
+      (SingleTop (false)))))
+  (kOpenSSLReasonValuesLen
+    ((((SingleConst 0) (SingleConst 8))
+      (RangeConst (((SingleConst 0) (SingleConst 8))))
+      (SingleTop (false)))))
+  (kOpenSSLReasonStringData
+    ((((SingleConst 0) (SingleConst 15118))
+      (RangeConst (((SingleConst 0) (SingleConst 15118))))
       (SingleTop (false)))))
   (d
     ((((SingleConst 0) (SingleConst 40))
@@ -106,6 +162,14 @@
   (Bi
     ((((SingleConst 0) (SingleConst 960))
       (RangeConst (((SingleConst 0) (SingleConst 960))))
+      (SingleTop (false)))))
+  (k25519Precomp
+    ((((SingleConst 0) (SingleConst 24576))
+      (RangeConst (((SingleConst 0) (SingleConst 24576))))
+      (SingleTop (false)))))
+  (K512
+    ((((SingleConst 0) (SingleConst 640))
+      (RangeConst (((SingleConst 0) (SingleConst 640))))
       (SingleTop (false)))))
   (private_key
     ((((SingleConst 0) (SingleConst 32))

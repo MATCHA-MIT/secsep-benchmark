@@ -9,14 +9,12 @@ from collections import defaultdict, deque
 import parse_stack_layout
 import parse_section_symbol
 
-from config import *
+from general import *
 
 CC = "clang-16"
 LLC = "llc-16"
 OPT = "opt-16"
 READOBJ = "llvm-readobj-16"
-
-SCALE = "scale"
 
 PROSPECT_PUB_DEF = "PROSPECT_PUBSTK"
 PROSPECT_SEC_DEF = "PROSPECT_SECSTK"
@@ -269,7 +267,7 @@ def analyze_benchmark(
         (funcs, "--check-secsep-anno", "stat")
     ]:
         scale_cmd = [
-            SCALE,
+            *SCALE_CMD,
             "stat",
             "-w", f,
             *scale_include_para,
@@ -282,7 +280,7 @@ def analyze_benchmark(
         run_command(scale_cmd)
 
     scale_cmd = [
-        SCALE,
+        *SCALE_CMD,
         "build",
         "-w", funcs,
         *scale_include_para,
@@ -293,7 +291,7 @@ def analyze_benchmark(
     run_command(scale_cmd)
 
     scale_cmd = [
-        SCALE,
+        *SCALE_CMD,
         "struct",
         *scale_include_para,
         *scale_define_para,
@@ -311,7 +309,7 @@ def analyze_benchmark(
         w.writelines(stack_spill)
 
     merge_cmd = [
-        SCALE,
+        *SCALE_CMD,
         "merge",
         "-o",
         str(output_dir / f"{name}.final.sexp"),

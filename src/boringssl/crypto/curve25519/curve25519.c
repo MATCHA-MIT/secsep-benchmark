@@ -2031,11 +2031,12 @@ static void sc_muladd(uint8_t *s, const uint8_t *a, const uint8_t *b,
   s[31] = s11 >> 17;
 }
 
-void ED25519_keypair(uint8_t out_public_key[32], uint8_t out_private_key[64]) {
-  uint8_t seed[32];
-  RAND_bytes(seed, 32);
-  ED25519_keypair_from_seed(out_public_key, out_private_key, seed);
-}
+// [SecSep] We comment this unused function to reduce the number of files to include to get the binary compiled.
+// void ED25519_keypair(uint8_t out_public_key[32], uint8_t out_private_key[64]) {
+//   uint8_t seed[32];
+//   RAND_bytes(seed, 32);
+//   ED25519_keypair_from_seed(out_public_key, out_private_key, seed);
+// }
 
 /**
  * @secsep message     : @size(message_len), @valid(0, message_len);
@@ -2268,28 +2269,29 @@ static void x25519_scalar_mult(uint8_t out[32], const uint8_t scalar[32],
   x25519_scalar_mult_generic(out, scalar, point);
 }
 
-void X25519_keypair(uint8_t out_public_value[32], uint8_t out_private_key[32]) {
-  RAND_bytes(out_private_key, 32);
-
-  // All X25519 implementations should decode scalars correctly (see
-  // https://tools.ietf.org/html/rfc7748#section-5). However, if an
-  // implementation doesn't then it might interoperate with random keys a
-  // fraction of the time because they'll, randomly, happen to be correctly
-  // formed.
-  //
-  // Thus we do the opposite of the masking here to make sure that our private
-  // keys are never correctly masked and so, hopefully, any incorrect
-  // implementations are deterministically broken.
-  //
-  // This does not affect security because, although we're throwing away
-  // entropy, a valid implementation of scalarmult should throw away the exact
-  // same bits anyway.
-  out_private_key[0] |= ~248;
-  out_private_key[31] &= ~64;
-  out_private_key[31] |= ~127;
-
-  X25519_public_from_private(out_public_value, out_private_key);
-}
+// [SecSep] We comment this unused function to reduce the number of files to include to get the binary compiled.
+// void X25519_keypair(uint8_t out_public_value[32], uint8_t out_private_key[32]) {
+//   RAND_bytes(out_private_key, 32);
+// 
+//   // All X25519 implementations should decode scalars correctly (see
+//   // https://tools.ietf.org/html/rfc7748#section-5). However, if an
+//   // implementation doesn't then it might interoperate with random keys a
+//   // fraction of the time because they'll, randomly, happen to be correctly
+//   // formed.
+//   //
+//   // Thus we do the opposite of the masking here to make sure that our private
+//   // keys are never correctly masked and so, hopefully, any incorrect
+//   // implementations are deterministically broken.
+//   //
+//   // This does not affect security because, although we're throwing away
+//   // entropy, a valid implementation of scalarmult should throw away the exact
+//   // same bits anyway.
+//   out_private_key[0] |= ~248;
+//   out_private_key[31] &= ~64;
+//   out_private_key[31] |= ~127;
+// 
+//   X25519_public_from_private(out_public_value, out_private_key);
+// }
 
 /**
  * @secsep private_key       : @valid(0, 32), @const;
