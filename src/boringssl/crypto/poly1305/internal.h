@@ -16,7 +16,7 @@
 #define OPENSSL_HEADER_POLY1305_INTERNAL_H
 
 #include <openssl/base.h>
-#include "openssl/poly1305_clean.h"
+#include "openssl/poly1305.h"
 
 #if defined(__cplusplus)
 extern "C" {

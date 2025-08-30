@@ -1,8 +1,7 @@
 from pathlib import Path
 
 SECSEP_DIR = Path(__file__).parent.parent.parent
-BENCHMARK_ROOT = SECSEP_DIR / "benchmark"
-BENCHMARK_DIR = BENCHMARK_ROOT / "bench"
+BENCHMARK_DIR = SECSEP_DIR / "benchmark" / "analysis"
 SCALE_DIR = SECSEP_DIR / "scale"
 
 
@@ -10,7 +9,7 @@ BENCHMARKS = [
     "salsa20",
     "sha512",
     "chacha20",
-    "poly1305_clean",
+    "poly1305",
     "ed25519_sign",
     "x25519",
 ]
