@@ -4,7 +4,6 @@ SECSEP_DIR = Path(__file__).parent.parent.parent
 BENCHMARK_DIR = SECSEP_DIR / "benchmark" / "analysis"
 SCALE_DIR = SECSEP_DIR / "scale"
 
-
 BENCHMARKS = [
     "salsa20",
     "sha512",
@@ -24,3 +23,5 @@ SCALE_EXE = "scale"
 SCALE_SWITCH = "scale"
 SCALE_SWITCH_SEL = ["opam", "exec", f"--switch={SCALE_SWITCH}", "--"]
 SCALE_CMD = SCALE_SWITCH_SEL + [SCALE_EXE]
+
+TARGET_SEL = ["-target", "x86_64-unknown-linux-gnu"]

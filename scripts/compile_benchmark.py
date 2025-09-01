@@ -47,7 +47,7 @@ def run_command_stderr(command: List[str]):
 
 def get_clang_default_includes():
     proc = subprocess.run(
-        [CC, "-E", "-x", "c", "-", "-v", "-target", "x86_64-unknown-linux-gnu"],
+        [CC, *TARGET_SEL, "-E", "-x", "c", "-", "-v"],
         input=b"",
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -131,6 +131,7 @@ def run_clang_wrapper(
 ):
     clang_cmd = [
         CC,
+        *TARGET_SEL,
         *(list(map(lambda x: f"-I{x}", includes))),
         *(list(map(lambda x: f"-D{x}", defines))),
         f"-O{optimize}",

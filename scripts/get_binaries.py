@@ -43,7 +43,7 @@ def compile(options: list, bench: str, bench_variant: str):
     seg_file = output_dir / f"{bench_variant}.seg"
     print(f"{Fore.BLUE}Compiling {bench_variant}...{Fore.RESET}")
 
-    run([CC, "-O3", *options, "-o", str(bin_file), str(src_asm_file)])
+    run([CC, *TARGET_SEL, "-O3", *options, "-o", str(bin_file), str(src_asm_file)])
 
     run([f"objdump -S {bin_file} > {asm_file}"], shell=True)
 
