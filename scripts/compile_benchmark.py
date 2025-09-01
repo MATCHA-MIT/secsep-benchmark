@@ -47,7 +47,7 @@ def run_command_stderr(command: List[str]):
 
 def get_clang_default_includes():
     proc = subprocess.run(
-        [CC, "-E", "-x", "c", "-", "-v"],
+        [CC, "-E", "-x", "c", "-", "-v", "-target", "x86_64-unknown-linux-gnu"],
         input=b"",
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
